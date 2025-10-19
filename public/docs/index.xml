@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Introduction on My New Hugo Site</title>
+    <link>http://localhost:1313/docs/</link>
+    <description>Recent content in Introduction on My New Hugo Site</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/docs/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>About</title>
+      <link>http://localhost:1313/docs/community/about/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/community/about/</guid>
+      <description>&lt;h1 id=&#34;about-interactive-fiction&#34;&gt;About Interactive Fiction&lt;/h1&gt;&#xA;&lt;p&gt;This document explains what interactive fiction is and what the history of this game genre is.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Aliases</title>
+      <link>http://localhost:1313/docs/user-guide/aliases/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/user-guide/aliases/</guid>
+      <description>&lt;h1 id=&#34;aliases&#34;&gt;Aliases&lt;/h1&gt;&#xA;&lt;p&gt;Aliases are used to define synonyms for commands and objects.&lt;/p&gt;&#xA;&lt;h2 id=&#34;global-aliases&#34;&gt;Global Aliases&lt;/h2&gt;&#xA;&lt;p&gt;Global aliases are defined in the &lt;code&gt;data/alias.if&lt;/code&gt; file. All words written directly under each other are counting as aliases for each other. You can format the document by using leading whitespaces. All aliases defined in the document are used as synonyms for all commands and objects in the room.&lt;/p&gt;&#xA;&lt;p&gt;Example for &lt;code&gt;alias.if&lt;/code&gt;:&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;n&#xA;north&#xA;&#xA;s&#xA;south&#xA;&#xA;phone&#xA;    cellphone&#xA;    smartphone&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;local-aliases&#34;&gt;Local Aliases&lt;/h2&gt;&#xA;&lt;p&gt;You can define local aliases by defining multiple objects or commands under each other&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Basic Syntax</title>
+      <link>http://localhost:1313/docs/user-guide/basic-syntax/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/user-guide/basic-syntax/</guid>
+      <description>&lt;h1 id=&#34;basic-syntax&#34;&gt;Basic Syntax&lt;/h1&gt;&#xA;&lt;p&gt;Game code is stored in &lt;code&gt;.if-files&lt;/code&gt;. These files get interpreptet from top to bottom. By default a line written in a file gets printed on the screen.&lt;/p&gt;&#xA;&lt;h2 id=&#34;syntax-quick-reference&#34;&gt;Syntax Quick Reference&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;Char&lt;/th&gt;&#xA;          &lt;th&gt;Meaning&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;.&lt;/td&gt;&#xA;          &lt;td&gt;Linebreak&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;..&lt;/td&gt;&#xA;          &lt;td&gt;New Paragraph&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;@&lt;/td&gt;&#xA;          &lt;td&gt;Object&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;!&lt;/td&gt;&#xA;          &lt;td&gt;Command&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;:&lt;/td&gt;&#xA;          &lt;td&gt;Script Command&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;?&lt;/td&gt;&#xA;          &lt;td&gt;If&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;$&lt;/td&gt;&#xA;          &lt;td&gt;Variable&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;#&lt;/td&gt;&#xA;          &lt;td&gt;System variable&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;h2 id=&#34;text-formatting&#34;&gt;Text Formatting&lt;/h2&gt;&#xA;&lt;p&gt;As linebreaks are also used for formatting code, linebrakes get not printed by default. To create a linebreak, start a line with a leading dot: &lt;code&gt;.&lt;/code&gt;.&#xA;To create a new paragraph start a line with two leading dots: &lt;code&gt;..&lt;/code&gt;.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CLI</title>
+      <link>http://localhost:1313/docs/reference/cli/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/reference/cli/</guid>
+      <description>&lt;h1 id=&#34;command-line-interface&#34;&gt;Command Line Interface&lt;/h1&gt;&#xA;&lt;p&gt;The interactive fiction engine is a command line application.&lt;/p&gt;&#xA;&lt;h2 id=&#34;synopsis&#34;&gt;Synopsis&lt;/h2&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;./interactive-fiction [options]&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&#34;options&#34;&gt;Options&lt;/h2&gt;&#xA;&lt;p&gt;There are currently no command line options.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Code of Conduct</title>
+      <link>http://localhost:1313/docs/community/code-of-conduct/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/community/code-of-conduct/</guid>
+      <description>&lt;h1 id=&#34;code-of-conduct&#34;&gt;Code of Conduct&lt;/h1&gt;&#xA;&lt;p&gt;We are committed to providing a friendly, safe and welcoming environment for all, regardless of gender, sexual orientation, disability, ethnicity, or religion.&lt;/p&gt;&#xA;&lt;p&gt;This code of conduct outlines our expectations for all those who participate in our community, as well as the consequences for unacceptable behavior.&lt;/p&gt;&#xA;&lt;h2 id=&#34;expected-behavior&#34;&gt;Expected Behavior&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Be respectful and considerate to others.&lt;/li&gt;&#xA;&lt;li&gt;Refrain from discriminatory or harassing behavior.&lt;/li&gt;&#xA;&lt;li&gt;Be mindful of your surroundings and of your fellow participants.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;unacceptable-behavior&#34;&gt;Unacceptable Behavior&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Intimidating, harassing, abusive, discriminatory, derogatory or demeaning conduct.&lt;/li&gt;&#xA;&lt;li&gt;Offensive comments related to gender, sexual orientation, disability, ethnicity, or religion.&lt;/li&gt;&#xA;&lt;li&gt;Unwelcome sexual attention.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;consequences-of-unacceptable-behavior&#34;&gt;Consequences of Unacceptable Behavior&lt;/h2&gt;&#xA;&lt;p&gt;Unacceptable behavior will not be tolerated. Anyone asked to stop unacceptable behavior is expected to comply immediately. If a participant engages in unacceptable behavior, the community organizers may take any action they deem appropriate, up to and including a temporary ban or permanent expulsion from the community.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Commands</title>
+      <link>http://localhost:1313/docs/user-guide/commands/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/user-guide/commands/</guid>
+      <description>&lt;h1 id=&#34;commands&#34;&gt;Commands&lt;/h1&gt;&#xA;&lt;p&gt;Commands are the way the player interacts with the game world. They are defined using the &lt;code&gt;!&lt;/code&gt; character.&lt;/p&gt;&#xA;&lt;h2 id=&#34;global-commands&#34;&gt;Global Commands&lt;/h2&gt;&#xA;&lt;p&gt;Global commands are defined in the &lt;code&gt;data/commands.if&lt;/code&gt; file. They are available everywhere in the game.&lt;/p&gt;&#xA;&lt;p&gt;Example:&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;! look&#xA;    : examine room&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;This defines a global command &lt;code&gt;look&lt;/code&gt; that is an alias for the built-in &lt;code&gt;examine room&lt;/code&gt; command.&lt;/p&gt;&#xA;&lt;h2 id=&#34;room-specific-commands&#34;&gt;Room-specific Commands&lt;/h2&gt;&#xA;&lt;p&gt;Room-specific commands are defined in the room files in the &lt;code&gt;data/rooms/&lt;/code&gt; directory. They are only available when the player is in that room.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Contributing</title>
+      <link>http://localhost:1313/docs/community/contributing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/community/contributing/</guid>
+      <description>&lt;h1 id=&#34;contributing&#34;&gt;Contributing&lt;/h1&gt;&#xA;&lt;p&gt;We welcome contributions to the interactive fiction engine!&lt;/p&gt;&#xA;&lt;h2 id=&#34;bug-reports&#34;&gt;Bug Reports&lt;/h2&gt;&#xA;&lt;p&gt;If you find a bug, please open an issue on our GitHub repository.&lt;/p&gt;&#xA;&lt;h2 id=&#34;feature-requests&#34;&gt;Feature Requests&lt;/h2&gt;&#xA;&lt;p&gt;If you have an idea for a new feature, please open an issue on our GitHub repository.&lt;/p&gt;&#xA;&lt;h2 id=&#34;pull-requests&#34;&gt;Pull Requests&lt;/h2&gt;&#xA;&lt;p&gt;We also welcome pull requests. Please make sure that your code is well-tested and follows the existing code style.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>File Structure</title>
+      <link>http://localhost:1313/docs/reference/file-structure/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/reference/file-structure/</guid>
+      <description>&lt;h1 id=&#34;file-structure&#34;&gt;File Structure&lt;/h1&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;game/&#xA;├── objects/&#xA;|   └── object.if&#xA;├── rooms/&#xA;│   └── room.if&#xA;├── main.if&#xA;├── alias.if&#xA;&lt;/code&gt;&lt;/pre&gt;</description>
+    </item>
+    <item>
+      <title>File Structure</title>
+      <link>http://localhost:1313/docs/user-guide/file-structure/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/user-guide/file-structure/</guid>
+      <description>&lt;h1 id=&#34;file-structure&#34;&gt;File Structure&lt;/h1&gt;&#xA;&lt;p&gt;All files of a game are stored in the &lt;code&gt;data&lt;/code&gt; directory. Inside of the &lt;code&gt;data&lt;/code&gt; directory there are the following files and subdirectories.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;code&gt;rooms/&lt;/code&gt;&lt;/strong&gt; Contains all room-files of the game. Each file in this directory represents a single room.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;code&gt;objects/&lt;/code&gt;&lt;/strong&gt; Contains all object-files of the game. Each file in this directory represents a single object.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;code&gt;alias.if&lt;/code&gt;&lt;/strong&gt; In this file word aliases can be defined. These can be used as alternative names for objects or commands.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;code&gt;main.if&lt;/code&gt;&lt;/strong&gt; This is the starting point of each game. If a new game gets startet, the interpreter is parsing the &lt;code&gt;main.if&lt;/code&gt; file.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;code&gt;commands.if&lt;/code&gt;&lt;/strong&gt; All commands defined in this file are globally available.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;&lt;code&gt;prepositions.if&lt;/code&gt;&lt;/strong&gt; This file contains a list of prepositions that are used by the parser to understand the player&amp;rsquo;s input.&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Installation</title>
+      <link>http://localhost:1313/docs/user-guide/installation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/user-guide/installation/</guid>
+      <description>&lt;h1 id=&#34;installation&#34;&gt;Installation&lt;/h1&gt;&#xA;&lt;h2 id=&#34;download&#34;&gt;Download&lt;/h2&gt;&#xA;&lt;p&gt;You can download the latest version of if from &lt;a href=&#34;https://github.com/davidseegert/interactive-fiction&#34;&gt;https://github.com/davidseegert/interactive-fiction&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Objects</title>
+      <link>http://localhost:1313/docs/user-guide/objects/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/user-guide/objects/</guid>
+      <description>&lt;h1 id=&#34;objects&#34;&gt;Objects&lt;/h1&gt;</description>
+    </item>
+    <item>
+      <title>Quick Reference</title>
+      <link>http://localhost:1313/docs/quick-reference/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/quick-reference/</guid>
+      <description>&lt;h1 id=&#34;quick-reference&#34;&gt;Quick Reference&lt;/h1&gt;&#xA;&lt;p&gt;This pages gives you a cheatsheet to look up the most common features of IF. If you want to learn IF, take a look at the tutorial section. If you have a more detailed question, consider reading the reference.&lt;/p&gt;&#xA;&lt;h2 id=&#34;syntax-overview&#34;&gt;Syntax Overview&lt;/h2&gt;&#xA;&lt;div id=&#34;code-syntax-overview&#34; class=&#34;code&#34;&gt;&lt;/div&gt;&#xA;&#xA;&lt;script type=&#34;module&#34;&gt;&#xA;&#xA;    const code = `Regular text is getting printent on screen.\n\n* A comment is stated with an asterisk.\n\nThere are special characters in IF that can be used to indicate specific things:\n\n# Room\n@ Object\n! Command\n: Executed code\n; Executed code, but keeps the stack of the previous execution \n? Conditional \u0022if\u0022 statement\n~ Conditional \u0022else\u0022 statement\n\\ Linebreak\n\nYou you need to print one of the special characters on screen, you can escape it by prefixing it with a backslash, like:\n\\* \\: \\; \\? \\!`;&#xA;&#xA;&#xA;    &#xA;    import { codeToHtml, createHighlighter } from &#39;https://esm.sh/shiki@3.0.0&#39;&#xA;&#xA;    const ifGrammar = {&#xA;        &#34;$schema&#34;: &#34;https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json&#34;,&#xA;        &#34;name&#34;: &#34;if&#34;,&#xA;        &#34;scopeName&#34;: &#34;source.if&#34;,&#xA;        &#34;patterns&#34;: [&#xA;            { &#34;include&#34;: &#34;#comments&#34; },&#xA;            { &#34;include&#34;: &#34;#keywords&#34; }&#xA;        ],&#xA;        &#34;repository&#34;: {&#xA;            &#34;keywords&#34;: {&#xA;            &#34;patterns&#34;: [&#xA;                {&#xA;                &#34;name&#34;: &#34;keyword.control&#34;,&#xA;                &#34;match&#34;: &#34;\\$&#34;&#xA;                },&#xA;                {&#xA;                &#34;match&#34;: &#34;^\\s*(@)\\s([^\\s]+)&#34;,&#xA;&#xA;                &#34;captures&#34;: {&#xA;                        &#34;1&#34;: {&#xA;                            &#34;name&#34;: &#34;storage.type&#34;&#xA;                        },&#xA;                        &#34;2&#34;: {&#xA;                            &#34;name&#34;: &#34;entity.name.type&#34;&#xA;                        }&#xA;                    }&#xA;                },&#xA;                {&#xA;                &#34;match&#34;: &#34;^\\s*(!)\\s([^\\s]+)&#34;,&#xA;&#xA;                &#34;captures&#34;: {&#xA;                        &#34;1&#34;: {&#xA;                            &#34;name&#34;: &#34;storage.type&#34;&#xA;                        },&#xA;                        &#34;2&#34;: {&#xA;                            &#34;name&#34;: &#34;entity.name.function&#34;&#xA;                        }&#xA;                    }&#xA;                },&#xA;                {&#xA;                &#34;match&#34;: &#34;^\\s+(\\?|:|;)&#34;,&#xA;                &#34;captures&#34;: {&#xA;                    &#34;1&#34;: {&#xA;                        &#34;name&#34;: &#34;keyword.control&#34;&#xA;                    }&#xA;                }&#xA;                },&#xA;                {&#xA;                &#34;name&#34;: &#34;constant.numeric.decimal&#34;,&#xA;                &#34;match&#34;: &#34;[0-9]+&#34;&#xA;                }&#xA;            ]&#xA;&#xA;            },&#xA;            &#34;comments&#34;: {&#xA;                &#34;patterns&#34;: [&#xA;                    {&#xA;                    &#34;name&#34;: &#34;comment.line&#34;,&#xA;                    &#34;match&#34;: &#34;\\*.*&#34;&#xA;                    }&#xA;                ]&#xA;            }&#xA;        }};&#xA;&#xA;&#xA;    &#xA;    &#xA;&#xA;&#xA;    const highlighter = await createHighlighter({&#xA;        langs: [ifGrammar],&#xA;        themes: [&#39;dark-plus&#39;]&#xA;    });&#xA;&#xA;    const outputElement = document.querySelector(&#39;#code-syntax-overview&#39;);&#xA;    outputElement.innerHTML = highlighter.codeToHtml(code, {&#xA;        lang: &#39;if&#39;,&#xA;        theme: &#39;dark-plus&#39;,&#xA;    })&#xA;&lt;/script&gt;</description>
+    </item>
+    <item>
+      <title>Rooms</title>
+      <link>http://localhost:1313/docs/user-guide/rooms/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/user-guide/rooms/</guid>
+      <description>&lt;h1 id=&#34;rooms&#34;&gt;Rooms&lt;/h1&gt;</description>
+    </item>
+    <item>
+      <title>Savegames</title>
+      <link>http://localhost:1313/docs/user-guide/savegames/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/user-guide/savegames/</guid>
+      <description>&lt;h1 id=&#34;savegames&#34;&gt;Savegames&lt;/h1&gt;</description>
+    </item>
+    <item>
+      <title>Scripting Commands</title>
+      <link>http://localhost:1313/docs/reference/scripting-commands/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/reference/scripting-commands/</guid>
+      <description>&lt;h1 id=&#34;scripting-commands&#34;&gt;Scripting Commands&lt;/h1&gt;&#xA;&lt;p&gt;This is a reference of all available scripting commands.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;Word&lt;/th&gt;&#xA;          &lt;th&gt;Description&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;goto [room]&lt;/td&gt;&#xA;          &lt;td&gt;Change room&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;stack&lt;/td&gt;&#xA;          &lt;td&gt;Prints stack (debug)&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;set [value] [key]&lt;/td&gt;&#xA;          &lt;td&gt;Sets variable in a file to specified value.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;take [item]&lt;/td&gt;&#xA;          &lt;td&gt;Adds item to the inventory file or increments amount by 1&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;has [item]&lt;/td&gt;&#xA;          &lt;td&gt;Checks if the player has an item in the inventory file and returns 1 or 0 on the stack&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;get [key]&lt;/td&gt;&#xA;          &lt;td&gt;Looks up a value of a variable in a file and puts it on the stack. Puts 0 on the stack if the variable not exists.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;print [value]&lt;/td&gt;&#xA;          &lt;td&gt;Prints the top element of the stack.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;not [value]&lt;/td&gt;&#xA;          &lt;td&gt;Logical NOT operation on the top of the stack.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;+ [value1] [value2]&lt;/td&gt;&#xA;          &lt;td&gt;Adds up the top two numbers on the stack.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;- [value1] [value2]&lt;/td&gt;&#xA;          &lt;td&gt;Subtracts value2 from value1.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;cls&lt;/td&gt;&#xA;          &lt;td&gt;Clears the stack.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;add [variable] [value]&lt;/td&gt;&#xA;          &lt;td&gt;Adds a value to a variable.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;sub [variable] [value]&lt;/td&gt;&#xA;          &lt;td&gt;Subtracts a value from a variable.&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;</description>
+    </item>
+    <item>
+      <title>System Variables</title>
+      <link>http://localhost:1313/docs/reference/system-variables/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/reference/system-variables/</guid>
+      <description>&lt;h1 id=&#34;system-variables&#34;&gt;System Variables&lt;/h1&gt;&#xA;&lt;p&gt;System variables are read-only variables that provide information about the game state.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;code&gt;#command&lt;/code&gt;: The command the player entered.&lt;/li&gt;&#xA;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>Variables</title>
+      <link>http://localhost:1313/docs/user-guide/variables/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/user-guide/variables/</guid>
+      <description>&lt;h1 id=&#34;variables&#34;&gt;Variables&lt;/h1&gt;&#xA;&lt;p&gt;Variables are used to store the state of the game. They are key-value pairs.&lt;/p&gt;&#xA;&lt;h2 id=&#34;setting-variables&#34;&gt;Setting Variables&lt;/h2&gt;&#xA;&lt;p&gt;You can set a variable using the &lt;code&gt;: set&lt;/code&gt; command. It takes a value and a key from the stack.&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;: set 1 my_variable&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;This sets the variable &lt;code&gt;my_variable&lt;/code&gt; to the value &lt;code&gt;1&lt;/code&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;getting-variables&#34;&gt;Getting Variables&lt;/h2&gt;&#xA;&lt;p&gt;You can get the value of a variable using the &lt;code&gt;: get&lt;/code&gt; command. It takes a key from the stack and pushes the value onto the stack.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

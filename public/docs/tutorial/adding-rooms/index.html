@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="http://localhost:1313//css/main.css">
+    
+    
+        <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
+    
+</head>
+<body>
+    <div class="layout-wrapper">
+        <aside>
+            <nav class="sidebar-nav">
+                <ul>
+                    
+                     <li><a href="http://localhost:1313/docs/" class="">Introduction</a></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/quick-reference/" class="">Quick Reference</a></li>
+
+                </ul>
+
+
+                <ul>
+                    <li><b>Tutorial</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="active">Adding Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Game</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Reference</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Advanced</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/advanced/advanced-logic/" class="">Advanced Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/advanced/customizing-ui/" class="">Customizing the UI</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>User Guide</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Community</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/community/about/" class="">About</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/code-of-conduct/" class="">Code of Conduct</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/contributing/" class="">Contributing</a></li>
+
+                </ul>
+            </nav>
+
+        </aside>
+        <div style="flex:1;overflow-y: scroll;">
+            <header class="main-header">
+    <div class="wrapper">
+        <a href="/">
+            <img class="logo" src="/img/if-logo.svg">
+        </a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/docs/">Documentation</a></li>
+                <li><a href="/">Community</a></li>
+                <li><a class="button primary" href="/">Downloads</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+            <main class="main-content wrapper">
+                <h1 id="adding-rooms">Adding Rooms</h1>
+<p>In this part of the tutorial, we will create the kitchen and the living room.</p>
+<h2 id="the-kitchen">The Kitchen</h2>
+<p>Open the <code>data/rooms/kitchen.if</code> file and add the following content:</p>
+<pre tabindex="0"><code>You are in the kitchen.
+
+. There is a door to the living room to the east.
+. There is a chest here.
+
+! east
+    : goto living_room
+
+! open chest
+    ? has key
+        . You open the chest. There is a treasure inside!
+        : set 1 chest_opened
+    ? not has key
+        . The chest is locked.
+
+@ chest
+    A wooden chest.
+</code></pre><p>Let&rsquo;s break this down:</p>
+<ul>
+<li>The first lines are the room description.</li>
+<li>The <code>! east</code> command allows the player to go to the living room.</li>
+<li>The <code>! open chest</code> command allows the player to open the chest, but only if they have the key.</li>
+<li>The <code>@ chest</code> object is a description of the chest.</li>
+</ul>
+<h2 id="the-living-room">The Living Room</h2>
+<p>Now, open the <code>data/rooms/living_room.if</code> file and add the following content:</p>
+<pre tabindex="0"><code>You are in the living room.
+
+. There is a door to the kitchen to the west.
+. There is a key on the table.
+
+! west
+    : goto kitchen
+
+@ key
+    A small, rusty key.
+    ! take
+        : take key
+        . You take the key.
+</code></pre><p>In the living room, the player can take the key. The <code>: take key</code> command adds the key to the player&rsquo;s inventory.</p>
+<p>In the next chapter, we will look at objects in more detail.</p>
+
+            </main>
+        </div>
+    </div>
+</body>
+</html>
+

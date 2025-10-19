@@ -1,0 +1,3 @@
+<a class="button" {{ with .Get "title" }}href="{{.}}"{{ end }}>
+    {{ .Inner | strings.TrimSpace | .Page.RenderString }}
+</a>

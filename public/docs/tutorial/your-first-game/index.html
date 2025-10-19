@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="http://localhost:1313//css/main.css">
+    
+    
+        <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
+    
+</head>
+<body>
+    <div class="layout-wrapper">
+        <aside>
+            <nav class="sidebar-nav">
+                <ul>
+                    
+                     <li><a href="http://localhost:1313/docs/" class="">Introduction</a></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/quick-reference/" class="">Quick Reference</a></li>
+
+                </ul>
+
+
+                <ul>
+                    <li><b>Tutorial</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="active">Your First Game</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Reference</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Advanced</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/advanced/advanced-logic/" class="">Advanced Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/advanced/customizing-ui/" class="">Customizing the UI</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>User Guide</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
+
+     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Community</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/community/about/" class="">About</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/code-of-conduct/" class="">Code of Conduct</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/contributing/" class="">Contributing</a></li>
+
+                </ul>
+            </nav>
+
+        </aside>
+        <div style="flex:1;overflow-y: scroll;">
+            <header class="main-header">
+    <div class="wrapper">
+        <a href="/">
+            <img class="logo" src="/img/if-logo.svg">
+        </a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/docs/">Documentation</a></li>
+                <li><a href="/">Community</a></li>
+                <li><a class="button primary" href="/">Downloads</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+            <main class="main-content wrapper">
+                <h1 id="your-first-game">Your First Game</h1>
+<p>This tutorial will guide you through the process of creating a simple interactive fiction game.</p>
+<h2 id="the-goal">The Goal</h2>
+<p>We will create a small game with two rooms: a kitchen and a living room. The player will start in the kitchen and can go to the living room. In the living room, there will be a key that the player can take. With the key, the player can open a chest in the kitchen.</p>
+<h2 id="file-structure">File Structure</h2>
+<p>First, let&rsquo;s create the necessary files. In the <code>data</code> directory, create a <code>rooms</code> subdirectory. Inside the <code>rooms</code> directory, create two files: <code>kitchen.if</code> and <code>living_room.if</code>.</p>
+<p>Also in the <code>data</code> directory, create a <code>main.if</code> file.</p>
+<h2 id="the-mainif-file">The <code>main.if</code> file</h2>
+<p>The <code>main.if</code> file is the entry point of our game. It will contain the initial setup. For now, we will just use it to go to the kitchen.</p>
+<pre tabindex="0"><code>: goto kitchen
+</code></pre><p>This command tells the engine to go to the <code>kitchen</code> room.</p>
+<p>Now, let&rsquo;s continue with the kitchen in the next chapter.</p>
+
+            </main>
+        </div>
+    </div>
+</body>
+</html>
+

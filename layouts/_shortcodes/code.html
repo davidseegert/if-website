@@ -1,0 +1,90 @@
+<div id="{{.Get "id" }}" class="code"></div>
+
+<script type="module">
+
+    const code = `{{.Inner | strings.TrimSpace}}`;
+
+
+    // be sure to specify the exact version
+    import { codeToHtml, createHighlighter } from 'https://esm.sh/shiki@3.0.0'
+
+    const ifGrammar = {
+        "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+        "name": "if",
+        "scopeName": "source.if",
+        "patterns": [
+            { "include": "#comments" },
+            { "include": "#keywords" }
+        ],
+        "repository": {
+            "keywords": {
+            "patterns": [
+                {
+                "name": "keyword.control",
+                "match": "\\$"
+                },
+                {
+                "match": "^\\s*(@)\\s([^\\s]+)",
+
+                "captures": {
+                        "1": {
+                            "name": "storage.type"
+                        },
+                        "2": {
+                            "name": "entity.name.type"
+                        }
+                    }
+                },
+                {
+                "match": "^\\s*(!)\\s([^\\s]+)",
+
+                "captures": {
+                        "1": {
+                            "name": "storage.type"
+                        },
+                        "2": {
+                            "name": "entity.name.function"
+                        }
+                    }
+                },
+                {
+                "match": "^\\s+(\\?|:|;)",
+                "captures": {
+                    "1": {
+                        "name": "keyword.control"
+                    }
+                }
+                },
+                {
+                "name": "constant.numeric.decimal",
+                "match": "[0-9]+"
+                }
+            ]
+
+            },
+            "comments": {
+                "patterns": [
+                    {
+                    "name": "comment.line",
+                    "match": "\\*.*"
+                    }
+                ]
+            }
+        }};
+
+
+    // or
+    // import { codeToHtml } from 'https://esm.run/shiki@3.0.0'
+
+
+    const highlighter = await createHighlighter({
+        langs: [ifGrammar],
+        themes: ['dark-plus']
+    });
+
+    const outputElement = document.querySelector('#{{.Get "id" }}');
+    outputElement.innerHTML = highlighter.codeToHtml(code, {
+        lang: 'if',
+        theme: 'dark-plus',
+    })
+</script>

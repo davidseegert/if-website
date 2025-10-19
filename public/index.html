@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="generator" content="Hugo 0.149.0"><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="http://localhost:1313//css/main.css">
+    
+    
+        <link rel="stylesheet" href="http://localhost:1313//css/index.css">
+    
+</head>
+<body>   
+    <header class="main-header">
+    <div class="wrapper">
+        <a href="/">
+            <img class="logo" src="/img/if-logo.svg">
+        </a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/docs/">Documentation</a></li>
+                <li><a href="/">Community</a></li>
+                <li><a class="button primary" href="/">Downloads</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+    <main class="main-content centered wrapper">
+        <div class="stage">
+    
+        <div class="stage-image-wrapper">
+            <img src="img/stage-1.png">
+        </div>
+    
+    <div class="stage-content">
+        <h1 id="create-worlds-with-words">Create Worlds with Words</h1>
+<p>IF is a programming language for text adventures. Unleash your creativity and build immersive, interactive stories with a simple and powerful scripting language.</p>
+<a class="button" >
+    Start Your Adventure
+</a>
+   </div>
+</div>
+<section>
+    <h1 id="why-choose-if">Why Choose IF?</h1>
+<p>IF is designed to be the best tool for creating text-based games. Here are a few reasons why you&rsquo;ll love it.</p>
+<div class="cards">
+    <div class="card">
+    <strong>Free and Open Source</strong>
+<img src="/img/icons/open-source.svg" alt="Open Source">
+Released under the MIT License, you can use IF for personal and commercial projects, for free.
+<a href="#">Learn more</a>
+</div>
+    <div class="card">
+    <strong>Easy to Learn</strong>
+<img src="/img/icons/learn.svg" alt="Open Source">
+IF&rsquo;s syntax is to designed to be fast to write and easy to learn.
+Get started within hours.
+<a href="#">Learn more</a>
+</div>
+    <div class="card">
+    <strong>Cross Platform</strong>
+<img src="/img/icons/cross-platform.svg" alt="Open Source">
+You write and play IF games on Windows, Mac and Linux computers.
+<a href="#">Learn more</a>
+</div>
+</div>
+</section>
+<section>
+    <h1 id="example">Example</h1>
+<div id="code-example" class="code"></div>
+<script type="module">
+
+    const code = `You are standing in front of a door.\n\n@ door\n\n    ! examine\n        A large wodden door.\n\n    ! open\n\n        ? not has @key\n            The door is locked. You can\u0027t open it.\n\n        ? has @key\n            You\u0027re opening the door with the key you found. As you go through the door, you enter a hallway.\n            : goto #hallway`;
+
+
+    
+    import { codeToHtml, createHighlighter } from 'https://esm.sh/shiki@3.0.0'
+
+    const ifGrammar = {
+        "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+        "name": "if",
+        "scopeName": "source.if",
+        "patterns": [
+            { "include": "#comments" },
+            { "include": "#keywords" }
+        ],
+        "repository": {
+            "keywords": {
+            "patterns": [
+                {
+                "name": "keyword.control",
+                "match": "\\$"
+                },
+                {
+                "match": "^\\s*(@)\\s([^\\s]+)",
+
+                "captures": {
+                        "1": {
+                            "name": "storage.type"
+                        },
+                        "2": {
+                            "name": "entity.name.type"
+                        }
+                    }
+                },
+                {
+                "match": "^\\s*(!)\\s([^\\s]+)",
+
+                "captures": {
+                        "1": {
+                            "name": "storage.type"
+                        },
+                        "2": {
+                            "name": "entity.name.function"
+                        }
+                    }
+                },
+                {
+                "match": "^\\s+(\\?|:|;)",
+                "captures": {
+                    "1": {
+                        "name": "keyword.control"
+                    }
+                }
+                },
+                {
+                "name": "constant.numeric.decimal",
+                "match": "[0-9]+"
+                }
+            ]
+
+            },
+            "comments": {
+                "patterns": [
+                    {
+                    "name": "comment.line",
+                    "match": "\\*.*"
+                    }
+                ]
+            }
+        }};
+
+
+    
+    
+
+
+    const highlighter = await createHighlighter({
+        langs: [ifGrammar],
+        themes: ['dark-plus']
+    });
+
+    const outputElement = document.querySelector('#code-example');
+    outputElement.innerHTML = highlighter.codeToHtml(code, {
+        lang: 'if',
+        theme: 'dark-plus',
+    })
+</script>
+</section>
+
+    </main>
+</body>
+</html>
+

@@ -1,0 +1,10 @@
+<div class="stage">
+    {{ with .Get "image" }}
+        <div class="stage-image-wrapper">
+            <img src="{{.}}">
+        </div>
+    {{ end }}
+    <div class="stage-content">
+        {{ .Inner | strings.TrimSpace | .Page.RenderString }}
+   </div>
+</div>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>My New Hugo Site</title>
+    <link>http://localhost:1313/docs/tutorial/</link>
+    <description>Recent content on My New Hugo Site</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/docs/tutorial/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Introduction</title>
+      <link>http://localhost:1313/docs/tutorial/introduction/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/tutorial/introduction/</guid>
+      <description>&lt;h1 id=&#34;publishing-your-game&#34;&gt;Publishing your Game&lt;/h1&gt;&#xA;&lt;p&gt;Once you have finished creating your game, you can share it with others.&lt;/p&gt;&#xA;&lt;h2 id=&#34;packaging-the-game&#34;&gt;Packaging the Game&lt;/h2&gt;&#xA;&lt;p&gt;To package the game, you need to create a zip file containing the &lt;code&gt;data&lt;/code&gt; directory and the &lt;code&gt;interactive-fiction&lt;/code&gt; executable.&lt;/p&gt;&#xA;&lt;h2 id=&#34;playing-the-game&#34;&gt;Playing the Game&lt;/h2&gt;&#xA;&lt;p&gt;To play the game, the user needs to unzip the file and run the &lt;code&gt;interactive-fiction&lt;/code&gt; executable.&lt;/p&gt;&#xA;&lt;p&gt;Congratulations! You have created your first interactive fiction game.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Setup</title>
+      <link>http://localhost:1313/docs/tutorial/setup/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/tutorial/setup/</guid>
+      <description>&lt;h1 id=&#34;setup&#34;&gt;Setup&lt;/h1&gt;</description>
+    </item>
+    <item>
+      <title>Adding Logic</title>
+      <link>http://localhost:1313/docs/tutorial/adding-logic/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/tutorial/adding-logic/</guid>
+      <description>&lt;h1 id=&#34;adding-logic&#34;&gt;Adding Logic&lt;/h1&gt;&#xA;&lt;p&gt;Now that we have rooms and objects, let&amp;rsquo;s add some logic to our game.&lt;/p&gt;&#xA;&lt;h2 id=&#34;conditional-execution&#34;&gt;Conditional Execution&lt;/h2&gt;&#xA;&lt;p&gt;In the kitchen, we have a chest that can only be opened with a key. This is implemented using a conditional execution.&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;! open chest&#xA;    ? has key&#xA;        . You open the chest. There is a treasure inside!&#xA;        : set 1 chest_opened&#xA;    ? not has key&#xA;        . The chest is locked.&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;The &lt;code&gt;?&lt;/code&gt; character is used for conditional execution. The command following the &lt;code&gt;?&lt;/code&gt; is only executed if the value on top of the stack is not zero. The &lt;code&gt;has key&lt;/code&gt; command puts a &lt;code&gt;1&lt;/code&gt; on the stack if the player has the key, and a &lt;code&gt;0&lt;/code&gt; otherwise. The &lt;code&gt;not&lt;/code&gt; command inverts the value on the stack.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Adding Objects</title>
+      <link>http://localhost:1313/docs/tutorial/adding-objects/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/tutorial/adding-objects/</guid>
+      <description>&lt;h1 id=&#34;adding-objects&#34;&gt;Adding Objects&lt;/h1&gt;&#xA;&lt;p&gt;In the previous chapter, we added a chest and a key. Let&amp;rsquo;s take a closer look at how to define objects.&lt;/p&gt;&#xA;&lt;h2 id=&#34;object-definition&#34;&gt;Object Definition&lt;/h2&gt;&#xA;&lt;p&gt;To define an object, you use the &lt;code&gt;@&lt;/code&gt; character followed by the object&amp;rsquo;s name. Everything that is indented below the object definition belongs to that object.&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;@ key&#xA;    A small, rusty key.&#xA;    ! take&#xA;        : take key&#xA;        . You take the key.&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;The text directly under the object definition is the object&amp;rsquo;s description. It is shown when the player examines the object (e.g., &lt;code&gt;examine key&lt;/code&gt;).&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Adding Rooms</title>
+      <link>http://localhost:1313/docs/tutorial/adding-rooms/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/tutorial/adding-rooms/</guid>
+      <description>&lt;h1 id=&#34;adding-rooms&#34;&gt;Adding Rooms&lt;/h1&gt;&#xA;&lt;p&gt;In this part of the tutorial, we will create the kitchen and the living room.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-kitchen&#34;&gt;The Kitchen&lt;/h2&gt;&#xA;&lt;p&gt;Open the &lt;code&gt;data/rooms/kitchen.if&lt;/code&gt; file and add the following content:&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;You are in the kitchen.&#xA;&#xA;. There is a door to the living room to the east.&#xA;. There is a chest here.&#xA;&#xA;! east&#xA;    : goto living_room&#xA;&#xA;! open chest&#xA;    ? has key&#xA;        . You open the chest. There is a treasure inside!&#xA;        : set 1 chest_opened&#xA;    ? not has key&#xA;        . The chest is locked.&#xA;&#xA;@ chest&#xA;    A wooden chest.&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Let&amp;rsquo;s break this down:&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Getting Started</title>
+      <link>http://localhost:1313/docs/tutorial/getting-started/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/tutorial/getting-started/</guid>
+      <description>&lt;h1 id=&#34;getting-started&#34;&gt;Getting Started&lt;/h1&gt;&#xA;&lt;p&gt;This guide will walk you through the first steps of creating your own interactive fiction game.&lt;/p&gt;&#xA;&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;&#xA;&lt;p&gt;First, you need to have Go installed on your system. You can download it from &lt;a href=&#34;https://golang.org/&#34;&gt;https://golang.org/&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Once you have Go installed, you can build the interactive fiction engine by running the following command in the project root directory:&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;go build -o ./interactive-fiction&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;This will create an executable file named &lt;code&gt;interactive-fiction&lt;/code&gt; in the project root directory.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Publish Your Game</title>
+      <link>http://localhost:1313/docs/tutorial/publishing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/tutorial/publishing/</guid>
+      <description>&lt;h1 id=&#34;publishing-your-game&#34;&gt;Publishing your Game&lt;/h1&gt;&#xA;&lt;p&gt;Once you have finished creating your game, you can share it with others.&lt;/p&gt;&#xA;&lt;h2 id=&#34;packaging-the-game&#34;&gt;Packaging the Game&lt;/h2&gt;&#xA;&lt;p&gt;To package the game, you need to create a zip file containing the &lt;code&gt;data&lt;/code&gt; directory and the &lt;code&gt;interactive-fiction&lt;/code&gt; executable.&lt;/p&gt;&#xA;&lt;h2 id=&#34;playing-the-game&#34;&gt;Playing the Game&lt;/h2&gt;&#xA;&lt;p&gt;To play the game, the user needs to unzip the file and run the &lt;code&gt;interactive-fiction&lt;/code&gt; executable.&lt;/p&gt;&#xA;&lt;p&gt;Congratulations! You have created your first interactive fiction game.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Your First Game</title>
+      <link>http://localhost:1313/docs/tutorial/your-first-game/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/docs/tutorial/your-first-game/</guid>
+      <description>&lt;h1 id=&#34;your-first-game&#34;&gt;Your First Game&lt;/h1&gt;&#xA;&lt;p&gt;This tutorial will guide you through the process of creating a simple interactive fiction game.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-goal&#34;&gt;The Goal&lt;/h2&gt;&#xA;&lt;p&gt;We will create a small game with two rooms: a kitchen and a living room. The player will start in the kitchen and can go to the living room. In the living room, there will be a key that the player can take. With the key, the player can open a chest in the kitchen.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

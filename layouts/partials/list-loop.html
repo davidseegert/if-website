@@ -1,0 +1,6 @@
+{{ $pages := where .context.Site.RegularPages "File.Dir" .path}}
+{{ $sortedPages := sort $pages "Weight" "Title" }}
+{{ $permalink := .context.Permalink}}
+{{ range $sortedPages }}
+    {{ partial "list-li.html" (dict "page" . "permalink" $permalink)}}
+{{ end }}
