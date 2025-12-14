@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="http://localhost:1313//css/main.css">
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
+    
+        <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
+    
+</head>
+<body>
+    <div class="layout-wrapper">
+        <aside>
+            <nav class="sidebar-nav">
+                <ul>
+                    
+                     <li><a href="http://localhost:1313/docs/" class="">Introduction</a></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/quick-reference/" class="">Quick Reference</a></li>
+
+                </ul>
+
+
+                <ul>
+                    <li><b>Tutorial</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Reference</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="active">Conditional Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Advanced</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/advanced/advanced-logic/" class="">Advanced Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/advanced/customizing-ui/" class="">Customizing the UI</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>User Guide</b></li>
+                    
+
+
+
+                </ul>
+
+                <ul>
+                    <li><b>Community</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/community/about/" class="">About</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/code-of-conduct/" class="">Code of Conduct</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/contributing/" class="">Contributing</a></li>
+
+                </ul>
+            </nav>
+
+        </aside>
+        <div style="flex:1;overflow-y: scroll;">
+            <header class="main-header">
+    <div class="wrapper">
+        <a href="/">
+            <img class="logo" src="/img/if-logo.svg">
+        </a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/docs/">Documentation</a></li>
+                <li><a href="/">Community</a></li>
+                <li><a class="button primary" href="/">Downloads</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+            <main class="main-content wrapper">
+                <h1 id="conditional-logic">Conditional Logic</h1>
+<p>The engine supports conditional execution of code blocks using <code>if</code>, <code>else</code>, and <code>elseif</code> constructs.</p>
+<h2 id="if-">If (<code>?</code>)</h2>
+<p>The <code>?</code> command is used to start a conditional block. It evaluates a script command or condition. If the result is not &ldquo;0&rdquo; (false), the indented block following it is executed.</p>
+<p><strong>Syntax:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">? &lt;condition&gt;
+    &lt;code to execute if true&gt;</code></pre>
+</div><p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">? eq $hasKey 1
+    You unlock the door.</code></pre>
+</div><h2 id="else--elseif-">Else / Elseif (<code>~</code>)</h2>
+<p>The <code>~</code> command provides <code>else</code> and <code>elseif</code> functionality. It must be placed at the same indentation level as the preceding <code>?</code>.</p>
+<h3 id="elseif">Elseif</h3>
+<p>You can chain multiple conditions by adding a condition after <code>~</code>.</p>
+<p><strong>Syntax:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">~ &lt;condition&gt;
+    &lt;code to execute if elseif condition is true&gt;</code></pre>
+</div><p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">? eq $health 100
+    You are healthy.
+~ &gt; $health 50
+    You are wounded.</code></pre>
+</div><h3 id="else">Else</h3>
+<p>A bare <code>~</code> acts as a catch-all <code>else</code> block, executing if none of the previous conditions were met.</p>
+<p><strong>Syntax:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">~
+    &lt;code to execute if all previous conditions failed&gt;</code></pre>
+</div><p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">? eq $status 1
+    Status is 1.
+~ eq $status 2
+    Status is 2.
+~
+    Status is unknown.</code></pre>
+</div><h2 id="nested-conditions">Nested Conditions</h2>
+<p>You can nest conditional blocks by increasing indentation.</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">? has key
+    ? eq $doorOpen 0
+        You use the key to open the door.
+        set doorOpen 1
+    ~
+        The door is already open.
+~
+    You don&#39;t have the key.</code></pre>
+</div><h2 id="conditional-definitions">Conditional Definitions</h2>
+<p>You can use conditional logic at the top level of a file to conditionally define objects or commands. These conditions are evaluated when the room is loaded.</p>
+<p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">? eq $hardMode 1
+    @ dragon
+        A terrifying dragon blocks your path!
+        
+        ! fight
+            : print &#34;The dragon is too strong!&#34;</code></pre>
+</div><p>In this example, the <code>dragon</code> object will only exist in the room if the <code>$hardMode</code> variable is 1 when the player enters the room.</p>
+
+            </main>
+        </div>
+    </div>
+</body>
+</html>
+

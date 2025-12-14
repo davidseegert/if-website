@@ -2,9 +2,34 @@
 title: System Variables
 ---
 
-
 # System Variables
 
-System variables are read-only variables that provide information about the game state.
+System variables are used by the engine to track game state and provide information to scripts.
 
-*   `#command`: The command the player entered.
+## User-Accessible Variables
+
+*   `#command`: The command the player entered. This is available in command scripts.
+
+## Internal State Variables
+
+These variables are managed automatically by the engine and are stored in the `save/<game_dir>/_current.if` file:
+
+*   `$_room`: Stores the current room reference (e.g., `#kitchen`). Set automatically by the `goto` command.
+*   `$_location`: Tracks where an object is located. Used per-object (e.g., `@key$_location`).
+    *   Value `_inventory` indicates the item is in the player's inventory
+    *   Value `#roomname` indicates the item is in a specific room
+*   `$_amount`: Tracks the quantity of an item in inventory (e.g., `@coins$_amount`).
+    *   Automatically incremented/decremented by `take`, `drop`, and `use` commands
+
+### Example State File
+
+```
+$_room #kitchen
+@key$_location _inventory
+@key$_amount 1
+@coins$_location _inventory
+@coins$_amount 25
+```
+
+> [!NOTE]
+> These internal variables are automatically managed by the engine. You typically don't need to set them manually, but they can be accessed like any other variable if needed.

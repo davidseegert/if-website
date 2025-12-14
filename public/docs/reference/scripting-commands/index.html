@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="http://localhost:1313//css/main.css">
-    
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
     
         <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
     
@@ -32,21 +32,19 @@
 
 
 
-     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
 
      <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
 
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
      <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
 
-     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
 
                 </ul>
 
@@ -56,13 +54,39 @@
 
 
 
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
 
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="active">Scripting Commands</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
 
                 </ul>
 
@@ -83,24 +107,6 @@
                     
 
 
-
-     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
 
                 </ul>
 
@@ -156,12 +162,28 @@
           <td>Prints stack (debug)</td>
       </tr>
       <tr>
+          <td>stack_size</td>
+          <td>Pushes the current stack size onto the stack</td>
+      </tr>
+      <tr>
           <td>set [value] [key]</td>
           <td>Sets variable in a file to specified value.</td>
       </tr>
       <tr>
           <td>take [item]</td>
           <td>Adds item to the inventory file or increments amount by 1</td>
+      </tr>
+      <tr>
+          <td>drop [item]</td>
+          <td>Removes item from inventory and places it in current room</td>
+      </tr>
+      <tr>
+          <td>use [item]</td>
+          <td>Removes item from inventory (consumes it)</td>
+      </tr>
+      <tr>
+          <td>display_inventory</td>
+          <td>Shows all items in player&rsquo;s inventory with amounts</td>
       </tr>
       <tr>
           <td>has [item]</td>
@@ -188,6 +210,14 @@
           <td>Subtracts value2 from value1.</td>
       </tr>
       <tr>
+          <td>/ [value1] [value2]</td>
+          <td>Divides value1 by value2. Returns 0 on division by zero.</td>
+      </tr>
+      <tr>
+          <td>= [value1] [value2]</td>
+          <td>Checks if two values are equal. Pushes 1 (true) or 0 (false).</td>
+      </tr>
+      <tr>
           <td>cls</td>
           <td>Clears the stack.</td>
       </tr>
@@ -199,8 +229,27 @@
           <td>sub [variable] [value]</td>
           <td>Subtracts a value from a variable.</td>
       </tr>
+      <tr>
+          <td>input</td>
+          <td>Gets a full line of input from the user and pushes it to stack</td>
+      </tr>
+      <tr>
+          <td>input_word</td>
+          <td>Gets a single word from user (keeps prompting until single word entered)</td>
+      </tr>
+      <tr>
+          <td>input_number [min] [max]</td>
+          <td>Gets a number within range from user (keeps prompting until valid)</td>
+      </tr>
+      <tr>
+          <td>input_float [min] [max]</td>
+          <td>Gets a floating-point number within range from user</td>
+      </tr>
   </tbody>
 </table>
+<h2 id="custom-script-commands">Custom Script Commands</h2>
+<p>You can define your own script commands by creating <code>.if</code> files in the <code>data/words/</code> directory. The filename becomes the command name.</p>
+<p>For example, creating <code>data/words/heal.if</code> allows you to use the <code>: heal</code> command in your scripts.</p>
 
             </main>
         </div>

@@ -1,0 +1,7 @@
+{{ $trimmedCode := .Inner | strings.TrimSpace }}
+{{ $options := printf "%s %s" .Type .Options }}
+{{ $highlighted := highlight $trimmedCode $options }}
+
+<div class="code" data-lang="{{ .Type }}">
+    {{ $highlighted }}
+</div>

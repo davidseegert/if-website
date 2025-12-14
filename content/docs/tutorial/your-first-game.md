@@ -1,30 +1,102 @@
 ---
-title: Your First Game
+title: Your First Room
+weight: 200
 ---
 
+# Your First Room
 
-# Your First Game
+Now that you have the IF engine set up, it's time to create your first room. In our escape room scenario, this will be the bedroom where the player wakes up.
 
-This tutorial will guide you through the process of creating a simple interactive fiction game.
+## Creating the Main Entry Point
 
-## The Goal
+Every IF game starts with a special file called `_main.if` in the `data/rooms/` directory. This file is executed when the game begins.
 
-We will create a small game with two rooms: a kitchen and a living room. The player will start in the kitchen and can go to the living room. In the living room, there will be a key that the player can take. With the key, the player can open a chest in the kitchen.
-
-## File Structure
-
-First, let's create the necessary files. In the `data` directory, create a `rooms` subdirectory. Inside the `rooms` directory, create two files: `kitchen.if` and `living_room.if`.
-
-Also in the `data` directory, create a `main.if` file.
-
-## The `main.if` file
-
-The `main.if` file is the entry point of our game. It will contain the initial setup. For now, we will just use it to go to the kitchen.
+Create the file `data/rooms/_main.if` and add the following content:
 
 ```
-: goto kitchen
+You wake up in a dimly lit bedroom.
+..
+The door to the north is locked...
+There's a wooden chest against the wall.
 ```
 
-This command tells the engine to go to the `kitchen` room.
+Let's break down what this means:
 
-Now, let's continue with the kitchen in the next chapter.
+- **Line 1**: This is the room description. It's the first thing players see when they enter.
+- **`..`**: The two dots prevent a line break. Line 2 with `..` creates a blank line. Line 3 ends with `...` which continues to line 4 without breaking.
+- **Line 4**: Continues from line 3.
+
+> [!NOTE]
+> In the IF engine, each line of text automatically creates a line break in the output.
+> *   Use `..` at the **end** of a line to prevent the break and continue text on the next line.
+> *   Start the **next** line with `..` to explicitly merge it with the previous one (useful for long descriptions).
+> *   Use `..` alone on a line to create a blank line.
+
+## Testing Your Room
+
+Save the file and run your game:
+
+```bash
+./interactive-fiction
+```
+
+You should see:
+
+```
+You wake up in a dimly lit bedroom.
+
+The door to the north is locked. There's a wooden chest against the wall.
+
+>
+```
+
+The `>` prompt is where you type commands. Try typing `examine room`:
+
+```
+> examine room
+```
+
+This will show you the room description again. The `examine` command is built into the engine and works everywhere.
+
+## Understanding Room Files
+
+Let's understand the structure:
+
+1. **Room Description**: Any text at the top of the file (not indented, not starting with special characters) is the room description
+2. **Line Control**: Lines break automatically. Use `..` at the end of a line to continue text without breaking
+3. **The Prompt**: The `>` is where players type their commands
+
+## Common Beginner Mistakes
+
+❌ **Don't do this:**
+```
+You wake up in a dimly lit bedroom. ..
+The door is locked.  # Wrong - space before ..
+```
+
+✅ **Do this:**
+```
+You wake up in a dimly lit bedroom.
+..
+The door to the north is locked.
+```
+
+The `..` on its own line creates a blank line. At the end of a line, `..` continues without breaking: `locked. ..` would connect to the next line.
+
+## Try It Yourself
+
+Before moving on, try modifying the room description. For example:
+
+- Make it scarier: *"You wake up in a dark, musty bedroom. Cobwebs hang from the corners."*
+- Make it cozier: *"You wake up in a small, cozy bedroom. Sunlight streams through a window."*
+- Add more details: *"Old paintings hang on the walls. Dust particles dance in the air."*
+
+Try using `..` to control line breaks - experiment with putting it at the end of lines to see how text flows together.
+
+Run the game after each change to see how it affects the experience.
+
+## What's Next?
+
+You've created your first room! But it's pretty boring right now—you can't interact with anything. In the next chapter, you'll add a chest object that players can examine and eventually open.
+
+**Key Takeaway**: Rooms are defined by text at the top of `.if` files. Lines break automatically. Use `..` at the end of a line to continue without breaking, or use `..` alone to create blank lines.

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="http://localhost:1313//css/main.css">
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
+    
+        <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
+    
+</head>
+<body>
+    <div class="layout-wrapper">
+        <aside>
+            <nav class="sidebar-nav">
+                <ul>
+                    
+                     <li><a href="http://localhost:1313/docs/" class="">Introduction</a></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/quick-reference/" class="">Quick Reference</a></li>
+
+                </ul>
+
+
+                <ul>
+                    <li><b>Tutorial</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Reference</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="active">Savegames</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Advanced</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/advanced/advanced-logic/" class="">Advanced Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/advanced/customizing-ui/" class="">Customizing the UI</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>User Guide</b></li>
+                    
+
+
+
+                </ul>
+
+                <ul>
+                    <li><b>Community</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/community/about/" class="">About</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/code-of-conduct/" class="">Code of Conduct</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/contributing/" class="">Contributing</a></li>
+
+                </ul>
+            </nav>
+
+        </aside>
+        <div style="flex:1;overflow-y: scroll;">
+            <header class="main-header">
+    <div class="wrapper">
+        <a href="/">
+            <img class="logo" src="/img/if-logo.svg">
+        </a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/docs/">Documentation</a></li>
+                <li><a href="/">Community</a></li>
+                <li><a class="button primary" href="/">Downloads</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+            <main class="main-content wrapper">
+                <h1 id="savegames">Savegames</h1>
+<p>The IF engine automatically manages game state persistence, making save and load functionality seamless.</p>
+<h2 id="how-it-works">How It Works</h2>
+<p>All game state is stored on disk in the <code>save/</code> directory. There is no distinction between &ldquo;runtime&rdquo; and &ldquo;saved&rdquo; state - everything is always persisted.</p>
+<h3 id="directory-structure">Directory Structure</h3>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">save/
+└── data/             # Saves for the &#39;data&#39; game
+    ├── _current.if   # Current game state
+    └── test/         # Save slot &#39;test&#39;
+        └── _current.if</code></pre>
+</div><h2 id="built-in-commands">Built-in Commands</h2>
+<h3 id="save">Save</h3>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">save &lt;slot_name&gt;</code></pre>
+</div><p>Saves the current game state to a named slot.</p>
+<p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">&gt; save mysave
+Game saved to slot: mysave</code></pre>
+</div><h3 id="load">Load</h3>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">load &lt;slot_name&gt;</code></pre>
+</div><p>Loads a previously saved game from a named slot.</p>
+<p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">&gt; load mysave
+Game loaded from slot: mysave</code></pre>
+</div><h3 id="reset">Reset</h3>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">reset</code></pre>
+</div><p>Resets the game to its initial state by clearing the <code>save/current/</code> directory and reloading <code>main.if</code>.</p>
+<h2 id="what-gets-saved">What Gets Saved</h2>
+<p>The save system preserves:</p>
+<ul>
+<li><strong>Current room</strong> - Where the player is located</li>
+<li><strong>All variables</strong> - Global, room, and object variables</li>
+<li><strong>Inventory</strong> - Items the player has collected</li>
+<li><strong>Game state</strong> - All state changes made during gameplay</li>
+</ul>
+<h2 id="implementation-details">Implementation Details</h2>
+<h3 id="current-state">Current State</h3>
+<h3 id="current-state-1">Current State</h3>
+<p>The <code>save/&lt;game_dir&gt;/</code> directory contains the active game state in a file named <code>_current.if</code>. This file contains:</p>
+<ul>
+<li><strong>Current room</strong> (<code>$_room</code> variable)</li>
+<li><strong>All variables</strong> (state, inventory locations, amounts)</li>
+</ul>
+<h3 id="save-slots">Save Slots</h3>
+<p>When you save to a slot, the <code>_current.if</code> file is copied to a subdirectory named after the slot (e.g., <code>save/&lt;game_dir&gt;/&lt;slot_name&gt;/_current.if</code>).</p>
+<p>When you load, the file is copied back.</p>
+<h2 id="variables-and-persistence">Variables and Persistence</h2>
+<p>All variables are automatically persisted to disk:</p>
+<ul>
+<li>Global variables are stored in <code>data/variables.if</code></li>
+<li>Room variables are stored in the room files</li>
+<li>Object variables are stored with their objects</li>
+<li>The current state is always in <code>save/current/</code></li>
+</ul>
+<h2 id="best-practices">Best Practices</h2>
+<ul>
+<li>Use descriptive save slot names</li>
+<li>Save before risky actions</li>
+<li>Test your game&rsquo;s save/load functionality regularly</li>
+<li>Remember that all state is persistent - there&rsquo;s no &ldquo;temporary&rdquo; state</li>
+</ul>
+<h2 id="technical-notes">Technical Notes</h2>
+<p>The save system uses file-based storage, making it easy to:</p>
+<ul>
+<li>Inspect game state with a text editor</li>
+<li>Debug issues by examining save files</li>
+<li>Manually edit save files if needed (for debugging)</li>
+<li>Share save files between players</li>
+</ul>
+
+            </main>
+        </div>
+    </div>
+</body>
+</html>
+

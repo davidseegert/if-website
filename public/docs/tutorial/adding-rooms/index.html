@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="http://localhost:1313//css/main.css">
-    
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
     
         <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
     
@@ -32,21 +32,19 @@
 
 
 
-     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
 
      <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
 
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
      <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="active">Adding Rooms</a></li>
 
-     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
 
                 </ul>
 
@@ -56,13 +54,39 @@
 
 
 
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
 
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
 
                 </ul>
 
@@ -83,24 +107,6 @@
                     
 
 
-
-     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
 
                 </ul>
 
@@ -138,50 +144,246 @@
 </header>
             <main class="main-content wrapper">
                 <h1 id="adding-rooms">Adding Rooms</h1>
-<p>In this part of the tutorial, we will create the kitchen and the living room.</p>
-<h2 id="the-kitchen">The Kitchen</h2>
-<p>Open the <code>data/rooms/kitchen.if</code> file and add the following content:</p>
-<pre tabindex="0"><code>You are in the kitchen.
+<p>You&rsquo;ve mastered objects, commands, and variables. Now it&rsquo;s time to break free from the bedroom! In this chapter, you&rsquo;ll create a second room and learn how to move between rooms.</p>
+<h2 id="the-escape-plan">The Escape Plan</h2>
+<p>Here&rsquo;s what we&rsquo;ll build:</p>
+<ol>
+<li>A hallway (freedom!)</li>
+<li>A locked door between the bedroom and hallway</li>
+<li>The door can only be unlocked if the player has the key from the chest</li>
+</ol>
+<h2 id="creating-the-hallway">Creating the Hallway</h2>
+<p>Create a new file: <code>data/rooms/hallway.if</code></p>
 
-. There is a door to the living room to the east.
-. There is a chest here.
 
-! east
-    : goto living_room
 
-! open chest
-    ? has key
-        . You open the chest. There is a treasure inside!
-        : set 1 chest_opened
-    ? not has key
-        . The chest is locked.
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">You&#39;ve escaped into a narrow hallway.
+\  
+\  Sunlight streams through a window at the end.
+\  The bedroom door is behind you to the south.
+
+! south
+    : goto _main</code></pre>
+</div><p>Let&rsquo;s understand this:</p>
+<ul>
+<li><strong>Room description</strong>: The text at the top describes the hallway</li>
+<li><strong><code>! south</code></strong>: A command to go back to the bedroom</li>
+<li><strong><code>: goto _main</code></strong>: The scripting command that moves the player to the <code>_main</code> room</li>
+</ul>
+<h2 id="the-goto-command">The <code>goto</code> Command</h2>
+<p>The <code>: goto</code> command is how you move between rooms:</p>
+<ul>
+<li><strong>Syntax</strong>: <code>: goto room_name</code></li>
+<li><strong>Room name</strong>: The filename without <code>.if</code> (e.g., <code>hallway.if</code> → <code>hallway</code>)</li>
+<li><strong>Main room</strong>: The starting room is always <code>_main</code></li>
+</ul>
+<h2 id="adding-the-door-to-the-bedroom">Adding the Door to the Bedroom</h2>
+<p>Now let&rsquo;s add a door object to the bedroom that connects to the hallway. Open <code>data/rooms/_main.if</code> and add this door object:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ door
+    A heavy wooden door with an old lock.
+    
+    ! north
+        ? get $has_key
+            ? get $door_unlocked
+                \  You open the unlocked door and step through.
+                : goto hallway
+            ~
+                \  You unlock the door with the rusty key. It swings open!
+                : set $door_unlocked 1
+                : goto hallway
+        ~
+            \  The door is locked. You need a key.
+    
+    ! unlock
+        ? get $has_key
+            ? get $door_unlocked
+                \  The door is already unlocked.
+            ~
+                \  You unlock the door with the rusty key.
+                : set $door_unlocked 1
+        ~
+            \  You don&#39;t have a key.</code></pre>
+</div><h2 id="adding-the-door-variable">Adding the Door Variable</h2>
+<p>Don&rsquo;t forget to add the new variable to <code>data/variables.if</code>:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">$ chest_open 0
+$ has_key 0
+$ door_unlocked 0</code></pre>
+</div><h2 id="how-the-door-logic-works">How the Door Logic Works</h2>
+<p>Let&rsquo;s trace through what happens when the player types <code>north</code>:</p>
+<p><strong>Without the key:</strong></p>
+<ol>
+<li><code>: get $has_key</code> → gets key status (0 = no key)</li>
+<li>First <code>?</code> checks if true → 0 is false</li>
+<li><code>~</code> runs → &ldquo;The door is locked. You need a key.&rdquo;</li>
+</ol>
+<p><strong>With the key, first time:</strong></p>
+<ol>
+<li><code>: get $has_key</code> → 1 (has key)</li>
+<li>First <code>?</code> is true → continue</li>
+<li><code>: get $door_unlocked</code> → 0 (not unlocked yet)</li>
+<li>Second <code>?</code> is false → go to its <code>~</code></li>
+<li>Show unlock message, set <code>door_unlocked</code> to 1, goto hallway</li>
+</ol>
+<p><strong>With the key, subsequent times:</strong></p>
+<ol>
+<li><code>: get $has_key</code> → 1</li>
+<li>First <code>?</code> is true → continue</li>
+<li><code>: get $door_unlocked</code> → 1 (was unlocked)</li>
+<li>Second <code>?</code> is true → &ldquo;You open the unlocked door&hellip;&rdquo;</li>
+<li><code>: goto hallway</code></li>
+</ol>
+<h2 id="your-complete-bedroom-file">Your Complete Bedroom File</h2>
+<p>Here&rsquo;s what your <code>data/rooms/_main.if</code> should look like now:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">You wake up in a dimly lit bedroom.
+\  
+\  There&#39;s a heavy wooden door to the north.
+\  A wooden chest sits against the wall.
 
 @ chest
-    A wooden chest.
-</code></pre><p>Let&rsquo;s break this down:</p>
+    ? get $chest_open
+        An old wooden chest with ornate brass hinges.
+        \  
+        \  The chest is open, revealing a key inside.
+    ~
+        An old wooden chest with ornate brass hinges.
+        \  
+        \  The chest is closed.
+    
+    ! open
+        ? get $chest_open
+            \  The chest is already open.
+        ~
+            \  You open the chest and find a rusty key inside!
+            : set $chest_open 1
+    
+    ! close
+        ? get $chest_open
+            \  You close the chest.
+            : set $chest_open 0
+        ~
+            \  The chest is already closed.
+    
+    ! take key
+        ? get $chest_open
+            ? get $has_key
+                \  You already have the key.
+            ~
+                \  You take the rusty key.
+                : set $has_key 1
+        ~
+            \  The chest is closed.
+
+@ door
+    A heavy wooden door with an old lock.
+    
+    ! north
+        ? get $has_key
+            ? get $door_unlocked
+                \  You open the unlocked door and step through.
+                : goto hallway
+            ~
+                \  You unlock the door with the rusty key. It swings open!
+                : set $door_unlocked 1
+                : goto hallway
+        ~
+            \  The door is locked. You need a key.
+    
+    ! unlock
+        ? get $has_key
+            ? get $door_unlocked
+                \  The door is already unlocked.
+            ~
+                \  You unlock the door with the rusty key.
+                : set $door_unlocked 1
+        ~
+            \  You don&#39;t have a key.</code></pre>
+</div><h2 id="testing-the-complete-game">Testing the Complete Game</h2>
+<p>Run your game and play through the entire sequence:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction</code></pre>
+</div><p>Try this playthrough:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">&gt; north
+The door is locked. You need a key.
+
+&gt; examine chest
+An old wooden chest with ornate brass hinges. The chest is closed.
+
+&gt; open chest
+You open the chest and find a rusty key inside!
+
+&gt; take key
+You take the rusty key.
+
+&gt; north
+You unlock the door with the rusty key. It swings open!
+You&#39;ve escaped into a narrow hallway...
+
+&gt; south
+You wake up in a dimly lit bedroom...
+
+&gt; north
+You open the unlocked door and step through.</code></pre>
+</div><h2 id="directional-commands">Directional Commands</h2>
+<p>Notice how we used <code>north</code> and <code>south</code> as commands. This is common in IF games:</p>
 <ul>
-<li>The first lines are the room description.</li>
-<li>The <code>! east</code> command allows the player to go to the living room.</li>
-<li>The <code>! open chest</code> command allows the player to open the chest, but only if they have the key.</li>
-<li>The <code>@ chest</code> object is a description of the chest.</li>
+<li><code>north</code> or <code>n</code> - Go north</li>
+<li><code>south</code> or <code>s</code> - Go south</li>
+<li><code>east</code> or <code>e</code> - Go east</li>
+<li><code>west</code> or <code>w</code> - Go west</li>
 </ul>
-<h2 id="the-living-room">The Living Room</h2>
-<p>Now, open the <code>data/rooms/living_room.if</code> file and add the following content:</p>
-<pre tabindex="0"><code>You are in the living room.
-
-. There is a door to the kitchen to the west.
-. There is a key on the table.
-
-! west
-    : goto kitchen
-
-@ key
-    A small, rusty key.
-    ! take
-        : take key
-        . You take the key.
-</code></pre><p>In the living room, the player can take the key. The <code>: take key</code> command adds the key to the player&rsquo;s inventory.</p>
-<p>In the next chapter, we will look at objects in more detail.</p>
+<p>You can define these on room objects or globally in <code>data/commands.if</code>.</p>
+<h2 id="try-it-yourself">Try It Yourself</h2>
+<p>Expand your game:</p>
+<ol>
+<li><strong>Add more rooms</strong>: Create <code>data/rooms/garden.if</code> accessible from the hallway</li>
+<li><strong>Add more objects</strong>: Put a window in the hallway</li>
+<li><strong>Create puzzles</strong>: Maybe the garden has a locked gate that needs a different key?</li>
+</ol>
+<p>The structure is always the same:</p>
+<ul>
+<li>Create a <code>.if</code> file in <code>data/rooms/</code></li>
+<li>Write the description</li>
+<li>Add objects with <code>@</code></li>
+<li>Add commands with <code>!</code></li>
+<li>Use <code>: goto</code> to connect rooms</li>
+</ul>
+<h2 id="whats-next">What&rsquo;s Next?</h2>
+<p>Congratulations! You&rsquo;ve built a complete escape room game with:</p>
+<ul>
+<li>Multiple rooms</li>
+<li>Interactive objects</li>
+<li>Variables tracking state</li>
+<li>Conditional logic</li>
+<li>Movement between rooms</li>
+</ul>
+<p>In the final chapter, we&rsquo;ll discuss next steps and point you toward more advanced features to continue your IF journey.</p>
+<p><strong>Key Takeaway</strong>: Use <code>: goto room_name</code> to move between rooms. Create new room files in <code>data/rooms/</code>. Connect rooms with directional commands. Use variables and conditionals to create locked door puzzles.</p>
 
             </main>
         </div>

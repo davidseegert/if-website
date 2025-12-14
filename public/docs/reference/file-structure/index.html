@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="http://localhost:1313//css/main.css">
-    
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
     
         <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
     
@@ -32,21 +32,19 @@
 
 
 
-     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
 
      <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
 
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
      <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
 
-     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
 
                 </ul>
 
@@ -56,13 +54,39 @@
 
 
 
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
 
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/file-structure/" class="active">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
 
                 </ul>
 
@@ -83,24 +107,6 @@
                     
 
 
-
-     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
 
                 </ul>
 
@@ -138,14 +144,130 @@
 </header>
             <main class="main-content wrapper">
                 <h1 id="file-structure">File Structure</h1>
-<pre tabindex="0"><code>game/
-├── objects/
-|   └── object.if
-├── rooms/
-│   └── room.if
-├── main.if
-├── alias.if
-</code></pre>
+<p>A complete IF game project has the following directory structure:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">project/
+├── data/                    # Game content
+│   ├── callbacks/           # Callback scripts
+│   │   ├── beforeInput.if
+│   │   ├── afterInput.if
+│   │   ├── beforeOutput.if
+│   │   └── afterOutput.if
+│   ├── objects/             # Global object templates
+│   │   └── furniture.if
+│   ├── rooms/               # Room definitions
+│   │   ├── kitchen.if
+│   │   └── hallway.if
+│   ├── words/               # Custom scripting commands
+│   │   └── heal.if
+│   ├── main.if              # Entry point
+│   ├── commands.if          # Global commands
+│   ├── alias.if             # Word aliases
+│   └── variables.if         # Initial variable values
+├── save/                    # Save game data
+│   ├── current/             # Current game state
+│   │   ├── state.if
+│   │   └── inventory/
+│   └── slot_1/              # Save slot
+│       ├── state.if
+│       └── inventory/
+├── i18n/                    # Translations
+│   ├── en.json
+│   └── de.json
+└── interactive-fiction      # Compiled executable</code></pre>
+</div><h2 id="core-directories">Core Directories</h2>
+<h3 id="data"><code>data/</code></h3>
+<p>The <code>data/</code> directory contains all game content and logic.</p>
+<h4 id="datamainif"><code>data/main.if</code></h4>
+<p>The entry point of your game. This file is executed when the game starts or resets. Typically contains:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">\ Welcome to my game!
+: goto starting_room</code></pre>
+</div><h4 id="datarooms"><code>data/rooms/</code></h4>
+<p>Contains room definition files. Each <code>.if</code> file represents one room in your game.</p>
+<p><strong>Example:</strong> <code>data/rooms/kitchen.if</code></p>
+<h4 id="dataobjects"><code>data/objects/</code></h4>
+<p>Contains global object templates that can be inherited by objects in rooms.</p>
+<p><strong>Example:</strong> <code>data/objects/furniture.if</code></p>
+<h4 id="datacallbacks"><code>data/callbacks/</code></h4>
+<p>Contains callback scripts executed at specific points in the game loop:</p>
+<ul>
+<li><code>beforeInput.if</code> - Before waiting for player input</li>
+<li><code>afterInput.if</code> - After receiving player input</li>
+<li><code>beforeOutput.if</code> - Before processing and displaying output</li>
+<li><code>afterOutput.if</code> - After displaying output</li>
+</ul>
+<p>See <a href="callbacks.md">Callbacks</a> for more details.</p>
+<h4 id="datawords"><code>data/words/</code></h4>
+<p>Contains custom scripting commands. The filename becomes the command name.</p>
+<p><strong>Example:</strong> <code>data/words/heal.if</code> creates the <code>: heal</code> command.</p>
+<h4 id="datacommandsif"><code>data/commands.if</code></h4>
+<p>Defines global commands available everywhere in the game.</p>
+<p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">! look
+    : examine room</code></pre>
+</div><h4 id="dataaliasif"><code>data/alias.if</code></h4>
+<p>Defines word aliases for commands and objects.</p>
+<p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">l look
+n north
+s south</code></pre>
+</div><h4 id="datavariablesif"><code>data/variables.if</code></h4>
+<p>Defines initial values for global variables.</p>
+<p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">$ player_health 100
+$ game_started 0</code></pre>
+</div><h3 id="save"><code>save/</code></h3>
+<p>The <code>save/</code> directory contains all game state. The engine automatically manages this directory.</p>
+<h4 id="savecurrent"><code>save/current/</code></h4>
+<p>Contains the current game state:</p>
+<ul>
+<li><code>state.if</code> - Current room and game variables</li>
+<li><code>inventory/</code> - Player inventory items</li>
+</ul>
+<h4 id="saveslot_name"><code>save/&lt;slot_name&gt;/</code></h4>
+<p>Save slots created by the <code>save</code> command. Each slot is a copy of <code>save/current/</code>.</p>
+<h3 id="i18n"><code>i18n/</code></h3>
+<p>Contains translation files for system messages. Each file is named with a language code (e.g., <code>en.json</code>, <code>de.json</code>).</p>
+<p>Use the <code>-lang</code> flag to select a language:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction -lang=de</code></pre>
+</div><h2 id="best-practices">Best Practices</h2>
+<ul>
+<li>Keep room files focused on a single location</li>
+<li>Use global objects for reusable templates</li>
+<li>Define common commands in <code>commands.if</code></li>
+<li>Use callbacks for game-wide logic (turn counters, status effects)</li>
+<li>Store custom scripting logic in <code>words/</code> for reusability</li>
+</ul>
+
             </main>
         </div>
     </div>

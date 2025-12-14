@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="http://localhost:1313//css/main.css">
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
+    
+        <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
+    
+</head>
+<body>
+    <div class="layout-wrapper">
+        <aside>
+            <nav class="sidebar-nav">
+                <ul>
+                    
+                     <li><a href="http://localhost:1313/docs/" class="">Introduction</a></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/quick-reference/" class="">Quick Reference</a></li>
+
+                </ul>
+
+
+                <ul>
+                    <li><b>Tutorial</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Reference</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="active">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Advanced</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/advanced/advanced-logic/" class="">Advanced Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/advanced/customizing-ui/" class="">Customizing the UI</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>User Guide</b></li>
+                    
+
+
+
+                </ul>
+
+                <ul>
+                    <li><b>Community</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/community/about/" class="">About</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/code-of-conduct/" class="">Code of Conduct</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/contributing/" class="">Contributing</a></li>
+
+                </ul>
+            </nav>
+
+        </aside>
+        <div style="flex:1;overflow-y: scroll;">
+            <header class="main-header">
+    <div class="wrapper">
+        <a href="/">
+            <img class="logo" src="/img/if-logo.svg">
+        </a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/docs/">Documentation</a></li>
+                <li><a href="/">Community</a></li>
+                <li><a class="button primary" href="/">Downloads</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+            <main class="main-content wrapper">
+                <h1 id="objects">Objects</h1>
+<p>Objects are interactive elements in your game world. They can be items, furniture, characters, or anything the player can interact with.</p>
+<h2 id="defining-objects">Defining Objects</h2>
+<p>Objects are defined using the <code>@</code> character followed by the object name:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ key
+    A small brass key.</code></pre>
+</div><p>The indented text below the object name is the object&rsquo;s description, shown when the player examines it.</p>
+<h2 id="object-commands">Object Commands</h2>
+<p>You can define commands specific to an object:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ key
+    A small brass key.
+    
+    ! take
+        : take key
+        \ You take the key.
+    
+    ! use
+        \ You unlock the door with the key.
+        : goto next_room</code></pre>
+</div><p>Object commands are only available when the player is in the same room as the object.</p>
+<h2 id="multiple-names">Multiple Names</h2>
+<p>You can define multiple names for the same object by listing them on separate lines:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ umbrella
+@ parasol
+@ brolly
+    A red umbrella.</code></pre>
+</div><p>Now the player can refer to this object as &ldquo;umbrella&rdquo;, &ldquo;parasol&rdquo;, or &ldquo;brolly&rdquo;.</p>
+<h2 id="object-inheritance">Object Inheritance</h2>
+<p>Objects can inherit from other objects using the <code>&lt;</code> syntax:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ chair &lt; furniture
+    A wooden chair.</code></pre>
+</div><p>This object inherits all commands and properties from the <code>furniture</code> object.</p>
+<h2 id="global-objects">Global Objects</h2>
+<p>Global objects are defined in <code>data/objects/</code> and can be inherited by objects in rooms. They serve as templates for common object types.</p>
+<p><strong>Example:</strong> <code>data/objects/furniture.if</code></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ furniture
+    ! examine
+        \ It&#39;s a piece of furniture.</code></pre>
+</div><h2 id="object-variables">Object Variables</h2>
+<p>Objects can have their own variables:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ lamp
+    A brass lamp.
+    $ is_lit 0
+    
+    ! light
+        ? = 0 $is_lit
+            : set $is_lit 1
+            \ The lamp is now lit.</code></pre>
+</div><h2 id="variable-scoping">Variable Scoping</h2>
+<p>When accessing variables from within an object:</p>
+<ul>
+<li><code>$var</code> - Bubble-up: checks object scope, then room scope, then global scope</li>
+<li><code>$$var</code> - Explicitly access global variables</li>
+<li><code>@object$var</code> - Access a variable from a local object (room scope first, then global objects)</li>
+<li><code>@@object$var</code> - Access a variable from a global object (objects folder)</li>
+</ul>
+<h2 id="referencing-objects">Referencing Objects</h2>
+<p>You can reference objects in text and scripts:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ key
+    ! take
+        : take key
+        \ You now have @key.</code></pre>
+</div><p>The <code>@key</code> reference will be replaced with the object&rsquo;s name.</p>
+<h2 id="best-practices">Best Practices</h2>
+<ul>
+<li>Keep object descriptions short and focused</li>
+<li>Use inheritance for common object types (furniture, containers, etc.)</li>
+<li>Use object variables for object-specific state</li>
+<li>Group related commands together</li>
+<li>Use descriptive command names that match player expectations</li>
+</ul>
+
+            </main>
+        </div>
+    </div>
+</body>
+</html>
+

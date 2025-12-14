@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="http://localhost:1313//css/main.css">
-    
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
     
         <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
     
@@ -32,21 +32,19 @@
 
 
 
-     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
 
      <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="active">Adding Objects</a></li>
 
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
      <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
 
-     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
 
                 </ul>
 
@@ -56,13 +54,39 @@
 
 
 
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
 
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
 
                 </ul>
 
@@ -83,24 +107,6 @@
                     
 
 
-
-     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
 
                 </ul>
 
@@ -138,24 +144,120 @@
 </header>
             <main class="main-content wrapper">
                 <h1 id="adding-objects">Adding Objects</h1>
-<p>In the previous chapter, we added a chest and a key. Let&rsquo;s take a closer look at how to define objects.</p>
-<h2 id="object-definition">Object Definition</h2>
-<p>To define an object, you use the <code>@</code> character followed by the object&rsquo;s name. Everything that is indented below the object definition belongs to that object.</p>
-<pre tabindex="0"><code>@ key
-    A small, rusty key.
-    ! take
-        : take key
-        . You take the key.
-</code></pre><p>The text directly under the object definition is the object&rsquo;s description. It is shown when the player examines the object (e.g., <code>examine key</code>).</p>
-<h2 id="object-commands">Object Commands</h2>
-<p>You can also define commands that are specific to an object. In our example, we have a <code>take</code> command for the key. This command is only available when the player is in the same room as the key.</p>
-<h2 id="the-examine-command">The <code>examine</code> command</h2>
-<p>The <code>examine</code> command is a built-in command that allows the player to get more information about an object or the room itself.</p>
+<p>Your bedroom is starting to take shape, but players can&rsquo;t interact with anything yet. Let&rsquo;s fix that by adding a chest object.</p>
+<h2 id="what-are-objects">What Are Objects?</h2>
+<p>Objects are things in your game world that players can examine and interact with. They can be:</p>
 <ul>
-<li><code>examine room</code>: Shows the room description and a list of objects in the room.</li>
-<li><code>examine &lt;object&gt;</code>: Shows the object&rsquo;s description.</li>
+<li>Items (keys, books, potions)</li>
+<li>Furniture (chests, tables, doors)</li>
+<li>Characters (NPCs, animals)</li>
+<li>Interactive elements (buttons, levers)</li>
 </ul>
-<p>In the next chapter, we will add more logic to our game.</p>
+<h2 id="creating-the-chest">Creating the Chest</h2>
+<p>Open <code>data/rooms/_main.if</code> and add the chest object at the end of the file:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">You wake up in a dimly lit bedroom.
+\  
+\  The door to the north is locked.
+\  There&#39;s a wooden chest against the wall.
+
+@ chest
+    An old wooden chest with brass hinges.
+    \  
+    \  It looks like it hasn&#39;t been opened in years.</code></pre>
+</div><p>Let&rsquo;s break this down:</p>
+<ul>
+<li><strong><code>@ chest</code></strong>: The <code>@</code> symbol defines an object named &ldquo;chest&rdquo;</li>
+<li><strong>Indented text</strong>: Everything indented under the <code>@</code> belongs to that object</li>
+<li><strong>Object description</strong>: The text under the object definition is shown when the player examines it</li>
+</ul>
+<h2 id="the-importance-of-indentation">The Importance of Indentation</h2>
+<p>In IF, <strong>indentation matters</strong>. Everything indented under <code>@ chest</code> is part of the chest object. Use consistent indentation (spaces or tabs, but be consistent).</p>
+<p>✅ <strong>Correct:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ chest
+    This is the chest description.
+    \  
+    \  More details here.</code></pre>
+</div><p>❌ <strong>Incorrect:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ chest
+This is not properly indented.</code></pre>
+</div><h2 id="testing-your-object">Testing Your Object</h2>
+<p>Save the file and run the game again:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction</code></pre>
+</div><p>Now try the <code>examine</code> command on the chest:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">&gt; examine chest</code></pre>
+</div><p>You should see:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">An old wooden chest with brass hinges.
+ 
+ It looks like it hasn&#39;t been opened in years.</code></pre>
+</div><h2 id="the-built-in-examine-command">The Built-in Examine Command</h2>
+<p>The <code>examine</code> command is automatically available for all objects. You can use it to look at anything in the room:</p>
+<ul>
+<li><code>examine room</code> - Shows the room description and lists objects</li>
+<li><code>examine chest</code> - Shows the chest&rsquo;s description</li>
+<li><code>examine &lt;anything&gt;</code> - Shows that thing&rsquo;s description</li>
+</ul>
+<h2 id="adding-more-detail">Adding More Detail</h2>
+<p>Let&rsquo;s make the chest description more atmospheric:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ chest
+    An old wooden chest with ornate brass hinges.
+    \  
+    \  The wood is dark with age, and you can see scratches on the lock.
+    \  Something valuable might be inside...</code></pre>
+</div><p>The more detail you add, the more immersive your game becomes. But don&rsquo;t overdo it—keep descriptions concise and evocative.</p>
+<h2 id="try-it-yourself">Try It Yourself</h2>
+<p>Practice by adding another object to the room. For example, add a window:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ window
+    A small window with dusty glass.
+    \  
+    \  You can barely see outside through the grime.</code></pre>
+</div><p>Run the game and try:</p>
+<ul>
+<li><code>examine room</code> (should mention both the chest and window)</li>
+<li><code>examine window</code> (should show the window description)</li>
+</ul>
+<h2 id="whats-next">What&rsquo;s Next?</h2>
+<p>You can examine the chest, but that&rsquo;s all you can do with it. In the next chapter, you&rsquo;ll learn how to add commands that let players interact with objects—like opening the chest to find what&rsquo;s inside!</p>
+<p><strong>Key Takeaway</strong>: Objects are defined with <code>@</code> followed by a name. Everything indented underneath is part of that object. The text directly under the object definition is its description.</p>
 
             </main>
         </div>

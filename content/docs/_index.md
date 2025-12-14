@@ -50,8 +50,6 @@ This book is the official documentation for the IF programming lanugage. IF is s
 This is, what an .if-file looks like:
 ~~~
 
-{{< code id="code-example" >}}
-
 * house.if
 
 You are standing inside a small house. There is a chest in one corner of the room.
@@ -69,11 +67,8 @@ You are standing inside a small house. There is a chest in one corner of the roo
             : take @dagger
         ~ You've already taken the dagger.
 
-{{< /code >}}
-
-
-
 ~~~
+
 
 
 ## Core Philosophy

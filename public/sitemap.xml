@@ -2,9 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/docs/tutorial/introduction/</loc>
+    <loc>http://localhost:1313/docs/tutorial/getting-started/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/tutorial/setup/</loc>
+    <loc>http://localhost:1313/docs/tutorial/your-first-game/</loc>
+  </url><url>
+    <loc>http://localhost:1313/docs/tutorial/adding-objects/</loc>
+  </url><url>
+    <loc>http://localhost:1313/docs/tutorial/adding-commands/</loc>
+  </url><url>
+    <loc>http://localhost:1313/docs/tutorial/adding-logic/</loc>
+  </url><url>
+    <loc>http://localhost:1313/docs/tutorial/adding-rooms/</loc>
+  </url><url>
+    <loc>http://localhost:1313/docs/tutorial/publishing/</loc>
   </url><url>
     <loc>http://localhost:1313/docs/advanced/</loc>
   </url><url>
@@ -12,17 +22,15 @@
   </url><url>
     <loc>http://localhost:1313/docs/community/about/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/tutorial/adding-logic/</loc>
-  </url><url>
-    <loc>http://localhost:1313/docs/tutorial/adding-objects/</loc>
-  </url><url>
-    <loc>http://localhost:1313/docs/tutorial/adding-rooms/</loc>
-  </url><url>
     <loc>http://localhost:1313/docs/advanced/advanced-logic/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/user-guide/aliases/</loc>
+    <loc>http://localhost:1313/docs/reference/aliases/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/user-guide/basic-syntax/</loc>
+    <loc>http://localhost:1313/docs/reference/basic-syntax/</loc>
+  </url><url>
+    <loc>http://localhost:1313/docs/reference/built-in-commands/</loc>
+  </url><url>
+    <loc>http://localhost:1313/docs/reference/callbacks/</loc>
   </url><url>
     <loc>http://localhost:1313/categories/</loc>
   </url><url>
@@ -30,7 +38,9 @@
   </url><url>
     <loc>http://localhost:1313/docs/community/code-of-conduct/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/user-guide/commands/</loc>
+    <loc>http://localhost:1313/docs/reference/commands/</loc>
+  </url><url>
+    <loc>http://localhost:1313/docs/reference/if-else/</loc>
   </url><url>
     <loc>http://localhost:1313/docs/community/contributing/</loc>
   </url><url>
@@ -38,25 +48,21 @@
   </url><url>
     <loc>http://localhost:1313/docs/reference/file-structure/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/user-guide/file-structure/</loc>
-  </url><url>
-    <loc>http://localhost:1313/docs/tutorial/getting-started/</loc>
-  </url><url>
     <loc>http://localhost:1313/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/user-guide/installation/</loc>
+    <loc>http://localhost:1313/docs/reference/installation/</loc>
   </url><url>
     <loc>http://localhost:1313/docs/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/user-guide/objects/</loc>
+    <loc>http://localhost:1313/docs/reference/loops/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/tutorial/publishing/</loc>
+    <loc>http://localhost:1313/docs/reference/objects/</loc>
   </url><url>
     <loc>http://localhost:1313/docs/quick-reference/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/user-guide/rooms/</loc>
+    <loc>http://localhost:1313/docs/reference/rooms/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/user-guide/savegames/</loc>
+    <loc>http://localhost:1313/docs/reference/savegames/</loc>
   </url><url>
     <loc>http://localhost:1313/docs/reference/scripting-commands/</loc>
   </url><url>
@@ -66,8 +72,8 @@
   </url><url>
     <loc>http://localhost:1313/test/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/user-guide/variables/</loc>
+    <loc>http://localhost:1313/docs/reference/variables/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/tutorial/your-first-game/</loc>
+    <loc>http://localhost:1313/docs/reference/words/</loc>
   </url>
 </urlset>

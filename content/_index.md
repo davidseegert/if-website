@@ -26,20 +26,20 @@ IF is designed to be the best tool for creating text-based games. Here are a few
     {{< card >}}
         **Free and Open Source**
         ![Open Source](/img/icons/open-source.svg)
-        Released under the MIT License, you can use IF for personal and commercial projects, for free.
+        Released under the MIT License. Free for personal and commercial projects.
         [Learn more](#)
     {{< /card >}}
     {{< card >}}
         **Easy to Learn**
         ![Open Source](/img/icons/learn.svg)
         IF's syntax is to designed to be fast to write and easy to learn.
-        Get started within hours.
+        Get started within minutes.
         [Learn more](#)
     {{< /card >}}
     {{< card >}}
-        **Cross Platform**
+        **Online by Default**
         ![Open Source](/img/icons/cross-platform.svg)
-        You write and play IF games on Windows, Mac and Linux computers.
+        Turn your adventure into a multiplayer online game with at click of a button.
         [Learn more](#) 
     {{< /card >}}
 {{< /cards >}}
@@ -49,7 +49,7 @@ IF is designed to be the best tool for creating text-based games. Here are a few
 {{< section >}}
 
 # Example
-{{< code id="code-example" >}}
+~~~
 You are standing in front of a door.
 
 @ door
@@ -66,5 +66,5 @@ You are standing in front of a door.
             You're opening the door with the key you found. As you go through the door, you enter a hallway.
             : goto #hallway
 
-{{< /code >}}
+~~~
 {{< /section >}}

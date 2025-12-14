@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="http://localhost:1313//css/main.css">
-    
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
     
         <link rel="stylesheet" href="http://localhost:1313//css/index.css">
     
@@ -49,115 +49,47 @@
     <div class="card">
     <strong>Free and Open Source</strong>
 <img src="/img/icons/open-source.svg" alt="Open Source">
-Released under the MIT License, you can use IF for personal and commercial projects, for free.
+Released under the MIT License. Free for personal and commercial projects.
 <a href="#">Learn more</a>
 </div>
     <div class="card">
     <strong>Easy to Learn</strong>
 <img src="/img/icons/learn.svg" alt="Open Source">
 IF&rsquo;s syntax is to designed to be fast to write and easy to learn.
-Get started within hours.
+Get started within minutes.
 <a href="#">Learn more</a>
 </div>
     <div class="card">
-    <strong>Cross Platform</strong>
+    <strong>Online by Default</strong>
 <img src="/img/icons/cross-platform.svg" alt="Open Source">
-You write and play IF games on Windows, Mac and Linux computers.
+Turn your adventure into a multiplayer online game with at click of a button.
 <a href="#">Learn more</a>
 </div>
 </div>
 </section>
 <section>
     <h1 id="example">Example</h1>
-<div id="code-example" class="code"></div>
-<script type="module">
-
-    const code = `You are standing in front of a door.\n\n@ door\n\n    ! examine\n        A large wodden door.\n\n    ! open\n\n        ? not has @key\n            The door is locked. You can\u0027t open it.\n\n        ? has @key\n            You\u0027re opening the door with the key you found. As you go through the door, you enter a hallway.\n            : goto #hallway`;
 
 
-    
-    import { codeToHtml, createHighlighter } from 'https://esm.sh/shiki@3.0.0'
-
-    const ifGrammar = {
-        "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-        "name": "if",
-        "scopeName": "source.if",
-        "patterns": [
-            { "include": "#comments" },
-            { "include": "#keywords" }
-        ],
-        "repository": {
-            "keywords": {
-            "patterns": [
-                {
-                "name": "keyword.control",
-                "match": "\\$"
-                },
-                {
-                "match": "^\\s*(@)\\s([^\\s]+)",
-
-                "captures": {
-                        "1": {
-                            "name": "storage.type"
-                        },
-                        "2": {
-                            "name": "entity.name.type"
-                        }
-                    }
-                },
-                {
-                "match": "^\\s*(!)\\s([^\\s]+)",
-
-                "captures": {
-                        "1": {
-                            "name": "storage.type"
-                        },
-                        "2": {
-                            "name": "entity.name.function"
-                        }
-                    }
-                },
-                {
-                "match": "^\\s+(\\?|:|;)",
-                "captures": {
-                    "1": {
-                        "name": "keyword.control"
-                    }
-                }
-                },
-                {
-                "name": "constant.numeric.decimal",
-                "match": "[0-9]+"
-                }
-            ]
-
-            },
-            "comments": {
-                "patterns": [
-                    {
-                    "name": "comment.line",
-                    "match": "\\*.*"
-                    }
-                ]
-            }
-        }};
 
 
-    
-    
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">You are standing in front of a door.
 
+@ door
 
-    const highlighter = await createHighlighter({
-        langs: [ifGrammar],
-        themes: ['dark-plus']
-    });
+    ! examine
+        A large wodden door.
 
-    const outputElement = document.querySelector('#code-example');
-    outputElement.innerHTML = highlighter.codeToHtml(code, {
-        lang: 'if',
-        theme: 'dark-plus',
-    })
-</script>
+    ! open
+
+        ? not has @key
+            The door is locked. You can&#39;t open it.
+
+        ? has @key
+            You&#39;re opening the door with the key you found. As you go through the door, you enter a hallway.
+            : goto #hallway</code></pre>
+</div>
 </section>
 
     </main>

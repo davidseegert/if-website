@@ -1,4 +1,66 @@
-<?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-<svg fill="#000000" width="800px" height="800px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <path d="M-0.136 16.708c0.152-8.765 6.287-15.005 13.797-16.015 8.959-1.199 16.495 4.895 17.943 12.979 1.375 7.667-2.839 14.844-9.787 17.688-0.599 0.244-0.927 0.109-1.156-0.5l-3.453-8.969c-0.197-0.527-0.063-0.855 0.453-1.088 1.563-0.709 2.536-1.896 2.797-3.6 0.411-2.64-1.5-5.077-4.161-5.307-2.423-0.235-4.609 1.453-5 3.853-0.339 2.131 0.713 4.115 2.697 5.016 0.62 0.281 0.745 0.557 0.505 1.188l-3.469 9.031c-0.167 0.443-0.531 0.6-1 0.417-3.661-1.432-6.667-4.167-8.437-7.677-1.609-3.177-1.624-5.661-1.729-7.021zM1.213 16.584c0.027 0.427 0.041 0.921 0.084 1.427 0.405 4.64 3.197 9.26 8.452 11.817 0.209 0.093 0.287 0.052 0.365-0.145 0.959-2.527 1.927-5.052 2.901-7.579 0.083-0.208 0.041-0.307-0.152-0.427-2.041-1.287-3.057-3.131-2.943-5.552 0.063-1.391 0.6-2.615 1.537-3.636 1.932-2.109 4.968-2.568 7.453-1.135 2.052 1.187 3.197 3.484 2.916 5.839-0.235 1.968-1.244 3.479-2.953 4.5-0.172 0.104-0.224 0.187-0.145 0.389 0.979 2.532 1.953 5.063 2.916 7.595 0.079 0.203 0.157 0.244 0.36 0.145 2.297-1.068 4.208-2.599 5.688-4.64 2.244-3.115 3.171-6.579 2.728-10.391-0.88-7.584-7.703-13.865-16.489-12.781-6.844 0.839-12.604 6.615-12.719 14.573z"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="24"
+   height="24"
+   viewBox="0 0 24 24"
+   version="1.1"
+   id="svg670"
+   inkscape:version="1.2.2 (b0a84865, 2022-12-01)"
+   sodipodi:docname="open-source.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview672"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     showgrid="true"
+     showguides="true"
+     inkscape:zoom="41.403919"
+     inkscape:cx="4.8787652"
+     inkscape:cy="12.957711"
+     inkscape:window-width="2560"
+     inkscape:window-height="1297"
+     inkscape:window-x="0"
+     inkscape:window-y="31"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       type="xygrid"
+       id="grid791"
+       empspacing="4"
+       spacingx="0.25"
+       spacingy="0.25" />
+    <sodipodi:guide
+       position="12,12"
+       orientation="1,0"
+       id="guide959"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="12,12"
+       orientation="0,-1"
+       id="guide961"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs667" />
+  <g
+     inkscape:label="Ebene 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       d="m 1.9274582,12.395265 c 0.0186,0.29357 0.0282,0.63321 0.0577,0.98109 0.27844,3.19007 2.19799,6.36639 5.81088,8.12437 0.14369,0.0639 0.19732,0.0358 0.25094,-0.0997 0.65933,-1.73735 1.32484,-3.47333 1.9944798,-5.21068 0.0571,-0.143 0.0282,-0.21107 -0.1044998,-0.29357 -1.40322,-0.88483 -2.10173,-2.15261 -2.02336,-3.81709 0.0433,-0.95633 0.41251,-1.79785 1.05671,-2.4997995 1.3282798,-1.44997 3.4155798,-1.76554 5.1240598,-0.78033 1.41078,0.81608 2.19798,2.3952995 2.00479,4.0143995 -0.16157,1.35303 -0.85527,2.39187 -2.03023,3.09382 -0.11825,0.0715 -0.15401,0.12857 -0.0997,0.26744 0.67308,1.74079 1.34272,3.48089 2.00479,5.22168 0.0543,0.13957 0.10794,0.16776 0.24751,0.0997 1.57922,-0.73426 2.89306,-1.78685 3.91059,-3.19007 1.54278,-2.14161 2.18011,-4.52316 1.87554,-7.14397 -0.60502,-5.2141195 -5.29593,-9.5323995 -11.33644,-8.7871295 -4.7053598,0.57682 -8.6654498,4.54791 -8.7445098,10.0191595 z"
+       id="path182"
+       style="stroke-width:0.75;fill:none;stroke:#000000;stroke-opacity:1;stroke-dasharray:none"
+       sodipodi:nodetypes="ccccccccccccccccccc" />
+  </g>
 </svg>

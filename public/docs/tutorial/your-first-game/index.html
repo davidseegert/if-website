@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="http://localhost:1313//css/main.css">
-    
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
     
         <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
     
@@ -32,21 +32,19 @@
 
 
 
-     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="active">Your First Room</a></li>
 
      <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
 
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
      <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
 
-     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="active">Your First Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
 
                 </ul>
 
@@ -56,13 +54,39 @@
 
 
 
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
 
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
 
                 </ul>
 
@@ -83,24 +107,6 @@
                     
 
 
-
-     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
 
                 </ul>
 
@@ -137,18 +143,99 @@
     </div>
 </header>
             <main class="main-content wrapper">
-                <h1 id="your-first-game">Your First Game</h1>
-<p>This tutorial will guide you through the process of creating a simple interactive fiction game.</p>
-<h2 id="the-goal">The Goal</h2>
-<p>We will create a small game with two rooms: a kitchen and a living room. The player will start in the kitchen and can go to the living room. In the living room, there will be a key that the player can take. With the key, the player can open a chest in the kitchen.</p>
-<h2 id="file-structure">File Structure</h2>
-<p>First, let&rsquo;s create the necessary files. In the <code>data</code> directory, create a <code>rooms</code> subdirectory. Inside the <code>rooms</code> directory, create two files: <code>kitchen.if</code> and <code>living_room.if</code>.</p>
-<p>Also in the <code>data</code> directory, create a <code>main.if</code> file.</p>
-<h2 id="the-mainif-file">The <code>main.if</code> file</h2>
-<p>The <code>main.if</code> file is the entry point of our game. It will contain the initial setup. For now, we will just use it to go to the kitchen.</p>
-<pre tabindex="0"><code>: goto kitchen
-</code></pre><p>This command tells the engine to go to the <code>kitchen</code> room.</p>
-<p>Now, let&rsquo;s continue with the kitchen in the next chapter.</p>
+                <h1 id="your-first-room">Your First Room</h1>
+<p>Now that you have the IF engine set up, it&rsquo;s time to create your first room. In our escape room scenario, this will be the bedroom where the player wakes up.</p>
+<h2 id="creating-the-main-entry-point">Creating the Main Entry Point</h2>
+<p>Every IF game starts with a special file called <code>_main.if</code> in the <code>data/rooms/</code> directory. This file is executed when the game begins.</p>
+<p>Create the file <code>data/rooms/_main.if</code> and add the following content:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">You wake up in a dimly lit bedroom.
+..
+The door to the north is locked...
+There&#39;s a wooden chest against the wall.</code></pre>
+</div><p>Let&rsquo;s break down what this means:</p>
+<ul>
+<li><strong>Line 1</strong>: This is the room description. It&rsquo;s the first thing players see when they enter.</li>
+<li><strong><code>..</code></strong>: The two dots prevent a line break. Line 2 with <code>..</code> creates a blank line. Line 3 ends with <code>...</code> which continues to line 4 without breaking.</li>
+<li><strong>Line 4</strong>: Continues from line 3.</li>
+</ul>
+<blockquote>
+<p>[!NOTE]
+In the IF engine, each line of text automatically creates a line break in the output.</p>
+<ul>
+<li>Use <code>..</code> at the <strong>end</strong> of a line to prevent the break and continue text on the next line.</li>
+<li>Start the <strong>next</strong> line with <code>..</code> to explicitly merge it with the previous one (useful for long descriptions).</li>
+<li>Use <code>..</code> alone on a line to create a blank line.</li>
+</ul></blockquote>
+<h2 id="testing-your-room">Testing Your Room</h2>
+<p>Save the file and run your game:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction</code></pre>
+</div><p>You should see:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">You wake up in a dimly lit bedroom.
+
+The door to the north is locked. There&#39;s a wooden chest against the wall.
+
+&gt;</code></pre>
+</div><p>The <code>&gt;</code> prompt is where you type commands. Try typing <code>examine room</code>:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">&gt; examine room</code></pre>
+</div><p>This will show you the room description again. The <code>examine</code> command is built into the engine and works everywhere.</p>
+<h2 id="understanding-room-files">Understanding Room Files</h2>
+<p>Let&rsquo;s understand the structure:</p>
+<ol>
+<li><strong>Room Description</strong>: Any text at the top of the file (not indented, not starting with special characters) is the room description</li>
+<li><strong>Line Control</strong>: Lines break automatically. Use <code>..</code> at the end of a line to continue text without breaking</li>
+<li><strong>The Prompt</strong>: The <code>&gt;</code> is where players type their commands</li>
+</ol>
+<h2 id="common-beginner-mistakes">Common Beginner Mistakes</h2>
+<p>❌ <strong>Don&rsquo;t do this:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">You wake up in a dimly lit bedroom. ..
+The door is locked.  # Wrong - space before ..</code></pre>
+</div><p>✅ <strong>Do this:</strong></p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">You wake up in a dimly lit bedroom.
+..
+The door to the north is locked.</code></pre>
+</div><p>The <code>..</code> on its own line creates a blank line. At the end of a line, <code>..</code> continues without breaking: <code>locked. ..</code> would connect to the next line.</p>
+<h2 id="try-it-yourself">Try It Yourself</h2>
+<p>Before moving on, try modifying the room description. For example:</p>
+<ul>
+<li>Make it scarier: <em>&ldquo;You wake up in a dark, musty bedroom. Cobwebs hang from the corners.&rdquo;</em></li>
+<li>Make it cozier: <em>&ldquo;You wake up in a small, cozy bedroom. Sunlight streams through a window.&rdquo;</em></li>
+<li>Add more details: <em>&ldquo;Old paintings hang on the walls. Dust particles dance in the air.&rdquo;</em></li>
+</ul>
+<p>Try using <code>..</code> to control line breaks - experiment with putting it at the end of lines to see how text flows together.</p>
+<p>Run the game after each change to see how it affects the experience.</p>
+<h2 id="whats-next">What&rsquo;s Next?</h2>
+<p>You&rsquo;ve created your first room! But it&rsquo;s pretty boring right now—you can&rsquo;t interact with anything. In the next chapter, you&rsquo;ll add a chest object that players can examine and eventually open.</p>
+<p><strong>Key Takeaway</strong>: Rooms are defined by text at the top of <code>.if</code> files. Lines break automatically. Use <code>..</code> at the end of a line to continue without breaking, or use <code>..</code> alone to create blank lines.</p>
 
             </main>
         </div>

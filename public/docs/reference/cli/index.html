@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="http://localhost:1313//css/main.css">
-    
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
     
         <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
     
@@ -32,21 +32,19 @@
 
 
 
-     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
 
      <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
 
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
      <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
 
-     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
 
                 </ul>
 
@@ -56,13 +54,41 @@
 
 
 
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/cli/" class="active">CLI</a></li>
 
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/server/" class="">Server</a></li>
 
                 </ul>
 
@@ -83,24 +109,6 @@
                     
 
 
-
-     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
 
                 </ul>
 
@@ -138,11 +146,109 @@
 </header>
             <main class="main-content wrapper">
                 <h1 id="command-line-interface">Command Line Interface</h1>
-<p>The interactive fiction engine is a command line application.</p>
+<p>The interactive fiction engine is a command-line application that runs your game in the terminal.</p>
 <h2 id="synopsis">Synopsis</h2>
-<pre tabindex="0"><code>./interactive-fiction [options]
-</code></pre><h2 id="options">Options</h2>
-<p>There are currently no command line options.</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction [options]</code></pre>
+</div><h2 id="building-the-engine">Building the Engine</h2>
+<p>To build the engine from source:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">go build -o ./interactive-fiction</code></pre>
+</div><p>This creates an executable named <code>interactive-fiction</code> in the current directory.</p>
+<h2 id="running-a-game">Running a Game</h2>
+<p>To start your game:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction</code></pre>
+</div><p>The engine will load <code>data/main.if</code> and begin the game loop.</p>
+<h2 id="command-line-options">Command-Line Options</h2>
+<h3 id="language-selection">Language Selection</h3>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction -lang=&lt;language_code&gt;</code></pre>
+</div><p>Sets the language for system messages and error output.</p>
+<p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction -lang=en    # English (default)
+./interactive-fiction -lang=de    # German</code></pre>
+</div><p>The language code must match a translation file in the <code>i18n/</code> directory (e.g., <code>i18n/en.json</code>, <code>i18n/de.json</code>).</p>
+<h3 id="input-logging">Input Logging</h3>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction -log</code></pre>
+</div><p>Logs all user input to <code>log.txt</code> in the current directory. Useful for:</p>
+<ul>
+<li>Debugging player behavior</li>
+<li>Testing game flows</li>
+<li>Recording playthroughs</li>
+</ul>
+<p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction -log -lang=en</code></pre>
+</div><h3 id="custom-game-directory">Custom Game Directory</h3>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction -game=&lt;directory_name&gt;</code></pre>
+</div><p>Specifies a custom game directory to use instead of the default <code>data</code> directory. This is useful for:</p>
+<ul>
+<li>Managing multiple game projects in the same location</li>
+<li>Using custom directory structures</li>
+<li>Switching between different game versions</li>
+</ul>
+<p><strong>Example:</strong></p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction -game=mygame       # Uses ./mygame instead of ./data
+./interactive-fiction -game=data_test    # Uses ./data_test for testing</code></pre>
+</div><p>The specified directory should contain the same structure as the <code>data</code> directory (with <code>rooms/</code>, <code>objects/</code>, <code>commands.if</code>, etc.).</p>
+<h2 id="examples">Examples</h2>
+<p>Start game in English with logging:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction -lang=en -log</code></pre>
+</div><p>Start game in German:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction -lang=de</code></pre>
+</div><h2 id="exit-the-game">Exit the Game</h2>
+<p>To exit the game, use <code>Ctrl+C</code> or <code>Ctrl+D</code> in the terminal.</p>
 
             </main>
         </div>

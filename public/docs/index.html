@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="http://localhost:1313//css/main.css">
-    
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
     
         <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
     
@@ -32,21 +32,19 @@
 
 
 
-     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
 
      <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
 
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
      <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
 
-     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
 
                 </ul>
 
@@ -56,13 +54,41 @@
 
 
 
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
 
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/server/" class="">Server</a></li>
 
                 </ul>
 
@@ -83,24 +109,6 @@
                     
 
 
-
-     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
 
                 </ul>
 
@@ -142,12 +150,22 @@
 <h2 id="installation">Installation</h2>
 <p>First, you need to have Go installed on your system. You can download it from <a href="https://golang.org/">https://golang.org/</a>.</p>
 <p>Once you have Go installed, you can build the interactive fiction engine by running the following command in the project root directory:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>go build -o ./interactive-fiction
-</span></span></code></pre></div><p>This will create an executable file named <code>interactive-fiction</code> in the project root directory.</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">go build -o ./interactive-fiction</code></pre>
+</div><p>This will create an executable file named <code>interactive-fiction</code> in the project root directory.</p>
 <h2 id="running-the-game">Running the game</h2>
 <p>To start the game, run the following command:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./interactive-fiction
-</span></span></code></pre></div><h1 id="introduction">Introduction</h1>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction</code></pre>
+</div><h1 id="introduction">Introduction</h1>
 <p>This book is the official documentation for the IF programming lanugage. IF is short for <strong>interactive fiction</strong>, and this documentation contains a tutorial, a user guide, and a reference guide.</p>
 <blockquote>
 <p>Right now IF is under heavy development and there is no released version yet. If you want, you can download the current development snapshot and play arround with it.</p></blockquote>
@@ -166,98 +184,28 @@
 <h2 id="what-is-if">What is IF?</h2>
 <p><strong>IF</strong> is a <strong>domain-specific language</strong> specifically designed for building your own interactive fiction games. While you can use the engine to create any kind of interactive fiction, there is a heavy focus on developing <strong>classical text adventures</strong>.</p>
 <p>This is, what an .if-file looks like:</p>
-<pre tabindex="0"><code>
-<div id="code-example" class="code"></div>
-
-<script type="module">
-
-    const code = `* house.if\n\nYou are standing inside a small house. There is a chest in one corner of the room.\n\n@ chest\n    A wooden chest.\n    ? player_has @dagger\n        It\u0027s empty.\n    ? not player_has @dagger\n        There is a dagger inside.\n\n@ dagger\n    ! take\n        ? not player_has @dagger\n            : take @dagger\n        ~ You\u0027ve already taken the dagger.`;
 
 
-    
-    import { codeToHtml, createHighlighter } from 'https://esm.sh/shiki@3.0.0'
-
-    const ifGrammar = {
-        "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-        "name": "if",
-        "scopeName": "source.if",
-        "patterns": [
-            { "include": "#comments" },
-            { "include": "#keywords" }
-        ],
-        "repository": {
-            "keywords": {
-            "patterns": [
-                {
-                "name": "keyword.control",
-                "match": "\\$"
-                },
-                {
-                "match": "^\\s*(@)\\s([^\\s]+)",
-
-                "captures": {
-                        "1": {
-                            "name": "storage.type"
-                        },
-                        "2": {
-                            "name": "entity.name.type"
-                        }
-                    }
-                },
-                {
-                "match": "^\\s*(!)\\s([^\\s]+)",
-
-                "captures": {
-                        "1": {
-                            "name": "storage.type"
-                        },
-                        "2": {
-                            "name": "entity.name.function"
-                        }
-                    }
-                },
-                {
-                "match": "^\\s+(\\?|:|;)",
-                "captures": {
-                    "1": {
-                        "name": "keyword.control"
-                    }
-                }
-                },
-                {
-                "name": "constant.numeric.decimal",
-                "match": "[0-9]+"
-                }
-            ]
-
-            },
-            "comments": {
-                "patterns": [
-                    {
-                    "name": "comment.line",
-                    "match": "\\*.*"
-                    }
-                ]
-            }
-        }};
 
 
-    
-    
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">* house.if
 
+You are standing inside a small house. There is a chest in one corner of the room.
 
-    const highlighter = await createHighlighter({
-        langs: [ifGrammar],
-        themes: ['dark-plus']
-    });
+@ chest
+    A wooden chest.
+    ? player_has @dagger
+        It&#39;s empty.
+    ? not player_has @dagger
+        There is a dagger inside.
 
-    const outputElement = document.querySelector('#code-example');
-    outputElement.innerHTML = highlighter.codeToHtml(code, {
-        lang: 'if',
-        theme: 'dark-plus',
-    })
-</script>
-</code></pre><h2 id="core-philosophy">Core Philosophy</h2>
+@ dagger
+    ! take
+        ? not player_has @dagger
+            : take @dagger
+        ~ You&#39;ve already taken the dagger.</code></pre>
+</div><h2 id="core-philosophy">Core Philosophy</h2>
 <p><strong>What makes IF special?</strong></p>
 <p>The main goal of <strong>IF</strong> is to make creating text adventures as easy as possible. Because of this specific focus, it doesn&rsquo;t matter if you already know other programming languages or not, because IF probabbly is unlike any other programming language you may have encountered.</p>
 <ul>

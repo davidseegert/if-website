@@ -164,8 +164,11 @@ section {
     align-self: stretch;
     text-align: left;
 
-    .shiki{
+    pre {
+        overflow: auto;
         padding: 1rem;
         border-radius: 0.5rem;
+        background-color: #1e1e1e;
+        color: #D4D4D4;
     }
 }

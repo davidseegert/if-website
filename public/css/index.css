@@ -8,6 +8,16 @@
     line-height: 1.5;
 }
 
-.main-content.centered  h1,h2,h3,h4,h5,h6{
+.main-content.centered h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     margin: 0;
+}
+
+.card img {
+    width: 128px;
+    height: 128px;
 }

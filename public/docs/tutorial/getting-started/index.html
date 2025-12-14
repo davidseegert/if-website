@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="http://localhost:1313//css/main.css">
-    
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
     
         <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
     
@@ -32,21 +32,19 @@
 
 
 
-     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="active">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
 
      <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
 
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
      <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
 
-     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="active">Getting Started</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
 
                 </ul>
 
@@ -56,13 +54,39 @@
 
 
 
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
 
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
 
                 </ul>
 
@@ -83,24 +107,6 @@
                     
 
 
-
-     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
 
                 </ul>
 
@@ -138,16 +144,77 @@
 </header>
             <main class="main-content wrapper">
                 <h1 id="getting-started">Getting Started</h1>
-<p>This guide will walk you through the first steps of creating your own interactive fiction game.</p>
-<h2 id="installation">Installation</h2>
-<p>First, you need to have Go installed on your system. You can download it from <a href="https://golang.org/">https://golang.org/</a>.</p>
-<p>Once you have Go installed, you can build the interactive fiction engine by running the following command in the project root directory:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>go build -o ./interactive-fiction
-</span></span></code></pre></div><p>This will create an executable file named <code>interactive-fiction</code> in the project root directory.</p>
-<h2 id="running-the-game">Running the game</h2>
-<p>To start the game, run the following command:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./interactive-fiction
-</span></span></code></pre></div>
+<p>Welcome to the Interactive Fiction (IF) engine tutorial! In this guide, you&rsquo;ll learn how to create your own text-based adventure game from scratch.</p>
+<h2 id="what-youll-build">What You&rsquo;ll Build</h2>
+<p>Throughout this tutorial, you&rsquo;ll create a simple escape room game. You&rsquo;ll wake up in a locked bedroom, discover a chest containing a key, and use that key to unlock the door and escape. Along the way, you&rsquo;ll learn the fundamentals of interactive fiction development.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>Before you begin, make sure you have <strong>Go</strong> installed on your system. You can download it from <a href="https://golang.org/">https://golang.org/</a>.</p>
+<p>To verify Go is installed, run:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">go version</code></pre>
+</div><p>You should see output showing your Go version (e.g., <code>go version go1.21.0</code>).</p>
+<h2 id="installing-the-if-engine">Installing the IF Engine</h2>
+<p>First, you need to get the interactive fiction engine. You have two options:</p>
+<h3 id="option-1-clone-from-git">Option 1: Clone from Git</h3>
+<p>If you have git installed:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">git clone https://github.com/yourusername/interactive-fiction.git
+cd interactive-fiction</code></pre>
+</div><h3 id="option-2-download-the-repository">Option 2: Download the Repository</h3>
+<p>Download the repository as a ZIP file and extract it to a folder of your choice.</p>
+<h2 id="building-the-engine">Building the Engine</h2>
+<p>Once you have the files, navigate to the project directory and build the executable:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">cd interactive-fiction
+go build -o ./interactive-fiction</code></pre>
+</div><p>This creates an executable file named <code>interactive-fiction</code> in the current directory. This is the game engine that will run your game.</p>
+<h2 id="understanding-the-project-structure">Understanding the Project Structure</h2>
+<p>Your project folder should look like this:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">interactive-fiction/
+├── data/                    # Your game content goes here
+│   ├── rooms/              # Room definition files
+│   │   └── _main.if        # Starting point
+│   ├── variables.if        # Global variables
+│   ├── commands.if         # Global commands
+│   └── alias.if            # Command aliases
+├── save/                   # Saved games (auto-generated)
+│   └── data/               # Saves for the default &#39;data&#39; game
+└── interactive-fiction     # The game engine</code></pre>
+</div><p>The <code>data/</code> directory is where you&rsquo;ll create all your game content. This is where we&rsquo;ll spend most of our time.</p>
+<blockquote>
+<p>[!NOTE]
+The <code>save/</code> directory is automatically created and managed by the engine. You don&rsquo;t need to create or edit it manually.</p></blockquote>
+<h2 id="running-your-first-game">Running Your First Game</h2>
+<p>The engine comes with a basic starting file. Let&rsquo;s see what happens when you run it:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction</code></pre>
+</div><p>You should see a prompt waiting for your input. The default game might show you a basic message or take you to a starting room.</p>
+<p>To exit the game at any time, press <code>Ctrl+C</code> or <code>Ctrl+D</code>.</p>
+<h2 id="whats-next">What&rsquo;s Next?</h2>
+<p>Now that you have the engine running, you&rsquo;re ready to start building your escape room game! In the next chapter, you&rsquo;ll create your first room: the locked bedroom where your adventure begins.</p>
+<p><strong>Pro tip</strong>: Keep a terminal window open with the game running as you edit files. When you make changes, restart the game to see your updates in action.</p>
+
             </main>
         </div>
     </div>

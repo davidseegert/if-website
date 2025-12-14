@@ -1,34 +1,122 @@
 ---
 title: Adding Objects
+weight: 300
 ---
 
 # Adding Objects
 
-In the previous chapter, we added a chest and a key. Let's take a closer look at how to define objects.
+Your bedroom is starting to take shape, but players can't interact with anything yet. Let's fix that by adding a chest object.
 
-## Object Definition
+## What Are Objects?
 
-To define an object, you use the `@` character followed by the object's name. Everything that is indented below the object definition belongs to that object.
+Objects are things in your game world that players can examine and interact with. They can be:
+
+- Items (keys, books, potions)
+- Furniture (chests, tables, doors)
+- Characters (NPCs, animals)
+- Interactive elements (buttons, levers)
+
+## Creating the Chest
+
+Open `data/rooms/_main.if` and add the chest object at the end of the file:
 
 ```
-@ key
-    A small, rusty key.
-    ! take
-        : take key
-        . You take the key.
+You wake up in a dimly lit bedroom.
+\  
+\  The door to the north is locked.
+\  There's a wooden chest against the wall.
+
+@ chest
+    An old wooden chest with brass hinges.
+    \  
+    \  It looks like it hasn't been opened in years.
 ```
 
-The text directly under the object definition is the object's description. It is shown when the player examines the object (e.g., `examine key`).
+Let's break this down:
 
-## Object Commands
+- **`@ chest`**: The `@` symbol defines an object named "chest"
+- **Indented text**: Everything indented under the `@` belongs to that object
+- **Object description**: The text under the object definition is shown when the player examines it
 
-You can also define commands that are specific to an object. In our example, we have a `take` command for the key. This command is only available when the player is in the same room as the key.
+## The Importance of Indentation
 
-## The `examine` command
+In IF, **indentation matters**. Everything indented under `@ chest` is part of the chest object. Use consistent indentation (spaces or tabs, but be consistent).
 
-The `examine` command is a built-in command that allows the player to get more information about an object or the room itself.
+✅ **Correct:**
+```
+@ chest
+    This is the chest description.
+    \  
+    \  More details here.
+```
 
-*   `examine room`: Shows the room description and a list of objects in the room.
-*   `examine <object>`: Shows the object's description.
+❌ **Incorrect:**
+```
+@ chest
+This is not properly indented.
+```
 
-In the next chapter, we will add more logic to our game.
+## Testing Your Object
+
+Save the file and run the game again:
+
+```bash
+./interactive-fiction
+```
+
+Now try the `examine` command on the chest:
+
+```
+> examine chest
+```
+
+You should see:
+
+```
+An old wooden chest with brass hinges.
+ 
+ It looks like it hasn't been opened in years.
+```
+
+## The Built-in Examine Command
+
+The `examine` command is automatically available for all objects. You can use it to look at anything in the room:
+
+- `examine room` - Shows the room description and lists objects
+- `examine chest` - Shows the chest's description
+- `examine <anything>` - Shows that thing's description
+
+## Adding More Detail
+
+Let's make the chest description more atmospheric:
+
+```
+@ chest
+    An old wooden chest with ornate brass hinges.
+    \  
+    \  The wood is dark with age, and you can see scratches on the lock.
+    \  Something valuable might be inside...
+```
+
+The more detail you add, the more immersive your game becomes. But don't overdo it—keep descriptions concise and evocative.
+
+## Try It Yourself
+
+Practice by adding another object to the room. For example, add a window:
+
+```
+@ window
+    A small window with dusty glass.
+    \  
+    \  You can barely see outside through the grime.
+```
+
+Run the game and try:
+- `examine room` (should mention both the chest and window)
+- `examine window` (should show the window description)
+
+## What's Next?
+
+You can examine the chest, but that's all you can do with it. In the next chapter, you'll learn how to add commands that let players interact with objects—like opening the chest to find what's inside!
+
+**Key Takeaway**: Objects are defined with `@` followed by a name. Everything indented underneath is part of that object. The text directly under the object definition is its description.

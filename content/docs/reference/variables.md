@@ -1,0 +1,280 @@
+---
+title: Variables
+---
+# Variables
+
+Variables can be used to store text or numbers.
+
+## Defining Variables
+
+A variable needs to be defined before it can be used. To define a variable you need a name and a inital value.
+To create a variable, use the `$` word.
+
+Global variables can be defined in the variables.if file.
+
+**Global variables example:**
+~~~
+~ /data/variables.if
+
+$ my_number_variable 1
+$ my_text_variable   "Hello World"
+~~~
+
+
+Variables can also be defined as part of a room or an object.
+
+**Room example:**
+~~~
+~ /data/rooms/room.if
+~ #room$visited
+
+$ visited false
+
+? $visited false
+    This is printed only on first room fisit
+    : set $visited false
+~~~
+
+**Object example:**
+~~~
+~ /data/objects/button.if
+~ @button$pushed
+
+@ button
+    $ pushed 0
+    
+    ! push
+        : add $pushed 1
+        You pushed this button $pushed times.
+~~~
+
+## Setting Variables
+
+You can set a variable using the `: set` command. It takes a value and a key from the stack.
+
+```
+: set 1 my_variable
+```
+
+This sets the variable `my_variable` to the value `1`.
+
+## Getting Variables
+
+You can get the value of a variable using the `: get` command. It takes a key from the stack and pushes the value onto the stack.
+
+```
+: get my_variable
+```
+
+If the variable does not exist, it pushes `0` onto the stack.
+
+## System Variables
+
+There are also system variables that are read-only. They are prefixed with a `#` character.
+
+*   `#command`: The command the player entered.
+
+Example:
+
+```
+! east
+! west
+! north
+! south
+    You can't go #command.
+```
+
+---
+
+# Variable System
+
+The interactive fiction engine supports three scopes for variables: **Global**, **Room**, and **Object**. Variables use a bubble-up resolution mechanism, allowing you to access variables at different scopes using various syntaxes.
+
+## Variable Scopes
+
+### Global Variables
+
+Global variables are defined in [data/variables.if](cci:7://file:///Volumes/KINGSTON/dev/interactive-fiction/data/variables.if:0:0-0:0) and are accessible from anywhere in the game.
+
+**Definition:**
+```
+$ gold 100
+$ player_name "Alice"
+```
+
+### Room Variables
+
+Room variables are defined within individual room files (e.g., `data/rooms/kitchen.if`) and are scoped to that specific room.
+
+**Definition in `data/rooms/kitchen.if`:**
+```
+$ temperature "hot"
+$ items_count 5
+```
+
+### Object Variables
+
+Object variables are defined within object definitions, either in room files or in `data/objects/` folder.
+
+**Definition:**
+```
+@ chest
+    $ is_open 0
+    $ contents "gold coins"
+```
+
+## Variable Resolution
+
+### Bubble-Up Resolution: `$variable`
+
+When you reference a variable using `$variable`, the engine searches in this order:
+1. **Object scope** (if inside an object command)
+2. **Room scope** (if in a room)
+3. **Global scope** (in variables.if)
+
+**Example:**
+
+Assuming:
+- Global: `$ test "GLOBAL"` in `variables.if`
+- Room: `$ test "ROOM"` in `kitchen.if`
+- Object: `$ test "OBJECT"` in `@ box`
+
+```
+~ In the room (but not in an object)
+Test: $test
+~ Output: "ROOM" (room variable takes precedence over global)
+
+~ Inside the box object
+@ box
+    $ test "OBJECT"
+    ! examine
+        Value: $test
+        ~ Output: "OBJECT" (object variable takes precedence)
+```
+
+### Explicit Global: `$$variable`
+
+Use `$$variable` to explicitly access the global variable, bypassing room and object scopes.
+
+**Example:**
+```
+~ Global variable
+$ score 100
+
+~ Room with same variable name
+$ score 50
+
+Show room score: $score
+~ Output: "50"
+
+Show global score: $$score
+~ Output: "100"
+```
+
+### Explicit Room Reference: `#roomName$variable`
+
+Access a variable from a specific room.
+
+**Example:**
+```
+~ In kitchen.if
+$ temperature "hot"
+
+~ From another room or object
+Kitchen temp: #kitchen$temperature
+~ Output: "hot"
+```
+
+### Explicit Object Reference: `@objectName$variable`
+
+Access a variable from a specific object. The engine first checks if the object exists in the current room, then falls back to `data/objects/` folder.
+
+**Example:**
+```
+~ In current room
+@ chest
+    $ is_locked 1
+
+~ Access from anywhere in the room
+Check lock: @chest$is_locked
+~ Output: "1"
+
+~ Or from a global object in data/objects/chest.if
+@ chest
+    $ capacity 100
+
+~ Access from any room
+Max capacity: @chest$capacity
+~ Output: "100"
+```
+
+## Complete Example
+
+**File: `data/variables.if`**
+```
+$ health 100
+$ game_mode "normal"
+```
+
+**File: `data/rooms/dungeon.if`**
+```
+$ health 75
+$ danger_level "high"
+
+Health here: $health
+~ Output: "75" (room variable)
+
+Global health: $$health
+~ Output: "100" (global variable)
+
+@ trap
+    $ health 50
+    ! examine
+        Trap damage: $health \
+        ~ Output: "50" (object variable)
+        
+        Room health: #dungeon$health \
+        ~ Output: "75" (room variable)
+        
+        Global health: $$health \
+        ~ Output: "100" (global variable)
+```
+
+## Setting Variables
+
+### Using the `set` Command
+
+The `set` command uses the same bubble-up mechanism to determine which variable to modify.
+
+**Example:**
+```
+~ Set object variable (if in object context)
+: set $value 10
+
+~ Set room variable (if in room context, not in object)
+: set $value 20
+
+~ Explicitly set global variable
+: set $$value 30
+
+~ Explicitly set room variable from anywhere
+: set #dungeon$value 40
+```
+
+## Best Practices
+
+1. **Use bubble-up (`$var`)** for most common cases - it follows natural scoping rules
+2. **Use explicit global (`$$var`)** when you need to access/modify game-wide state from within a room or object
+3. **Use explicit room (`#room$var`)** when you need to access another room's state
+4. **Use explicit object (`@obj$var`)** when you need to check or modify object properties from outside the object
+5. **Avoid name collisions** - use descriptive names to minimize conflicts between scopes
+
+## Summary Table
+
+| Syntax | Scope | Resolution Order |
+|--------|-------|------------------|
+| `$var` | Bubble-up | Object → Room → Global |
+| `$$var` | Global only | Global |
+| `#room$var` | Specific room | Room `room` |
+| `#room@obj$var` | Object in room | Object `obj` in room `room` |
+| `@obj$var` | Specific object | Current room's `obj` → `objects/obj.if` |

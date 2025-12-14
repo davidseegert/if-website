@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="http://localhost:1313//css/main.css">
-    
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
     
         <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
     
@@ -32,21 +32,19 @@
 
 
 
-     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Adding Logic</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
 
      <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
 
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
      <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
 
-     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Publish Your Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Game</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/introduction/" class="">Introduction</a></li>
-
-     <li><a href="http://localhost:1313/docs/tutorial/setup/" class="">Setup</a></li>
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
 
                 </ul>
 
@@ -56,13 +54,41 @@
 
 
 
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
 
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
      <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
 
      <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/server/" class="">Server</a></li>
 
                 </ul>
 
@@ -83,24 +109,6 @@
                     
 
 
-
-     <li><a href="http://localhost:1313/docs/user-guide/aliases/" class="">Aliases</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/basic-syntax/" class="">Basic Syntax</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/commands/" class="">Commands</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/file-structure/" class="">File Structure</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/installation/" class="">Installation</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/objects/" class="">Objects</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/rooms/" class="">Rooms</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/savegames/" class="">Savegames</a></li>
-
-     <li><a href="http://localhost:1313/docs/user-guide/variables/" class="">Variables</a></li>
 
                 </ul>
 
@@ -140,96 +148,77 @@
                 <h1 id="quick-reference">Quick Reference</h1>
 <p>This pages gives you a cheatsheet to look up the most common features of IF. If you want to learn IF, take a look at the tutorial section. If you have a more detailed question, consider reading the reference.</p>
 <h2 id="syntax-overview">Syntax Overview</h2>
-<div id="code-syntax-overview" class="code"></div>
-
-<script type="module">
-
-    const code = `Regular text is getting printent on screen.\n\n* A comment is stated with an asterisk.\n\nThere are special characters in IF that can be used to indicate specific things:\n\n# Room\n@ Object\n! Command\n: Executed code\n; Executed code, but keeps the stack of the previous execution \n? Conditional \u0022if\u0022 statement\n~ Conditional \u0022else\u0022 statement\n\\ Linebreak\n\nYou you need to print one of the special characters on screen, you can escape it by prefixing it with a backslash, like:\n\\* \\: \\; \\? \\!`;
-
-
-    
-    import { codeToHtml, createHighlighter } from 'https://esm.sh/shiki@3.0.0'
-
-    const ifGrammar = {
-        "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-        "name": "if",
-        "scopeName": "source.if",
-        "patterns": [
-            { "include": "#comments" },
-            { "include": "#keywords" }
-        ],
-        "repository": {
-            "keywords": {
-            "patterns": [
-                {
-                "name": "keyword.control",
-                "match": "\\$"
-                },
-                {
-                "match": "^\\s*(@)\\s([^\\s]+)",
-
-                "captures": {
-                        "1": {
-                            "name": "storage.type"
-                        },
-                        "2": {
-                            "name": "entity.name.type"
-                        }
-                    }
-                },
-                {
-                "match": "^\\s*(!)\\s([^\\s]+)",
-
-                "captures": {
-                        "1": {
-                            "name": "storage.type"
-                        },
-                        "2": {
-                            "name": "entity.name.function"
-                        }
-                    }
-                },
-                {
-                "match": "^\\s+(\\?|:|;)",
-                "captures": {
-                    "1": {
-                        "name": "keyword.control"
-                    }
-                }
-                },
-                {
-                "name": "constant.numeric.decimal",
-                "match": "[0-9]+"
-                }
-            ]
-
-            },
-            "comments": {
-                "patterns": [
-                    {
-                    "name": "comment.line",
-                    "match": "\\*.*"
-                    }
-                ]
-            }
-        }};
-
-
-    
-    
-
-
-    const highlighter = await createHighlighter({
-        langs: [ifGrammar],
-        themes: ['dark-plus']
-    });
-
-    const outputElement = document.querySelector('#code-syntax-overview');
-    outputElement.innerHTML = highlighter.codeToHtml(code, {
-        lang: 'if',
-        theme: 'dark-plus',
-    })
-</script>
+<h2 id="special-characters">Special Characters</h2>
+<table>
+  <thead>
+      <tr>
+          <th>Char</th>
+          <th>Meaning</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>..</td>
+          <td>Prevent linebreak / continue text (end of line) or blank line (alone)</td>
+      </tr>
+      <tr>
+          <td>#</td>
+          <td>Room reference</td>
+      </tr>
+      <tr>
+          <td>@</td>
+          <td>Object</td>
+      </tr>
+      <tr>
+          <td>!</td>
+          <td>Command</td>
+      </tr>
+      <tr>
+          <td>:</td>
+          <td>Executed code</td>
+      </tr>
+      <tr>
+          <td>;</td>
+          <td>Executed code, but keeps the stack of the previous execution</td>
+      </tr>
+      <tr>
+          <td>?</td>
+          <td>Conditional &ldquo;if&rdquo; statement</td>
+      </tr>
+      <tr>
+          <td>~</td>
+          <td>Conditional &ldquo;else&rdquo; or &ldquo;elseif&rdquo; statement</td>
+      </tr>
+      <tr>
+          <td>%</td>
+          <td>While loop</td>
+      </tr>
+      <tr>
+          <td>$</td>
+          <td>Variable reference</td>
+      </tr>
+      <tr>
+          <td>$$</td>
+          <td>Global variable reference</td>
+      </tr>
+      <tr>
+          <td>@@</td>
+          <td>Global object reference</td>
+      </tr>
+      <tr>
+          <td>'</td>
+          <td>Comment (line is ignored)</td>
+      </tr>
+      <tr>
+          <td>&lt;number$var&gt;</td>
+          <td>Command placeholder for capturing numbers</td>
+      </tr>
+      <tr>
+          <td>&lt;word$var&gt;</td>
+          <td>Command placeholder for capturing words</td>
+      </tr>
+  </tbody>
+</table>
 
             </main>
         </div>

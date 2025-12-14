@@ -2,17 +2,103 @@
 title: CLI
 ---
 
-
 # Command Line Interface
 
-The interactive fiction engine is a command line application.
+The interactive fiction engine is a command-line application that runs your game in the terminal.
 
 ## Synopsis
 
-```
+```bash
 ./interactive-fiction [options]
 ```
 
-## Options
+## Building the Engine
 
-There are currently no command line options.
+To build the engine from source:
+
+```bash
+go build -o ./interactive-fiction
+```
+
+This creates an executable named `interactive-fiction` in the current directory.
+
+## Running a Game
+
+To start your game:
+
+```bash
+./interactive-fiction
+```
+
+The engine will load `data/main.if` and begin the game loop.
+
+## Command-Line Options
+
+### Language Selection
+
+```bash
+./interactive-fiction -lang=<language_code>
+```
+
+Sets the language for system messages and error output.
+
+**Example:**
+```bash
+./interactive-fiction -lang=en    # English (default)
+./interactive-fiction -lang=de    # German
+```
+
+The language code must match a translation file in the `i18n/` directory (e.g., `i18n/en.json`, `i18n/de.json`).
+
+### Input Logging
+
+```bash
+./interactive-fiction -log
+```
+
+Logs all user input to `log.txt` in the current directory. Useful for:
+
+- Debugging player behavior
+- Testing game flows
+- Recording playthroughs
+
+**Example:**
+```bash
+./interactive-fiction -log -lang=en
+```
+
+### Custom Game Directory
+
+```bash
+./interactive-fiction -game=<directory_name>
+```
+
+Specifies a custom game directory to use instead of the default `data` directory. This is useful for:
+
+- Managing multiple game projects in the same location
+- Using custom directory structures
+- Switching between different game versions
+
+**Example:**
+```bash
+./interactive-fiction -game=mygame       # Uses ./mygame instead of ./data
+./interactive-fiction -game=data_test    # Uses ./data_test for testing
+```
+
+The specified directory should contain the same structure as the `data` directory (with `rooms/`, `objects/`, `commands.if`, etc.).
+
+## Examples
+
+Start game in English with logging:
+```bash
+./interactive-fiction -lang=en -log
+```
+
+Start game in German:
+```bash
+./interactive-fiction -lang=de
+```
+
+## Exit the Game
+
+To exit the game, use `Ctrl+C` or `Ctrl+D` in the terminal.

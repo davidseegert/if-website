@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="http://localhost:1313//css/main.css">
+    <script type="module" src="http://localhost:1313//js/main.js"></script>
+    
+        <link rel="stylesheet" href="http://localhost:1313//css/docs.css">
+    
+</head>
+<body>
+    <div class="layout-wrapper">
+        <aside>
+            <nav class="sidebar-nav">
+                <ul>
+                    
+                     <li><a href="http://localhost:1313/docs/" class="">Introduction</a></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/quick-reference/" class="">Quick Reference</a></li>
+
+                </ul>
+
+
+                <ul>
+                    <li><b>Tutorial</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/tutorial/getting-started/" class="">Getting Started</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/your-first-game/" class="">Your First Room</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-objects/" class="">Adding Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-commands/" class="active">Adding Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-logic/" class="">Working with Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/adding-rooms/" class="">Adding Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/tutorial/publishing/" class="">Next Steps</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Reference</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/reference/aliases/" class="">Aliases</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/basic-syntax/" class="">Basic Syntax</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/built-in-commands/" class="">Built-in Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/callbacks/" class="">Callbacks</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/cli/" class="">CLI</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/commands/" class="">Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/if-else/" class="">Conditional Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/file-structure/" class="">File Structure</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/installation/" class="">Installation</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/loops/" class="">Loops</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/objects/" class="">Objects</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/rooms/" class="">Rooms</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/savegames/" class="">Savegames</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/scripting-commands/" class="">Scripting Commands</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/system-variables/" class="">System Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/variables/" class="">Variables</a></li>
+
+     <li><a href="http://localhost:1313/docs/reference/words/" class="">Words</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>Advanced</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/advanced/advanced-logic/" class="">Advanced Logic</a></li>
+
+     <li><a href="http://localhost:1313/docs/advanced/customizing-ui/" class="">Customizing the UI</a></li>
+
+                </ul>
+
+                <ul>
+                    <li><b>User Guide</b></li>
+                    
+
+
+
+                </ul>
+
+                <ul>
+                    <li><b>Community</b></li>
+                    
+
+
+
+     <li><a href="http://localhost:1313/docs/community/about/" class="">About</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/code-of-conduct/" class="">Code of Conduct</a></li>
+
+     <li><a href="http://localhost:1313/docs/community/contributing/" class="">Contributing</a></li>
+
+                </ul>
+            </nav>
+
+        </aside>
+        <div style="flex:1;overflow-y: scroll;">
+            <header class="main-header">
+    <div class="wrapper">
+        <a href="/">
+            <img class="logo" src="/img/if-logo.svg">
+        </a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/docs/">Documentation</a></li>
+                <li><a href="/">Community</a></li>
+                <li><a class="button primary" href="/">Downloads</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+            <main class="main-content wrapper">
+                <h1 id="adding-commands">Adding Commands</h1>
+<p>Now that you have a chest in your room, let&rsquo;s make it interactive. In this chapter, you&rsquo;ll learn how to add custom commands and use the powerful <code>:</code> scripting syntax.</p>
+<h2 id="what-are-commands">What Are Commands?</h2>
+<p>Commands are actions that players can perform. Some commands are built into the engine (like <code>examine</code>), but you can create your own custom commands for objects.</p>
+<h2 id="adding-an-open-command">Adding an &ldquo;Open&rdquo; Command</h2>
+<p>Let&rsquo;s allow players to open the chest. Modify your chest object in <code>data/rooms/_main.if</code>:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ chest
+    An old wooden chest with ornate brass hinges.
+    \  
+    \  The wood is dark with age, and you can see scratches on the lock.
+    \  Something valuable might be inside...
+    
+    ! open
+        \  You open the chest and find a rusty key inside!</code></pre>
+</div><p>New elements explained:</p>
+<ul>
+<li><strong><code>! open</code></strong>: The <code>!</code> symbol defines a command named &ldquo;open&rdquo;</li>
+<li><strong>Indented under <code>! open</code></strong>: The action that happens when the player types &ldquo;open chest&rdquo;</li>
+<li><strong>Command text</strong>: The <code>\</code> starts a line of text displayed to the player</li>
+</ul>
+<h2 id="testing-the-command">Testing the Command</h2>
+<p>Save and run the game:</p>
+
+
+
+
+<div class="code" data-lang="bash">
+    <pre tabindex="0"><code class="language-bash map[]" data-lang="bash map[]">./interactive-fiction</code></pre>
+</div><p>Now try:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">&gt; open chest</code></pre>
+</div><p>You should see:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">You open the chest and find a rusty key inside!</code></pre>
+</div><p>Congratulations! You&rsquo;ve created your first interactive command!</p>
+<h2 id="understanding-the--scripting-syntax">Understanding the <code>:</code> Scripting Syntax</h2>
+<p>The text output is nice, but what if we want to do more complex things? That&rsquo;s where the <code>:</code> syntax comes in.</p>
+<p>The <code>:</code> symbol tells the engine to execute a scripting command. Let&rsquo;s use it to display a message:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ chest
+    An old wooden chest with ornate brass hinges.
+    
+    ! open
+        : print &#34;You open the chest slowly...&#34;
+        \  
+        \  Inside, you find a rusty old key!</code></pre>
+</div><p>The <code>: print</code> command outputs text to the player. It&rsquo;s more powerful than just using <code>\</code> because you can combine it with other scripting commands.</p>
+<h2 id="multiple-script-commands">Multiple Script Commands</h2>
+<p>You can chain multiple scripting commands together. Each line starting with <code>:</code> is executed in order:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ chest
+    An old wooden chest with ornate brass hinges.
+    
+    ! open
+        : print &#34;You hear the hinges creak as you open the chest...&#34;
+        : print &#34;Inside, you find a rusty old key!&#34;
+        \  
+        \  The key might unlock something...</code></pre>
+</div><h2 id="mixing-text-and-scripts">Mixing Text and Scripts</h2>
+<p>You can freely mix regular text (starting with <code>\</code>) and script commands (starting with <code>:</code>):</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">! open
+    \  The chest creaks open.
+    : print &#34;You found a key!&#34;
+    \  
+    \  It&#39;s rusty but might still work.</code></pre>
+</div><p>Both styles work—use what feels natural for your game.</p>
+<h2 id="adding-a-close-command">Adding a Close Command</h2>
+<p>Let&rsquo;s also add a command to close the chest:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ chest
+    An old wooden chest with ornate brass hinges.
+    
+    ! open
+        \  You open the chest and find a rusty key inside!
+    
+    ! close
+        \  You close the chest.</code></pre>
+</div><p>Now players can both open and close the chest!</p>
+<h2 id="try-it-yourself">Try It Yourself</h2>
+<p>Practice by adding more commands to the chest:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">! kick
+    \  You kick the chest. Ouch! That hurt.
+    
+! examine lock
+    \  The lock looks old but sturdy.</code></pre>
+</div><p>Get creative! What other interactions make sense for a chest?</p>
+<h2 id="important-notes">Important Notes</h2>
+<h3 id="command-matching">Command Matching</h3>
+<p>The engine matches commands using a &ldquo;bag of words&rdquo; approach. This means:</p>
+<ul>
+<li><code>open chest</code> matches the <code>open</code> command on the chest</li>
+<li><code>chest open</code> also matches (word order doesn&rsquo;t matter for simple commands)</li>
+<li><code>open</code> alone might not work if there are multiple openable objects</li>
+</ul>
+<h3 id="indentation-hierarchy">Indentation Hierarchy</h3>
+<p>Remember the structure:</p>
+
+
+
+
+<div class="code" data-lang="">
+    <pre tabindex="0"><code class="language- map[]" data-lang=" map[]">@ object
+    Description
+    
+    ! command
+        What happens</code></pre>
+</div><p>Each level of indentation has meaning:</p>
+<ol>
+<li><code>@</code> level: Object definition</li>
+<li>Text under <code>@</code>: Object description</li>
+<li><code>!</code> level: Command definition (indented under object)</li>
+<li>Text under <code>!</code>: Command action (indented under command)</li>
+</ol>
+<h2 id="whats-next">What&rsquo;s Next?</h2>
+<p>You can now open and close the chest, but there&rsquo;s a problem: you can open it over and over, and the message is always the same. What if we want to track whether the chest is already open?</p>
+<p>In the next chapter, you&rsquo;ll learn about <strong>variables</strong>—how to remember the state of objects and create more dynamic, realistic interactions.</p>
+<p><strong>Key Takeaway</strong>: Commands are defined with <code>!</code> followed by the command name. Use <code>:</code> to execute scripting commands like <code>print</code>. Mix <code>\</code> text and <code>:</code> scripts to create rich interactions.</p>
+
+            </main>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -51,3 +51,30 @@ nav li a.active {
         background: rgba(0,0,0,0.05);
     }
 }
+
+p code {
+    background-color: #eee;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+
+table {
+    width: 100%;
+    overflow: auto;
+    display: block;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin-block: 1rem;
+    
+}
+
+table th {
+    font-weight: bold;
+}
+
+table th,
+table td {
+    border-block: 1px solid #ddd;
+    padding: 6px 13px;
+}
