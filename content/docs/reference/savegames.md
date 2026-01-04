@@ -4,6 +4,12 @@ title: Savegames
 
 # Savegames
 
+Real life doesn't assume you can tackle everything in one sitting, and neither should your game. **Savegames** allow players to put a bookmark in their story and come back to it later.
+
+For you as a developer, understanding how saves work is also crucial for debugging. It lets you peek into the "brain" of a running game to see exactly what is happening.
+
+This section explains how the engine remembers the past, so your players don't have to start over every time they take a break.
+
 The IF engine automatically manages game state persistence, making save and load functionality seamless.
 
 ## How It Works

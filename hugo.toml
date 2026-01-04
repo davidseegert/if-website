@@ -1,6 +1,6 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://if-lang.org/'
 languageCode = 'en-us'
-title = 'My New Hugo Site'
+title = 'Interactive Fiction Programming Language'
 
 [markup]
   [markup.goldmark]
@@ -10,3 +10,24 @@ title = 'My New Hugo Site'
     [markup.goldmark.parser]
       [markup.goldmark.parser.attribute]
         title = true
+
+[[menus.main]]
+  name = 'Home'
+  pageRef = '/'
+  weight = 10
+
+[[menus.main]]
+  name = 'Documentation'
+  pageRef = '/docs'
+  weight = 20
+
+[[menus.main]]
+  name = 'Blog'
+  pageRef = '/blog'
+  weight = 30
+
+[[menus.main]]
+  name = 'Download'
+  pageRef = '/download'
+  weight = 40
+

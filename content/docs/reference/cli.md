@@ -4,6 +4,12 @@ title: CLI
 
 # Command Line Interface
 
+The **Command Line Interface** (or CLI) is the engine room of your game. It is the program you run in your terminal to actually play the game or test your changes.
+
+While your players might eventually play your game on a website, you, the developer, will likely spend a lot of time here. It gives you direct control over how the game runs, which language it uses, and where it looks for files.
+
+This reference explains the different knobs and dials you can turn when launching the game engine.
+
 The interactive fiction engine is a command-line application that runs your game in the terminal.
 
 ## Synopsis

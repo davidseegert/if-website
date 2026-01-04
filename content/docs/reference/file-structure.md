@@ -4,6 +4,12 @@ title: File Structure
 
 # File Structure
 
+Just like a well-organized library makes it easy to find books, a well-organized project makes it easy to build a game. The IF engine expects to find your files in specific places so it knows what is a room, what is a customized command, and what is a save file.
+
+This structure is your blueprint. By following this layout, you ensure that the engine can find everything it needs to bring your world to life.
+
+Below is the map of a standard project. Use this as a checklist to make sure everything is in its right home.
+
 A complete IF game project has the following directory structure:
 
 ```
@@ -23,7 +29,9 @@ project/
 │   │   └── heal.if
 │   ├── main.if              # Entry point
 │   ├── commands.if          # Global commands
-│   ├── alias.if             # Word aliases
+│   ├── commands/            # Global command files
+│   │   └── logout.if
+│   ├── aliases.if           # Word aliases
 │   └── variables.if         # Initial variable values
 ├── save/                    # Save game data
 │   ├── current/             # Current game state
@@ -32,10 +40,17 @@ project/
 │   └── slot_1/              # Save slot
 │       ├── state.if
 │       └── inventory/
+├── layouts/                 # Custom web interface layouts
+│   └── index.html
+├── users/                   # User accounts (MUD)
+│   └── game_data/           # Per-game user data
+│       └── player1          # User hash file
 ├── i18n/                    # Translations
 │   ├── en.json
 │   └── de.json
-└── interactive-fiction      # Compiled executable
+└── interactive-fiction      # Single-player executable
+└── if-mud-server            # MUD Server executable
+└── if-mud-client            # MUD Client executable
 ```
 
 ## Core Directories
@@ -49,7 +64,7 @@ The `data/` directory contains all game content and logic.
 The entry point of your game. This file is executed when the game starts or resets. Typically contains:
 
 ```
-\ Welcome to my game!
+Welcome to my game!
 : goto starting_room
 ```
 
@@ -89,10 +104,17 @@ Defines global commands available everywhere in the game.
 **Example:**
 ```
 ! look
+    ! look
     : examine room
 ```
 
-#### `data/alias.if`
+#### `data/commands/`
+
+Contains additional global command files. Commands defined here are available everywhere.
+
+**Example:** `data/commands/logout.if`
+
+#### `data/aliases.if`
 
 Defines word aliases for commands and objects.
 
@@ -126,6 +148,15 @@ Contains the current game state:
 #### `save/<slot_name>/`
 
 Save slots created by the `save` command. Each slot is a copy of `save/current/`.
+
+### `layouts/`
+The `layouts/` directory allows you to override the default web interface for the server. Files placed here (like `index.html`) will be served instead of the embedded defaults.
+
+### `users/`
+
+Contains user account information for MUD mode.
+- Users are stored as simple files where the filename is the username.
+- The content of the file is the SHA512 hash of the password (salted).
 
 ### `i18n/`
 

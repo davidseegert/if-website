@@ -1,1 +1,8 @@
-<h1>IF</h1>
+{{ partial "head" (dict "context" . "css" "main") }}
+{{ partial "header" . }}
+<main class="wrapper">
+    <div class="content">
+        {{ .Content }}
+    </div>
+</main>
+{{ partial "footer" . }}

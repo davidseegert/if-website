@@ -1,13 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{{.context.Site.BaseURL}}/css/main.css">
-    <script type="module" src="{{.context.Site.BaseURL}}/js/main.js"></script>
+    <title>Interactive Fiction Programming Language</title>
+
+    <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/header.css" | relURL }}">
+
+    <script type="module" src="{{ "js/menu.js" | relURL }}"></script>
+    <script type="module" src="{{ "js/main.js" | relURL }}"></script>
+
     {{ if isset . "css" }}
-        <link rel="stylesheet" href="{{.context.Site.BaseURL}}/css/{{.css}}.css">
+    {{ $cssFile := printf "css/%s.css" .css }}
+    <link rel="stylesheet" href="{{ $cssFile | relURL }}">
     {{ end }}
 </head>
+
 <body>

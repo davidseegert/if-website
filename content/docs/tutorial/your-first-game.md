@@ -5,6 +5,12 @@ weight: 200
 
 # Your First Room
 
+Every great journey begins with a single step, and every great game begins with a single room. In Interactive Fiction, the "room" is the fundamental unit of space. It could be a bedroom, a forest clearing, or even the cockpit of a starship.
+
+In this chapter, we will create your very first room. We will write the text that sets the scene for your player and defines the atmosphere of your game.
+
+Think of this as painting the background for your play. Before we add actors or props, we need a stage for them to stand on.
+
 Now that you have the IF engine set up, it's time to create your first room. In our escape room scenario, this will be the bedroom where the player wakes up.
 
 ## Creating the Main Entry Point

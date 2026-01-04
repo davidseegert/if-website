@@ -4,6 +4,12 @@ title: Conditional Logic
 
 # Conditional Logic
 
+A story that never changes isn't interactive. To make your game react to the player's choices, your code needs to make decisions. "If the player has the key, unlock the door. Otherwise, say it's locked."
+
+This decision-making process is handled by **Conditional Logic**.
+
+Think of it as a fork in the road. The game looks at a certain fact (a variable), and based on whether that fact is true or false, it sends the player down a different path. This page explains the symbols we use to create these branching paths.
+
 The engine supports conditional execution of code blocks using `if`, `else`, and `elseif` constructs.
 
 ## If (`?`)

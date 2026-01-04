@@ -3,6 +3,12 @@ title: Callbacks
 ---
 # Callbacks
 
+sometimes you want something to happen *automatically*, without the player explicitly asking for it. Maybe the sun sets a little bit more after every turn. Maybe the player gets hungrier with every step they take.
+
+**Callbacks** are like invisible tripwires or automated assistants. They wait for a specific moment in the game loop—like "right before the player types something" or "right after the game prints text"—and run a piece of script you've written.
+
+This chapter serves as a guide to these hidden hooks, allowing you to create living worlds that change and breathe on their own.
+
 Callbacks allow you to execute custom scripts at specific points in the game loop. This is useful for implementing global game logic, such as tracking turns, handling status effects, or customizing the input/output process.
 
 ## How it works

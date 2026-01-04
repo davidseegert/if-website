@@ -1,0 +1,17 @@
+{{ partial "head" (dict "context" . "css" "main") }}
+{{ partial "header" . }}
+<main class="wrapper">
+    <h1>Blog</h1>
+    <div class="blog-list">
+        {{ range .Pages }}
+        <article style="margin-bottom: 2rem; border-bottom: 1px solid #eee; padding-bottom: 2rem;">
+            <h2><a href="{{ .RelPermalink }}" style="text-decoration: none; color: inherit;">{{ .Title }}</a></h2>
+            <div style="color: #666; margin-bottom: 0.5rem;">{{ .Date.Format "January 2, 2006" }}</div>
+            <p>{{ .Summary }}</p>
+            <a href="{{ .RelPermalink }}" class="button-light" style="display: inline-block; margin-top: 1rem;">Read More</a>
+        </article>
+        {{ end }}
+    </div>
+</main>
+
+{{ partial "footer" . }}

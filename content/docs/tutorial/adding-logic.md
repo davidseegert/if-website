@@ -5,6 +5,12 @@ weight: 500
 
 # Working with Variables
 
+Right now, your game has a memory problem. If you open the chest, it opens. If you open it again... it opens again! It's like the game instantly forgets what just happened.
+
+To fix this, we need to give the game a memory. We do this using **Variables**.
+
+In this chapter, we will make your game smart. It will remember if a door is locked or unlocked, or if a chest has already been looted. This is where your world starts to feel real.
+
 Your chest can be opened and closed, but there's a problem: you can open it repeatedly and always get the same message. Let's fix that by tracking whether the chest is open or closed using **variables**.
 
 ## What Are Variables?
@@ -43,9 +49,9 @@ Now let's modify the chest to use this variable. Open `data/rooms/_main.if` and 
     
     ! open
         ? get $chest_open
-            \  The chest is already open.
+            The chest is already open.
         ~
-            \  You open the chest and find a rusty key inside!
+            You open the chest and find a rusty key inside!
             : set $chest_open 1
 ```
 
@@ -80,17 +86,17 @@ Let's add a matching close command:
     
     ! open
         ? get $chest_open
-            \  The chest is already open.
+            The chest is already open.
         ~
-            \  You open the chest and find a rusty key inside!
+            You open the chest and find a rusty key inside!
             : set $chest_open 1
     
     ! close
         ? get $chest_open
-            \  You close the chest.
+            You close the chest.
             : set $chest_open 0
         ~
-            \  The chest is already closed.
+            The chest is already closed.
 ```
 
 Now the chest properly tracks its state!
@@ -143,12 +149,12 @@ Let's make the chest description change based on whether it's open:
 @ chest
     ? get $chest_open
         An old wooden chest with ornate brass hinges.
-        \  
-        \  The chest is open, revealing a key inside.
+        
+        The chest is open, revealing a key inside.
     ~
         An old wooden chest with ornate brass hinges.
-        \  
-        \  The chest is closed.
+        
+        The chest is closed.
     
     ! open
         ...
@@ -170,12 +176,12 @@ Add a variable to track if the player has taken the key:
    ! take key
        ? get $chest_open
            ? get $has_key
-               \  You already have the key.
+               You already have the key.
            ~
-               \  You take the rusty key.
+               You take the rusty key.
                : set $has_key 1
        ~
-           \  The chest is closed.
+           The chest is closed.
    ```
 
 Notice you can nest `?` checks to create complex logic!

@@ -1,14 +1,32 @@
-<header class="main-header">
+<header id="header" class="page-header">
     <div class="wrapper">
-        <a href="{{.context.Site.BaseURL}}/">
-            <img class="logo" src="{{.context.Site.BaseURL}}/img/if-logo.svg">
-        </a>
-        <nav class="main-nav">
+        <div class="logo">
+            <a href="{{ "/" | relURL }}">
+                <img src="{{ "img/if-logo.svg" | relURL }}" alt="Interactive Fiction Logic">
+            </a>
+        </div>
+        <div id="nav-toggle">
+            <span></span>
+            <span></span>
+        </div>
+        <nav id="nav" class="hidden-mobile">
             <ul>
-                <li><a href="/">Home</a></li>
-                <li><a href="{{.context.Site.BaseURL}}/docs/">Documentation</a></li>
-                <li><a href="/">Community</a></li>
-                <li><a class="button primary" href="/">Downloads</a></li>
+                {{ $currentPage := . }}
+                {{ range .Site.Menus.main }}
+                <li>
+                    {{ $isActive := false }}
+                    {{ if eq .URL "/" }}
+                    {{ if eq $currentPage.RelPermalink "/" }}{{ $isActive = true }}{{ end }}
+                    {{ else }}
+                    {{ if strings.HasPrefix $currentPage.RelPermalink .URL }}{{ $isActive = true }}{{ end }}
+                    {{ end }}
+                    {{ $isDownloadButton := eq .Name "Download"}}
+                    <a href="{{ .URL }}"
+                        class="{{ if $isActive }}active{{ end }}{{ if $isDownloadButton }}button{{ end }}">
+                        <span>{{ .Name }}</span>
+                    </a>
+
+                    {{ end }}
             </ul>
         </nav>
     </div>

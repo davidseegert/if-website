@@ -5,6 +5,12 @@ weight: 600
 
 # Adding Rooms
 
+You have a bedroom, a chest, and a key. But a game with only one room is a very small prison! It's time to expand your world.
+
+In this chapter, we will learn how to build new places and connect them together. We will create a hallway and a locked door, turning your simple scene into a traversable map.
+
+This is where you become an architect.
+
 You've mastered objects, commands, and variables. Now it's time to break free from the bedroom! In this chapter, you'll create a second room and learn how to move between rooms.
 
 ## The Escape Plan
@@ -20,9 +26,9 @@ Create a new file: `data/rooms/hallway.if`
 
 ```
 You've escaped into a narrow hallway.
-\  
-\  Sunlight streams through a window at the end.
-\  The bedroom door is behind you to the south.
+
+Sunlight streams through a window at the end.
+The bedroom door is behind you to the south.
 
 ! south
     : goto _main
@@ -53,24 +59,24 @@ Now let's add a door object to the bedroom that connects to the hallway. Open `d
     ! north
         ? get $has_key
             ? get $door_unlocked
-                \  You open the unlocked door and step through.
+                You open the unlocked door and step through.
                 : goto hallway
             ~
-                \  You unlock the door with the rusty key. It swings open!
+                You unlock the door with the rusty key. It swings open!
                 : set $door_unlocked 1
                 : goto hallway
         ~
-            \  The door is locked. You need a key.
+            The door is locked. You need a key.
     
     ! unlock
         ? get $has_key
             ? get $door_unlocked
-                \  The door is already unlocked.
+                The door is already unlocked.
             ~
-                \  You unlock the door with the rusty key.
+                You unlock the door with the rusty key.
                 : set $door_unlocked 1
         ~
-            \  You don't have a key.
+            You don't have a key.
 ```
 
 ## Adding the Door Variable
@@ -112,43 +118,43 @@ Here's what your `data/rooms/_main.if` should look like now:
 
 ```
 You wake up in a dimly lit bedroom.
-\  
-\  There's a heavy wooden door to the north.
-\  A wooden chest sits against the wall.
+
+There's a heavy wooden door to the north.
+A wooden chest sits against the wall.
 
 @ chest
     ? get $chest_open
         An old wooden chest with ornate brass hinges.
-        \  
-        \  The chest is open, revealing a key inside.
+        
+        The chest is open, revealing a key inside.
     ~
         An old wooden chest with ornate brass hinges.
-        \  
-        \  The chest is closed.
+        
+        The chest is closed.
     
     ! open
         ? get $chest_open
-            \  The chest is already open.
+            The chest is already open.
         ~
-            \  You open the chest and find a rusty key inside!
+            You open the chest and find a rusty key inside!
             : set $chest_open 1
     
     ! close
         ? get $chest_open
-            \  You close the chest.
+            You close the chest.
             : set $chest_open 0
         ~
-            \  The chest is already closed.
+            The chest is already closed.
     
     ! take key
         ? get $chest_open
             ? get $has_key
-                \  You already have the key.
+                You already have the key.
             ~
-                \  You take the rusty key.
+                You take the rusty key.
                 : set $has_key 1
         ~
-            \  The chest is closed.
+            The chest is closed.
 
 @ door
     A heavy wooden door with an old lock.
@@ -156,24 +162,24 @@ You wake up in a dimly lit bedroom.
     ! north
         ? get $has_key
             ? get $door_unlocked
-                \  You open the unlocked door and step through.
+                You open the unlocked door and step through.
                 : goto hallway
             ~
-                \  You unlock the door with the rusty key. It swings open!
+                You unlock the door with the rusty key. It swings open!
                 : set $door_unlocked 1
                 : goto hallway
         ~
-            \  The door is locked. You need a key.
+            The door is locked. You need a key.
     
     ! unlock
         ? get $has_key
             ? get $door_unlocked
-                \  The door is already unlocked.
+                The door is already unlocked.
             ~
-                \  You unlock the door with the rusty key.
+                You unlock the door with the rusty key.
                 : set $door_unlocked 1
         ~
-            \  You don't have a key.
+            You don't have a key.
 ```
 
 ## Testing the Complete Game

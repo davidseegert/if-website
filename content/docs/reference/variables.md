@@ -3,6 +3,12 @@ title: Variables
 ---
 # Variables
 
+A good story needs to remember what happened in the past. Did the hero find the magic key? Is the dragon angry or sleeping? How much gold is in the coin purse? To track this changing information, we use something called **Variables**.
+
+Think of a variable as a small, labeled box sitting on a shelf. You can put a value inside the box (like the number "5" in a box labeled "gold"), peek inside to see what's there, or swap it out for a new value later.
+
+In this section, we will learn how to create these memory boxes, how to change what's inside them, and how to make the game react differently depending on what they contain. This is the secret to making your world feel alive and responsive.
+
 Variables can be used to store text or numbers.
 
 ## Defining Variables

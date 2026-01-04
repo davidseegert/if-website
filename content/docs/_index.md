@@ -30,9 +30,15 @@ To start the game, run the following command:
 
 # Introduction
 
-This book is the official documentation for the IF programming lanugage. IF is short for **interactive fiction**, and this documentation contains a tutorial, a user guide, and a reference guide.
+This book is the official documentation for the IF programming language. IF is short for **interactive fiction**, and this documentation contains a tutorial, a user guide, and a reference guide.
 
-> Right now IF is under heavy development and there is no released version yet. If you want, you can download the current development snapshot and play arround with it.
+Interactive Fiction (IF) is a unique medium. It transports players into worlds made entirely of words, relying on their imagination to paint the scenery. Unlike video games where every pixel is drawn for you, IF asks the player to co-create the experience.
+
+The IF programming language is designed with a single goal: to strip away the complex barriers of traditional coding and let you focus on the writing. We believe that if you can write a story, you can make a game. You don't need to worry about memory management or complex algorithms here.
+
+Consider this documentation your field guide. We've structured it to be read from start to finish, guiding you from your first "Hello World" to your final published masterpiece. And when you need to look up a specific technical detail, the reference pages are always there to help.
+
+> Right now IF is under heavy development and there is no released version yet. If you want, you can download the current development snapshot and play around with it.
 
 ## Quick Links
 * [GitHub](https://github.com/davidseegert/interactive-fiction)

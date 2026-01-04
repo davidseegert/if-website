@@ -5,6 +5,12 @@ weight: 300
 
 # Adding Objects
 
+An empty room is a boring room. To make your game interesting, you need stuff! Items to collect, furniture to search, and strange artifacts to examine.
+
+In Interactive Fiction, we call these things **Objects**.
+
+In this chapter, we will furnish your empty bedroom. We'll add a mysterious chest and learn how to describe it to the player so they'll be itching to find out what's inside.
+
 Your bedroom is starting to take shape, but players can't interact with anything yet. Let's fix that by adding a chest object.
 
 ## What Are Objects?
@@ -22,14 +28,14 @@ Open `data/rooms/_main.if` and add the chest object at the end of the file:
 
 ```
 You wake up in a dimly lit bedroom.
-\  
-\  The door to the north is locked.
-\  There's a wooden chest against the wall.
+
+The door to the north is locked.
+There's a wooden chest against the wall.
 
 @ chest
     An old wooden chest with brass hinges.
-    \  
-    \  It looks like it hasn't been opened in years.
+    
+    It looks like it hasn't been opened in years.
 ```
 
 Let's break this down:
@@ -46,8 +52,8 @@ In IF, **indentation matters**. Everything indented under `@ chest` is part of t
 ```
 @ chest
     This is the chest description.
-    \  
-    \  More details here.
+    
+    More details here.
 ```
 
 ❌ **Incorrect:**
@@ -93,9 +99,9 @@ Let's make the chest description more atmospheric:
 ```
 @ chest
     An old wooden chest with ornate brass hinges.
-    \  
-    \  The wood is dark with age, and you can see scratches on the lock.
-    \  Something valuable might be inside...
+    
+    The wood is dark with age, and you can see scratches on the lock.
+    Something valuable might be inside...
 ```
 
 The more detail you add, the more immersive your game becomes. But don't overdo it—keep descriptions concise and evocative.
@@ -107,8 +113,8 @@ Practice by adding another object to the room. For example, add a window:
 ```
 @ window
     A small window with dusty glass.
-    \  
-    \  You can barely see outside through the grime.
+    
+    You can barely see outside through the grime.
 ```
 
 Run the game and try:

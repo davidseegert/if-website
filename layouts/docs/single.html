@@ -1,47 +1,52 @@
 {{ partial "head" (dict "context" . "css" "docs")}}
-    <div class="layout-wrapper">
-        <aside>
-            <nav class="sidebar-nav">
-                <ul>
-                    {{ $sectionPage := .Site.GetPage "docs" }}
-                    {{ partial "list-li.html" (dict "page" $sectionPage "permalink" $.Permalink)}}
-                    {{ partial "list-loop.html" (dict "path" "docs/" "context" $)}}
-                </ul>
+<div class="layout-wrapper">
+    <aside class="sidebar hidden-mobile">
+        <nav class="sidebar-nav">
+            <div class="only-mobile" style="display:flex;justify-content:flex-end;align-items: center;margin-inline: 1rem;">
+                <h2 style="flex:1">Content</h2>
+                <button class="sidebar-close button-light">×</button>
+            </div>
+            <ul>
+                {{ $sectionPage := .Site.GetPage "docs" }}
+                {{ partial "list-li.html" (dict "page" $sectionPage "permalink" $.Permalink)}}
+                {{ partial "list-loop.html" (dict "path" "docs/" "context" $)}}
+            </ul>
 
+            <ul>
+                <li><b>Tutorial</b></li>
+                {{ partial "list-loop.html" (dict "path" "docs/tutorial/" "context" $)}}
+            </ul>
 
-                <ul>
-                    <li><b>Tutorial</b></li>
-                    {{ partial "list-loop.html" (dict "path" "docs/tutorial/" "context" $)}}
-                </ul>
+            <ul>
+                <li><b>Reference</b></li>
+                {{ partial "list-loop.html" (dict "path" "docs/reference/" "context" $)}}
+            </ul>
 
-                <ul>
-                    <li><b>Reference</b></li>
-                    {{ partial "list-loop.html" (dict "path" "docs/reference/" "context" $)}}
-                </ul>
+            <ul>
+                <li><b>Server</b></li>
+                {{ partial "list-loop.html" (dict "path" "docs/server/" "context" $)}}
+            </ul>
 
-                <ul>
-                    <li><b>Advanced</b></li>
-                    {{ partial "list-loop.html" (dict "path" "docs/advanced/" "context" $)}}
-                </ul>
+            <ul>
+                <li><b>Multiplayer</b></li>
+                {{ partial "list-loop.html" (dict "path" "docs/multiplayer/" "context" $)}}
+            </ul>
 
-                <ul>
-                    <li><b>User Guide</b></li>
-                    {{ partial "list-loop.html" (dict "path" "docs/user-guide/" "context" $)}}
-                </ul>
+            <ul>
+                <li><b>Community</b></li>
+                {{ partial "list-loop.html" (dict "path" "docs/community/" "context" $)}}
+            </ul>
+        </nav>
 
-                <ul>
-                    <li><b>Community</b></li>
-                    {{ partial "list-loop.html" (dict "path" "docs/community/" "context" $)}}
-                </ul>
-            </nav>
-
-        </aside>
-        <div style="flex:1;overflow-y: scroll;">
-            {{ partial "header" }}
-            <main class="main-content wrapper">
-                {{ .Content }}
-            </main>
-        </div>
+    </aside>
+    <div style="flex:1;overflow-y: scroll;">
+        {{ partial "header" . }}
+        <main class="main-content wrapper">
+            <button class="sidebar-open button-light only-mobile" >
+                Content Overview
+            </button>
+            {{ .Content }}
+        </main>
+        {{ partial "footer" . }}
     </div>
-{{ partial "footer" }}
-
+</div>

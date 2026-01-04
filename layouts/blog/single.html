@@ -1,0 +1,14 @@
+{{ partial "head" (dict "context" . "css" "main") }}
+{{ partial "header" . }}
+<main class="wrapper">
+    <article>
+        <header style="margin-bottom: 2rem;">
+            <h1>{{ .Title }}</h1>
+            <div style="color: #666;">{{ .Date.Format "January 2, 2006" }}</div>
+        </header>
+        <div class="content">
+            {{ .Content }}
+        </div>
+    </article>
+</main>
+{{ partial "footer" . }}

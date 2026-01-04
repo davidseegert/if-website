@@ -5,6 +5,12 @@ weight: 400
 
 # Adding Commands
 
+A game where you can only look around is a bit like a museum—beautiful, but static. We want our players to touch, break, open, and use things!
+
+In this chapter, we will turn your static description into an interactive toy. We will teach the game how to understand new verbs, allowing the player to actually *do* things with the objects you've created.
+
+Let's breathe some life into that chest we made.
+
 Now that you have a chest in your room, let's make it interactive. In this chapter, you'll learn how to add custom commands and use the powerful `:` scripting syntax.
 
 ## What Are Commands?
@@ -18,12 +24,12 @@ Let's allow players to open the chest. Modify your chest object in `data/rooms/_
 ```
 @ chest
     An old wooden chest with ornate brass hinges.
-    \  
-    \  The wood is dark with age, and you can see scratches on the lock.
-    \  Something valuable might be inside...
+    
+    The wood is dark with age, and you can see scratches on the lock.
+    Something valuable might be inside...
     
     ! open
-        \  You open the chest and find a rusty key inside!
+        You open the chest and find a rusty key inside!
 ```
 
 New elements explained:
@@ -66,8 +72,8 @@ The `:` symbol tells the engine to execute a scripting command. Let's use it to 
     
     ! open
         : print "You open the chest slowly..."
-        \  
-        \  Inside, you find a rusty old key!
+        
+        Inside, you find a rusty old key!
 ```
 
 The `: print` command outputs text to the player. It's more powerful than just using `\` because you can combine it with other scripting commands.
@@ -83,8 +89,8 @@ You can chain multiple scripting commands together. Each line starting with `:` 
     ! open
         : print "You hear the hinges creak as you open the chest..."
         : print "Inside, you find a rusty old key!"
-        \  
-        \  The key might unlock something...
+        
+        The key might unlock something...
 ```
 
 ## Mixing Text and Scripts
@@ -93,10 +99,10 @@ You can freely mix regular text (starting with `\`) and script commands (startin
 
 ```
 ! open
-    \  The chest creaks open.
+    The chest creaks open.
     : print "You found a key!"
-    \  
-    \  It's rusty but might still work.
+    
+    It's rusty but might still work.
 ```
 
 Both styles work—use what feels natural for your game.
@@ -110,10 +116,10 @@ Let's also add a command to close the chest:
     An old wooden chest with ornate brass hinges.
     
     ! open
-        \  You open the chest and find a rusty key inside!
+        You open the chest and find a rusty key inside!
     
     ! close
-        \  You close the chest.
+        You close the chest.
 ```
 
 Now players can both open and close the chest!
@@ -124,10 +130,10 @@ Practice by adding more commands to the chest:
 
 ```
 ! kick
-    \  You kick the chest. Ouch! That hurt.
+    You kick the chest. Ouch! That hurt.
     
 ! examine lock
-    \  The lock looks old but sturdy.
+    The lock looks old but sturdy.
 ```
 
 Get creative! What other interactions make sense for a chest?

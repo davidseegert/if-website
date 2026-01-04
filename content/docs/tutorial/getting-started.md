@@ -7,6 +7,12 @@ weight: 100
 
 Welcome to the Interactive Fiction (IF) engine tutorial! In this guide, you'll learn how to create your own text-based adventure game from scratch.
 
+Have you ever wanted to write a story where the reader decides what happens next? That is the essence of Interactive Fiction. It is a blend of creative writing and game design, where you aren't just writing a book; you are building a living world for others to explore.
+
+In this book, we won't assume you have any prior programming experience. We will treat learning IF just like learning a new spoken language: starting with the basics of vocabulary and grammar, and slowly building up to complex sentences and stories.
+
+By the end of this guide, you will have a working storytelling engine on your computer, ready to bring your imagination to life. Let's turn the page and get started.
+
 ## What You'll Build
 
 Throughout this tutorial, you'll create a simple escape room game. You'll wake up in a locked bedroom, discover a chest containing a key, and use that key to unlock the door and escape. Along the way, you'll learn the fundamentals of interactive fiction development.
@@ -62,7 +68,7 @@ interactive-fiction/
 │   │   └── _main.if        # Starting point
 │   ├── variables.if        # Global variables
 │   ├── commands.if         # Global commands
-│   └── alias.if            # Command aliases
+│   └── aliases.if          # Command aliases
 ├── save/                   # Saved games (auto-generated)
 │   └── data/               # Saves for the default 'data' game
 └── interactive-fiction     # The game engine

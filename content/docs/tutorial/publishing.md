@@ -5,6 +5,12 @@ weight: 700
 
 # Next Steps
 
+You've done it! You've built a world, filled it with objects, scripted logic, and created a complete experience. But a game isn't truly finished until someone else plays it.
+
+In this final chapter, we'll look at how to package your game and share it with your friends. We'll also give you a roadmap for where to go next to learn even more advanced techniques.
+
+Your journey as a game developer has just begun.
+
 Congratulations! You've completed your first interactive fiction game. Let's recap what you've learned and explore where to go from here.
 
 ## What You've Accomplished
@@ -39,10 +45,10 @@ Here are some ideas to expand your escape room:
 - **More rooms**: Add a bathroom, closet, or basement
 - **More objects**: Add a bed, mirror, or painting to examine
 - **Flavor text**: Add atmospheric descriptions and details
-- **Aliases**: Create shortcuts (add `n` for `north` in `data/alias.if`)
+- **Aliases**: Create shortcuts (add `n` for `north` in `data/aliases.if`)
 
 ### Intermediate Features
-- **Inventory system**: Use `: take` and `: drop` to manage items (see [Scripting Commands](../reference/scripting-commands.md))
+- **Inventory system**: Use `: take` and `: drop` to manage items (see [Scripting Words](../reference/words.md))
 - **Multiple keys**: Different keys for different doors
 - **Consumable items**: Candles that burn out, food that can be eaten
 - **Turn counter**: Track how many moves the player has made
@@ -60,7 +66,7 @@ Now that you understand the basics, dive deeper into the reference docs:
 ### Essential Reading
 - **[Commands](../reference/commands.md)** - Learn about command placeholders like `<number$var>`
 - **[Variables](../reference/variables.md)** - Master variable scopes (global, room, object)
-- **[Scripting Commands](../reference/scripting-commands.md)** - Explore all available scripting commands
+- **[Scripting Words](../reference/words.md)** - Explore all available scripting words
 - **[If-Else Logic](../reference/if-else.md)** - Advanced conditional statements with `elseif`
 - **[Loops](../reference/loops.md)** - Use `%` for while loops
 
@@ -76,28 +82,28 @@ Here are some useful patterns you'll use frequently:
 ### Check if Player Has Item
 ```
 ? has key
-    \  You have the key.
+    You have the key.
 ~
-    \  You don't have the key.
+    You don't have the key.
 ```
 
 ### Multiple Conditions (elseif)
 ```
 ? = $health 100
-    \  You're at full health!
+    You're at full health!
 ~ = $health 50
-    \  You're hurt.
+    You're hurt.
 ~
-    \  You're in critical condition!
+    You're in critical condition!
 ```
 
 ### Counting Actions
 ```
 ! pull lever
     : add $lever_pulls 1
-    \  You pull the lever.
+    You pull the lever.
     ? = $lever_pulls 3
-        \  The lever breaks off!
+        The lever breaks off!
 ```
 
 ### Room Visit Tracking
@@ -106,10 +112,10 @@ $ kitchen_visited 0
 
 ~ In kitchen.if:
 ? = $kitchen_visited 0
-    \  You enter the kitchen for the first time. It's huge!
+    You enter the kitchen for the first time. It's huge!
     : set $kitchen_visited 1
 ~
-    \  You're back in the kitchen.
+    You're back in the kitchen.
 ```
 
 ## Debugging Tips

@@ -4,6 +4,12 @@ title: System Variables
 
 # System Variables
 
+You create your own variables to track things like "has_key" or "gold_coins." But the engine also has its own set of internal notes it keeps to run the game. These are the **System Variables**.
+
+These variables track the fundamental physics of the world: Where is the player right now? Where is that sword located? How many coins are in that stack?
+
+Typically, the engine manages these for you automatically. But knowing how to read them gives you a deeper understanding of the simulation running under the hood.
+
 System variables are used by the engine to track game state and provide information to scripts.
 
 ## User-Accessible Variables

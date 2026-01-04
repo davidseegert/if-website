@@ -4,7 +4,11 @@ title: Words
 
 # Scripting Words
 
-In the Interactive Fiction Engine, "words" are the fundamental units of execution within the scripting language (`.if` files). Every command, operator, or value in a script line is considered a word.
+In the IF engine, everything boils down to **Words**. A command is a word. A number is a word. An operator like `+` is a word.
+
+Understanding how the engine reads these words—from right to left, using a stack—is the key to mastering advanced scripting. It's a bit like learning the grammar of a foreign language (like Yoda speak!).
+
+This section dives into the low-level mechanics of how the engine reads and understands your scripts, and provides a reference for all available words.
 
 ## Execution Model
 
@@ -19,40 +23,69 @@ The scripting engine uses a **stack-based** approach.
 Execution order:
 1.  `2` is pushed to stack.
 2.  `1` is pushed to stack.
-3.  `+` pops `1` and `2`, adds them, and pushes `3`.
+3.  `+` pops `1` and `2`, adds them (`3`), and pushes `3`.
 4.  `print` pops `3` and prints it.
 
-## Built-in Words
+## Built-in Words Refrence
 
-The engine comes with a set of hardcoded words defined in `scripting.go`:
+Here is the dictionary of magic spells. These are the raw verbs you use to manipulate reality behind the scenes.
 
 ### Game Control
-*   `goto`: Moves the player to a specified room.
-    *   Usage: `: goto "roomName"`
-    *   Note: The room name is automatically expanded to `rooms/roomName.if` if it's a short name.
 
-### Output
-*   `print`: Prints the top value on the stack.
-*   `stack`: Prints the current contents of the stack (for debugging).
+| Word | Description | Stack Effect |
+| :--- | :--- | :--- |
+| **goto** | Moves the player to the specified room. The room script is executed immediately. | `<room_name>` → (void) |
+| **look** | Re-runs the script of the current room (prints description, items, etc.). | (void) → (void) |
+| **quit** | Exits the game. | (void) → (void) |
+| **cls** | Clears the entire stack. | (all) → (empty) |
+
+### Stack Operations
+
+| Word | Description | Stack Effect |
+| :--- | :--- | :--- |
+| **print** | Prints the value on top of the stack to the output. | `<value>` → (void) |
+| **stack** | Prints the entire contents of the stack for debugging. | (void) → (void) |
+| **stack_size** | Pushes the number of items currently on the stack. | (void) → `<count>` |
 
 ### Logic & Math
-*   `+`: Adds the top two values.
-*   `-`: Subtracts the top value from the second-to-top value.
-*   `eq`: Checks if top two values are equal (pushes "1" if true, "0" if false).
-*   `not`: Inverts the boolean value of the top item ("0" <-> "1").
 
-### Inventory
-*   `take`: Adds an item to the inventory.
-*   `has`: Checks if the player has an item (pushes "1" or "0").
+| Word | Description | Stack Effect |
+| :--- | :--- | :--- |
+| **not** | Inverts a boolean value (1 becomes 0, 0 becomes 1). | `<bool>` → `<bool>` |
+| **+** | Adds the top two numbers. | `<num1> <num2>` → `<sum>` |
+| **-** | Subtracts the first number from the second (`num2 - num1`). | `<num1> <num2>` → `<result>` |
+| **/** | Divides the second number by the first (`num2 / num1`). | `<num1> <num2>` → `<result>` |
+| **=** | Checks if two values are equal. Pushes 1 (true) or 0 (false). | `<val1> <val2>` → `<bool>` |
+| **random** | Generates a random integer between min and max (inclusive). | `<min> <max>` → `<random_int>` |
 
 ### Variables
-*   `set`: Sets a variable value.
-    *   Usage: `: set "$var" "value"`
-*   `get`: Gets a variable value.
-    *   Usage: `: get "$var"`
-*   `add`: Adds a value to a variable.
-*   `sub`: Subtracts a value from a variable.
-*   `cls`: Clears the stack.
+
+| Word | Description | Stack Effect |
+| :--- | :--- | :--- |
+| **set** | Sets a variable to a value. | `<value> <key>` → (void) |
+| **get** | Gets the value of a variable. Pushes 0 if not found. | `<key>` → `<value>` |
+| **add** | Adds a value to an existing variable. | `<value> <variable>` → (void) |
+| **sub** | Subtracts a value from an existing variable. | `<value> <variable>` → (void) |
+
+### Inventory
+
+| Word | Description | Stack Effect |
+| :--- | :--- | :--- |
+| **take** | Adds an item to the inventory (or increments count). | `<item>` → (void) |
+| **drop** | Removes an item from inventory and drops it in the current room. | `<item>` → (void) |
+| **use** | Consumes an item (removes 1 from inventory). | `<item>` → (void) |
+| **has** | Checks if player has the item. Pushes 1 (true) or 0 (false). | `<item>` → `<bool>` |
+| **display_inventory** | Prints the player's inventory. | (void) → (void) |
+
+### Input 
+
+| Word | Description | Stack Effect |
+| :--- | :--- | :--- |
+| **input** | Pauses and waits for user input. Pushes the full line entered. | (void) → `<string>` |
+| **input_word** | Waits for user input. Keeps prompting until a single word is entered. | (void) → `<word>` |
+| **input_number** | Waits for a number between min and max. Keeps prompting until valid. | `<min> <max>` → `<number>` |
+| **input_float** | Waits for a float between min and max. Keeps prompting until valid. | `<min> <max>` → `<float>` |
+| **input_password** | Waits for input and pushes the hashed version (masked input). | (void) → `<hash>` |
 
 ## Custom Words
 

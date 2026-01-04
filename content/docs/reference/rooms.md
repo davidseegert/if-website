@@ -4,6 +4,12 @@ title: Rooms
 
 # Rooms
 
+**Rooms** are the fundamental units of space in your game. But don't let the name limit you—a "room" doesn't have to be indoors. A "room" can be a grassy field, a city street, or the bottom of the ocean.
+
+Think of a Room as a "Scene" in a movie. It represents one distinct location where the player is currently standing. When the player moves "North," they are essentially cutting to the next scene.
+
+This reference guide shows you how to construct these scenes and connect them together to form a map.
+
 Rooms are the fundamental building blocks of your interactive fiction game. Each room represents a location that the player can visit and interact with.
 
 ## File Structure
@@ -25,7 +31,7 @@ A room file consists of:
 
 ```
 You are in a cozy kitchen.
-\ There is a door to the north.
+There is a door to the north.
 
 ! north
     : goto hallway
@@ -40,8 +46,8 @@ The room description is plain text at the beginning of the file. Use `\` for lin
 
 ```
 You are standing in a grand hall.
-\ The ceiling towers above you.
-\ Portraits line the walls.
+The ceiling towers above you.
+Portraits line the walls.
 ```
 
 ## Navigation Commands
@@ -70,10 +76,10 @@ $ visited 0
 ! flip switch
     ? = 0 $lights_on
         : set $lights_on 1
-        \ The lights turn on.
+        The lights turn on.
     ~
         : set $lights_on 0
-        \ The lights turn off.
+        The lights turn off.
 ```
 
 ## Current Room

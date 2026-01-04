@@ -1,4 +1,4 @@
-body{
+body {
     margin: unset;
     font-family: 'Inter';
     --beige-bg: #6babdc;
@@ -12,51 +12,12 @@ section {
     margin-block: 6rem;
 }
 
-h1{
+h1 {
     font-size: 3rem;
     font-family: 'Lusitana';
 }
 
-.main-header {
-    padding: 1rem;
-    border-bottom: 1px solid var(--line-gray);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(36px);
-    background-color: rgba(255,255,255,0.8);
-    
-}
 
-.main-header .wrapper {
-    justify-content: space-between;
-    align-items: center;
-    flex-direction: row;
-    display: flex;
-}
-
-.logo{
-    height: 48px;
-}
-
-
-
-
-.main-nav ul{
-    display: flex;
-    flex-direction: row;
-
-    align-items: center;
-    gap: 1rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.main-nav a {
-    color: inherit;
-    text-decoration: inherit;
-}
 
 
 .stage {
@@ -69,7 +30,7 @@ h1{
     transform: translateY(-50%);
     padding: 2rem;
     background-color: white;
-    box-shadow: 0px 0px 2rem rgba(0,0,0,0.2);
+    box-shadow: 0px 0px 2rem rgba(0, 0, 0, 0.2);
     display: inline-block;
     align-self: center;
     box-sizing: border-box;
@@ -95,7 +56,7 @@ h1{
     mix-blend-mode: exclusion;
 }
 
-.wrapper{
+.wrapper {
     width: 100%;
     box-sizing: border-box;
     max-width: 1280px;
@@ -108,7 +69,8 @@ a {
 }
 
 
-.button, a.button {
+.button,
+a.button {
     display: inline-block;
     text-decoration: inherit;
     color: inherit;
@@ -121,7 +83,25 @@ a {
     border-radius: 0.25rem;
 
     &:hover {
-        box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.33);
+        box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.33);
+    }
+}
+
+
+.button-light,
+a.button-light {
+    background: #eee;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 0.25rem;
+    border: none;
+    cursor: pointer;
+    transition-duration: 0.2s;
+    font-size: 1em;
+    margin-block: 1rem;
+
+    &:hover {
+        background-color: #ddd;
     }
 }
 
@@ -133,7 +113,7 @@ section {
 }
 
 
-.cards{
+.cards {
     display: flex;
     gap: 2rem;
 }
@@ -154,8 +134,8 @@ section {
 }
 
 .card img {
-        max-width: 72px;
-        max-height: 72px;
+    max-width: 72px;
+    max-height: 72px;
 }
 
 
@@ -171,4 +151,22 @@ section {
         background-color: #1e1e1e;
         color: #D4D4D4;
     }
+}
+
+
+footer {
+    margin-block: 2rem;
+
+    .wrapper {
+        border-top: 1px solid #ddd;
+        padding-top: 2rem;
+    }
+}
+
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: #eee;
+    margin-block: 1rem;
 }

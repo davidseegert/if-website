@@ -1,7 +1,6 @@
-{{ partial "head" (dict "context" . "css" "index") }}   
-    {{ partial "header" }}
-    <main class="main-content centered wrapper">
-        {{ .Content }}
-    </main>
+{{ partial "head" (dict "context" . "css" "index") }}
+{{ partial "header" . }}
+<main class="main-content centered wrapper">
+    {{ .Content }}
+</main>
 {{ partial "footer" }}
-

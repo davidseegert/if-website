@@ -23,17 +23,17 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
-     showgrid="true"
+     showgrid="false"
      showguides="true"
-     inkscape:zoom="7.319248"
-     inkscape:cx="33.951575"
-     inkscape:cy="45.154912"
-     inkscape:window-width="1387"
-     inkscape:window-height="1205"
+     inkscape:zoom="22.627417"
+     inkscape:cx="13.744388"
+     inkscape:cy="8.8609318"
+     inkscape:window-width="2560"
+     inkscape:window-height="1297"
      inkscape:window-x="0"
      inkscape:window-y="31"
-     inkscape:window-maximized="0"
-     inkscape:current-layer="layer1">
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g677">
     <inkscape:grid
        type="xygrid"
        id="grid791"
@@ -41,7 +41,7 @@
        spacingx="0.25"
        spacingy="0.25" />
     <sodipodi:guide
-       position="12,12"
+       position="12,17.5"
        orientation="1,0"
        id="guide959"
        inkscape:locked="false" />
@@ -49,6 +49,11 @@
        position="12,12"
        orientation="0,-1"
        id="guide961"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="3.703125,29.3125"
+       orientation="0,-1"
+       id="guide2768"
        inkscape:locked="false" />
   </sodipodi:namedview>
   <defs
@@ -74,14 +79,16 @@
          cy="12.014688"
          rx="5.2609429"
          ry="10.014688" />
-      <ellipse
-         style="fill:none;stroke:#000000;stroke-width:0.75;stroke-linecap:round;stroke-dasharray:none;stroke-opacity:1"
+      <path
          id="path5215-7-0"
-         cx="12"
-         cy="-12.253502"
-         rx="5.2609525"
-         ry="10.014453"
-         transform="rotate(90)" />
+         style="fill:none;stroke:#000000;stroke-linecap:butt;stroke-opacity:1"
+         d="M 19.630768,5.146233 C 17.79387,6.2804791 15.056883,7 12,7 8.9440435,7 6.2077896,6.2809153 4.3709024,5.1472645"
+         sodipodi:nodetypes="csc" />
+      <path
+         id="path5215-7-0-6"
+         style="fill:none;stroke:#000000;stroke-width:0.75;stroke-linecap:butt;stroke-dasharray:none;stroke-opacity:1"
+         d="M 4.3692317,18.853767 C 6.2061297,17.719521 8.9431167,17 12,17 c 3.055957,0 5.79221,0.719084 7.629098,1.852735"
+         sodipodi:nodetypes="csc" />
       <path
          style="fill:none;stroke:#000000;stroke-width:0.75;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-dasharray:none"
          d="M 22,12 H 2 v 0"
