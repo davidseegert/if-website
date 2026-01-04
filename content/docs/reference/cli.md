@@ -28,6 +28,9 @@ go build -o ./interactive-fiction
 
 This creates an executable named `interactive-fiction` in the current directory.
 
+> [!TIP]
+> For information on building a single binary with embedded game data (Release Build), see [Release Build](../release-build.md).
+
 ## Running a Game
 
 To start your game:

@@ -59,6 +59,9 @@ project/
 
 The `data/` directory contains all game content and logic.
 
+> [!NOTE]
+> In a **Release Build**, this directory is embedded directly into the executable (as a virtual filesystem). You do not need to distribute the `data/` folder separately.
+
 #### `data/main.if`
 
 The entry point of your game. This file is executed when the game starts or resets. Typically contains:
