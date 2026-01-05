@@ -1,0 +1,6 @@
+<div class="alert alert-{{ .Get "type" | default "note" }}">
+  <div class="alert-title">{{ .Get "type" | humanize | upper }}</div>
+  <div class="alert-content">
+    {{ .Inner | markdownify }}
+  </div>
+</div>

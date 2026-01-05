@@ -5,124 +5,101 @@ weight: 300
 
 # Adding Objects
 
-An empty room is a boring room. To make your game interesting, you need stuff! Items to collect, furniture to search, and strange artifacts to examine.
+An empty room is a boring room. To make your game interesting, you need to add things for the player to interact with.
 
-In Interactive Fiction, we call these things **Objects**.
+In this chapter, we will furnish your room with a **Desk** and a **Drawer**. We will also introduce a powerful concept: **Object Variables**, which let objects remember their own state (like whether a drawer is open or closed).
 
-In this chapter, we will furnish your empty bedroom. We'll add a mysterious chest and learn how to describe it to the player so they'll be itching to find out what's inside.
+## The Desk
 
-Your bedroom is starting to take shape, but players can't interact with anything yet. Let's fix that by adding a chest object.
-
-## What Are Objects?
-
-Objects are things in your game world that players can examine and interact with. They can be:
-
-- Items (keys, books, potions)
-- Furniture (chests, tables, doors)
-- Characters (NPCs, animals)
-- Interactive elements (buttons, levers)
-
-## Creating the Chest
-
-Open `data/rooms/_main.if` and add the chest object at the end of the file:
+First, let's add the desk mentioned in our room description. Open `data/rooms/_main.if` and add this code:
 
 ```
-You wake up in a dimly lit bedroom.
+@ desk
+    A desk.
 
-The door to the north is locked.
-There's a wooden chest against the wall.
-
-@ chest
-    An old wooden chest with brass hinges.
+    ! examine
+        The desk is made of wood. Under the desk there is a .. 
+        ? = @drawer$status "open"
+            open ..
+        ~ 
+            closed ..
+        drawer.
     
-    It looks like it hasn't been opened in years.
+    ! open
+        ? has @key
+            The desk creaks open.
+        ~ 
+            You can't open the desk, it's locked.
 ```
 
-Let's break this down:
+Whoa, there's a lot going on here! Let's break it down:
 
-- **`@ chest`**: The `@` symbol defines an object named "chest"
-- **Indented text**: Everything indented under the `@` belongs to that object
-- **Object description**: The text under the object definition is shown when the player examines it
+*   **`@ desk`**: Defines the object.
+*   **`? = @drawer$status "open"`**: This checks the status of *another* object (the drawer). If the drawer is open, it says "open drawer". If not, it says "closed drawer".
+*   **`..`**: Used to chain these words into a single sentence.
 
-## The Importance of Indentation
+## The Drawer (and Object Variables)
 
-In IF, **indentation matters**. Everything indented under `@ chest` is part of the chest object. Use consistent indentation (spaces or tabs, but be consistent).
+Now we need to define the drawer. This is where we use an **Object Variable**.
 
-✅ **Correct:**
 ```
-@ chest
-    This is the chest description.
+@ drawer
+    $ status "closed"
+
+    ! examine
+        ? = $status "closed"
+            The drawer is closed.
+        ~ 
+            There is a key inside the drawer.
     
-    More details here.
+    ! open
+        : set $status "open"
+        You open the drawer.
+    ! close
+        : set $status "closed"
+        You close the drawer.
 ```
 
-❌ **Incorrect:**
-```
-@ chest
-This is not properly indented.
-```
+### What is `$ status "closed"`?
 
-## Testing Your Object
+Instead of defining a global variable in `variables.if`, we defined a variable *inside* the object. 
+*   **`$ status`**: This variable belongs *only* to the drawer.
+*   **`"closed"`**: The initial value.
 
-Save the file and run the game again:
+### Interacting with State
+
+*   **`! open`**: When the player types `open drawer`, we run `: set $status "open"`.
+*   **`! close`**: We set it back to "closed".
+*   **`! examine`**: We check `$status` to decide what description to show.
+
+This is much cleaner than global variables because the "open/closed" logic stays right next to the drawer object.
+
+## Referencing Other Objects
+
+Look back at the `@ desk`. It checked `@drawer$status`. 
+*   Inside `@ drawer`, we just use `$status`.
+*   Outside `@ drawer` (like in the desk), we use `@drawer$status` to tell the engine *which* object's variable we want.
+
+## Try It Out
+
+Run your game:
 
 ```bash
 ./interactive-fiction
 ```
 
-Now try the `examine` command on the chest:
-
 ```
-> examine chest
-```
+> examine desk
+The desk is made of wood. Under the desk there is a closed drawer.
 
-You should see:
+> open drawer
+You open the drawer.
 
-```
-An old wooden chest with brass hinges.
- 
- It looks like it hasn't been opened in years.
+> examine desk
+The desk is made of wood. Under the desk there is a open drawer.
 ```
 
-## The Built-in Examine Command
-
-The `examine` command is automatically available for all objects. You can use it to look at anything in the room:
-
-- `examine room` - Shows the room description and lists objects
-- `examine chest` - Shows the chest's description
-- `examine <anything>` - Shows that thing's description
-
-## Adding More Detail
-
-Let's make the chest description more atmospheric:
-
-```
-@ chest
-    An old wooden chest with ornate brass hinges.
-    
-    The wood is dark with age, and you can see scratches on the lock.
-    Something valuable might be inside...
-```
-
-The more detail you add, the more immersive your game becomes. But don't overdo it—keep descriptions concise and evocative.
-
-## Try It Yourself
-
-Practice by adding another object to the room. For example, add a window:
-
-```
-@ window
-    A small window with dusty glass.
-    
-    You can barely see outside through the grime.
-```
-
-Run the game and try:
-- `examine room` (should mention both the chest and window)
-- `examine window` (should show the window description)
+The desk description changes automatically because it checks the drawer's state!
 
 ## What's Next?
-
-You can examine the chest, but that's all you can do with it. In the next chapter, you'll learn how to add commands that let players interact with objects—like opening the chest to find what's inside!
-
-**Key Takeaway**: Objects are defined with `@` followed by a name. Everything indented underneath is part of that object. The text directly under the object definition is its description.
+You have a drawer that opens, but we promised a key! In the next chapter, we'll learn about **Conditional Objects** to make the key appear only when the drawer is open.

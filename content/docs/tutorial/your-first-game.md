@@ -20,10 +20,7 @@ Every IF game starts with a special file called `_main.if` in the `data/rooms/` 
 Create the file `data/rooms/_main.if` and add the following content:
 
 ```
-You wake up in a dimly lit bedroom.
-..
-The door to the north is locked...
-There's a wooden chest against the wall.
+You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
 ```
 
 Let's break down what this means:
@@ -32,11 +29,14 @@ Let's break down what this means:
 - **`..`**: The two dots prevent a line break. Line 2 with `..` creates a blank line. Line 3 ends with `...` which continues to line 4 without breaking.
 - **Line 4**: Continues from line 3.
 
-> [!NOTE]
-> In the IF engine, each line of text automatically creates a line break in the output.
-> *   Use `..` at the **end** of a line to prevent the break and continue text on the next line.
-> *   Start the **next** line with `..` to explicitly merge it with the previous one (useful for long descriptions).
-> *   Use `..` alone on a line to create a blank line.
+
+{{< alert type="note" >}}
+In the IF engine, each line of text automatically creates a line break in the output.
+*   Use `..` at the **end** of a line to prevent the break and continue text on the next line.
+*   Start the **next** line with `..` to explicitly merge it with the previous one (useful for long descriptions).
+*   Use `..` alone on a line to create a blank line.
+{{< /alert >}}
+
 
 ## Testing Your Room
 
@@ -49,9 +49,7 @@ Save the file and run your game:
 You should see:
 
 ```
-You wake up in a dimly lit bedroom.
-
-The door to the north is locked. There's a wooden chest against the wall.
+You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
 
 >
 ```

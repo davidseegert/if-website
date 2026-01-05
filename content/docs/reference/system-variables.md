@@ -37,5 +37,8 @@ $_room #kitchen
 @coins$_amount 25
 ```
 
-> [!NOTE]
-> These internal variables are automatically managed by the engine. You typically don't need to set them manually, but they can be accessed like any other variable if needed.
+
+{{< alert type="note" >}}
+These internal variables are automatically managed by the engine. You typically don't need to set them manually, but they can be accessed like any other variable if needed.
+{{< /alert >}}
+

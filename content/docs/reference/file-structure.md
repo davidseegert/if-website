@@ -59,8 +59,11 @@ project/
 
 The `data/` directory contains all game content and logic.
 
-> [!NOTE]
-> In a **Release Build**, this directory is embedded directly into the executable (as a virtual filesystem). You do not need to distribute the `data/` folder separately.
+
+{{< alert type="note" >}}
+In a **Release Build**, this directory is embedded directly into the executable (as a virtual filesystem). You do not need to distribute the `data/` folder separately.
+{{< /alert >}}
+
 
 #### `data/main.if`
 

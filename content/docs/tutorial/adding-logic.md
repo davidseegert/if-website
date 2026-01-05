@@ -1,193 +1,117 @@
 ---
-title: Working with Variables
+title: Logic and State
 weight: 500
 ---
 
-# Working with Variables
+# Logic and State
 
-Right now, your game has a memory problem. If you open the chest, it opens. If you open it again... it opens again! It's like the game instantly forgets what just happened.
+In the last chapter, we made a drawer that opens and closes. But an empty drawer isn't very helpful! We need a key.
 
-To fix this, we need to give the game a memory. We do this using **Variables**.
+In this chapter, we will learn about **Conditional Objects**—objects that only exist when certain conditions are met.
 
-In this chapter, we will make your game smart. It will remember if a door is locked or unlocked, or if a chest has already been looted. This is where your world starts to feel real.
+## The Conditional Key
 
-Your chest can be opened and closed, but there's a problem: you can open it repeatedly and always get the same message. Let's fix that by tracking whether the chest is open or closed using **variables**.
+We want the key to *only* be visible and interactable when the drawer is open.
 
-## What Are Variables?
-
-Variables are like the game's memory. They store information that can change during gameplay, such as:
-
-- Is the chest open or closed?
-- Does the player have the key?
-- How many times has the player visited a room?
-
-Variables let you create dynamic, stateful games that respond to player actions.
-
-## Defining Variables
-
-Variables are defined in the `data/variables.if` file. Create this file and add:
+Open `data/rooms/_main.if` and add this code at the bottom of the file (outside of any other object):
 
 ```
-$ chest_open 0
+? = @drawer$status "open"
+    @ key
+        A small key.
+        ! take
+            You take the key.
+            : take @key
 ```
 
-Let's break this down:
+### How it Works
 
-- **`$`**: Declares a variable
-- **`chest_open`**: The variable name (use underscores, no spaces)
-- **`0`**: The initial value (0 means "false" or "no", 1 means "true" or "yes")
+1.  **`? = @drawer$status "open"`**: The engine checks this condition first.
+2.  **`@ key`**: The key object is *indented* under the condition. This means the key **does not exist** unless the drawer is open.
+3.  **`! take`**: A custom command to pick up the key.
+4.  **`: take @key`**: The scripting command that actually puts the item in your inventory.
 
-This variable will track whether the chest is open. We start with `0` (closed).
+If the drawer is closed, the key effectively disappears from the game world. You can't see it, and you can't take it.
 
-## Using Variables in Commands
+## Updating the Drawer Description
 
-Now let's modify the chest to use this variable. Open `data/rooms/_main.if` and update the chest:
+Let's make sure the drawer acknowledges the key appropriately. Update your `@ drawer` object:
 
 ```
-@ chest
-    An old wooden chest with ornate brass hinges.
-    
-    ! open
-        ? get $chest_open
-            The chest is already open.
+@ drawer
+    $ status "closed"
+
+    ! examine
+        ? = $status "closed"
+            The drawer is closed.
+        ~ 
+            ? has @key
+                The drawer is empty.
+            ~ 
+                There is a key inside the drawer.
+```
+
+*   **`? has @key`**: This checks if the player already has the key in their inventory.
+    *   If **yes**, say "The drawer is empty."
+    *   If **no** (and the drawer is open), say "There is a key inside."
+
+## Testing the Logic
+
+Run the game:
+
+```bash
+./interactive-fiction
+```
+
+```
+> examine drawer
+The drawer is closed.
+
+> take key
+I don't see any 'key' here.  <-- Key doesn't exist yet!
+
+> open drawer
+You open the drawer.
+
+> examine drawer
+There is a key inside the drawer.
+
+> take key
+You take the key.
+
+> examine drawer
+The drawer is empty.
+```
+
+## Reviewing the Full Code
+
+Your `data/rooms/_main.if` should now look something like this:
+
+```
+You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
+
+@ desk
+    ... (desk code) ...
+
+@ drawer
+    $ status "closed"
+    ! examine
+        ? = $status "closed"
+             The drawer is closed.
         ~
-            You open the chest and find a rusty key inside!
-            : set $chest_open 1
+             ? has @key
+                 The drawer is empty.
+             ~
+                 There is a key inside the drawer.
+    ... (open/close commands) ...
+
+? = @drawer$status "open"
+    @ key
+        A small key.
+        ! take
+            You take the key.
+            : take @key
 ```
-
-New concepts here:
-
-- **`: get $chest_open`**: Gets the variable's value and puts it on the "stack" (think of it as temporary memory)
-- **`?`**: Checks if the value is true (not 0). If yes, run the indented code
-- **`~`**: Means "else"—runs if the `?` condition was false
-- **`: set $chest_open 1`**: Sets the variable to 1 (true/open)
-
-## How It Works
-
-Let's trace through what happens:
-
-**First time opening:**
-1. `: get $chest_open` → puts `0` on the stack
-2. `?` checks if it's true → `0` is false, so skip the "already open" message
-3. `~` (else) runs → shows "You open the chest..." and sets `chest_open` to `1`
-
-**Second time opening:**
-1. `: get $chest_open` → puts `1` on the stack (it was changed!)
-2. `?` checks if it's true → `1` is true, so run the "already open" message
-3. `~` is skipped
-
-## Adding the Close Command
-
-Let's add a matching close command:
-
-```
-@ chest
-    An old wooden chest with ornate brass hinges.
-    
-    ! open
-        ? get $chest_open
-            The chest is already open.
-        ~
-            You open the chest and find a rusty key inside!
-            : set $chest_open 1
-    
-    ! close
-        ? get $chest_open
-            You close the chest.
-            : set $chest_open 0
-        ~
-            The chest is already closed.
-```
-
-Now the chest properly tracks its state!
-
-## Testing Your Variables
-
-Run the game and try:
-
-```
-> open chest
-You open the chest and find a rusty key inside!
-
-> open chest
-The chest is already open.
-
-> close chest
-You close the chest.
-
-> open chest
-You open the chest and find a rusty key inside!
-```
-
-Perfect! The chest now remembers whether it's open or closed.
-
-## Understanding Conditional Logic
-
-The pattern you just learned is fundamental:
-
-```
-? get $variable
-    Do this if variable is true (not 0)
-~
-    Do this if variable is false (0)
-```
-
-This is called an **if-else** statement. You can use it for complex game logic.
-
-## Variable Naming Conventions
-
-Good variable names are:
-- **Descriptive**: `chest_open` not `x`
-- **Lowercase with underscores**: `player_health` not `PlayerHealth`
-- **Clear purpose**: `door_locked` not `flag1`
-
-## Improving the Chest Description
-
-Let's make the chest description change based on whether it's open:
-
-```
-@ chest
-    ? get $chest_open
-        An old wooden chest with ornate brass hinges.
-        
-        The chest is open, revealing a key inside.
-    ~
-        An old wooden chest with ornate brass hinges.
-        
-        The chest is closed.
-    
-    ! open
-        ...
-```
-
-Now when you `examine chest`, you'll see different text based on its state!
-
-## Try It Yourself
-
-Add a variable to track if the player has taken the key:
-
-1. Add to `data/variables.if`:
-   ```
-   $ has_key 0
-   ```
-
-2. Add a "take key" command to the chest:
-   ```
-   ! take key
-       ? get $chest_open
-           ? get $has_key
-               You already have the key.
-           ~
-               You take the rusty key.
-               : set $has_key 1
-       ~
-           The chest is closed.
-   ```
-
-Notice you can nest `?` checks to create complex logic!
 
 ## What's Next?
-
-You now have a fully interactive chest that tracks its state. But we're still trapped in one room! In the next chapter, you'll create a second room (the hallway) and add a locked door that can only be opened with the key from the chest.
-
-**Key Takeaway**: Variables store game state. Define them with `$` in `variables.if`, get their values with `: get $varname`, and set them with `: set $varname value`. Use `?` and `~` for if-else logic.
+You have the key! Now you need something to unlock. In the next chapter, we will create the locked door and the ending to your game.

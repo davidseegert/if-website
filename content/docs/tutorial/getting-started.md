@@ -15,47 +15,37 @@ By the end of this guide, you will have a working storytelling engine on your co
 
 ## What You'll Build
 
-Throughout this tutorial, you'll create a simple escape room game. You'll wake up in a locked bedroom, discover a chest containing a key, and use that key to unlock the door and escape. Along the way, you'll learn the fundamentals of interactive fiction development.
+Throughout this tutorial, you'll create a complete mini-adventure game.
+
+In this scenario:
+*   You find yourself trapped in a small, locked room.
+*   You must investigate your surroundings, specifically a **Wooden Desk**.
+*   You will discover a **Drawer** that can be opened and closed.
+*   Hidden inside is a **Key** that you must find and take.
+*   Finally, you will use the key to unlock the **Door** and escape to freedom!
+
+Along the way, you'll learn the core concepts of interactive fiction: rooms, objects, commands, inventory, and conditional logic.
 
 ## Prerequisites
 
-Before you begin, make sure you have **Go** installed on your system. You can download it from [https://golang.org/](https://golang.org/).
-
-To verify Go is installed, run:
-
-```bash
-go version
-```
-
-You should see output showing your Go version (e.g., `go version go1.21.0`).
+No programming knowledge is required! You just need:
+1.  A computer (Windows, Mac, or Linux)
+2.  A text editor (Notepad, TextEdit, VS Code, etc.)
+3.  Curiosity!
 
 ## Installing the IF Engine
 
-First, you need to get the interactive fiction engine. You have two options:
+To start building games, you simply need to download the engine.
 
-### Option 1: Clone from Git
+1.  Go to the [Releases Page](https://github.com/davidseegert/interactive-fiction/releases).
+2.  Download the version for your operating system.
+3.  Unzip the file to a new folder on your computer.
 
-If you have git installed:
 
-```bash
-git clone https://github.com/yourusername/interactive-fiction.git
-cd interactive-fiction
-```
+{{< alert type="tip" >}}
+**Advanced Users**: If you want to build the engine from source code (for example, to modify the engine itself), check out the [Building from Source](../reference/building.md) guide.
+{{< /alert >}}
 
-### Option 2: Download the Repository
-
-Download the repository as a ZIP file and extract it to a folder of your choice.
-
-## Building the Engine
-
-Once you have the files, navigate to the project directory and build the executable:
-
-```bash
-cd interactive-fiction
-go build -o ./interactive-fiction
-```
-
-This creates an executable file named `interactive-fiction` in the current directory. This is the game engine that will run your game.
 
 ## Understanding the Project Structure
 
@@ -76,8 +66,11 @@ interactive-fiction/
 
 The `data/` directory is where you'll create all your game content. This is where we'll spend most of our time.
 
-> [!NOTE]
-> The `save/` directory is automatically created and managed by the engine. You don't need to create or edit it manually.
+
+{{< alert type="note" >}}
+The `save/` directory is automatically created and managed by the engine. You don't need to create or edit it manually.
+{{< /alert >}}
+
 
 ## Running Your First Game
 
