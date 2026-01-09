@@ -93,3 +93,22 @@ table td {
         overflow-y: scroll;
     }
 }
+
+
+.alert {
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+.alert-title {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.alert-note {
+    background: #e5f0fc;
+}
+
+.alert-tip {
+    background: #fffadb;
+}

@@ -15,38 +15,17 @@ Now that you have the IF engine set up, it's time to create your first room. In 
 
 ## Creating the Main Entry Point
 
-Every IF game starts with a special file called `_main.if` in the `data/rooms/` directory. This file is executed when the game begins.
+Every IF game starts with a special file called `_main.if` in the `data/rooms/` directory. This file has already been created for you and will be executed when the game begins.
 
-Create the file `data/rooms/_main.if` and add the following content:
+Open the file `data/rooms/_main.if` and add the following content:
 
 ```
 You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
 ```
 
-Let's break down what this means:
-
-- **Line 1**: This is the room description. It's the first thing players see when they enter.
-- **`..`**: The two dots prevent a line break. Line 2 with `..` creates a blank line. Line 3 ends with `...` which continues to line 4 without breaking.
-- **Line 4**: Continues from line 3.
-
-
-{{< alert type="note" >}}
-In the IF engine, each line of text automatically creates a line break in the output.
-*   Use `..` at the **end** of a line to prevent the break and continue text on the next line.
-*   Start the **next** line with `..` to explicitly merge it with the previous one (useful for long descriptions).
-*   Use `..` alone on a line to create a blank line.
-{{< /alert >}}
-
-
 ## Testing Your Room
 
-Save the file and run your game:
-
-```bash
-./interactive-fiction
-```
-
-You should see:
+Save the file and run the `./interactive-fiction` executable again. You should see:
 
 ```
 You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
@@ -54,13 +33,53 @@ You are in a small room. You can see a door to the north. In the corner of the r
 >
 ```
 
-The `>` prompt is where you type commands. Try typing `examine room`:
+Thats the text you just wrote! A room-file will be evaluated every time you enter that room. Regular text gets printed on the screen. 
+
+The `>` prompt is where you type commands. Try typing `look`:
 
 ```
-> examine room
+> look
 ```
 
-This will show you the room description again. The `examine` command is built into the engine and works everywhere.
+This will show you the room description again: 
+
+```
+You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
+
+> look
+You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
+```
+
+{{< alert type="note" >}}
+The look command is predefined under ./data/commands/look.if. For now we just take it as given, but later on you can delete, rename or modify it as you like.
+{{< /alert >}}
+
+
+## Hot Reloading
+
+One of the best features of the IF engine is that you don't need to restart the game to see your changes.
+
+Try this experiment:
+
+1. Keep the game running.
+2. Open your `_main.if` file in your text editor.
+3. Change the description to something else, for example:
+
+```text
+You are in a large, cold room. The air smells of dust.
+```
+
+4. Save the file.
+5. Switch back to your running game and type `look`:
+
+```text
+You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
+> look
+You are in a large, cold room. The air smells of dust.
+```
+
+The engine reloads the room file immediately. This makes writing and testing your game incredibly fast!
+
 
 ## Understanding Room Files
 
@@ -70,22 +89,8 @@ Let's understand the structure:
 2. **Line Control**: Lines break automatically. Use `..` at the end of a line to continue text without breaking
 3. **The Prompt**: The `>` is where players type their commands
 
-## Common Beginner Mistakes
 
-❌ **Don't do this:**
-```
-You wake up in a dimly lit bedroom. ..
-The door is locked.  # Wrong - space before ..
-```
 
-✅ **Do this:**
-```
-You wake up in a dimly lit bedroom.
-..
-The door to the north is locked.
-```
-
-The `..` on its own line creates a blank line. At the end of a line, `..` continues without breaking: `locked. ..` would connect to the next line.
 
 ## Try It Yourself
 
@@ -101,6 +106,6 @@ Run the game after each change to see how it affects the experience.
 
 ## What's Next?
 
-You've created your first room! But it's pretty boring right now—you can't interact with anything. In the next chapter, you'll add a chest object that players can examine and eventually open.
+You've created your first room! But it's pretty boring right now. You can't interact with anything! In the next chapter, you'll add objects that players can examine and eventually interact with!
 
 **Key Takeaway**: Rooms are defined by text at the top of `.if` files. Lines break automatically. Use `..` at the end of a line to continue without breaking, or use `..` alone to create blank lines.

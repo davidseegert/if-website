@@ -5,101 +5,149 @@ weight: 300
 
 # Adding Objects
 
-An empty room is a boring room. To make your game interesting, you need to add things for the player to interact with.
+A room description sets the scene, but **objects** bring the world to life. Objects are the things your players can touch, examine, pickup, and manipulate. They are the puzzle pieces of your game.
 
-In this chapter, we will furnish your room with a **Desk** and a **Drawer**. We will also introduce a powerful concept: **Object Variables**, which let objects remember their own state (like whether a drawer is open or closed).
+In this chapter, we're going to furnish your empty room with two items: a **Desk** and a **Drawer**. Along the way, you'll learn how to make objects remember their state (is it open or closed?) and how to write scripts that change the world.
 
-## The Desk
+## 1. The Simple Object: A Desk
 
-First, let's add the desk mentioned in our room description. Open `data/rooms/_main.if` and add this code:
+Let's start with something straightforward. We want a heavy oak desk in the room. It does not need to do anything fancy yet; it just needs to exist.
 
-```
+Open your `data/rooms/_main.if` file. Beneath your room description, add the following code. Use the **Tab** key to indent the lines under `@ desk`.
+
+```text
 @ desk
-    A desk.
+    It is a heavy oak desk, stained with ancient ink.
+```
 
-    ! examine
-        The desk is made of wood. Under the desk there is a .. 
-        ? = @drawer$status "open"
-            open ..
-        ~ 
-            closed ..
-        drawer.
+### What just happened?
+*   **`@ desk`**: The `@` symbol is how you tell the engine, "I am now defining an object called 'desk'".
+*   **The Description**: Any text you write indented under the name becomes the object's description.
+
+**Try it out!**
+Switch to your running game (or restart it) and type:
+```text
+> look at desk
+It is a heavy oak desk, stained with ancient ink.
+```
+
+## 2. Objects with Memory (Variables)
+
+Now for something more interesting. A desk is usually static, but a **Drawer** is dynamic. It can be **open** or it can be **closed**.
+
+To make an object "remember" something, we use a **Variable**. Think of a variable as a sticky note attached to the object where we can write down its current status.
+
+Add this below your desk definition:
+
+```text
+@ drawer
+    $ status "closed"
+    A small wooden drawer.
+```
+
+*   **`$ status "closed"`**: We created a variable named `status` and wrote "closed" on it.
+*   **Scope**: This variable lives *inside* the drawer. If you had five different drawers, each would have its own `status` sticky note.
+
+## 3. Making it Move (Commands & Scripts)
+
+If you run the game now, you can look at the drawer, but you can't open it. Let's teach the drawer how to respond to the **open** command.
+
+Update your drawer code to look like this:
+
+```text
+@ drawer
+    $ status "closed"
     
     ! open
-        ? has @key
-            The desk creaks open.
-        ~ 
-            You can't open the desk, it's locked.
+        : set $status "open"
+        You pull the drawer open with a creak.
 ```
 
-Whoa, there's a lot going on here! Let's break it down:
+### The Scripting Language (`:`)
 
-*   **`@ desk`**: Defines the object.
-*   **`? = @drawer$status "open"`**: This checks the status of *another* object (the drawer). If the drawer is open, it says "open drawer". If not, it says "closed drawer".
-*   **`..`**: Used to chain these words into a single sentence.
+You've just written your first line of code! The line starting with **`:`** is a script.
 
-## The Drawer (and Object Variables)
+*   **`!`**: Defines a command (something the player types).
+*   **`:`**: Defines an action (logic the computer runs).
 
-Now we need to define the drawer. This is where we use an **Object Variable**.
+When the player types `open drawer`, the engine runs your script:
+`set $status "open"`
 
-```
+This essentially peels off the "current status" sticky note and replaces it with one that says "open".
+
+### 🧠 Under the Hood: The Stack
+You might notice the script looks a bit backwards: `: set $status "open"`.
+
+The engine reads scripts from right-to-left, using something called a **Stack**:
+1.  It sees `"open"` and picks it up.
+2.  It sees `$status` and picks it up.
+3.  It sees `set`. It takes the two things defined before (the variable and the value) and uses them to perform the "set" action.
+
+This "Right-to-Left" flow allows you to chain commands together in powerful ways, as we'll see later!
+
+## 4. Dynamic Descriptions (Conditionals)
+
+We have a problem. Even if we open the drawer, looking at it still says "A small wooden drawer." It doesn't *look* open.
+
+We need the description to change based on the variable. We do this with **`?`** (If) and **`~`** (Else).
+
+Replace your drawer description with this:
+
+```text
 @ drawer
     $ status "closed"
 
     ! examine
-        ? = $status "closed"
-            The drawer is closed.
-        ~ 
-            There is a key inside the drawer.
-    
+        The drawer is ..
+        ? = $status "open"
+            open.
+        ~
+            closed.
+```
+
+### Glueing Text Together (`..`)
+Notice the **`..`** at the end of "The drawer is ..". This tells the engine **"Don't stop! Keep reading the next lines and glue them onto this sentence."**
+
+### How the Logic Flows
+1.  The engine prints "The drawer is ".
+2.  **`? = $status "open"`**: It asks, "Does the status variable equal 'open'?"
+3.  **If YES**: It prints "open." -> *"The drawer is open."*
+4.  **If NO (~)**: It prints "closed." -> *"The drawer is closed."*
+
+## 5. Putting it All Together
+
+Let's polish it up. We want to be able to close the drawer too. Here is the final code for your `_main.if` file.
+
+Type this in, verify your indentation, and give it a spin!
+
+```text
+You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
+
+@ desk
+    It is a heavy oak desk.
+
+@ drawer
+    $ status "closed"
+
+    ! examine
+        The drawer is ..
+        ? = $status "open"
+            open.
+        ~
+            closed.
+
     ! open
         : set $status "open"
         You open the drawer.
+
     ! close
         : set $status "closed"
         You close the drawer.
 ```
 
-### What is `$ status "closed"`?
+## Challenge
 
-Instead of defining a global variable in `variables.if`, we defined a variable *inside* the object. 
-*   **`$ status`**: This variable belongs *only* to the drawer.
-*   **`"closed"`**: The initial value.
+Can you add a third state? Maybe if the player opens the drawer, they find it's actually **locked**? 
+(Hint: You might need a new variable, like `$ locked "true"`!)
 
-### Interacting with State
-
-*   **`! open`**: When the player types `open drawer`, we run `: set $status "open"`.
-*   **`! close`**: We set it back to "closed".
-*   **`! examine`**: We check `$status` to decide what description to show.
-
-This is much cleaner than global variables because the "open/closed" logic stays right next to the drawer object.
-
-## Referencing Other Objects
-
-Look back at the `@ desk`. It checked `@drawer$status`. 
-*   Inside `@ drawer`, we just use `$status`.
-*   Outside `@ drawer` (like in the desk), we use `@drawer$status` to tell the engine *which* object's variable we want.
-
-## Try It Out
-
-Run your game:
-
-```bash
-./interactive-fiction
-```
-
-```
-> examine desk
-The desk is made of wood. Under the desk there is a closed drawer.
-
-> open drawer
-You open the drawer.
-
-> examine desk
-The desk is made of wood. Under the desk there is a open drawer.
-```
-
-The desk description changes automatically because it checks the drawer's state!
-
-## What's Next?
-You have a drawer that opens, but we promised a key! In the next chapter, we'll learn about **Conditional Objects** to make the key appear only when the drawer is open.
+In the next chapter, we will connect rooms together and let the player walk around!

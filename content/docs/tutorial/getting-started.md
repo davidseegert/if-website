@@ -33,6 +33,10 @@ No programming knowledge is required! You just need:
 2.  A text editor (Notepad, TextEdit, VS Code, etc.)
 3.  Curiosity!
 
+{{< alert type="tip" >}}
+We'll recommend using [VS Code](https://code.visualstudio.com/) as your text editor, as there is a syntax highlighting extension for IF files available.
+{{< /alert >}}
+
 ## Installing the IF Engine
 
 To start building games, you simply need to download the engine.
@@ -42,7 +46,7 @@ To start building games, you simply need to download the engine.
 3.  Unzip the file to a new folder on your computer.
 
 
-{{< alert type="tip" >}}
+{{< alert type="note" >}}
 **Advanced Users**: If you want to build the engine from source code (for example, to modify the engine itself), check out the [Building from Source](../reference/building.md) guide.
 {{< /alert >}}
 
@@ -52,20 +56,15 @@ To start building games, you simply need to download the engine.
 Your project folder should look like this:
 
 ```
-interactive-fiction/
-├── data/                    # Your game content goes here
-│   ├── rooms/              # Room definition files
-│   │   └── _main.if        # Starting point
-│   ├── variables.if        # Global variables
-│   ├── commands.if         # Global commands
-│   └── aliases.if          # Command aliases
-├── save/                   # Saved games (auto-generated)
-│   └── data/               # Saves for the default 'data' game
-└── interactive-fiction     # The game engine
+interactive-fiction/          ' Main project folder
+├── interactive-fiction       ' The game engine executable
+├── data/                     ' Your game content goes here
+│   ├── rooms/                ' Room definition files
+│   │   └── _main.if          ' Starting point
+│   └── ...                   ' Other files
+└── save/                     ' Saved games (auto-generated)
+    └── data/                 ' Saves for the default 'data' game
 ```
-
-The `data/` directory is where you'll create all your game content. This is where we'll spend most of our time.
-
 
 {{< alert type="note" >}}
 The `save/` directory is automatically created and managed by the engine. You don't need to create or edit it manually.
