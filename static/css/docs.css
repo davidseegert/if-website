@@ -98,6 +98,7 @@ table td {
 .alert {
     padding: 1rem;
     border-radius: 0.5rem;
+    margin-block: 1rem;
 }
 
 .alert-title {
@@ -111,4 +112,8 @@ table td {
 
 .alert-tip {
     background: #fffadb;
+}
+
+.alert-warning {
+    background: #fff3cd;
 }

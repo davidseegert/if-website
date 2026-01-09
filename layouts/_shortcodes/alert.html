@@ -2,6 +2,7 @@
   <div class="alert-title">
     {{ if eq (.Get "type") "tip" }}💡{{ end }}
     {{ if eq (.Get "type") "note" }}📝{{ end }}
+    {{ if eq (.Get "type") "warning" }}⚠️{{ end }}
     {{ .Get "type" | humanize | upper }}
   </div>
   <div class="alert-content">
