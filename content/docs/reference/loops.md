@@ -42,6 +42,54 @@ Countdown: 1
 
 Loops automatically terminate when the condition evaluates to "0". Ensure your loop condition eventually becomes false to avoid infinite loops.
 
+
+## Iterator Loop (`%variable`)
+
+The `%variable` command iterates over a list of values provided on the stack. For each iteration, the specified variable (referenced as `$variable` inside the loop) is set to the current value.
+
+**Syntax:**
+```
+%<variable_name> <value1> <value2> ...
+    <code to execute>
+```
+
+**Example:**
+```
+%fruit apple banana orange
+    I like $fruit
+```
+
+**Output:**
+```
+I like apple
+I like banana
+I like orange
+```
+
+### Range Operator (`..`)
+
+You can use the `..` operator to easily generate a sequence of numbers for iteration.
+
+**Example:**
+```
+%i 1..3
+    Count: $i
+```
+
+**Output:**
+```
+Count: 1
+Count: 2
+Count: 3
+```
+
+You can also count down:
+
+```
+%i 3..1
+    Blastoff in $i
+```
+
 ## Nested Loops
 
 Loops can be nested within other loops or conditional blocks.
@@ -57,4 +105,20 @@ set x 3
         ..
         sub y 1
     sub x 1
+```
+
+Iterator loops can also be nested:
+
+```
+%x 1 2
+    %y A B
+        print $x - $y
+```
+
+**Output:**
+```
+1 - A
+1 - B
+2 - A
+2 - B
 ```

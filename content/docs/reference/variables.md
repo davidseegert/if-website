@@ -74,6 +74,19 @@ You can get the value of a variable using the `: get` command. It takes a key fr
 
 If the variable does not exist, it pushes `0` onto the stack.
 
+## Loop Variables
+
+Loop variables are created by **Iterator Loops** using the `%` command. They are referenced like normal variables using `$`, and are valid only within the loop block.
+
+> [!NOTE]
+> Loop variables **shadow** other variables with the same name. If you have a global variable `$i` and a loop `%i`, `$i` inside the loop refers to the loop variable.
+
+**Example:**
+```
+%i 1..3
+    Current: $i
+```
+
 ## System Variables
 
 There are also system variables that are read-only. They are prefixed with a `#` character.
