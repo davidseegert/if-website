@@ -26,6 +26,10 @@ The following callbacks are available, executed in this order during the game lo
 5.  *(Game processes input and prints output)*
 6.  **`afterOutput`**: Executed after the output has been displayed.
 
+## Special Callbacks
+
+*   **`onLoad`**: Executed when a new game starts or a save game is loaded. This is useful for initializing global variables or setting up the game state.
+
 ## Usage
 
 To use a callback, simply create a file with the callback name in the `data/callbacks/` directory.

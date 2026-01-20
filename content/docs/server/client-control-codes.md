@@ -74,6 +74,27 @@ The game engine uses special strings to control the behavior of the web client i
     *   `y` (optional): The Y coordinate (defaults to 0).
 *   **Example**: `[[IMAGE logo.png 50 50]]`
 
+### `[[PLAY_MUSIC <path>]]`
+
+*   **Trigger**: Triggered by scripts to start background music.
+*   **Purpose**: Plays the specified audio file in a loop. Replaces any currently playing music.
+*   **Parameters**:
+    *   `path`: The path to the audio file relative to the `server/` directory.
+*   **Example**: `[[PLAY_MUSIC music.mp3]]`
+
+### `[[STOP_MUSIC]]`
+
+*   **Trigger**: Triggered by scripts to stop background music.
+*   **Purpose**: Stops the music currently being played.
+
+### `[[PLAY_SOUND <path>]]`
+
+*   **Trigger**: Triggered by scripts to play a sound effect.
+*   **Purpose**: Plays a sound file once (non-looping).
+*   **Parameters**:
+    *   `path`: The path to the audio file relative to the `server/` directory.
+*   **Example**: `[[PLAY_SOUND sound.mp3]]`
+
 ## Usage with Variables
 
 You can use variables within your commands to dynamically control the canvas.
