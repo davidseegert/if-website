@@ -87,6 +87,85 @@ Loop variables are created by **Iterator Loops** using the `%` command. They are
     Current: $i
 ```
 
+## Temporary Variables
+
+Temporary variables are in-memory variables that are **never saved to disk**. They use the `&` prefix instead of `$`.
+
+### Defining Temporary Variables
+
+The syntax mirrors regular variables:
+
+```
+& my_number 1
+& my_text "Hello World"
+```
+
+Temporary variables can be defined at room level, object level, or inside commands:
+
+**Room level:**
+```
+~ /data/rooms/battle.if
+
+& turn_counter 0
+
+! attack
+    : set &turn_counter 1
+    Turn: &turn_counter
+```
+
+**Object level:**
+```
+@ lever
+    & pulled false
+
+    ! pull
+        : set &pulled true
+        You pulled the lever.
+```
+
+**Inside commands:**
+```
+! calculate
+    & result 0
+    : set &result 42
+    The result is &result
+```
+
+### Scoping & Lifecycle
+
+Temporary variables have a well-defined lifecycle tied to the **interaction cycle**:
+
+1. **User types input**
+2. Engine starts interpretation → `&` variables are seeded from room/object definitions
+3. Commands can define, read, and modify `&` variables
+4. Engine finishes interpretation
+5. **All `&` variables are cleared**
+6. Next user input → variables are re-seeded to their default values
+
+> [!IMPORTANT]
+> Temporary variables defined at **room or object level** reset to their definition value at the start of each interaction cycle. Temporary variables defined **inside a command** only exist during that command's execution.
+
+### Using `set` and `get`
+
+You can modify temporary variables with the same `set` command used for regular variables:
+
+```
+& counter 0
+
+! increment
+    : set &counter 5
+    Counter is now: &counter
+```
+
+### When to Use Temporary Variables
+
+| Use `$` (regular) | Use `&` (temporary) |
+|---|---|
+| Track persistent game state (gold, health) | Intermediate calculations |
+| Remember player choices across turns | Loop counters and accumulators |
+| Object states (locked, open, visited) | Temporary flags within a command |
+| Anything that should survive save/load | Values that should reset each turn |
+
 ## System Variables
 
 There are also system variables that are read-only. They are prefixed with a `#` character.
@@ -278,6 +357,9 @@ The `set` command uses the same bubble-up mechanism to determine which variable 
 
 ~ Explicitly set room variable from anywhere
 : set #dungeon$value 40
+
+~ Set temporary variable (in-memory only)
+: set &temp 50
 ```
 
 ## Best Practices
@@ -286,14 +368,16 @@ The `set` command uses the same bubble-up mechanism to determine which variable 
 2. **Use explicit global (`$$var`)** when you need to access/modify game-wide state from within a room or object
 3. **Use explicit room (`#room$var`)** when you need to access another room's state
 4. **Use explicit object (`@obj$var`)** when you need to check or modify object properties from outside the object
-5. **Avoid name collisions** - use descriptive names to minimize conflicts between scopes
+5. **Use temporary (`&var`)** for intermediate calculations or values that should not persist between turns
+6. **Avoid name collisions** - use descriptive names to minimize conflicts between scopes
 
 ## Summary Table
 
-| Syntax | Scope | Resolution Order |
-|--------|-------|------------------|
-| `$var` | Bubble-up | Object → Room → Global |
-| `$$var` | Global only | Global |
-| `#room$var` | Specific room | Room `room` |
-| `#room@obj$var` | Object in room | Object `obj` in room `room` |
-| `@obj$var` | Specific object | Current room's `obj` → `objects/obj.if` |
+| Syntax | Scope | Resolution Order | Persisted |
+|--------|-------|------------------|-----------|
+| `$var` | Bubble-up | Object → Room → Global | Yes |
+| `$$var` | Global only | Global | Yes |
+| `#room$var` | Specific room | Room `room` | Yes |
+| `#room@obj$var` | Object in room | Object `obj` in room `room` | Yes |
+| `@obj$var` | Specific object | Current room's `obj` → `objects/obj.if` | Yes |
+| `&var` | Temporary | In-memory only | No |
