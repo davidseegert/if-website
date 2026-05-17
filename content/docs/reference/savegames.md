@@ -65,6 +65,36 @@ reset
 
 Resets the game to its initial state by clearing the `save/current/` directory and reloading `main.if`.
 
+## Scripting Custom Save/Load
+
+As a developer, you can implement custom save and load mechanics in your game scripts (e.g. within `data/commands/save.if`) using the built-in Forth-style interpreter words `save` and `load`.
+
+### Custom Save
+To support saving with an optional slot name:
+```
+! save <word$savename>
+    : save get $savename
+    Game saved!
+
+! save
+    : save
+    Game saved!
+```
+
+### Custom Load
+To support loading from a slot name:
+```
+! load <word$savename>
+    : load get $savename
+    Game loaded!
+
+! load
+    Please specify a save slot name to load.
+```
+
+> [!NOTE]
+> Since the scripting language interprets words from right to left, you must place the operator `save`/`load` on the left and its resolved argument on the right (e.g., `: save get $savename`). This ensures `$savename` is pushed first, resolved by `get`, and then consumed as the slot name by the `save` word.
+
 ## What Gets Saved
 
 The save system preserves:
