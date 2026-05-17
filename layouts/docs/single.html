@@ -8,7 +8,7 @@
             </div>
             <ul>
                 {{ $sectionPage := .Site.GetPage "docs" }}
-                {{ partial "list-li.html" (dict "page" $sectionPage "permalink" $.Permalink)}}
+                {{ partial "list-li.html" (dict "page" $sectionPage "permalink" $.RelPermalink)}}
                 {{ partial "list-loop.html" (dict "path" "docs/" "context" $)}}
             </ul>
 
@@ -23,21 +23,24 @@
             </ul>
 
             <ul>
-                <li><b>Server</b></li>
-                {{ partial "list-loop.html" (dict "path" "docs/server/" "context" $)}}
-            </ul>
-
-            <ul>
-                <li><b>Multiplayer</b></li>
-                {{ partial "list-loop.html" (dict "path" "docs/multiplayer/" "context" $)}}
-            </ul>
-
-            <ul>
-                <li><b>Community</b></li>
-                {{ partial "list-loop.html" (dict "path" "docs/community/" "context" $)}}
+                <li><b>Deployment</b></li>
+                {{ partial "list-loop.html" (dict "path" "docs/deployment/" "context" $)}}
             </ul>
         </nav>
-
+        <script>
+            (function() {
+                const sidebar = document.querySelector('aside.sidebar');
+                if (sidebar) {
+                    const scrollPos = sessionStorage.getItem('sidebar-scroll');
+                    if (scrollPos) {
+                        sidebar.scrollTop = parseInt(scrollPos, 10);
+                    }
+                    sidebar.addEventListener('scroll', function() {
+                        sessionStorage.setItem('sidebar-scroll', sidebar.scrollTop);
+                    });
+                }
+            })();
+        </script>
     </aside>
     <div style="flex:1;overflow-y: scroll;">
         {{ partial "header" . }}

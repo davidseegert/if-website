@@ -30,7 +30,7 @@ This creates an executable named `interactive-fiction` in the current directory.
 
 
 {{< alert type="tip" >}}
-For information on building a single binary with embedded game data (Release Build), see [Building from Source](building.md).
+For information on building a single binary with embedded game data (Release Build) or asset encryption, see **[CLI & Encryption]({{< ref "docs/deployment/cli.md" >}})**.
 {{< /alert >}}
 
 

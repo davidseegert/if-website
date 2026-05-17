@@ -47,7 +47,7 @@ To start building games, you simply need to download the engine.
 
 
 {{< alert type="note" >}}
-**Advanced Users**: If you want to build the engine from source code (for example, to modify the engine itself), check out the [Building from Source](../reference/building.md) guide.
+**Advanced Users**: If you want to build the engine from source code or deploy it across different environments (CLI, Web, WASM, MUD), check out the **[Deployment Guides]({{< ref "deployment" >}})**.
 {{< /alert >}}
 
 
