@@ -78,8 +78,6 @@ The save system preserves:
 
 ### Current State
 
-### Current State
-
 The `save/<game_dir>/` directory contains the active game state in a file named `_current.if`. This file contains:
 
 - **Current room** (`$_room` variable)
