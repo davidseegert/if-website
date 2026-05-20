@@ -22,9 +22,12 @@ The following callbacks are available, executed in this order during the game lo
 1.  **`beforeInput`**: Executed before the game waits for user input.
 2.  *(User enters input)*
 3.  **`afterInput`**: Executed immediately after the user enters input, before it is processed.
-4.  **`beforeOutput`**: Executed before the game processes the input and generates output.
-5.  *(Game processes input and prints output)*
-6.  **`afterOutput`**: Executed after the output has been displayed.
+4.  **`beforeOutput`**: Executed before the game generates any output (e.g., printing the room description).
+5.  *(Game processes input)*
+6.  **`beforeKnownCommand`** / **`beforeUnknownCommand`**: Executed immediately before the specific command logic runs (if recognized) or before the default error message is shown (if not recognized).
+7.  *(Command executes or error prints)*
+8.  **`afterKnownCommand`** / **`afterUnknownCommand`**: Executed immediately after the command logic finishes or the error message is displayed.
+9.  **`afterOutput`**: Executed after all interaction cycle output has been displayed.
 
 ## Special Callbacks
 
