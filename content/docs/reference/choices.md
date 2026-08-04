@@ -31,3 +31,8 @@ Players can select an option by:
 * Option index/number (e.g. `1`, `2`, `3`).
 * Full option text (e.g. `1 Nothing`).
 * Option description label (e.g. `Nothing`, `Run`, `Hide`).
+
+## Web Client Integration
+
+In web deployments (Single-Player Web Server, MUD Web Client, and WASM), the engine wraps choice option lines in `[[CHOICE_START]]` and `[[CHOICE_END]]` control codes. Web clients automatically detect these tags and render clickable option buttons above the command prompt, allowing players to click options directly or type standard command inputs.
+

@@ -23,6 +23,12 @@ The Interactive Fiction engine uses special strings to control the behavior of t
 *   `[[PASSWORD_MODE]]`
     - **Trigger**: Fired when the engine prompts for secure password entry (e.g. `ReadPassword` is called).
     - **Purpose**: Signals the client to change the input field's type attribute from `text` to `password` to conceal input characters.
+*   `[[CHOICE_START]]`
+    - **Purpose**: Signals the start of a multiple-choice option list block.
+*   `[[CHOICE_END]]`
+    - **Purpose**: Signals the end of the choice option list, instructing web clients to parse option lines and render interactive UI buttons.
+*   `[[CHOICE_CLEAR]]`
+    - **Purpose**: Instructs web clients to remove active choice buttons after an option selection has been submitted.
 
 ### Graphical Canvas Layouts
 *   `[[SHOW_CANVAS]]`
