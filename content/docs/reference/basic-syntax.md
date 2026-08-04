@@ -23,6 +23,7 @@ Game code is stored in `.if` files. These files are interpreted from top to bott
 | ~    | Else / Elseif    |
 | %    | While Loop       |
 | $    | Variable         |
+| >    | Multiple Choice  |
 | #    | Room Reference   |
 | '    | Comment          |
 
