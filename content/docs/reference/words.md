@@ -57,8 +57,14 @@ Here is the dictionary of magic spells. These are the raw verbs you use to manip
 | **not** | Inverts a boolean value (1 becomes 0, 0 becomes 1). | `<bool>` → `<bool>` |
 | **+** | Adds the top two numbers. | `<num1> <num2>` → `<sum>` |
 | **-** | Subtracts the first number from the second (`num2 - num1`). | `<num1> <num2>` → `<result>` |
+| ***** | Multiplies the top two numbers. | `<num1> <num2>` → `<result>` |
 | **/** | Divides the second number by the first (`num2 / num1`). | `<num1> <num2>` → `<result>` |
 | **=** | Checks if two values are equal. Pushes 1 (true) or 0 (false). | `<val1> <val2>` → `<bool>` |
+| **!=** | Checks if two values are not equal. Pushes 1 (true) or 0 (false). | `<val1> <val2>` → `<bool>` |
+| **>** | Checks if first number is greater than second (`num1 > num2`). | `<num1> <num2>` → `<bool>` |
+| **<** | Checks if first number is less than second (`num1 < num2`). | `<num1> <num2>` → `<bool>` |
+| **>=** | Checks if first number is greater or equal (`num1 >= num2`). | `<num1> <num2>` → `<bool>` |
+| **<=** | Checks if first number is less or equal (`num1 <= num2`). | `<num1> <num2>` → `<bool>` |
 | **random** | Generates a random integer between min and max (inclusive). | `<min> <max>` → `<random_int>` |
 
 ### Variables
