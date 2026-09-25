@@ -36,6 +36,9 @@ Here is the dictionary of magic spells. These are the raw verbs you use to manip
 | :--- | :--- | :--- |
 | **goto** | Moves the player to the specified room. The room script is executed immediately. | `<room_name>` → (void) |
 | **look** | Re-runs the script of the current room (prints description, items, etc.). | (void) → (void) |
+| **save** | Saves current game state to an optional slot name. | `[<slot_name>]` → (void) |
+| **load** | Loads game state from a specified slot name. | `<slot_name>` → (void) |
+| **reset** | Resets the game to its initial state. | (void) → (void) |
 | **quit** | Exits the game. | (void) → (void) |
 | **cls** | Clears the entire stack. | (all) → (empty) |
 
@@ -62,10 +65,14 @@ Here is the dictionary of magic spells. These are the raw verbs you use to manip
 
 | Word | Description | Stack Effect |
 | :--- | :--- | :--- |
-| **set** | Sets a variable to a value. | `<value> <key>` → (void) |
+| **set** | Sets a variable (`$var` or `&temp`) to a value. | `<value> <key>` → (void) |
 | **get** | Gets the value of a variable. Pushes 0 if not found. | `<key>` → `<value>` |
-| **add** | Adds a value to an existing variable. | `<value> <variable>` → (void) |
-| **sub** | Subtracts a value from an existing variable. | `<value> <variable>` → (void) |
+
+> [!NOTE]
+> To increment or decrement a variable, compose `+` or `-` with `set`. For example, to add 1 to `$counter`:
+> ```if
+> : set + 1 $counter $counter
+> ```
 
 ### Inventory
 

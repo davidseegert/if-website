@@ -16,16 +16,21 @@ System variables are used by the engine to track game state and provide informat
 
 *   `#command`: The command the player entered. This is available in command scripts.
 
+## Dynamic Environment Variables
+
+*   `$_mud`: Evaluates dynamically to `"true"` if the engine is running in multiplayer MUD server mode, or `"false"` in single-player mode.
+
 ## Internal State Variables
 
-These variables are managed automatically by the engine and are stored in the `save/<game_dir>/_current.if` file:
+These variables are managed automatically by the engine and are persisted in the `save/<game_dir>/_current.if` state file:
 
-*   `$_room`: Stores the current room reference (e.g., `#kitchen`). Set automatically by the `goto` command.
+*   `$_room`: Stores the current room reference (e.g., `#kitchen`). Set automatically by the `goto` command and room transitions.
 *   `$_location`: Tracks where an object is located. Used per-object (e.g., `@key$_location`).
-    *   Value `_inventory` indicates the item is in the player's inventory
-    *   Value `#roomname` indicates the item is in a specific room
+    *   Value `_inventory` indicates the item is in the player's inventory.
+    *   Value `#roomname` indicates the item is located in a specific room.
 *   `$_amount`: Tracks the quantity of an item in inventory (e.g., `@coins$_amount`).
-    *   Automatically incremented/decremented by `take`, `drop`, and `use` commands
+    *   Automatically incremented/decremented by `take`, `drop`, and `use` commands.
+*   `$_taken`: Automatically set to `"true"` (e.g., `@key$_taken`) the first time an item is taken into the player's inventory, allowing authors to check if an item was ever picked up.
 
 ### Example State File
 
@@ -33,12 +38,12 @@ These variables are managed automatically by the engine and are stored in the `s
 $_room #kitchen
 @key$_location _inventory
 @key$_amount 1
+@key$_taken true
 @coins$_location _inventory
 @coins$_amount 25
 ```
 
-
-{{< alert type="note" >}}
-These internal variables are automatically managed by the engine. You typically don't need to set them manually, but they can be accessed like any other variable if needed.
+{{< alert type="warning" >}}
+**Read-Only Protection**: All variables containing `$_` are protected system variables. Attempting to manually overwrite them via `: set` will be rejected by the engine with `ERROR: System variable [$_...] is read-only.`
 {{< /alert >}}
 

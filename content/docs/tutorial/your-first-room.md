@@ -80,6 +80,10 @@ You are in a large, cold room. The air smells of dust.
 
 The engine reloads the room file immediately. This makes writing and testing your game incredibly fast!
 
+{{< alert type="tip" >}}
+**Instant Hot-Reloading**: The engine invalidates all static file caches at the start of every input/output cycle. Any changes you save to rooms, objects, commands, or aliases on disk take effect on the **very next turn**—no restarting needed!
+{{< /alert >}}
+
 
 ## Understanding Room Files
 

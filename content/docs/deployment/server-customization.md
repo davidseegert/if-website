@@ -49,6 +49,13 @@ Because the server operates over standard HTTP, the web client must periodically
 
 For full information on control signals, see the **[Client Control Codes]({{< ref "server-control-codes.md" >}})** reference page.
 
+### Receiving Choices (Multiple Choice Menus)
+When the game enters a multiple-choice block (`>`), active options can be retrieved:
+
+*   **Endpoint**: `GET /api/choices`
+*   **Response**: A JSON array of choice objects, e.g. `[{"Text": "1 Nothing"}, {"Text": "2 Run"}]`. When no choice prompt is active, it returns `[]`.
+*   **Action**: Render clickable buttons or links so users can click to submit their choice without typing.
+
 ### Sending Text (Inputs)
 When the user submits a command:
 

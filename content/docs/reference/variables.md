@@ -50,19 +50,19 @@ $ visited false
     $ pushed 0
     
     ! push
-        : add $pushed 1
+        : set $pushed + 1 $pushed
         You pushed this button $pushed times.
 ~~~
 
 ## Setting Variables
 
-You can set a variable using the `: set` command. It takes a value and a key from the stack.
+You can set a variable using the `: set` command. Due to right-to-left execution, specify the key first and the value second:
 
 ```
-: set 1 my_variable
+: set $my_variable 1
 ```
 
-This sets the variable `my_variable` to the value `1`.
+This sets the variable `$my_variable` to the value `1`.
 
 ## Getting Variables
 

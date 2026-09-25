@@ -15,17 +15,20 @@ Game code is stored in `.if` files. These files are interpreted from top to bott
 
 | Char | Meaning          |
 |------|------------------|
-| ..   | Prevent linebreak / Continue text |
+| ..   | Prevent linebreak / Continue text / Blank line |
 | @    | Object           |
 | !    | Command          |
-| :    | Script Command   |
-| ?    | If               |
+| :    | Script Command (clears stack before executing) |
+| ;    | Script Command (preserves stack from caller) |
+| ?    | If condition     |
 | ~    | Else / Elseif    |
-| %    | While Loop       |
-| $    | Variable         |
+| %    | While Loop / Iterator Loop (`%var`) |
+| $    | Variable (persisted to disk) |
+| &    | Temporary Variable (in-memory, cycle lifetime) |
 | >    | Multiple Choice  |
 | #    | Room Reference   |
 | '    | Comment          |
+| \n   | Explicit Linebreak (inside text lines) |
 
 ## Text Formatting
 

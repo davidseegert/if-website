@@ -24,23 +24,16 @@ The `%` command starts a loop that continues to execute its indented block as lo
 
 **Example:**
 
-```
-set count 3
-% > $count 0
-    Countdown: $count
-    sub count 1
-```
-
-**Output:**
-```
-Countdown: 3
-Countdown: 2
-Countdown: 1
+```if
+& running true
+% &running
+    Searching for clues...
+    : set false &running
 ```
 
 ## Loop Control
 
-Loops automatically terminate when the condition evaluates to "0". Ensure your loop condition eventually becomes false to avoid infinite loops.
+Loops automatically terminate when the condition evaluates to `0` or `false`. Ensure your loop condition eventually changes to false to avoid infinite loops.
 
 
 ## Iterator Loop (`%variable`)
@@ -92,27 +85,12 @@ You can also count down:
 
 ## Nested Loops
 
-Loops can be nested within other loops or conditional blocks.
+Iterator loops can be nested within other loops or conditional blocks:
 
-```
-set x 3
-% > $x 0
-    set y 2
-    % > $y 0
-        print $x
-        print - 
-        print $y
-        ..
-        sub y 1
-    sub x 1
-```
-
-Iterator loops can also be nested:
-
-```
+```if
 %x 1 2
     %y A B
-        print $x - $y
+        $x - $y
 ```
 
 **Output:**

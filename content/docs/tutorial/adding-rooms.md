@@ -56,6 +56,10 @@ The `: goto` command moves the player to a different room.
 *   **Syntax**: `: goto #room_name`
 *   **`#end`**: This refers to `data/rooms/end.if`.
 
+{{< alert type="tip" >}}
+**Room Reference Tip**: Room files are referenced with a leading hash `#` symbol (e.g., `#end` targets `data/rooms/end.if`).
+{{< /alert >}}
+
 ## 3. Testing the Entire Game
 
 Now you have a complete game loop!

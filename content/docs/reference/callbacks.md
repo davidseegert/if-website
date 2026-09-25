@@ -45,9 +45,8 @@ To implement a turn counter that increments every time the player enters a comma
 
 **File:** `data/callbacks/afterInput.if`
 
-```
-! increment_turn
-    : add $turn_count 1
+```if
+: set $turn_count + 1 $turn_count
 ```
 
 ### Example: Status Effects
@@ -56,8 +55,8 @@ To apply status effects (like poison damage) after every turn, you can use the `
 
 **File:** `data/callbacks/afterOutput.if`
 
-```
-? has_poison
-    : sub $health 1
-    . You take 1 damage from poison!
+```if
+? $has_poison
+    : set $health - 1 $health
+    You take 1 damage from poison!
 ```

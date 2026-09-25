@@ -32,25 +32,27 @@ project/
 │   ├── commands/            # Global command files
 │   │   └── logout.if
 │   ├── aliases.if           # Word aliases
-│   └── variables.if         # Initial variable values
+│   ├── variables.if         # Initial variable values
+│   └── server/              # Custom web interface & media assets
+│       ├── index.html
+│       ├── style.css
+│       └── logo.svg
 ├── save/                    # Save game data
-│   ├── current/             # Current game state
-│   │   ├── state.if
-│   │   └── inventory/
-│   └── slot_1/              # Save slot
-│       ├── state.if
-│       └── inventory/
-├── layouts/                 # Custom web interface layouts
-│   └── index.html
+│   └── data/                # Per-game save directory
+│       ├── _current.if      # Active game state
+│       └── slot_1/          # Named save slot
+│           └── _current.if
 ├── users/                   # User accounts (MUD)
-│   └── game_data/           # Per-game user data
-│       └── player1          # User hash file
+│   └── data/                # Per-game user accounts
+│       └── player1          # Salted SHA-512 password hash
 ├── i18n/                    # Translations
 │   ├── en.json
 │   └── de.json
-└── interactive-fiction      # Single-player executable
-└── if-mud-server            # MUD Server executable
-└── if-mud-client            # MUD Client executable
+├── if-cli                   # Single-player CLI interpreter
+├── if-server                # Single-player web server
+├── if-mud-server            # Multiplayer MUD server
+├── if-mud-client            # MUD terminal client
+└── if-encrypt               # Asset encryption tool
 ```
 
 ## Core Directories
@@ -143,20 +145,22 @@ $ game_started 0
 
 ### `save/`
 
-The `save/` directory contains all game state. The engine automatically manages this directory.
+The `save/` directory contains all persistent game state. The engine automatically manages this directory per game folder:
 
-#### `save/current/`
+#### `save/<game_dir>/_current.if`
 
-Contains the current game state:
-- `state.if` - Current room and game variables
-- `inventory/` - Player inventory items
+Contains the active game state:
+- Current room (`$_room`)
+- Object locations (`@object$_location`)
+- Inventory quantities (`@item$_amount`, `@item$_taken`)
+- All user and room variables
 
-#### `save/<slot_name>/`
+#### `save/<game_dir>/<slot_name>/_current.if`
 
-Save slots created by the `save` command. Each slot is a copy of `save/current/`.
+Save slots created by the `save <slot_name>` command.
 
-### `layouts/`
-The `layouts/` directory allows you to override the default web interface for the server. Files placed here (like `index.html`) will be served instead of the embedded defaults.
+### `data/server/`
+The `server/` directory inside your game folder allows you to override the default web interface for the server. Files placed here (like `index.html`, `style.css`, images, and audio files) are served directly at the web root instead of the embedded defaults.
 
 ### `users/`
 

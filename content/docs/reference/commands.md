@@ -48,16 +48,9 @@ Commands can include placeholders that capture dynamic values from user input in
 
 ### Example
 
-```
+```if
 ! buy <number$amount> <word$item>
-    : get $amount
-    : print
-    . You bought 
-    : get $amount
-    : print
-    . 
-    : get $item
-    : print
+    You bought $amount $item.
 ```
 
 When the player types `buy 3 potions`, the engine:

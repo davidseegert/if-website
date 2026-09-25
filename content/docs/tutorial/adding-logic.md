@@ -33,6 +33,10 @@ Open `data/rooms/_main.if` and add this code at the bottom of the file (outside 
 
 If the drawer is closed, the key effectively disappears from the game world. You can't see it, and you can't take it.
 
+{{< alert type="tip" >}}
+**Variable Scoping Tip**: Notice `@drawer$status` in the condition. The `@object$variable` notation lets you reference variables owned by another object anywhere in the game!
+{{< /alert >}}
+
 ## Updating the Drawer Description
 
 Let's make sure the drawer acknowledges the key appropriately. Update your `@ drawer` object:

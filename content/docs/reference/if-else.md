@@ -14,7 +14,7 @@ The engine supports conditional execution of code blocks using `if`, `else`, and
 
 ## If (`?`)
 
-The `?` command is used to start a conditional block. It evaluates a script command or condition. If the result is not "0" (false), the indented block following it is executed.
+The `?` command is used to start a conditional block. It evaluates a Forth expression or word (such as `=` or `has`). If the result on the stack is `true` or non-zero, the indented block following it is executed.
 
 **Syntax:**
 ```
@@ -24,13 +24,13 @@ The `?` command is used to start a conditional block. It evaluates a script comm
 
 **Example:**
 ```
-? eq $hasKey 1
+? = 1 $hasKey
     You unlock the door.
 ```
 
 ## Else / Elseif (`~`)
 
-The `~` command provides `else` and `elseif` functionality. It must be placed at the same indentation level as the preceding `?`.
+The `~` command provides `else` and `elseif` functionality. It must be placed at the exact same indentation level as the preceding `?`.
 
 ### Elseif
 
@@ -44,10 +44,12 @@ You can chain multiple conditions by adding a condition after `~`.
 
 **Example:**
 ```
-? eq $health 100
-    You are healthy.
-~ > $health 50
+? = 100 $health
+    You are in perfect health.
+~ = 50 $health
     You are wounded.
+~
+    You are clinging to life.
 ```
 
 ### Else
@@ -62,9 +64,9 @@ A bare `~` acts as a catch-all `else` block, executing if none of the previous c
 
 **Example:**
 ```
-? eq $status 1
+? = 1 $status
     Status is 1.
-~ eq $status 2
+~ = 2 $status
     Status is 2.
 ~
     Status is unknown.
@@ -76,9 +78,9 @@ You can nest conditional blocks by increasing indentation.
 
 ```
 ? has key
-    ? eq $doorOpen 0
+    ? = 0 $doorOpen
         You use the key to open the door.
-        set doorOpen 1
+        : set 1 $doorOpen
     ~
         The door is already open.
 ~
@@ -91,7 +93,7 @@ You can use conditional logic at the top level of a file to conditionally define
 
 **Example:**
 ```
-? eq $hardMode 1
+? = 1 $hardMode
     @ dragon
         A terrifying dragon blocks your path!
         

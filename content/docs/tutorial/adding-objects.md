@@ -59,7 +59,7 @@ Update your drawer code to look like this:
     $ status "closed"
     
     ! open
-        : set $status "open"
+        : set "open" $status
         You pull the drawer open with a creak.
 ```
 
@@ -75,15 +75,19 @@ When the player types `open drawer`, the engine runs your script:
 
 This essentially peels off the "current status" sticky note and replaces it with one that says "open".
 
-### 🧠 Under the Hood: The Stack
-You might notice the script looks a bit backwards: `: set $status "open"`.
+### 🧠 Under the Hood: The Stack & RPN
 
-The engine reads scripts from right-to-left, using something called a **Stack**:
-1.  It sees `"open"` and picks it up.
-2.  It sees `$status` and picks it up.
-3.  It sees `set`. It takes the two things defined before (the variable and the value) and uses them to perform the "set" action.
+In the IF engine, scripts beginning with `:` are evaluated using **Reverse Polish Notation (RPN)** on a value stack:
 
-This "Right-to-Left" flow allows you to chain commands together in powerful ways, as we'll see later!
+`: set "open" $status`
+
+1. **Left-to-Right Pushing**: As the line is read, `"open"` is pushed onto the stack first, followed by `$status`.
+2. **Execution (`set`)**: The `set` instruction pops top-of-stack (`$status`, the target variable) and then pops the value (`"open"`).
+3. **Assignment**: It sets `$status` to `"open"`.
+
+{{< alert type="tip" >}}
+**Stack Tip**: Think of the stack as a tray of plates. You put `"open"` on the tray first, then put `$status` on top of it. When `set` runs, it takes `$status` off top first, then takes `"open"` right under it!
+{{< /alert >}}
 
 ## 4. Dynamic Descriptions (Conditionals)
 
@@ -137,11 +141,11 @@ You are in a small room. You can see a door to the north. In the corner of the r
             closed.
 
     ! open
-        : set $status "open"
+        : set "open" $status
         You open the drawer.
 
     ! close
-        : set $status "closed"
+        : set "closed" $status
         You close the drawer.
 ```
 
