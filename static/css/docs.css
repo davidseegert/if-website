@@ -7,16 +7,47 @@
 
 
 
-.layout-wrapper {
+body {
     display: flex;
+    flex-direction: column;
     height: 100vh;
+    overflow: hidden;
 }
 
+.page-header {
+    flex-shrink: 0;
+}
+
+.layout-wrapper {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
 
 aside {
     border-right: 1px solid var(--line-gray);
+    width: 260px;
+    flex-shrink: 0;
     min-height: 0;
-    overflow-y: scroll;
+    overflow-y: auto;
+}
+
+.docs-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.docs-content main {
+    flex: 1;
+}
+
+.docs-content footer {
+    margin-top: auto;
 }
 
 .sidebar-nav {
@@ -84,8 +115,30 @@ table td {
 
 
 @media only screen and (max-width: 768px) {
+    body {
+        height: auto;
+        overflow: visible;
+    }
+
+    .layout-wrapper {
+        overflow: visible;
+    }
+
+    .docs-content {
+        overflow-y: visible;
+    }
+
+    aside {
+        position: static;
+        width: auto;
+        height: auto;
+        border-right: none;
+    }
+
     .sidebar-nav {
         position: fixed;
+        top: 0;
+        left: 0;
         width: 100vw;
         height: 100vh;
         background-color: white;

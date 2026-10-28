@@ -9,11 +9,11 @@
 }
 
 .main-content.centered h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+.main-content.centered h2,
+.main-content.centered h3,
+.main-content.centered h4,
+.main-content.centered h5,
+.main-content.centered h6 {
     margin: 0;
 }
 

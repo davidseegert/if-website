@@ -1,4 +1,5 @@
 {{ partial "head" (dict "context" . "css" "docs")}}
+{{ partial "header" . }}
 <div class="layout-wrapper">
     <aside class="sidebar hidden-mobile">
         <nav class="sidebar-nav">
@@ -42,8 +43,7 @@
             })();
         </script>
     </aside>
-    <div style="flex:1;overflow-y: scroll;">
-        {{ partial "header" . }}
+    <div class="docs-content">
         <main class="main-content wrapper">
             <button class="sidebar-open button-light only-mobile" >
                 Content Overview

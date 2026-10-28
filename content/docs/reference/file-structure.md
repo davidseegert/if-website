@@ -32,6 +32,8 @@ project/
 │   ├── commands/            # Global command files
 │   │   └── logout.if
 │   ├── aliases.if           # Word aliases
+│   ├── config.if            # System configuration & default outputs
+│   ├── config/              # Modular configuration files
 │   ├── variables.if         # Initial variable values
 │   └── server/              # Custom web interface & media assets
 │       ├── index.html
@@ -131,6 +133,19 @@ Defines word aliases for commands and objects.
 l look
 n north
 s south
+```
+
+#### `data/config.if` & `data/config/`
+
+Defines engine system variables and default output settings. Like aliases, configuration can be placed in a single `config.if` file or split across multiple `.if` files inside a `config/` directory.
+
+**Example:**
+```
+$ _prompt "> "
+$ _message_unknown_command "No command recognized."
+$ _message_empty_input ""
+$ _message_inventory_empty "Inventory is empty."
+$ _choice_control_codes false
 ```
 
 #### `data/variables.if`

@@ -3,6 +3,10 @@
     --line-gray: #eee;
 }
 
+html {
+    scrollbar-gutter: stable;
+}
+
 .page-header {
     align-items: center;
     z-index: 100;
@@ -55,6 +59,7 @@
                 display: flex;
                 gap: 2rem;
                 justify-content: flex-end;
+                align-items: center;
             }
 
             & a {
@@ -71,6 +76,13 @@
                 &:hover {
                     & span {
                         position: relative;
+                    }
+                }
+
+                &.button {
+                    &.active {
+                        box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.33);
+                        background-color: #222;
                     }
                 }
             }

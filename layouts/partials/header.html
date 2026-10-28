@@ -21,12 +21,15 @@
                     {{ if strings.HasPrefix $currentPage.RelPermalink .URL }}{{ $isActive = true }}{{ end }}
                     {{ end }}
                     {{ $isDownloadButton := eq .Name "Download"}}
+                    {{ $classes := slice }}
+                    {{ if $isDownloadButton }}{{ $classes = $classes | append "button" }}{{ end }}
+                    {{ if $isActive }}{{ $classes = $classes | append "active" }}{{ end }}
                     <a href="{{ .URL }}"
-                        class="{{ if $isActive }}active{{ end }}{{ if $isDownloadButton }}button{{ end }}">
+                        class="{{ delimit $classes " " }}">
                         <span>{{ .Name }}</span>
                     </a>
-
-                    {{ end }}
+                </li>
+                {{ end }}
             </ul>
         </nav>
     </div>
