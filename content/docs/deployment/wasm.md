@@ -26,7 +26,7 @@ chmod +x ./wasm.sh
 ### What does `wasm.sh` do?
 1. Compiles the game encryptor tool (`if-encrypt`).
 2. Encrypts your `data/` folder into `if/pkg/engine/assets.blob`.
-3. Cross-compiles the engine to WebAssembly (`GOOS=js GOARCH=wasm`) with the `-tags embedded` tag to include your assets.
+3. Cross-compiles the engine to WebAssembly (`GOOS=js GOARCH=wasm`) with the `-tags embedded` tag to include your assets (and without `debug`, keeping production WASM bundles lean and developer shortcuts disabled).
 4. Copies the Go WebAssembly JavaScript bridge (`wasm_exec.js`) from your local Go installation.
 5. Packages everything neatly into a self-contained **`wasm-dist/`** directory.
 

@@ -124,8 +124,8 @@ When things don't work:
 
 1. **Check indentation** - Every level should be consistent (2 or 4 spaces)
 2. **Verify variable names** - `$chestOpen` vs `$chest_open` are different
-3. **Test incrementally** - Add one feature at a time
-4. **Use `examine room`** - See what objects are detected
+3. **Use `--debug` mode** - Type variable names directly (e.g. `$chest_open`) to inspect their current value in real time
+4. **Test incrementally** - Add one feature at a time
 5. **Check `data/variables.if`** - Make sure variables are defined
 
 ## Sharing Your Game
@@ -133,9 +133,9 @@ When things don't work:
 Ready to share your creation?
 
 ### Packaging
-1. Zip your `data/` folder and the `interactive-fiction` executable
-2. Share the zip file with friends
-3. They unzip and run `./interactive-fiction`
+1. Compile a standalone release executable via `./build.sh` or create a single encrypted release using `./cli-embedded.sh`
+2. Share the executable with players (or zip your `data/` folder and `if-cli`)
+3. Players run `./if-cli` to start the adventure immediately
 
 ### Tips for Distribution
 - Include a README with the story premise

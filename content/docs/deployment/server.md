@@ -10,17 +10,19 @@ The single-player Web Server allows you to host your Interactive Fiction games o
 
 ---
 
-## 1. Building the Server
-To compile the standalone web server binary:
+## 1. Running the Server
 
+### With Unified Dev Binary (`if`)
+During development, launch the web server directly with the unified binary:
+```bash
+./if --server -port=8080 -game=data
+```
+*Tip: Add `--debug` to enable live variable inspection and verbose room dumps in the web interface.*
+
+### Standalone Production Build
+To compile a lightweight, standalone production server without developer tools:
 ```bash
 go build -o if-server ./if/cmd/if-server
-```
-
-## 2. Running the Server
-Start the server and point it to your game data directory:
-
-```bash
 ./if-server -port=8080 -game=data
 ```
 

@@ -4,113 +4,166 @@ title: CLI
 
 # Command Line Interface
 
-The **Command Line Interface** (or CLI) is the engine room of your game. It is the program you run in your terminal to actually play the game or test your changes.
+The **Command Line Interface** (CLI) is the primary developer tool and runner for your Interactive Fiction games.
 
-While your players might eventually play your game on a website, you, the developer, will likely spend a lot of time here. It gives you direct control over how the game runs, which language it uses, and where it looks for files.
+The unified executable is called **`if`**. In development builds, it contains all engine modes (single-player CLI, web server, multiplayer MUD server & client, asset encryption, and project scaffolding).
 
-This reference explains the different knobs and dials you can turn when launching the game engine.
-
-The interactive fiction engine is a command-line application that runs your game in the terminal.
+---
 
 ## Synopsis
 
 ```bash
-./interactive-fiction [options]
+# Single-player CLI (default)
+./if [options]
+
+# Single-player Web Server
+./if --server [options]
+
+# Multiplayer MUD Server
+./if --mud-server [options]
+
+# Terminal MUD Client
+./if --mud-client [options]
+
+# Asset Encryption
+./if --encrypt -input <dir> -output <blob>
+
+# Project Scaffolding
+./if --new [project_name]
 ```
 
-## Building the Engine
+---
 
-To build the engine from source:
+## Building the Dev Engine
+
+To build the all-in-one developer binary from source:
 
 ```bash
-go build -o ./interactive-fiction
+go build -C if -tags dev -o if ./cmd/if
 ```
 
-This creates an executable named `interactive-fiction` in the current directory.
+This generates the unified executable `./if` (inside the `if/` directory, or built into your workspace root).
 
+---
 
-{{< alert type="tip" >}}
-For information on building a single binary with embedded game data (Release Build) or asset encryption, see **[CLI & Encryption]({{< ref "docs/deployment/cli.md" >}})**.
-{{< /alert >}}
+## Project Scaffolding (`--new`)
 
-
-## Running a Game
-
-To start your game:
+To scaffold a clean, minimal starting adventure:
 
 ```bash
-./interactive-fiction
+# Create a new project in directory 'my_story'
+./if --new my_story
+
+# Scaffold into default directory 'data'
+./if --new
 ```
 
-The engine will load `data/main.if` and begin the game loop.
+*Note: If the target directory already exists, the engine safely aborts with an error.*
 
-## Command-Line Options
+---
 
-### Language Selection
+## Developer Debug Mode (`--debug`)
+
+In dev builds, passing the `--debug` (or `--dev`) flag unlocks real-time inspection and testing capabilities:
 
 ```bash
-./interactive-fiction -lang=<language_code>
+./if --debug
+./if --server --debug
+./if --mud-server --debug
 ```
 
-Sets the language for system messages and error output.
+### Features Enabled by `--debug`
 
-**Example:**
-```bash
-./interactive-fiction -lang=en    # English (default)
-./interactive-fiction -lang=de    # German
-```
+1. **Live Variable Mutation & Inspection**:
+   - **Inspect**: Type any variable name directly at the input prompt to view its raw value:
+     ```
+     > $health
+     100
+     > $$score
+     25
+     > &temp_counter
+     3
+     ```
+   - **Mutate**: Type a variable name followed by a value to alter state mid-play:
+     ```
+     > $health 50
+     50
+     > &temp_counter 10
+     10
+     ```
+2. **Room Teleportation**:
+   Type `#room_name` directly to immediately transition to any room without editing scripts:
+   ```
+   > #cell
+   You are standing in the prison cell.
+   ```
+3. **Variable Scope Dump (`$` / `$$`)**:
+   - Type `$` to dump all active variables in the current room, state, and cycle:
+     ```
+     > $
+     $health: 50
+     $_room: #cell
+     &temp_counter: 10
+     ```
+   - Type `$$` to dump global variables (`variables.if` and `$$` values).
+4. **Interactive Stack Inspection**:
+   Type `_stack` to print the current Forth stack contents without needing script commands:
+   ```
+   > _stack
+   STACK: [item1 item2].
+   ```
+5. **Developer Shortcuts**:
+   - `_save [slot]` – saves current game state to a named slot.
+   - `_load <slot>` – loads game state from a slot.
+   - `_reset` – restores game to its initial starting state.
+   - `_inventory` – displays inventory state.
+6. **Room Dumps & Verbose Logs**:
+   Prints the parsed room JSON structure on each turn and streams logs to the console.
 
-The language code must match a translation file in the `i18n/` directory (e.g., `i18n/en.json`, `i18n/de.json`).
+---
 
-### Input Logging
+## Common Command-Line Options
 
-```bash
-./interactive-fiction -log
-```
-
-Logs all user input to `log.txt` in the current directory. Useful for:
-
-- Debugging player behavior
-- Testing game flows
-- Recording playthroughs
-
-**Example:**
-```bash
-./interactive-fiction -log -lang=en
-```
+Both single and double dashes are accepted across all options (e.g. `--game` or `-game`).
 
 ### Custom Game Directory
+```bash
+./if -game=<directory_name>
+./if --server -game=my_adventure
+```
+Specifies the directory containing your story files (default: `data`).
+
+### Language Selection
+```bash
+./if -lang=<language_code>
+```
+Sets the language for system messages and error output (e.g., `-lang=EN`, `-lang=DE`).
+
+### Input Logging
+```bash
+./if -log
+```
+Logs all player inputs to `log.txt` in the current directory.
+
+### Server Port
+```bash
+./if --server -port=8080
+./if --mud-server -port=9090
+```
+Specifies the HTTP port for the web server or MUD server.
+
+---
+
+## Production Standalone Binaries
+
+For production distribution, standalone binaries can be compiled without the `dev` tag, which strips `--debug` and all developer commands:
 
 ```bash
-./interactive-fiction -game=<directory_name>
+./build.sh
 ```
-
-Specifies a custom game directory to use instead of the default `data` directory. This is useful for:
-
-- Managing multiple game projects in the same location
-- Using custom directory structures
-- Switching between different game versions
-
-**Example:**
-```bash
-./interactive-fiction -game=mygame       # Uses ./mygame instead of ./data
-./interactive-fiction -game=data_test    # Uses ./data_test for testing
-```
-
-The specified directory should contain the same structure as the `data` directory (with `rooms/`, `objects/`, `commands.if`, etc.).
-
-## Examples
-
-Start game in English with logging:
-```bash
-./interactive-fiction -lang=en -log
-```
-
-Start game in German:
-```bash
-./interactive-fiction -lang=de
-```
-
-## Exit the Game
-
-To exit the game, use `Ctrl+C` or `Ctrl+D` in the terminal.
+This produces:
+* `if-cli` – standalone player CLI
+* `if-server` – standalone web server
+* `if-mud-server` – standalone MUD server
+* `if-mud-client` – standalone MUD client
+* `if-encrypt` – asset encryption tool

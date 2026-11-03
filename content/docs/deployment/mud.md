@@ -18,48 +18,30 @@ Unlike standard CLI or single-player web servers, a MUD server maintains a persi
 
 ---
 
-## 2. Building the Components
+## 2. Running MUD Components
 
-The MUD mode consists of two separate components: a multiplayer REST server and an optional CLI client.
-
-### Building the Server
+### Using the Unified Dev Binary (`if`)
+During development, run the server and client directly using the unified binary:
 ```bash
+# Start MUD server
+./if --mud-server -port=8080 -game=data
+
+# Launch terminal MUD client in another window
+./if --mud-client -server http://localhost:8080
+```
+*Tip: Pass `--debug` to `./if --mud-server --debug` to enable developer live inspection.*
+
+### Standalone Production Builds
+For production hosting or distribution, compile dedicated standalone binaries without dev flags:
+```bash
+# Build standalone server and client
 go build -o if-mud-server ./if/cmd/if-mud-server
-```
-
-### Building the Client CLI
-Players can connect to your MUD using a standard web browser, or via the dedicated terminal client:
-```bash
 go build -o if-mud-client ./if/cmd/if-mud-client
-```
 
----
-
-## 3. Running the Server
-
-Start the compiled MUD server and specify a game directory:
-
-```bash
+# Run standalone server
 ./if-mud-server -port=8080 -game=data
-```
 
-### Server Command Flags
-
-| Flag | Default | Description |
-|------|---------|-------------|
-| `-port` | `8080` | The HTTP port the MUD server listens on. |
-| `-game` | `data` | The game directory containing story assets. |
-| `-lang` | `EN` | The active language for default prompts. |
-
-Once running, players can play the MUD directly in their web browsers at `http://localhost:8080`!
-
----
-
-## 4. Connecting via Terminal Client
-
-Instead of a browser, players can run the terminal client to connect directly:
-
-```bash
+# Run standalone client
 ./if-mud-client -server http://localhost:8080
 ```
 

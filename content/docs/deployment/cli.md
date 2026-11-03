@@ -10,18 +10,22 @@ Distributing your game as a Command Line Interface (CLI) application provides a 
 
 ---
 
-## 1. Standard CLI Build
-In standard mode, players run the engine, which reads uncompiled `.if` files from a local directory (usually named `data/`). This is best for development or open-source games.
+## 1. Development & Standard CLI
 
-### Build Instructions
+### Unified Dev Binary (`if`)
+During development, run the unified binary directly:
 ```bash
-# Navigate to the project root and compile the CLI interpreter
-go build -o if-cli ./if/cmd/if-cli
+# Run CLI mode
+./if -game=data
+
+# Run with developer inspection and verbose logging
+./if --debug -game=data
 ```
 
-### Running the Game
+### Standalone Production CLI
+To build a dedicated standalone player executable:
 ```bash
-# Run the game by specifying the game folder
+go build -o if-cli ./if/cmd/if-cli
 ./if-cli -game=data
 ```
 
@@ -59,6 +63,7 @@ If you want to run the pipeline manually, follow these commands:
    ```bash
    go build -tags embedded -o if-cli-embedded ./if/cmd/if-cli
    ```
+   *Note: Omitting the `debug` build tag ensures that developer commands (`_save`, `_load`, `_reset`, `_inventory`) and debug logs are fully stripped from your player-facing executable. See [Build Flags & Release Modes]({{< ref "build-flags.md" >}}) for full details.*
 
 ---
 

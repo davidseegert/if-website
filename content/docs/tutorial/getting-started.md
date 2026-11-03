@@ -57,14 +57,24 @@ Your project folder should look like this:
 
 ```
 interactive-fiction/          ' Main project folder
-├── interactive-fiction       ' The game engine executable
+├── if                        ' The game engine executable
 ├── data/                     ' Your game content goes here
 │   ├── rooms/                ' Room definition files
 │   │   └── _main.if          ' Starting point
-│   └── ...                   ' Other files
+│   ├── config.if             ' Game configuration
+│   ├── variables.if          ' Initial game variables
+│   ├── commands.if           ' Global commands
+│   └── aliases.if            ' Command shortcuts
 └── save/                     ' Saved games (auto-generated)
     └── data/                 ' Saves for the default 'data' game
 ```
+
+{{< alert type="tip" >}}
+**Instant Project Scaffolding**: You can also scaffold a new, clean project anytime by running:
+```bash
+./if --new mygame
+```
+{{< /alert >}}
 
 {{< alert type="note" >}}
 The `save/` directory is automatically created and managed by the engine. You don't need to create or edit it manually.
@@ -76,7 +86,7 @@ The `save/` directory is automatically created and managed by the engine. You do
 The engine comes with a basic starting file. Let's see what happens when you run it:
 
 ```bash
-./interactive-fiction
+./if
 ```
 
 You should see a prompt waiting for your input. The default game might show you a basic message or take you to a starting room.

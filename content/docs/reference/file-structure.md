@@ -50,10 +50,11 @@ project/
 ├── i18n/                    # Translations
 │   ├── en.json
 │   └── de.json
-├── if-cli                   # Single-player CLI interpreter
-├── if-server                # Single-player web server
-├── if-mud-server            # Multiplayer MUD server
-├── if-mud-client            # MUD terminal client
+├── if                       # Unified dev binary (CLI, web server, MUD, encrypt, scaffold)
+├── if-cli                   # Standalone single-player CLI interpreter (production)
+├── if-server                # Standalone single-player web server (production)
+├── if-mud-server            # Standalone multiplayer MUD server (production)
+├── if-mud-client            # Standalone MUD terminal client (production)
 └── if-encrypt               # Asset encryption tool
 ```
 
