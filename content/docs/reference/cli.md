@@ -224,3 +224,4 @@ This produces:
 * `if-mud-client` – standalone MUD client
 * `if-encrypt` – asset encryption tool
 * `if-lsp` – lightweight standalone Language Server binary (also copied to `if-vscode/bin/if-lsp`)
+* `if-zcode` – standalone Z-machine (`.z5`/`.z8`) story compiler

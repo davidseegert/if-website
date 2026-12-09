@@ -26,15 +26,15 @@ When developing your game or writing tests, compile with the `dev` tag.
 ### Unified `if` Dev Binary
 You can build the unified `if` binary that contains all engine modes:
 ```bash
-go build -C if -tags dev -o if ./cmd/if
+go build -C if-lang -tags dev -o if ./cmd/if
 ```
 
 ### Running with `--debug`
 In dev builds, pass the `--debug` (or `--dev` / `-debug`) flag at runtime to activate debug features:
 ```bash
-./if/if --debug
-./if/if --server --debug
-./if/if --mud-server --debug
+./if-lang/if --debug
+./if-lang/if --server --debug
+./if-lang/if --mud-server --debug
 ```
 
 ### What `--debug` Enables
@@ -50,8 +50,9 @@ In dev builds, pass the `--debug` (or `--dev` / `-debug`) flag at runtime to act
 ### Production Release Hardening
 By default (omitting `-tags dev`), standalone production binaries (`if-cli`, `if-server`, etc.) register **no developer input commands**, disable `--debug`, and silence debug logs. Players cannot invoke `_save`, `_load`, `_reset`, or inspect variables through user inputs. Furthermore, `if-cli` never compiles or links the static linter (`pkg/lint`) or Language Server (`pkg/lsp`), keeping player executables minimal.
 
-### Standalone `if-lsp` Binary
-For editor integration (`if-vscode`), `./build.sh` also builds a dedicated, lightweight `if-lsp` binary (`go build -ldflags="-s -w" -o if-lsp ./cmd/if-lsp`) containing only the static indexer and LSP server without runtime servers or embedded assets.
+### Standalone `if-lsp` & `if-zcode` Binaries
+* **Language Server (`if-lsp`)**: For editor integration (`if-vscode`), `./build.sh` builds a dedicated, lightweight `if-lsp` binary (`go build -C if-lang -ldflags="-s -w" -o if-lsp ./cmd/if-lsp`) containing only the static indexer and LSP server without runtime servers or embedded assets.
+* **Z-Machine Compiler (`if-zcode`)**: Builds a standalone `.z5`/`.z8` compiler (`go build -C if-lang -o if-zcode ./cmd/if-zcode`) containing only the Z-machine compiler backend (`pkg/zcode`).
 
 ---
 
@@ -60,10 +61,10 @@ For editor integration (`if-vscode`), `./build.sh` also builds a dedicated, ligh
 The unified `if` binary includes a baked-in project scaffolding tool:
 ```bash
 # Scaffold a new game project with a custom folder name
-./if/if --new myadventure
+./if-lang/if --new myadventure
 
 # Scaffold into the default 'data' folder
-./if/if --new
+./if-lang/if --new
 ```
 If the destination folder already exists, the engine safely aborts with an error.
 
@@ -75,10 +76,10 @@ For distribution, bundle your game into a single standalone executable using ass
 
 ```bash
 # 1. Encrypt your game files into pkg/engine/assets.blob
-go run -C if ./cmd/if-encrypt -input ../data -output ./pkg/engine/assets.blob
+go run -C if-lang ./cmd/if-encrypt -input ../data -output ./pkg/engine/assets.blob
 
 # 2. Compile with embedded tag
-go build -C if -tags embedded -o if-cli ./cmd/if-cli
+go build -C if-lang -tags embedded -o if-cli ./cmd/if-cli
 ```
 
 In embedded mode:
@@ -94,11 +95,11 @@ You can combine multiple build tags using whitespace inside the `-tags` flag:
 ### Development with Embedded Assets
 Test your embedded asset pipeline while keeping dev tools active:
 ```bash
-go build -C if -tags "embedded dev" -o if ./cmd/if
+go build -C if-lang -tags "embedded dev" -o if ./cmd/if
 ```
 
 ### Clean Production Release
 Produce a clean production binary containing embedded assets with all dev commands and logs stripped:
 ```bash
-go build -C if -tags embedded -o if-cli ./cmd/if-cli
+go build -C if-lang -tags embedded -o if-cli ./cmd/if-cli
 ```
