@@ -7,7 +7,7 @@ weight: 500
 
 In the last chapter, we made a drawer that opens and closes. But an empty drawer isn't very helpful! We need a key.
 
-In this chapter, we will learn about **Conditional Objects**—objects that only exist when certain conditions are met.
+In this chapter, we'll cover **Conditional Objects**: objects that only appear when certain conditions are met.
 
 ## The Conditional Key
 

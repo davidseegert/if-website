@@ -4,7 +4,7 @@ title: Rooms
 
 # Rooms
 
-**Rooms** are the fundamental units of space in your game. But don't let the name limit you—a "room" doesn't have to be indoors. A "room" can be a grassy field, a city street, or the bottom of the ocean.
+**Rooms** are the fundamental units of space in your game. A "room" does not have to be indoors: it can be a grassy field, a city street, or the bottom of the ocean.
 
 Think of a Room as a "Scene" in a movie. It represents one distinct location where the player is currently standing. When the player moves "North," they are essentially cutting to the next scene.
 

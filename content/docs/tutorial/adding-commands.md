@@ -5,13 +5,13 @@ weight: 400
 
 # Adding Commands
 
-A game where you can only look around is a bit like a museum—beautiful, but static. We want our players to touch, break, open, and use things!
+A game where you can only look around is static. Commands let players open, take, break, and use things.
 
 In this chapter, we will turn your static description into an interactive toy. We will teach the game how to understand new verbs, allowing the player to actually *do* things with the objects you've created.
 
 Let's breathe some life into that chest we made.
 
-Now that you have a chest in your room, let's make it interactive. In this chapter, you'll learn how to add custom commands and use the powerful `:` scripting syntax.
+Now that you have a chest in your room, let's make it interactive. In this chapter, you'll learn how to add custom commands and use the `:` scripting syntax.
 
 ## What Are Commands?
 
@@ -58,7 +58,7 @@ You should see:
 You open the chest and find a rusty key inside!
 ```
 
-Congratulations! You've created your first interactive command!
+Your first custom command is now working.
 
 ## Understanding the `:` Scripting Syntax
 
@@ -76,7 +76,7 @@ The `:` symbol tells the engine to execute a scripting command. Let's use it to 
         Inside, you find a rusty old key!
 ```
 
-The `: print` command outputs text to the player. It's more powerful than just using `\` because you can combine it with other scripting commands.
+The `: print` command outputs text to the player. Unlike plain text lines, you can combine it with other script instructions.
 
 ## Multiple Script Commands
 
@@ -105,7 +105,7 @@ You can freely mix regular text (starting with `\`) and script commands (startin
     It's rusty but might still work.
 ```
 
-Both styles work—use what feels natural for your game.
+Both styles work; use whichever reads better in your script.
 
 ## Adding a Close Command
 
@@ -169,6 +169,6 @@ Each level of indentation has meaning:
 
 You can now open and close the chest, but there's a problem: you can open it over and over, and the message is always the same. What if we want to track whether the chest is already open? 
 
-In the next chapter, you'll learn about **variables**—how to remember the state of objects and create more dynamic, realistic interactions.
+In the next chapter, you'll learn how to use **variables** to track object state across turns.
 
 **Key Takeaway**: Commands are defined with `!` followed by the command name. Use `:` to execute scripting commands like `print`. Mix `\` text and `:` scripts to create rich interactions.

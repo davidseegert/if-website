@@ -5,13 +5,13 @@ weight: 300
 
 # Adding Objects
 
-A room description sets the scene, but **objects** bring the world to life. Objects are the things your players can touch, examine, pickup, and manipulate. They are the puzzle pieces of your game.
+A room description sets the scene, and **objects** give players things to examine, pick up, and interact with.
 
 In this chapter, we're going to furnish your empty room with two items: a **Desk** and a **Drawer**. Along the way, you'll learn how to make objects remember their state (is it open or closed?) and how to write scripts that change the world.
 
 ## 1. The Simple Object: A Desk
 
-Let's start with something straightforward. We want a heavy oak desk in the room. It does not need to do anything fancy yet; it just needs to exist.
+Start with a simple object: a heavy oak desk in the room that just exists and can be described.
 
 Open your `data/rooms/_main.if` file. Beneath your room description, add the following code. Use the **Tab** key to indent the lines under `@ desk`.
 
@@ -75,7 +75,7 @@ When the player types `open drawer`, the engine runs your script:
 
 This essentially peels off the "current status" sticky note and replaces it with one that says "open".
 
-### 🧠 Under the Hood: The Stack & RPN
+### How the Stack & RPN Work
 
 In the IF engine, scripts beginning with `:` are evaluated using **Reverse Polish Notation (RPN)** on a value stack:
 

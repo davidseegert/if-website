@@ -11,7 +11,7 @@ Have you ever wanted to write a story where the reader decides what happens next
 
 In this book, we won't assume you have any prior programming experience. We will treat learning IF just like learning a new spoken language: starting with the basics of vocabulary and grammar, and slowly building up to complex sentences and stories.
 
-By the end of this guide, you will have a working storytelling engine on your computer, ready to bring your imagination to life. Let's turn the page and get started.
+By the end of this guide, you will have the IF engine installed and running locally.
 
 ## What You'll Build
 

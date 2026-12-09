@@ -6,7 +6,7 @@ description: "Compile single-player CLI .if games directly into standard Z-machi
 
 # Z-Machine Compilation (`.z5` / `.z8`)
 
-The **Z-Machine compiler** (`if-zcode` or `if --zcode`) compiles single-player CLI `.if` projects directly into standard **Z-machine v5 (`.z5`)** and **v8 (`.z8`)** story files—using only the Go standard library with **no external Inform 6 or ZILF toolchain** required.
+The **Z-Machine compiler** (`if-zcode` or `if --zcode`) compiles single-player CLI `.if` projects directly into standard **Z-machine v5 (`.z5`)** and **v8 (`.z8`)** story files using only the Go standard library, with no Inform 6 or ZILF toolchain required.
 
 Compiled story files run in any standard Z-machine interpreter such as **Frotz**, **`dfrotz`**, **Gargoyle**, **Spatterlight**, or browser-based Z-code players (e.g., Parchment).
 

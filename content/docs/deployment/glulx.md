@@ -6,9 +6,9 @@ description: "Compile single-player CLI .if games directly into standard 32-bit 
 
 # Glulx Compilation (`.ulx`)
 
-The **Glulx compiler** (`if-glulx` or `if --glulx`) compiles single-player CLI `.if` projects directly into standard **Glulx 3.1.2 (`.ulx`)** story binaries—using only the Go standard library with no external assembler required.
+The **Glulx compiler** (`if-glulx` or `if --glulx`) compiles single-player CLI `.if` projects directly into standard **Glulx 3.1.2 (`.ulx`)** story binaries using only the Go standard library, with no external assembler required.
 
-Compared to Z-machine `.z5`/`.z8`, Glulx offers a **32-bit virtual machine** with no 64 KB RAM cap, full UTF-32 **Glk Unicode I/O**, and native IEEE-754 **floating-point math**—playable in modern interpreters such as **Glulxe**, **Git**, **Gargoyle**, **Spatterlight**, and web interpreters like **Quixe**.
+Compared to Z-machine `.z5`/`.z8`, Glulx offers a **32-bit virtual machine** with no 64 KB RAM cap, full UTF-32 **Glk Unicode I/O**, and native IEEE-754 **floating-point math**. Output files run in interpreters such as **Glulxe**, **Git**, **Gargoyle**, **Spatterlight**, and web interpreters like **Quixe**.
 
 ---
 

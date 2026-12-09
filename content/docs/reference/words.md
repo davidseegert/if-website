@@ -6,7 +6,7 @@ title: Words
 
 In the IF engine, everything boils down to **Words**. A command is a word. A number is a word. An operator like `+` is a word.
 
-Understanding how the engine reads these words—from right to left, using a stack—is the key to mastering advanced scripting. It's a bit like learning the grammar of a foreign language (like Yoda speak!).
+The engine evaluates these words from right to left using a value stack.
 
 This section dives into the low-level mechanics of how the engine reads and understands your scripts, and provides a reference for all available words.
 
@@ -28,7 +28,7 @@ Execution order:
 
 ## Built-in Words Refrence
 
-Here is the dictionary of magic spells. These are the raw verbs you use to manipulate reality behind the scenes.
+Below is the full list of built-in words supported by the stack interpreter.
 
 ### Game Control
 

@@ -48,7 +48,7 @@ In dev builds, pass the `--debug` (or `--dev` / `-debug`) flag at runtime to act
 * **Verbose Engine Logging & Room Dump:** Prints room definition JSON dumps on each turn and streams logs to stdout/stderr.
 
 ### Production Release Hardening
-By default (omitting `-tags dev`), standalone production binaries (`if-cli`, `if-server`, etc.) register **no developer input commands**, disable `--debug`, and silence debug logs. Players cannot invoke `_save`, `_load`, `_reset`, or inspect variables through user inputs. Furthermore, `if-cli` never compiles or links the static linter (`pkg/lint`) or Language Server (`pkg/lsp`), keeping player executables minimal.
+By default (omitting `-tags dev`), standalone production binaries (`if-cli`, `if-server`, etc.) register **no developer input commands**, disable `--debug`, and silence debug logs. Players cannot invoke `_save`, `_load`, `_reset`, or inspect variables through user inputs. `if-cli` also leaves out the static linter (`pkg/lint`) and Language Server (`pkg/lsp`), keeping player executables minimal.
 
 ### Standalone Compiler & Tooling Binaries (`if-lsp`, `if-zcode`, `if-glulx`, `if-c`)
 * **Language Server (`if-lsp`)**: For editor integration (`if-vscode`), `./build.sh` builds a dedicated, lightweight `if-lsp` binary (`go build -C if-lang -ldflags="-s -w" -o if-lsp ./cmd/if-lsp`) containing only the static indexer and LSP server without runtime servers or embedded assets.

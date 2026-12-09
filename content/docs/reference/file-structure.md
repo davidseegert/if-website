@@ -6,7 +6,7 @@ title: File Structure
 
 Just like a well-organized library makes it easy to find books, a well-organized project makes it easy to build a game. The IF engine expects to find your files in specific places so it knows what is a room, what is a customized command, and what is a save file.
 
-This structure is your blueprint. By following this layout, you ensure that the engine can find everything it needs to bring your world to life.
+The engine expects your project files to follow this layout so it can locate rooms, commands, variables, and callbacks.
 
 Below is the map of a standard project. Use this as a checklist to make sure everything is in its right home.
 

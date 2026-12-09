@@ -8,7 +8,7 @@ You create your own variables to track things like "has_key" or "gold_coins." Bu
 
 These variables track the fundamental physics of the world: Where is the player right now? Where is that sword located? How many coins are in that stack?
 
-Typically, the engine manages these for you automatically. But knowing how to read them gives you a deeper understanding of the simulation running under the hood.
+The engine updates these automatically, and your scripts can read them whenever they need the current room, last command, or inventory state.
 
 System variables are used by the engine to track game state and provide information to scripts.
 

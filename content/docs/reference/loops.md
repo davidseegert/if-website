@@ -6,7 +6,7 @@ title: Loops
 
 Sometimes you need to do the same thing over and over again. Maybe you want to count down a timer from 10 to 1, or print a message five times. Instead of writing the command five times, you can use a **Loop**.
 
-A loop asks the computer to "repeat this action until I tell you to stop." It is a powerful tool for automating repetitive tasks within your game scripts.
+A loop repeats a block of script lines until a condition stops holding or a list of items is exhausted.
 
 Here we explain the syntax for creating these repeating cycles.
 

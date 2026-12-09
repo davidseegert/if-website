@@ -6,7 +6,7 @@ title: IF Programming Language
 
 # Create Worlds with Words
 
-IF is a programming language for text adventures. Unleash your creativity and build immersive, interactive stories with a simple and powerful scripting language. 
+IF is a scripting language for writing text adventures and interactive fiction.
 
 {{< button-primary url="/" >}}
     Start Your Adventure

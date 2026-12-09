@@ -5,7 +5,7 @@ weight: 200
 
 # Your First Room
 
-Every great journey begins with a single step, and every great game begins with a single room. In Interactive Fiction, the "room" is the fundamental unit of space. It could be a bedroom, a forest clearing, or even the cockpit of a starship.
+Every IF game starts with a room. A room is the basic unit of space: it can be a bedroom, a forest clearing, or the cockpit of a starship.
 
 In this chapter, we will create your very first room. We will write the text that sets the scene for your player and defines the atmosphere of your game.
 
@@ -81,7 +81,7 @@ You are in a large, cold room. The air smells of dust.
 The engine reloads the room file immediately. This makes writing and testing your game incredibly fast!
 
 {{< alert type="tip" >}}
-**Instant Hot-Reloading**: The engine invalidates all static file caches at the start of every input/output cycle. Any changes you save to rooms, objects, commands, or aliases on disk take effect on the **very next turn**—no restarting needed!
+**Instant Hot-Reloading**: The engine invalidates all static file caches at the start of every input/output cycle. Any changes you save to rooms, objects, commands, or aliases on disk take effect on the **very next turn**, without restarting.
 {{< /alert >}}
 
 

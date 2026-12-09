@@ -6,7 +6,7 @@ description: "Transpile single-player CLI .if games to portable, dependency-free
 
 # ANSI C89 Transpiler (`.c`)
 
-The **ANSI C89 transpiler** (`if-c` or `if --c`) compiles single-player CLI `.if` projects into a single, self-contained **ANSI C89** (ISO C90) source file—requiring **only the C standard library and `-lm`** at link time.
+The **ANSI C89 transpiler** (`if-c` or `if --c`) compiles single-player CLI `.if` projects into a single, self-contained **ANSI C89** (ISO C90) source file that needs only the C standard library and `-lm` at link time.
 
 Because C89 is universally supported across desktop, server, retro, and embedded toolchains (GCC, Clang, MSVC, MinGW, TCC, DJGPP, etc.), you can compile the generated `.c` file to a tiny standalone native executable without shipping a Go runtime or interpreter.
 

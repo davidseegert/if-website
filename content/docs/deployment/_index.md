@@ -6,7 +6,7 @@ description: "Deploying and distributing your Interactive Fiction games."
 
 # Deploying Your Interactive Fiction Game
 
-Once you have written a masterpiece in the `.if` scripting language, it's time to share it with players! The `if-lang` toolchain provides multiple compiler and runtime targets to suit different platforms and playing styles:
+Once your `.if` game is ready, you can package or compile it for several targets:
 
 1. **[Build Flags & Release Modes]({{< ref "build-flags.md" >}})**: Configure compilation with build tags like `dev` (developer shortcuts and `--debug` inspection) and `embedded` (single standalone binary).
 2. **[CLI & Encryption (Terminal)]({{< ref "cli.md" >}})**: Distribute standard terminal-based executables, or bundle your game into a single AES-256-GCM encrypted binary.

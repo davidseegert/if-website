@@ -6,7 +6,7 @@ description: "Compile and deploy your game as a standalone, serverless browser a
 
 # WebAssembly (WASM) Deployment
 
-The WebAssembly (WASM) build target allows you to compile your entire game—both the engine interpreter and your encrypted story scripts—into a single `.wasm` binary. 
+The WebAssembly (WASM) build target compiles both the engine interpreter and your encrypted story scripts into a single `.wasm` binary.
 
 This enables players to experience your game completely client-side in their browsers. Save files and variables are persisted locally to the browser's `localStorage`, making your game **100% serverless**!
 
@@ -44,7 +44,7 @@ Open your browser and navigate to `http://localhost:8080` to playtest your clien
 ---
 
 ## 3. Server Configuration (MIME Types)
-When uploading your game to a production server, it is **crucial** that the server serves `.wasm` files with the correct MIME header: `application/wasm`.
+When uploading your game to a production server, the server must serve `.wasm` files with the `application/wasm` MIME type.
 
 If the server sends the wrong MIME type, browsers will refuse to initialize the game and throw a console error:
 > `TypeError: Failed to execute 'compile' on 'WebAssembly': Incorrect response MIME type`

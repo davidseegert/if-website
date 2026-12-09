@@ -9,23 +9,21 @@ You've done it! You've built a world, filled it with objects, scripted logic, an
 
 In this final chapter, we'll look at how to package your game and share it with your friends. We'll also give you a roadmap for where to go next to learn even more advanced techniques.
 
-Your journey as a game developer has just begun.
-
-Congratulations! You've completed your first interactive fiction game. Let's recap what you've learned and explore where to go from here.
+You now have a working interactive fiction game. Here is a quick recap of what you built and where to go next.
 
 ## What You've Accomplished
 
 Through building the escape room game, you've mastered:
 
 ### Core Concepts
-- ✅ **Project setup** - Installing Go, building the engine, understanding the file structure
-- ✅ **Room creation** - Writing room descriptions, controlling line breaks with `..`
-- ✅ **Objects** - Defining objects with `@`, creating descriptions, making them interactive
-- ✅ **Commands** - Creating custom commands with `!` and chaining actions
-- ✅ **Scripting** - Using `:` syntax for `goto`, `set`, `get`, and `print`
-- ✅ **Variables** - Tracking game state in `variables.if`, changing values during gameplay
-- ✅ **Conditional logic** - Using `?` for if statements and `~` for else
-- ✅ **Multiple rooms** - Creating connected spaces and moving between them
+- **Project setup**: Installing Go, building the engine, understanding the file structure
+- **Room creation**: Writing room descriptions, controlling line breaks with `..`
+- **Objects**: Defining objects with `@`, creating descriptions, making them interactive
+- **Commands**: Creating custom commands with `!` and chaining actions
+- **Scripting**: Using `:` syntax for `goto`, `set`, `get`, and `print`
+- **Variables**: Tracking game state in `variables.if`, changing values during gameplay
+- **Conditional logic**: Using `?` for if statements and `~` for else
+- **Multiple rooms**: Creating connected spaces and moving between them
 
 ### The Complete Escape Room
 
@@ -151,13 +149,9 @@ Stuck or want to learn more?
 - **Code Examples** - Look at the test files in the engine repository
 - **Community** - Check the project's GitHub for issues and discussions
 
-## Your IF Journey Continues
+## Where to Go Next
 
-You've built something amazing—a working interactive fiction game! The skills you've learned here form the foundation for creating rich, complex narrative experiences.
-
-Some famous IF games started with simple concepts like your escape room and grew into beloved classics. Who knows where your game will go?
-
-**Keep creating, keep experimenting, and most importantly—have fun!**
+From here, check the [reference documentation](../reference/basic-syntax.md) for full language details, or pick a target under [Deployment](../deployment/_index.md) when you are ready to build and share your game.
 
 ---
 
@@ -182,5 +176,3 @@ Here's a cheat sheet of what you learned:
 - `: print "text"` - Display text
 - `: take item` - Add to inventory
 - `: has item` - Check if player has item
-
-Happy coding! 🎮✨

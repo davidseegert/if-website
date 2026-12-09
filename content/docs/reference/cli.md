@@ -126,7 +126,7 @@ CLI-mode features are targeted; MUD/multiplayer words and floating-point literal
 
 ## Developer Debug Mode (`--debug`)
 
-In dev builds, passing the `--debug` (or `--dev`) flag unlocks real-time inspection and testing capabilities:
+In dev builds, passing the `--debug` (or `--dev`) flag enables live inspection and testing:
 
 ```bash
 ./if --debug
@@ -175,10 +175,10 @@ In dev builds, passing the `--debug` (or `--dev`) flag unlocks real-time inspect
    STACK: [item1 item2].
    ```
 5. **Developer Shortcuts**:
-   - `_save [slot]` – saves current game state to a named slot.
-   - `_load <slot>` – loads game state from a slot.
-   - `_reset` – restores game to its initial starting state.
-   - `_inventory` – displays inventory state.
+   - `_save [slot]`: saves current game state to a named slot.
+   - `_load <slot>`: loads game state from a slot.
+   - `_reset`: restores game to its initial starting state.
+   - `_inventory`: displays inventory state.
 6. **Room Dumps & Verbose Logs**:
    Prints the parsed room JSON structure on each turn and streams logs to the console.
 
@@ -224,12 +224,12 @@ For production distribution, standalone binaries can be compiled without the `de
 ./build.sh
 ```
 This produces:
-* `if-cli` – standalone player CLI (excludes LSP and dev tools)
-* `if-server` – standalone web server
-* `if-mud-server` – standalone MUD server
-* `if-mud-client` – standalone MUD client
-* `if-encrypt` – asset encryption tool
-* `if-lsp` – lightweight standalone Language Server binary (also copied to `if-vscode/bin/if-lsp`)
-* `if-zcode` – standalone Z-machine (`.z5`/`.z8`) story compiler
-* `if-glulx` – standalone Glulx 3.1.2 (`.ulx`) story compiler
-* `if-c` – standalone ANSI C89 (`.c`) transpiler
+* `if-cli`: standalone player CLI (excludes LSP and dev tools)
+* `if-server`: standalone web server
+* `if-mud-server`: standalone MUD server
+* `if-mud-client`: standalone MUD client
+* `if-encrypt`: asset encryption tool
+* `if-lsp`: lightweight standalone Language Server binary (also copied to `if-vscode/bin/if-lsp`)
+* `if-zcode`: standalone Z-machine (`.z5`/`.z8`) story compiler
+* `if-glulx`: standalone Glulx 3.1.2 (`.ulx`) story compiler
+* `if-c`: standalone ANSI C89 (`.c`) transpiler

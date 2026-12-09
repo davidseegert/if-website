@@ -3,7 +3,7 @@ title: Basic Syntax
 ---
 # Basic Syntax
 
-Every language has rules. English has grammar, music has notation, and the IF engine has **Syntax**. Don't let the technical word scare you—it just means the "punctuation" or specific way you need to write things so the computer understands you.
+Every language has rules. English has grammar, music has notation, and the IF engine has **Syntax**. Syntax is just the set of formatting rules and prefixes the engine expects when reading your script files.
 
 Think of writing code like writing a screenplay. You have specific formats to tell the difference between what a character says, what the scene looks like, and what actions occur. Similarly, in IF, we use simple symbols to tell the computer: "This is a room," or "This is an object," or "This is something the character says."
 

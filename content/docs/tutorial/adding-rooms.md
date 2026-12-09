@@ -70,9 +70,9 @@ Now you have a complete game loop!
 4.  `take key`
 5.  `open door` -> "The door creaks open." -> THE END!
 
-## Congratulations!
+## Wrapping Up
 
-You have built a fully functional Interactive Fiction game from scratch. You learned about:
+You now have a working Interactive Fiction game built around:
 *   Room descriptions
 *   Objects (`@ desk`)
 *   Object Variables (`$ status`)
