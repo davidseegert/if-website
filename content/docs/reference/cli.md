@@ -30,6 +30,12 @@ The unified executable is called **`if`**. In development builds, it contains al
 
 # Project Scaffolding
 ./if --new [project_name]
+
+# Static Story Linter & Validator
+./if --check [dir]
+
+# Language Server Protocol (LSP) over stdio
+./if --lsp [options]
 ```
 
 ---
@@ -59,6 +65,34 @@ To scaffold a clean, minimal starting adventure:
 ```
 
 *Note: If the target directory already exists, the engine safely aborts with an error.*
+
+---
+
+## Static Story Linter (`--check`)
+
+To validate your `.if` story files for broken room links, missing objects, unknown Forth words, stack underflows, or invalid placeholders without launching the game:
+
+```bash
+# Check default 'data' directory
+./if --check
+
+# Check a specific game directory
+./if --check my_story
+```
+
+`--check` exits with code `0` if no errors are found, or `1` if errors are detected.
+
+---
+
+## Language Server (`--lsp`)
+
+The unified `if` binary and the lightweight standalone `if-lsp` binary provide a Language Server Protocol (LSP) server over `stdio` for editor integration (see [VS Code Extension & Language Server](../vscode-lsp/)):
+
+```bash
+./if --lsp --game=data
+# or using the standalone binary:
+./if-lsp --game=data
+```
 
 ---
 
@@ -162,8 +196,9 @@ For production distribution, standalone binaries can be compiled without the `de
 ./build.sh
 ```
 This produces:
-* `if-cli` – standalone player CLI
+* `if-cli` – standalone player CLI (excludes LSP and dev tools)
 * `if-server` – standalone web server
 * `if-mud-server` – standalone MUD server
 * `if-mud-client` – standalone MUD client
 * `if-encrypt` – asset encryption tool
+* `if-lsp` – lightweight standalone Language Server binary (also copied to `if-vscode/bin/if-lsp`)
