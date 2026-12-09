@@ -50,9 +50,11 @@ In dev builds, pass the `--debug` (or `--dev` / `-debug`) flag at runtime to act
 ### Production Release Hardening
 By default (omitting `-tags dev`), standalone production binaries (`if-cli`, `if-server`, etc.) register **no developer input commands**, disable `--debug`, and silence debug logs. Players cannot invoke `_save`, `_load`, `_reset`, or inspect variables through user inputs. Furthermore, `if-cli` never compiles or links the static linter (`pkg/lint`) or Language Server (`pkg/lsp`), keeping player executables minimal.
 
-### Standalone `if-lsp` & `if-zcode` Binaries
+### Standalone Compiler & Tooling Binaries (`if-lsp`, `if-zcode`, `if-glulx`, `if-c`)
 * **Language Server (`if-lsp`)**: For editor integration (`if-vscode`), `./build.sh` builds a dedicated, lightweight `if-lsp` binary (`go build -C if-lang -ldflags="-s -w" -o if-lsp ./cmd/if-lsp`) containing only the static indexer and LSP server without runtime servers or embedded assets.
 * **Z-Machine Compiler (`if-zcode`)**: Builds a standalone `.z5`/`.z8` compiler (`go build -C if-lang -o if-zcode ./cmd/if-zcode`) containing only the Z-machine compiler backend (`pkg/zcode`).
+* **Glulx Compiler (`if-glulx`)**: Builds a standalone `.ulx` compiler (`go build -C if-lang -o if-glulx ./cmd/if-glulx`) containing only the Glulx 3.1.2 compiler backend (`pkg/glulx`).
+* **ANSI C89 Transpiler (`if-c`)**: Builds a standalone `.c` transpiler (`go build -C if-lang -o if-c ./cmd/if-c`) containing only the C89 transpiler backend (`pkg/cgen`).
 
 ---
 

@@ -39,6 +39,12 @@ The unified executable is called **`if`**. In development builds, it contains al
 
 # Z-Machine Compiler (.z5 / .z8)
 ./if --zcode -game <dir> -out <story.z5|story.z8>
+
+# Glulx 3.1.2 Compiler (.ulx)
+./if --glulx -game <dir> -out <story.ulx>
+
+# ANSI C89 Transpiler (.c)
+./if --c -game <dir> -out <story.c>
 ```
 
 ---
@@ -225,3 +231,5 @@ This produces:
 * `if-encrypt` – asset encryption tool
 * `if-lsp` – lightweight standalone Language Server binary (also copied to `if-vscode/bin/if-lsp`)
 * `if-zcode` – standalone Z-machine (`.z5`/`.z8`) story compiler
+* `if-glulx` – standalone Glulx 3.1.2 (`.ulx`) story compiler
+* `if-c` – standalone ANSI C89 (`.c`) transpiler
