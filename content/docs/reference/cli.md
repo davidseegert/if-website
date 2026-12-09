@@ -36,6 +36,9 @@ The unified executable is called **`if`**. In development builds, it contains al
 
 # Language Server Protocol (LSP) over stdio
 ./if --lsp [options]
+
+# Z-Machine Compiler (.z5 / .z8)
+./if --zcode -game <dir> -out <story.z5|story.z8>
 ```
 
 ---
@@ -93,6 +96,25 @@ The unified `if` binary and the lightweight standalone `if-lsp` binary provide a
 # or using the standalone binary:
 ./if-lsp --game=data
 ```
+
+---
+
+## Z-Machine Compiler (`--zcode`)
+
+Compile a single-player CLI `.if` project directly to a standard Z-machine v5 (`.z5`) or v8 (`.z8`) story file playable in interpreters like Frotz (`frotz`, `dfrotz`) or Gargoyle:
+
+```bash
+# Auto-select v5 (or v8 if story exceeds 256 KB)
+./if --zcode -game data -out story.z5
+
+# Force Z-machine v8 target
+./if --zcode -game data -out story.z8 -version 8
+
+# Standalone binary
+./if-zcode -game data -out story.z5
+```
+
+CLI-mode features are targeted; MUD/multiplayer words and floating-point literals emit warnings (floats truncate to 16-bit signed integers).
 
 ---
 
