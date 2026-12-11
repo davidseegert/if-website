@@ -1,5 +1,11 @@
 :root {
     --sidebar-width: 260px;
+    --docs-body: #232323;
+    --docs-muted: #616161;
+    --docs-line: #e3e3e3;
+    --docs-accent: #0b5ed7;
+    --docs-code-bg: #f2f3f5;
+    --docs-measure: 80ch;
 }
 
 body {
@@ -21,7 +27,7 @@ body {
 }
 
 aside {
-    border-right: 1px solid var(--line-gray);
+    border-right: 1px solid var(--docs-line);
     width: var(--sidebar-width);
     box-sizing: border-box;
     flex-shrink: 0;
@@ -45,6 +51,24 @@ aside {
     flex: 1;
 }
 
+/* ---- Readable measure ---- */
+
+.docs-content main.wrapper {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+    padding-top: 2.25rem;
+    padding-bottom: 3.5rem;
+    font-size: 1.025rem;
+    line-height: 1.7;
+    color: var(--docs-body);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+}
+
 .docs-content footer {
     margin-top: auto;
 }
@@ -53,6 +77,8 @@ aside {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    font-size: 0.93rem;
+    line-height: 1.5;
 }
 
 .sidebar-nav ul {
@@ -61,7 +87,7 @@ aside {
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.25rem;
 }
 
 .sidebar-open {
@@ -77,39 +103,196 @@ aside {
     display: block;
     color: inherit;
     text-decoration: inherit;
-    padding: 0.5rem;
+    padding: 0.45rem 0.6rem;
     border-radius: 0.25rem;
+    line-height: 1.45;
 
     &:hover {
         background: rgba(0, 0, 0, 0.05);
     }
 }
 
-p code {
-    background-color: #eee;
-    padding: 2px 4px;
-    border-radius: 3px;
+/* ---- Docs typography ---- */
+
+.docs-content main > *:first-child {
+    margin-top: 0;
 }
 
+.docs-content main h1,
+.docs-content main h2,
+.docs-content main h3,
+.docs-content main h4 {
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    scroll-margin-top: 6rem;
+    color: #1a1a1a;
+}
+
+.docs-content main h1 {
+    font-family: 'Lusitana', Georgia, serif;
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    font-weight: 700;
+}
+
+.docs-content main h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin: 2.5rem 0 0.9rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--docs-line);
+}
+
+.docs-content main h3 {
+    font-size: 1.22rem;
+    font-weight: 650;
+    margin: 2rem 0 0.65rem;
+}
+
+.docs-content main h4 {
+    font-size: 1.05rem;
+    font-weight: 650;
+    margin: 1.6rem 0 0.5rem;
+}
+
+.docs-content main p {
+    margin: 0 0 1.15rem;
+    max-width: var(--docs-measure);
+}
+
+.docs-content main a {
+    color: var(--docs-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.docs-content main a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.docs-content main strong {
+    font-weight: 650;
+}
+
+.docs-content main ul,
+.docs-content main ol {
+    margin: 0 0 1.25rem;
+    padding-left: 1.6rem;
+    max-width: var(--docs-measure);
+}
+
+.docs-content main li {
+    margin-block: 0.4rem;
+    line-height: 1.65;
+}
+
+.docs-content main li::marker {
+    color: var(--docs-muted);
+}
+
+.docs-content main li > ul,
+.docs-content main li > ol {
+    margin-block: 0.4rem 0.2rem;
+}
+
+.docs-content main hr {
+    border: none;
+    height: 1px;
+    background-color: var(--docs-line);
+    margin: 2.25rem 0;
+}
+
+.docs-content main blockquote {
+    margin: 0 0 1.25rem;
+    padding: 0.15rem 0 0.15rem 1.1rem;
+    border-left: 3px solid var(--docs-line);
+    color: #555;
+}
+
+.docs-content main blockquote p {
+    margin-block: 0.5rem;
+}
+
+.docs-content main img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.25rem;
+}
+
+.docs-content main p code,
+.docs-content main li code,
+.docs-content main td code,
+.docs-content main th code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    line-height: 1.5;
+    background-color: var(--docs-code-bg);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 0.12em 0.35em;
+    border-radius: 0.25rem;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.docs-content main pre {
+    margin: 0 0 1.4rem;
+    padding: 1rem 1.2rem;
+    border-radius: 0.375rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+.docs-content main pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    white-space: pre;
+    font-size: inherit;
+}
+
+.docs-content main .code pre {
+    margin-bottom: 0;
+}
+
+.docs-content main .code {
+    margin: 0 0 1.4rem;
+}
 
 table {
     width: 100%;
-    overflow: auto;
+    max-width: 100%;
     display: block;
+    overflow-x: auto;
     border-collapse: collapse;
     border-spacing: 0;
-    margin-block: 1rem;
-
+    margin: 0 0 1.5rem;
+    font-size: 0.94rem;
+    line-height: 1.55;
 }
 
 table th {
-    font-weight: bold;
+    font-weight: 650;
+    text-align: left;
+    background-color: #f5f6f7;
 }
 
 table th,
 table td {
-    border-block: 1px solid #ddd;
-    padding: 6px 13px;
+    border: 1px solid var(--docs-line);
+    padding: 0.65rem 0.9rem;
+    vertical-align: top;
+}
+
+table tr:nth-child(even) td {
+    background-color: rgba(0, 0, 0, 0.015);
 }
 
 
@@ -126,6 +309,21 @@ table td {
     .docs-content {
         overflow-y: visible;
         padding-inline: 0;
+    }
+
+    .docs-content main.wrapper {
+        margin-inline: auto;
+        padding: 1.5rem 1.25rem 3rem;
+        font-size: 1rem;
+        line-height: 1.68;
+    }
+
+    .docs-content main h1 {
+        font-size: 2rem;
+    }
+
+    .docs-content main h2 {
+        font-size: 1.38rem;
     }
 
     aside {
@@ -149,24 +347,55 @@ table td {
 
 
 .alert {
-    padding: 1rem;
-    border-radius: 0.5rem;
-    margin-block: 1rem;
+    position: relative;
+    padding: 0.95rem 1.1rem 0.95rem 1.3rem;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 0.375rem;
+    margin: 0 0 1.4rem;
+    font-size: 0.96rem;
+    line-height: 1.62;
+    overflow: hidden;
+}
+
+.alert::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #ccc;
+}
+
+.alert p:last-child {
+    margin-bottom: 0;
 }
 
 .alert-title {
-    font-weight: bold;
-    margin-bottom: 0.5rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
 }
 
 .alert-note {
-    background: #e5f0fc;
+    background: #eaf2fd;
+}
+
+.alert-note::before {
+    background: #3b82f6;
 }
 
 .alert-tip {
-    background: #fffadb;
+    background: #fff9db;
+}
+
+.alert-tip::before {
+    background: #d9a400;
 }
 
 .alert-warning {
     background: #fff3cd;
+}
+
+.alert-warning::before {
+    background: #d97706;
 }

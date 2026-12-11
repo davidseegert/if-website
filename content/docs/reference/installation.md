@@ -9,8 +9,6 @@ Before writing your first story, you need the IF engine on your computer so you 
 
 Think of this as setting up your desk before writing: once the `if` executable is ready, creating a new game takes a single command.
 
----
-
 ## Option 1: Download a Prebuilt Binary (Fastest)
 
 1. Visit the [GitHub Releases Page](https://github.com/davidseegert/interactive-fiction/releases).
@@ -23,8 +21,6 @@ Think of this as setting up your desk before writing: once the `if` executable i
 ```
 
 *(On Windows PowerShell or Command Prompt, run `if.exe --help`.)*
-
----
 
 ## Option 2: Build from Source (Requires Go)
 
@@ -41,15 +37,11 @@ go build -C if-lang -tags dev -o if ./cmd/if
 
 This creates the `if` executable inside `if-lang/` (or run `./build.sh` from the repository root to run the test suite and build all standalone tools).
 
----
-
 ## Optional: Editor Support (VS Code)
 
 While you can edit `.if` files in any plain-text editor, we recommend [VS Code](https://code.visualstudio.com/) with the official **Interactive Fiction extension**. It adds syntax highlighting, live error checking, hover docs for stack execution order, and autocomplete for rooms, objects, and variables.
 
 See [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}}) for setup details.
-
----
 
 ## Next Step
 

@@ -9,8 +9,6 @@ A story that never reacts to the player isn't interactive. To make your world re
 
 Think of a condition as a fork in the road: the engine checks a true-or-false fact and runs only the matching indented branch.
 
----
-
 ## If (`?`)
 
 The `?` prefix evaluates a script condition. If the condition pushes **`true`**, the indented block beneath `?` runs.
@@ -30,8 +28,6 @@ The `?` prefix evaluates a script condition. If the condition pushes **`true`**,
 {{< alert type="warning" >}}
 **Booleans are strict (`true` / `false`):** `?` expects an actual `Boolean` value (`true` or `false`), **not** a number. Writing `? $coins` or `? 1` triggers a type error. Always use a comparison (`? > $coins 0`, `? = $flag 1`) or a boolean word (`? player_has @key`).
 {{< /alert >}}
-
----
 
 ## Elseif & Else (`~`)
 
@@ -63,8 +59,6 @@ A bare `~` with nothing after it acts as a catch-all `else` branch if every prev
     Status is unknown.
 ```
 
----
-
 ## Combining Conditions (`and`, `or`, `not`)
 
 Combine multiple checks using `not`, `and`, or `or` (remembering right-to-left stack evaluation):
@@ -83,8 +77,6 @@ Combine multiple checks using `not`, `and`, or `or` (remembering right-to-left s
     The conductor blocks the train car.
 ```
 
----
-
 ## Nested Conditions
 
 You can nest `?` / `~` blocks by indenting further:
@@ -99,8 +91,6 @@ You can nest `?` / `~` blocks by indenting further:
 ~
     You don't have the key.
 ```
-
----
 
 ## Conditional Definitions
 

@@ -16,8 +16,6 @@ Once your `.if` game is ready, you can package or compile it for almost anywhere
 * **Want players to explore and chat together online?** Pick **[Multiplayer MUD]({{< ref "docs/deployment/mud.md" >}})**.
 * **Want to play on classic IF interpreters or native desktop/retro hardware?** Pick **[Z-Machine]({{< ref "docs/deployment/zcode.md" >}})**, **[Glulx]({{< ref "docs/deployment/glulx.md" >}})**, or **[ANSI C89]({{< ref "docs/deployment/c.md" >}})**.
 
----
-
 ## All Deployment Guides
 
 1. **[Build Flags & Release Modes]({{< ref "docs/deployment/build-flags.md" >}})**: Configure compilation with Go build tags (`dev` for `--debug` tools, `embedded` for single-file encrypted binaries).
@@ -30,8 +28,6 @@ Once your `.if` game is ready, you can package or compile it for almost anywhere
 8. **[Glulx 3.1.2 (`.ulx`)]({{< ref "docs/deployment/glulx.md" >}})**: Compile single-player CLI stories into 32-bit Glulx binaries with full Glk Unicode I/O and floating-point support.
 9. **[Multiplayer MUD]({{< ref "docs/deployment/mud.md" >}})**: Host a persistent Multi-User Dungeon server where players explore, emote, chat, and trade together.
 10. **[Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}})**: Compare supported features, unsupported words, parser caveats, and runtime limits across all targets.
-
----
 
 ## Compiler & Runtime Targets Overview
 

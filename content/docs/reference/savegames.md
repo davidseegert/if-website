@@ -7,8 +7,6 @@ weight: 160
 
 Players don't always finish an adventure in one sitting, and authors often want to inspect game state while debugging. **Savegames** let players bookmark their progress and resume later, with zero manual serialization code from you.
 
----
-
 ## How Persistence Works
 
 All **persistent** state (`$` variables, current room `$_room`, object locations `$_location`, and inventory counts `$_amount`) is stored on disk inside `save/<game_dir>/_current.if` as plain, human-readable text.
@@ -24,8 +22,6 @@ save/
     └── myslot/           ' Named save slot "myslot"
         └── _current.if
 ```
-
----
 
 ## Enabling Save, Load, and Reset Commands
 
@@ -50,8 +46,6 @@ Because IF lets you choose your own player vocabulary, you wire `save`, `load`, 
 
 *(When running in `--debug` mode during development, `_save`, `_load`, and `_reset` are also available automatically without adding them to `commands.if`.)*
 
----
-
 ## Example Usage
 
 ```text
@@ -69,15 +63,11 @@ You stand before the iron gate...
 
 *(Note: When compiling for Z-Machine or Glulx, `save` and `load` use the interpreter's native file save dialog and ignore slot name arguments. In WASM builds, saves are stored in browser `localStorage`.)*
 
----
-
 ## What Gets Saved
 
 * **Current room** (`$_room`)
 * **Object locations & inventory** (`@obj$_location`, `@obj$_amount`, `@obj$_taken`)
 * **All persistent variables** (`$var`, `$$var`, `#room$var`, `@obj$var`)
-
----
 
 ## Debugging with Save Files
 

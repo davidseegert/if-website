@@ -8,8 +8,6 @@ description: "Learn how to replace the default HTML, CSS, and media assets to br
 
 The built-in web player works right out of the box, but you can replace its HTML, CSS, JavaScript, and media assets with your own custom design—without editing or recompiling the Go server.
 
----
-
 ## 1. Custom Asset Directory (`<GameDir>/server/`)
 
 To override the default frontend, create a folder named `server` inside your game directory (the folder passed to `-game`).
@@ -33,8 +31,6 @@ my-game-data/
     └── music.mp3
 ```
 
----
-
 ## 2. URL Mapping
 
 Files inside your `server/` folder are served straight from the root of the web server:
@@ -42,8 +38,6 @@ Files inside your `server/` folder are served straight from the root of the web 
 * `my-game-data/server/index.html` → `http://localhost:8080/`
 * `my-game-data/server/style.css` → `http://localhost:8080/style.css`
 * `my-game-data/server/logo.svg` → `http://localhost:8080/logo.svg`
-
----
 
 ## 3. Communication Protocol (HTTP API)
 

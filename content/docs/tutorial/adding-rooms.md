@@ -12,8 +12,6 @@ In this chapter, you will:
 2. Add `@ door` to `rooms/_main.if` and check the player's inventory.
 3. Use `: goto #end` to move the player between rooms.
 
----
-
 ## 1. Creating the Destination Room
 
 Create a new file called `escape-room/rooms/end.if` and add these lines:
@@ -27,8 +25,6 @@ THE END
 
 * **Room text**: Prints when the player arrives in `#end`.
 * **`: quit`**: Cleanly ends the game loop once the player wins.
-
----
 
 ## 2. Adding the Locked Door
 
@@ -62,8 +58,6 @@ Now open `escape-room/rooms/_main.if` and add `@ door` at the bottom:
 {{< alert type="tip" >}}
 **Multi-Room Navigation:** In larger games, rooms usually link to each other with directional commands like `! north` (`: goto #hallway`) and `! south` (`: goto #_main`). Because `end.if` is our finale, `: quit` wraps up the game right after the victory text.
 {{< /alert >}}
-
----
 
 ## 3. Playing the Complete Game
 
@@ -99,8 +93,6 @@ THE END
 ```
 
 Congratulations—you just built a complete, interactive text adventure from scratch!
-
----
 
 ## What's Next?
 

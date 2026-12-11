@@ -10,8 +10,6 @@ description: "Compile single-player CLI .if games directly into standard 32-bit 
 
 Compared to Z-Machine `.z5`/`.z8`, Glulx adds a **32-bit address space**, full UTF-32 **Glk Unicode I/O**, and native IEEE-754 **floating-point math**. Output files run in interpreters such as **Glulxe**, **Git**, **Gargoyle**, **Spatterlight**, and web interpreters like **Quixe**.
 
----
-
 ## 1. Quick Start
 
 ```bash
@@ -29,8 +27,6 @@ Compared to Z-Machine `.z5`/`.z8`, Glulx adds a **32-bit address space**, full U
 | `-game <dir>` | `data` | Path to the `.if` game data directory. |
 | `-out <path>` | `story.ulx` | Output `.ulx` story file path. |
 
----
-
 ## 2. Why Glulx vs Z-Machine?
 
 | Capability | Z-Machine (`.z5`/`.z8`) | Glulx 3.1.2 (`.ulx`) |
@@ -42,16 +38,12 @@ Compared to Z-Machine `.z5`/`.z8`, Glulx adds a **32-bit address space**, full U
 
 *(Need `.z5`/`.z8` for classic Frotz? See [Z-Machine Compilation]({{< ref "docs/deployment/zcode.md" >}}).)*
 
----
-
 ## 3. Supported Language Features
 
 * **World & Parser:** Rooms (`rooms/**/*.if`), objects (`@obj, optional < parent`), inheritance (`objects/*.if`), optional-word object scoring, `?`/`~` guards, consecutive `!` aliases, global commands, `aliases.if`, and single-word object examination.
 * **Scripting & Math:** Right-to-left Forth stack execution, integer & `float32` arithmetic (`+`, `-`, `*`, `/`), comparisons, `%` conditional loops, `%var` iterator loops, synchronous `>` choice menus, `<word$x>` / `<number$x>` placeholders, custom `words/*.if`, and all callbacks.
 * **Scoped Variables & Inventory:** Bubble-up `$var`, explicit `$$` / `#room$` / `@obj$` scopes, per-turn `&` temp variables, overflow runtime variables, system variables (`$_room`, `$_amount`, `$_location`, `$_taken`, `$_mud`), `player_take`, `player_drop`, `player_use`, `player_has`, `player_inventory`, `object_move`, `object_hide`, `object_show` (`#_hidden`), flow/logic/string/math words (`break`, `continue`, `return`, `and`, `or`, `mod`, `min`, `max`, `floor`, `abs`, `pick`, `str_*`), room lifecycle hooks (`_enter`, `_exit`), conditional choices (`? <cond>`, `0` auto-numbering), `<object$var>` / `<text$var>`, and `input` / `input_word` / `input_number` / `input_float`.
 * **Full VM Snapshot Saves:** `save`, `load`, and `reset` map directly to Glk fileref/stream selectors + Glulx `@save`, `@restore`, and `@restart`, capturing all RAM variables, object states, dynamic strings, and VM call stack.
-
----
 
 ## 4. CLI-Mode Caveats
 

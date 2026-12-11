@@ -8,15 +8,11 @@ description: "Host a persistent Multi-User Dungeon (MUD) for real-time multiplay
 
 A **MUD** (Multi-User Dungeon) turns your interactive fiction story into a shared online world. Multiple players can log in at the same time, see who else is in the room, talk, emote, trade items, and interact with shared rooms in real time.
 
----
-
 ## 1. How MUD Architecture Differs from Single-Player
 
 * **Shared world state:** If one player opens a door or flips a switch in a room, everyone in the world sees that change.
 * **Private player state & inventories:** Each player has their own account, current room (`$_room`), and personal inventory stored under `save/<game_dir>/<username>.if`.
 * **Live broadcasts:** Session channels deliver arrivals, departures, room speech, emotes, and whispers to connected players in real time.
-
----
 
 ## 2. Running the MUD Server & Client
 
@@ -45,8 +41,6 @@ go build -C if-lang -o if-mud-client ./cmd/if-mud-client
 ./if-lang/if-mud-server -port=8080 -game=data
 ./if-lang/if-mud-client -server http://localhost:8080
 ```
-
----
 
 ## 3. Setting Up the Login Room (`rooms/_login.if`)
 
@@ -82,8 +76,6 @@ $ password ""
 ### User Account Storage
 
 Registered accounts are stored inside `users/<game_dir>/<username>`, where passwords are salted and hashed with **SHA-512** (remember to customize `GlobalSalt` in `if-lang/pkg/engine/config.go` for production servers).
-
----
 
 ## Next Steps
 

@@ -11,8 +11,6 @@ Think of writing an `.if` script like writing a screenplay. You don't write boil
 
 Game code lives in `.if` files, which are read from top to bottom. Any plain line without a special prefix is printed directly to the player with a line break at the end.
 
----
-
 ## Syntax Quick Reference
 
 | Prefix / Token | Meaning | Example |
@@ -32,8 +30,6 @@ Game code lives in `.if` files, which are read from top to bottom. Any plain lin
 | `&` | **Temporary variable** (in-memory only, resets each turn) | `& roll 0` |
 | `#` | **Room reference** | `#kitchen` |
 
----
-
 ## Comments (`'`)
 
 Lines starting with an apostrophe followed by a space (`' `) are comments for human readers and are completely ignored by the engine:
@@ -44,8 +40,6 @@ You step into a dimly lit tavern.
 ```
 
 *(Note: Do not omit the space after `'`. A bare `'` without trailing text or used inside a word like `don't` is treated normally.)*
-
----
 
 ## Indentation
 
@@ -63,8 +57,6 @@ Indentation (using spaces or tabs consistently) shows **which lines belong insid
 ```
 
 Every line indented under `@ chest` belongs to the chest. Every line indented under `! open` runs when the player opens it, and every line indented under `?` or `~` runs only for that branch.
-
----
 
 ## Text Formatting & Line Breaks
 
@@ -137,8 +129,6 @@ If `$gold` is `15`, this prints:
 ```text
 You found 15!
 ```
-
----
 
 ## Scripts (`:` vs `;`) and Control Flow
 

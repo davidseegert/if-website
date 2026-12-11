@@ -11,8 +11,6 @@ Have you ever wanted to write a story where the reader decides what happens next
 
 We will not assume any prior programming experience. Think of learning IF like learning a simple new language—starting with single sentences and slowly adding actions, memory, and puzzles.
 
----
-
 ## What You Will Build
 
 Over the next few chapters, you will create a complete **mini escape-room game**:
@@ -23,8 +21,6 @@ Over the next few chapters, you will create a complete **mini escape-room game**
 * You pick up the key and use it to unlock the **door** and escape!
 
 Along the way, you will learn the core building blocks of IF: rooms, objects, commands, variables, inventory, and conditional logic.
-
----
 
 ## Prerequisites
 
@@ -37,8 +33,6 @@ You do not need any coding background. You only need:
 {{< alert type="tip" >}}
 If you use [VS Code](https://code.visualstudio.com/), you can install the official **IF syntax highlighting and Language Server extension** so the editor highlights syntax and catches mistakes while you type. See [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}}).
 {{< /alert >}}
-
----
 
 ## Installing the IF Engine
 
@@ -53,8 +47,6 @@ If you use [VS Code](https://code.visualstudio.com/), you can install the offici
 {{< alert type="note" >}}
 **Want to build from source instead?** If you have Go installed, run `go build -C if-lang -tags dev -o if ./cmd/if` or see [Installation]({{< ref "docs/reference/installation.md" >}}) and the [Deployment Guides]({{< ref "docs/deployment/_index.md" >}}).
 {{< /alert >}}
-
----
 
 ## Creating Your Game Project
 
@@ -78,8 +70,6 @@ escape-room/
 
 *(If you prefer to use the default folder name `data/`, run `./if --new` without a name. The engine will also automatically create a `save/` folder later to store your progress while playing.)*
 
----
-
 ## Running Your Game
 
 Launch your new project from the terminal:
@@ -100,8 +90,6 @@ This is the starting room.
 ```
 
 Type `look` and press **Enter** to repeat the description. When you are ready to stop playing, press `Ctrl+C` (or `Ctrl+D`).
-
----
 
 ## What's Next?
 

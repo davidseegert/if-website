@@ -10,8 +10,6 @@ The **WebAssembly (WASM)** target compiles both the IF engine and your encrypted
 
 Player progress and variables are saved locally in the browser's `localStorage`, so you can host your game for free on any static site host.
 
----
-
 ## 1. Quick Start: Building the WASM Package
 
 Run the automated build script from the repository root:
@@ -31,8 +29,6 @@ chmod +x ./wasm.sh
 3. Cross-compiles the engine to WebAssembly (`GOOS=js GOARCH=wasm`) with `-tags embedded` (and without `dev`, so developer shortcuts stay disabled).
 4. Copies Go's WebAssembly bridge (`wasm_exec.js`), the unified web shell (`if-lang/pkg/web/static/if.js`), and the HTML player (`if-lang/pkg/wasm/index.html`) into **`wasm-dist/`**.
 
----
-
 ## 2. Testing Locally
 
 Because browsers restrict WebAssembly loading over `file://` URLs, serve `wasm-dist/` using a local HTTP server instead of double-clicking `index.html`:
@@ -42,8 +38,6 @@ python3 -m http.server -d wasm-dist 8080
 ```
 
 Then visit `http://localhost:8080` in your browser to playtest.
-
----
 
 ## 3. Server Configuration (MIME Types)
 
@@ -60,8 +54,6 @@ If you host `wasm-dist/` on your own web server, ensure `.wasm` files are served
   ```apache
   AddType application/wasm .wasm
   ```
-
----
 
 ## 4. Free Static Hosting Options
 
@@ -92,8 +84,6 @@ If you host `wasm-dist/` on your own web server, ensure `.wasm` files are served
    cd wasm-dist
    vercel deploy --prod
    ```
-
----
 
 ## 5. Customizing the Web Player
 

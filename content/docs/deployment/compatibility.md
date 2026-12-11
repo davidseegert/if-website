@@ -8,8 +8,6 @@ description: "Feature matrix, unsupported words, parser differences, and runtime
 
 While `.if` projects share the same core language across the **Go runtime** (CLI, Web Server, WASM, MUD) and the **ahead-of-time compilers** ([ANSI C89]({{< ref "docs/deployment/c.md" >}}), [ES5 JavaScript]({{< ref "docs/deployment/js.md" >}}), [Z-Machine]({{< ref "docs/deployment/zcode.md" >}}), and [Glulx]({{< ref "docs/deployment/glulx.md" >}})), each platform has its own numeric precision, save behavior, and memory bounds. Use this guide to verify portability when targeting multiple platforms.
 
----
-
 ## 1. Feature Compatibility Matrix
 
 | Feature / Capability | Go CLI / Embedded | Web Server / WASM | ES5 JavaScript (`.js`) | ANSI C89 (`.c`) | Z-Machine (`.z5` / `.z8`) | Glulx 3.1.2 (`.ulx`) | MUD Server |
@@ -23,8 +21,6 @@ While `.if` projects share the same core language across the **Go runtime** (CLI
 | **MUD Words** (`mud_say`, `mud_emote`, `mud_whisper`, `mud_give`, `mud_online`, `mud_login`, `mud_logout`, `mud_create_user`, `mud_delete_user`, `mud_change_username`, `mud_change_password`) | Runtime only in MUD mode (`$_mud` is `"false"` in CLI) | Runtime only in MUD mode | **Unsupported** (compile warning + runtime error) | **Unsupported** (compile warning + runtime error) | **Unsupported** (compile warning + runtime message) | **Unsupported** (compile warning + runtime message) | **Yes** |
 | **`input_password`** | Yes | Yes | **Yes** (`[[PASSWORD_MODE]]` in browser shell) | **Unsupported** (compile warning + runtime error) | **Unsupported** (compile warning + runtime message) | **Unsupported** (compile warning + runtime message) | Yes |
 | **Dev Shortcuts & `--debug`** (`-tags dev`) | Yes (when built with `dev` tag) | Web Server only (disabled in WASM production build) | Not present | Not present | Not present | Not present | Yes (when built with `dev` tag) |
-
----
 
 ## 2. Known Parser & Language Differences
 
@@ -45,8 +41,6 @@ While `.if` projects share the same core language across the **Go runtime** (CLI
 
 * Compiled targets (`cgen`, `jsgen`, `zcode`, `glulx`) support `$_room`, `$_mud`, `@obj$_amount`, `@obj$_location`, and `@obj$_taken`.
 * Legacy `#command` is not populated by the ahead-of-time compilers; use typed command placeholders (`<word$x>`, `<text$x>`, `<number$x>`, `<object$x>`) instead.
-
----
 
 ## 3. Compiled Backend Runtime & Memory Limits
 

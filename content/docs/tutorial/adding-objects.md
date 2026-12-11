@@ -9,8 +9,6 @@ A room description sets the stage, while **objects** are the props inside it—f
 
 In this chapter, you will add two objects to your starting room: a **desk** and a **drawer**.
 
----
-
 ## 1. Defining Your First Object: The Desk
 
 Open `escape-room/rooms/_main.if`. Keep your room description at the top, leave a blank line, and add the `@ desk` block below it. Use **4 spaces** (or a **Tab**) to indent the line underneath `@ desk`:
@@ -40,8 +38,6 @@ Whenever a player types the name of a visible object by itself, the engine autom
 
 *(Want players to also type `examine desk` or `look at desk`? We will add explicit commands like `! examine` in the next chapter.)*
 
----
-
 ## 2. Adding a Second Object: The Drawer
 
 Now let's add a **drawer** to the room, just below `@ desk`:
@@ -64,8 +60,6 @@ It is a heavy oak desk, stained with ancient ink.
 A small wooden drawer built into the desk.
 ```
 
----
-
 ## 3. Giving Objects Better Names (Optional Words)
 
 Right now, a player who types `wooden desk` won't match `@ desk` unless `"wooden"` is recognized. You can attach optional descriptive words (like adjectives) after a comma when you want to distinguish two similar objects—for example, `@ key , red` and `@ key , blue` (or `@ red_key` when both words should be required):
@@ -80,8 +74,6 @@ With `@ red_key`:
 * `key` alone does **not** match, because both words joined by `_` are required.
 
 For our escape room, simple one-word names (`@ desk`, `@ drawer`) are easiest for players to type. See [Objects]({{< ref "docs/reference/objects.md" >}}) for full details on multi-word names and optional adjectives.
-
----
 
 ## Try It Yourself
 

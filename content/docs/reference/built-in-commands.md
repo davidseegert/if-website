@@ -9,8 +9,6 @@ While most commands in your adventure are ones you define yourself (like `! open
 
 Think of these as two categories: **hardcoded engine behaviors** that always work, and **standard player commands** that you enable in `data/commands.if`.
 
----
-
 ## 1. Hardcoded Player Behaviors
 
 These work automatically without adding anything to `data/commands.if`:
@@ -21,8 +19,6 @@ These work automatically without adding anything to `data/commands.if`:
 | `room` | Prints the current room reference (for example, `Current room is: #kitchen`). |
 
 *(In multiplayer MUD mode, `say`, `'` / `do`, `whisper` / `@player`, `give`, and `online` are also registered automatically—see [MUD Commands]({{< ref "docs/deployment/mud-commands.md" >}}).)*
-
----
 
 ## 2. Standard Commands (`data/commands.if`)
 
@@ -58,8 +54,6 @@ When you run `./if --new`, the starter `commands.if` defines `! look`. To give p
 ```
 
 *(Need `examine <object>` to work on every object without writing `! examine` everywhere? You can use `aliases.if` or define `! examine` on your objects or templates in `data/objects/`.)*
-
----
 
 ## 3. Developer `--debug` Commands
 

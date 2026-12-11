@@ -9,8 +9,6 @@ Sometimes you want to repeat an action several times—counting down a fuse, rol
 
 IF provides two kinds of loops using the **`%`** prefix: **While Loops** (`% <condition>`) and **Iterator Loops** (`%var <values>`).
 
----
-
 ## While Loops (`%`)
 
 A `%` loop repeats its indented block as long as `<condition>` evaluates to the boolean `true`.
@@ -39,8 +37,6 @@ You can also use a boolean variable directly:
 ```
 
 *(Just like `?`, `%` requires a `true` or `false` boolean—never a bare number—and make sure your loop body updates the condition so it doesn't loop forever!)*
-
----
 
 ## Iterator Loops (`%variable`)
 
@@ -85,8 +81,6 @@ Counting down works the exact same way:
     Blastoff in $i
 ```
 
----
-
 ## Nested Loops
 
 Loops can be nested inside other loops or `?` conditionals by increasing indentation:
@@ -104,8 +98,6 @@ Loops can be nested inside other loops or `?` conditionals by increasing indenta
 2 - A
 2 - B
 ```
-
----
 
 ## Early Loop & Script Control (`break`, `continue`, `return`)
 

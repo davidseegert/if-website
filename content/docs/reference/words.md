@@ -9,8 +9,6 @@ In IF's scripting lines (`:` and `;`), everything is a **Word**—a number like 
 
 This page explains how script lines execute on the stack and provides a complete dictionary of every built-in word.
 
----
-
 ## Execution Model (Right-to-Left Stack)
 
 IF evaluates tokens on a `:` or `;` line **from right to left** using a value stack:
@@ -38,8 +36,6 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 * **Comparisons (`>`, `<`, `>=`, `<=`):** Left-to-right (`first op second`) → `? >= $gold 5` checks `$gold >= 5`.
 {{< /alert >}}
 
----
-
 ## Built-in Words Reference
 
 ### Game Control
@@ -57,8 +53,6 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 | `continue` | Skips to the next iteration of the innermost active loop. | (void) → (void) |
 | `return` | Exits the current command, lifecycle hook, or custom word early. | (void) → (void) |
 
----
-
 ### Stack Operations
 
 | Word | Description | Stack Effect |
@@ -70,8 +64,6 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 | `drop` | Discards the top item on the stack. | `<val>` → (void) |
 | `swap` | Swaps the top two items on the stack. | `<a> <b>` → `<b> <a>` |
 | `over` | Copies the second item on the stack onto the top. | `<a> <b>` → `<a> <b> <a>` |
-
----
 
 ### Logic & Math
 
@@ -110,8 +102,6 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 : set $health - 5 $health
 ```
 
----
-
 ### Strings
 
 | Word | Description | Usage / Stack Effect |
@@ -128,8 +118,6 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
     The password contains "open"!
 ```
 
----
-
 ### Variables
 
 | Word | Description | Usage / Stack Effect |
@@ -145,8 +133,6 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 ```
 {{< /alert >}}
 
----
-
 ### Inventory & Objects
 
 | Word | Description | Usage / Stack Effect |
@@ -159,8 +145,6 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 | `object_move` | Moves `@obj` to `#room` (or `#_hidden`) and resets `$_amount` to `0`. | `object_move <@obj> <#room>` → (void) |
 | `object_hide` | Moves `@obj` to `#_hidden` (inaccessible in all rooms). | `object_hide <@obj>` → (void) |
 | `object_show` | Moves `@obj` into the **current room**. | `object_show <@obj>` → (void) |
-
----
 
 ### Interactive Input
 
@@ -178,8 +162,6 @@ Enter a number from 1 to 10:
 : set &guess input_number 1 10
 You guessed &guess .. !
 ```
-
----
 
 ## Custom Words (`data/words/`)
 

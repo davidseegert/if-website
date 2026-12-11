@@ -9,8 +9,6 @@ Every IF game starts in a **room**. In interactive fiction, a "room" simply mean
 
 Think of a room as a stage set. Before we add props and puzzles, we need to paint the scenery for the player.
 
----
-
 ## Editing the Starting Room
 
 By default, the engine begins every new game in the file `rooms/_main.if`.
@@ -20,8 +18,6 @@ Open `escape-room/rooms/_main.if` in your text editor, replace its starter lines
 ```text
 You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
 ```
-
----
 
 ## Testing Your Room
 
@@ -52,8 +48,6 @@ You are in a small room. You can see a door to the north. In the corner of the r
 Where did the `look` command come from? When you ran `./if --new`, the engine created `escape-room/commands.if` with `! look` wired to `: look`, plus a shortcut `l` in `escape-room/aliases.if`. Later you can add more global commands there, like `inventory` and `quit`.
 {{< /alert >}}
 
----
-
 ## Hot Reloading
 
 One of the best things about writing in IF is that you do **not** have to restart the game every time you tweak your writing.
@@ -81,8 +75,6 @@ The new description appears immediately!
 **Instant Hot Reloading:** At the start of each turn, the engine clears its file cache so edits to rooms, objects, commands, and aliases take effect on the very next turn.
 {{< /alert >}}
 
----
-
 ## Controlling Line Breaks
 
 Each line in an `.if` file normally prints on its own line. Two simple tokens give you full control over spacing:
@@ -100,8 +92,6 @@ The air is quiet and still.
 ```
 
 When you type `look`, the first two lines join smoothly, followed by a blank line and the final sentence.
-
----
 
 ## Try It Yourself
 

@@ -6,8 +6,6 @@ title: Quick Reference
 
 This page gives you a cheat sheet for the most common syntax, symbols, and rules in IF. If you are learning IF for the first time, start with the [Tutorial]({{< ref "docs/tutorial/getting-started.md" >}}). For full details, see the Reference pages in the sidebar.
 
----
-
 ## Syntax Overview
 
 An `.if` file is read top-to-bottom. Plain lines print text, prefixes mark structure or code, and **indentation** (spaces or tabs) groups lines into blocks:
@@ -27,8 +25,6 @@ $ torch_lit false
         ~
             It is already burning.
 ```
-
----
 
 ## Special Characters & Placeholders
 
@@ -57,16 +53,12 @@ $ torch_lit false
 | `<text$var>` | Command placeholder capturing remaining words as text | `! sayto <object$npc> <text$msg>` |
 | `#_hidden` | Built-in hidden limbo room (`object_move` / `object_hide`) | `: object_move @key #_hidden` |
 
----
-
 ## Common Scripting Gotchas
 
 * **Right-to-left evaluation:** Script lines (`:` and `;`) push tokens onto the stack from right to left. Write the variable **first** and the value **second**: `: set $gold 10`, `: set $gold + 5 $gold`, `: set $hp - 1 $hp`.
 * **Booleans are strict:** `?` and `%` require `true` or `false` (unquoted). Numbers like `1` or `0` are *not* treated as booleans—write `? = $has_key 1` or `? > $hp 0`.
 * **Prefixes are required in scripts:** Rooms need `#` (`: goto #kitchen`), objects need `@` (`: player_take @key`), and text literals need double quotes (`: set $status "open"`).
 * **Plain text needs no prefix:** Write story text directly without any leading symbol. Only use `..` when joining lines or removing spaces before punctuation (`You found $coins .. coins!`).
-
----
 
 ## System Variables (Read-Only)
 

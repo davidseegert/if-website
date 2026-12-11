@@ -10,8 +10,6 @@ In web builds (Single-Player Web Server, WebAssembly, ES5 JavaScript browser she
 
 In plain terminal modes (`if-cli`, Z-Machine, Glulx, C89, and ES5 JavaScript hosts with `stripProtocol: true`), these tags are **automatically stripped** so the same `.if` story works cleanly everywhere!
 
----
-
 ## 1. Rules & Syntax
 
 * **Hidden in CLI:** Text inside `[[...]]` is removed automatically in terminal and compiled text targets.
@@ -20,8 +18,6 @@ In plain terminal modes (`if-cli`, Z-Machine, Glulx, C89, and ES5 JavaScript hos
   ```text
   You notice a [[B]]rusty iron key[[/B]] glinting in the corner.
   ```
-
----
 
 ## 2. Protocol Signals Reference
 
@@ -50,8 +46,6 @@ In plain terminal modes (`if-cli`, Z-Machine, Glulx, C89, and ES5 JavaScript hos
 * **`[[STOP_MUSIC]]`**: Stops looping background music.
 * **`[[PLAY_SOUND <path>]]`**: Plays a one-shot sound effect.
   * Example: `[[PLAY_SOUND sfx/chime.wav]]`
-
----
 
 ## 3. Using Control Codes in `.if` Scripts
 

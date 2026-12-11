@@ -9,8 +9,6 @@ Players rarely guess the exact single word an author had in mind. One person typ
 
 **Aliases** are game-wide synonyms. Whenever the parser sees a synonym, it automatically substitutes the **canonical** (main) word before matching commands or objects.
 
----
-
 ## Global Aliases (`data/aliases.if`)
 
 Global aliases are grouped into **paragraphs separated by a blank line**, with **one word per line**:
@@ -47,8 +45,6 @@ With this file in place:
 * Typing `l` is treated identically to `look`.
 * Typing `x smartphone` or `inspect mobile` matches `! examine` on `@ phone`!
 
----
-
 ## Organizing Alias Files
 
 The engine loads global aliases in this order:
@@ -57,8 +53,6 @@ The engine loads global aliases in this order:
 2. **`data/aliases/*.if`** — Every `.if` file inside the `data/aliases/` folder (for example, `data/aliases/navigation.if` or `data/aliases/verbs.if`).
 
 Splitting aliases into topic files inside `data/aliases/` keeps larger games tidy and easy to maintain.
-
----
 
 ## Local Command Aliases (Stacked `!`)
 

@@ -43,8 +43,6 @@ You are standing inside a small house. There is a chest in one corner of the roo
 * **`!` (exclamation mark)** defines a player command (`! take`).
 * **`?` and `~`** create `if` / `else` branches, and **`:`** runs an engine instruction (like `: player_take @dagger`).
 
----
-
 ## Core Philosophy
 
 IF can feel quite different from general-purpose programming languages, because it focuses on a few deliberate principles:
@@ -52,8 +50,6 @@ IF can feel quite different from general-purpose programming languages, because 
 * **Text adventures first:** IF is purpose-built for interactive fiction rather than trying to be a general-purpose language. Its syntax favors storytelling and clean, readable scenes.
 * **Plain-text state on disk:** Persistent game variables (`$`) are saved directly in readable `.if` files on disk. You don't have to write custom save/load serialization code, and you can inspect or edit saved state with any text editor. (When you need throwaway values for a single turn, `&` temporary variables stay in memory.)
 * **Symbol-driven and translatable:** IF relies on short punctuation prefixes (`@`, `!`, `?`, `~`, `:`, `$`) instead of English-heavy keywords, and supports localized system messages (`i18n/`) so creators anywhere can write in their own language.
-
----
 
 ## Where Your Game Can Run
 
@@ -64,16 +60,12 @@ You write your story once in `.if` files, and the IF toolchain can run or compil
 * **Multiplayer MUD** (`./if --mud-server`) so multiple players can explore rooms, chat, and trade items together in real time.
 * **Retro & Native Compilers** (`--zcode`, `--glulx`, `--c`) to export standalone `.z5`/`.z8`, `.ulx`, or portable ANSI C89 programs.
 
----
-
 ## How to Use This Documentation
 
 * **New to IF?** Start with the **[Tutorial]({{< ref "docs/tutorial/_index.md" >}})** to build a complete escape-room game in seven short chapters.
 * **Need a quick reminder?** Keep the **[Quick Reference]({{< ref "docs/quick-reference.md" >}})** open while you write.
 * **Looking up a specific feature?** Browse the **Reference** pages in the sidebar (starting with **[Installation]({{< ref "docs/reference/installation.md" >}})** and **[Basic Syntax]({{< ref "docs/reference/basic-syntax.md" >}})**).
 * **Ready to share your game?** Check the **[Deployment Guides]({{< ref "docs/deployment/_index.md" >}})** or visit the **[Download]({{< ref "download.md" >}})** page.
-
----
 
 ## License
 

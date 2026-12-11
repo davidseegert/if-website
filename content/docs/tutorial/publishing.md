@@ -9,8 +9,6 @@ You've done it! You built a room, furnished it with interactive objects, tracked
 
 In this final chapter, we will recap what you mastered, share a few common scripting patterns, and show you how to check and publish your game.
 
----
-
 ## What You Accomplished
 
 By building the escape room, you learned the core tools of the IF language:
@@ -23,15 +21,11 @@ By building the escape room, you learned the core tools of the IF language:
 * **Conditionals & inventory:** Branching with `?` / `~`, and using `player_take`, `player_has`, and `player_inventory`.
 * **Room transitions:** Moving players between `.if` files with `: goto #room`.
 
----
-
 ## Ideas to Expand Your Game
 
 * **Easy additions:** Add a `painting` or `window` to examine, or add shortcuts in `aliases.if` (like `x` for `examine` and `n` for `north`).
 * **Intermediate features:** Track a turn counter using [Callbacks]({{< ref "docs/reference/callbacks.md" >}}), add consumable items with `: player_use @item`, or create a third room before the exit.
 * **Advanced challenges:** Build NPC conversations using [Multiple Choice Input (`>`)]({{< ref "docs/reference/choices.md" >}}), loop over items with [Loops (`%`)]({{< ref "docs/reference/loops.md" >}}), or add custom reusable actions in `words/`.
-
----
 
 ## Common Patterns You Will Use Often
 
@@ -80,8 +74,6 @@ $ kitchen_visited false
     You are back in the kitchen.
 ```
 
----
-
 ## Checking & Debugging Your Story
 
 Before sharing your game, run the built-in static linter to catch typos in `#room` links, `@object` references, unknown words, or dangling `~` branches:
@@ -96,8 +88,6 @@ If something behaves unexpectedly while playtesting:
 2. **Check variable names:** `$drawer_open` and `$drawerOpen` are two different variables.
 3. **Use `--debug` mode:** Run `./if --debug -game escape-room`. You can type `$` to list active variables, `$status` to inspect a variable, or `#end` to teleport straight to a room.
 
----
-
 ## Sharing Your Game
 
 Once your story is ready for players, you have several ways to distribute it:
@@ -105,8 +95,6 @@ Once your story is ready for players, you have several ways to distribute it:
 * **Standalone Encrypted Executable (Terminal):** Bundle your story into a single spoiler-free binary with `./cli-embedded.sh` (see [CLI & Encryption]({{< ref "docs/deployment/cli.md" >}})).
 * **Hosted Web App or Serverless WASM:** Play in any browser with clickable choice buttons, images, and music (see [Web Server]({{< ref "docs/deployment/server.md" >}}) and [WebAssembly]({{< ref "docs/deployment/wasm.md" >}})).
 * **Retro & Native Exports:** Compile your `.if` story to Z-Machine (`.z5`/`.z8`), Glulx (`.ulx`), or portable ANSI C89 (see [Deployment Overview]({{< ref "docs/deployment/_index.md" >}})).
-
----
 
 ## Essential Reference Pages
 

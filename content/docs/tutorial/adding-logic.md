@@ -9,8 +9,6 @@ In the last chapter, we made a drawer that opens and closes. Now let's put somet
 
 In this chapter, you will learn how to make decisions with **conditionals** (`?` and `~`), hide objects until a condition is met, and add items to the player's **inventory**.
 
----
-
 ## 1. Conditional Objects (`?`)
 
 We want the key to exist *only* while the drawer is open. If the drawer is closed, the player should not be able to see or take the key.
@@ -42,8 +40,6 @@ Open `escape-room/rooms/_main.if` and add this block at the bottom of the file (
 3. **`? not player_has @key`**: Checks whether `@key` is already in the player's inventory.
    * If not, `: player_take @key` moves the key into inventory and prints `"You take the brass key."`
    * Otherwise (`~`, meaning **else**), it prints `"You already have the key."`
-
----
 
 ## 2. Smarter Drawer Descriptions (`?` and `~`)
 
@@ -89,8 +85,6 @@ Look closely at the indentation under `! examine`:
 * The outer `?` and `~` align at the same indentation (8 spaces).
 * Inside the `~` (else) branch, a nested `? player_has @key` / `~` checks whether the key is still there (indented 12 spaces).
 
----
-
 ## 3. Adding an `inventory` Command
 
 Once the player picks up the key, they should be able to check what they are carrying.
@@ -107,8 +101,6 @@ Open `escape-room/commands.if` and add `! inventory`, `! i`, and `! inv` right b
 ! inv
     : player_inventory
 ```
-
----
 
 ## 4. Testing the Puzzle
 
@@ -139,8 +131,6 @@ The drawer is empty.
 ```
 
 Notice how `take key` didn't work while the drawer was closed, appeared as soon as the drawer opened, and updated the drawer's description once taken!
-
----
 
 ## Full Checkpoint (`rooms/_main.if`)
 
@@ -199,8 +189,6 @@ You are in a small room. You can see a door to the north. In the corner of the r
             ~
                 You already have the key.
 ```
-
----
 
 ## What's Next?
 

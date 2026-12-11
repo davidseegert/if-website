@@ -7,15 +7,11 @@ weight: 190
 
 Writing a large story is much easier when your editor catches typos before you run the game. The IF ecosystem includes an official **VS Code extension (`if-vscode`)** powered by a zero-dependency **Language Server (`if-lsp`)** and the same **Static Linter (`if --check`)**.
 
----
-
 ## Architecture & Build Separation
 
 * **Excluded from `if-cli`**: The player-facing `if-cli` binary omits the linter and language server to keep game distributions small and clean.
 * **Unified Dev Binary (`if`)**: Includes both `if --check` (CLI linter) and `if --lsp` (Language Server over `stdio`).
 * **Standalone `if-lsp` Binary**: A lightweight executable built from `./cmd/if-lsp`. Running `./build.sh` automatically copies it into `if-vscode/bin/if-lsp` so the extension works out of the box with no extra configuration.
-
----
 
 ## Features
 
@@ -55,8 +51,6 @@ As you type or save `.if` files, the language server flags common mistakes direc
 
 Populates the VS Code **Outline** panel and breadcrumbs with `@` objects (and their nested `!` commands and `$` variables), room `!` commands, and `>` choice menus.
 
----
-
 ## Installing the VS Code Extension
 
 Build and package the extension from `if-vscode/`:
@@ -82,8 +76,6 @@ code --install-extension interactive-fiction-syntax-0.1.0.vsix
 
 * `if.languageServer.path`: Optional custom path to the `if-lsp` executable. When left empty (default), the extension uses the bundled `bin/if-lsp` binary or falls back to `./if-lang/if --lsp` in the workspace.
 * Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`): **Interactive Fiction: Restart Language Server**.
-
----
 
 ## CLI Static Checker (`if --check`)
 

@@ -7,8 +7,6 @@ weight: 50
 
 A room without **Objects** is just an empty stage. Objects are the props, furniture, keys, doors, and characters that players can examine, pick up, and interact with.
 
----
-
 ## Defining Objects
 
 Define an object with `@` followed by its name. Plain text indented beneath `@` becomes the object's description, shown automatically when the player types the object's name by itself (e.g., `> key`):
@@ -17,8 +15,6 @@ Define an object with `@` followed by its name. Plain text indented beneath `@` 
 @ key
     A small brass key.
 ```
-
----
 
 ## Multi-word Names (`_`)
 
@@ -31,8 +27,6 @@ Join multiple required words with underscores `_`. Every mandatory word must app
 
 * Matches: `"red key"`, `"key red"`
 * Does not match: `"key"`, `"red"`
-
----
 
 ## Optional Words (Adjectives with `,`)
 
@@ -47,8 +41,6 @@ Add optional adjectives after a comma `,`. They are not required to match the ob
 * Does not match: `"red"` (the mandatory `"key"` part is missing)
 
 If a room has `@ key, red` and `@ key, blue`, typing `take red key` automatically selects the red key.
-
----
 
 ## Object Commands
 
@@ -69,8 +61,6 @@ Define commands indented under an object using `!`:
 
 Object commands are active whenever the object is **in the current room** or **in the player's inventory**.
 
----
-
 ## Object Synonyms (Portable Best Practice)
 
 If you want players to refer to an object by completely different nouns (for example, `phone`, `smartphone`, `cellphone`), define those synonyms in `data/aliases.if` rather than stacking multiple `@` lines:
@@ -85,8 +75,6 @@ cellphone
 {{< alert type="warning" >}}
 **Avoid stacking `@` lines:** Writing `@ phone` followed directly by `@ smartphone` behaves inconsistently across targets—only the last `@` line receives commands and variables in the Go interpreter, while compiled targets treat each `@` line as an empty separate object. Use `data/aliases.if` for portable object synonyms; stacking `!` command aliases (like `! take` / `! grab`), however, works everywhere. See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}).
 {{< /alert >}}
-
----
 
 ## Object Inheritance (`<`)
 
@@ -107,8 +95,6 @@ Objects can inherit commands and variables from a global template object using `
 
 Now typing `chair` prints `"A creaky wooden chair."`, while typing `sit chair` runs the inherited `! sit` command from `@ furniture`.
 
----
-
 ## Global Objects
 
 Global objects live in `data/objects/` (or `data/objects.if`) and serve either as reusable templates (`< furniture`) or as shared objects moved between rooms with `: object_move @item #room`:
@@ -116,8 +102,6 @@ Global objects live in `data/objects/` (or `data/objects.if`) and serve either a
 1. **`data/objects.if`**: A single file containing multiple global objects.
 2. **`data/objects/<object_name>.if`**: One file per object (e.g., `data/objects/lamp.if`).
 3. **`data/objects/*.if`**: Any `.if` file inside `data/objects/`.
-
----
 
 ## Object Variables & Scoping
 
@@ -143,8 +127,6 @@ When reading or writing variables from inside an object:
 * `@object$var` — Variable on a specific object (checks current room first, then `data/objects/`).
 * `@@object$var` — Variable explicitly on a global object in `data/objects/`.
 
----
-
 ## Referencing Objects in Scripts
 
 In script lines (`:`, `?`, `~`, `%`), reference an object by prefixing its name with `@`:
@@ -157,8 +139,6 @@ In script lines (`:`, `?`, `~`, `%`), reference an object by prefixing its name 
 ```
 
 *(Note: Plain text lines only interpolate `$`, `$$`, `&`, `#room$`, and `@obj$var` variables—writing `@key` in plain narrative text prints literally as `@key`.)*
-
----
 
 ## Best Practices
 

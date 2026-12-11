@@ -7,8 +7,6 @@ weight: 100
 
 While you create your own variables (`$gold`, `$has_key`) to track story state, the engine also maintains built-in **System Variables** (`$_*` and `#command`) and **Configuration Keys** (`config.if`) to manage where the player is, what they are carrying, and how the engine behaves.
 
----
-
 ## Read-Only System Variables (`$_*`)
 
 These variables are maintained automatically by the engine and persisted in `save/<game_dir>/_current.if`:
@@ -45,8 +43,6 @@ $_room #kitchen
 **Read-Only Protection:** All variables containing `$_` are protected system variables. Trying to overwrite them with `: set` produces `ERROR: System variable [$_...] is read-only.`
 {{< /alert >}}
 
----
-
 ## Command Input Variable (`#command`)
 
 In the Go runtime, `#command` holds the command word entered by the player inside a command block:
@@ -60,8 +56,6 @@ In the Go runtime, `#command` holds the command word entered by the player insid
 ```
 
 *(Note: Ahead-of-time compilers—C89, Z-Machine, and Glulx—do not populate `#command`. Use typed placeholders like `<word$dir>` for cross-target stories; see [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}).)*
-
----
 
 ## Engine Configuration (`data/config.if`)
 

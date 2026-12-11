@@ -7,13 +7,9 @@ weight: 20
 
 Just like a well-organized library makes it easy to find books, a clean folder layout lets the IF engine automatically discover your rooms, objects, commands, and saved progress—without needing a central manifest file.
 
----
-
 ## Minimal vs. Full Projects
 
 You do **not** need every folder listed below to start a game. A minimal playable project only needs `rooms/_main.if`! When you run `./if --new mygame`, the engine creates a small starter layout (`rooms/_main.if`, `commands.if`, `aliases.if`, `variables.if`, and `config.if`), and you can add optional folders like `objects/`, `words/`, or `callbacks/` whenever your story grows.
-
----
 
 ## Complete Project Layout
 
@@ -58,8 +54,6 @@ project/
 ```
 
 *(Note: Running `./build.sh` also builds standalone production binaries such as `if-cli`, `if-server`, `if-mud-server`, `if-mud-client`, `if-encrypt`, `if-lsp`, `if-zcode`, `if-glulx`, and `if-c`.)*
-
----
 
 ## Core Files & Directories Explained
 
@@ -145,16 +139,12 @@ Contains optional hook scripts (`onLoad.if`, `beforeInput.if`, `afterInput.if`, 
 
 Overrides the built-in web server frontend (`index.html`, `style.css`, images, and audio files). See [Custom Layouts]({{< ref "docs/reference/layouts.md" >}}) and [Web Customization]({{< ref "docs/deployment/server-customization.md" >}}).
 
----
-
 ### `save/`
 
 Created and managed automatically by the engine—you never need to create it by hand:
 
 * `save/<game_dir>/_current.if` holds the active game state (`$_room`, object locations, inventory counts, and modified variables).
 * `save/<game_dir>/<slot_name>/_current.if` stores named save slots created with `save`.
-
----
 
 ### `i18n/`
 
@@ -163,8 +153,6 @@ Contains JSON translation files for engine messages (`en.json`, `de.json`, etc.)
 ```bash
 ./if -lang=DE
 ```
-
----
 
 ## Best Practices
 

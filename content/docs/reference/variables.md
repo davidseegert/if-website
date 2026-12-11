@@ -9,8 +9,6 @@ A good story remembers what happened earlier. Did the player unlock the chest? H
 
 Think of a variable as a labeled box. You can put a value inside (such as `100` in a box called `gold`), read what is inside, or swap in a new value as the story unfolds.
 
----
-
 ## Data Types
 
 Variables can store three kinds of values:
@@ -18,8 +16,6 @@ Variables can store three kinds of values:
 * **Numbers** (integers or decimals): `42`, `-5`, `3.5`
 * **Strings** (double-quoted text): `"Hello World"`, `"open"`
 * **Booleans** (unquoted `true` or `false`): `true`, `false`
-
----
 
 ## Persistent Variables (`$`) vs. Temporary Variables (`&`)
 
@@ -59,8 +55,6 @@ $ visited false
         You pushed this button $pushed times.
 ```
 
----
-
 ## Reading and Changing Variables (`set` and `get`)
 
 ### Changing a Variable with `: set`
@@ -98,8 +92,6 @@ On script lines (`:` or `;`), words like `=`, `+`, `print`, and `set` automatica
 ```
 
 *(If an undefined variable is looked up, the engine reports a missing variable error—so always declare variables before reading them.)*
-
----
 
 ## Variable Scopes & Resolution
 
@@ -165,8 +157,6 @@ Kitchen temperature: #kitchen$temperature
     The drawer is open!
 ```
 
----
-
 ## Temporary Variables (`&var`) Lifecycle
 
 Temporary variables reset automatically every turn:
@@ -180,8 +170,6 @@ Temporary variables reset automatically every turn:
 Temporary variables defined at **room or object level** reset to their initial value at the start of every turn. Temporary variables defined **inside a command** exist only during that command's execution.
 {{< /alert >}}
 
----
-
 ## Loop Variables (`%var`)
 
 Iterator loops create a loop variable accessed with `$`:
@@ -194,8 +182,6 @@ Iterator loops create a loop variable accessed with `$`:
 {{< alert type="note" >}}
 A loop variable **shadows** any regular `$var` with the same name for the duration of the loop.
 {{< /alert >}}
-
----
 
 ## Summary Table
 

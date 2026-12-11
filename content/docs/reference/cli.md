@@ -9,8 +9,6 @@ The **Command Line Interface** (`if`) is the Swiss-army knife for writing, check
 
 In development builds, the single unified `if` binary includes every mode: terminal play, web server, multiplayer MUD, story linter, Language Server, and retro/native compilers.
 
----
-
 ## Synopsis
 
 ```bash
@@ -43,8 +41,6 @@ In development builds, the single unified `if` binary includes every mode: termi
 ./if --js -game <dir> -out <game.js> [-html <index.html>] [-bundle]
 ```
 
----
-
 ## Building the Unified Dev Binary
 
 To compile `if` from source:
@@ -54,8 +50,6 @@ go build -C if-lang -tags dev -o if ./cmd/if
 ```
 
 This creates `if-lang/if` with all engine modes and `--debug` tooling enabled.
-
----
 
 ## Project Scaffolding (`--new`)
 
@@ -71,8 +65,6 @@ Create a clean starter project in one command:
 
 *(If the target directory already exists, `--new` aborts safely without overwriting anything.)*
 
----
-
 ## Static Story Linter (`--check`)
 
 Validate your `.if` files for broken `#room` links, missing `@object` references, unknown Forth words, stack underflows, read-only `$_` writes, or invalid placeholders without launching the game:
@@ -84,8 +76,6 @@ Validate your `.if` files for broken `#room` links, missing `@object` references
 
 Exits with code `0` if clean, or `1` if errors are detected.
 
----
-
 ## Language Server (`--lsp`)
 
 Starts the Language Server Protocol server over `stdio` for editor integrations (see [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}})):
@@ -95,8 +85,6 @@ Starts the Language Server Protocol server over `stdio` for editor integrations 
 # or using the standalone binary:
 ./if-lsp --game=data
 ```
-
----
 
 ## Story Compilers (`--zcode`, `--glulx`, `--c`, `--js`)
 
@@ -121,8 +109,6 @@ Compile single-player CLI `.if` stories into portable, standalone targets using 
   ./if --js -game data -html story.html -bundle
   ```
 
----
-
 ## Developer Debug Mode (`--debug`)
 
 In `-tags dev` builds, pass `--debug` (or `--dev`) to enable live inspection while playing:
@@ -143,8 +129,6 @@ In `-tags dev` builds, pass `--debug` (or `--dev`) to enable live inspection whi
 4. **Inspect the stack:** Type `_stack` to print the current Forth stack.
 5. **Developer shortcuts:** `_save [slot]`, `_load <slot>`, `_reset`, `_inventory`, plus room JSON dumps and verbose logs.
 
----
-
 ## Common Options
 
 Both single (`-game`) and double (`--game`) dashes work across all flags:
@@ -155,8 +139,6 @@ Both single (`-game`) and double (`--game`) dashes work across all flags:
 | `-lang=<code>` | `EN` | Language for system messages (`EN`, `DE`, etc.). |
 | `-port=<num>` | `8080` | HTTP port for `--server` and `--mud-server`. |
 | `-log` | `false` | Logs player inputs to `log.txt`. |
-
----
 
 ## Production Standalone Binaries
 

@@ -10,16 +10,12 @@ If you are building the IF engine from source with Go, **build tags** (`-tags`) 
 
 *(If you downloaded a prebuilt release binary, you don't need Go build tags unless you want to ship a custom standalone binary.)*
 
----
-
 ## Available Build Tags
 
 | Build Tag | Purpose | Default State (Tag Omitted) |
 | :--- | :--- | :--- |
 | `dev` | Enables developer builds containing `--debug` mode (developer input commands, variable inspection, room dumps, and verbose logs). | **Disabled** (Production mode: all debug tools and `--debug` flags are stripped from the binary). |
 | `embedded` | Compiles your encrypted `assets.blob` archive directly into the binary via `go:embed`. | **Disabled** (Filesystem mode: the engine reads `.if` files from disk). |
-
----
 
 ## 1. Dev Build (`-tags dev`) & `--debug` Flag
 
@@ -66,8 +62,6 @@ When you omit `-tags dev`, standalone production binaries (`if-cli`, `if-server`
 * **ANSI C89 Transpiler (`if-c`)**: `go build -C if-lang -o if-c ./cmd/if-c`
 * **ES5 JavaScript Compiler (`if-js`)**: `go build -C if-lang -o if-js ./cmd/if-js`
 
----
-
 ## 2. Project Scaffolding (`--new`)
 
 The unified `if` binary includes a built-in project generator:
@@ -81,8 +75,6 @@ The unified `if` binary includes a built-in project generator:
 ```
 
 If the destination folder already exists, the engine safely aborts with an error.
-
----
 
 ## 3. Embedded Mode (`-tags embedded`)
 
@@ -99,8 +91,6 @@ go build -C if-lang -tags embedded -o if-cli ./cmd/if-cli
 In embedded mode:
 * The virtual filesystem (`GameFS`) mounts the encrypted archive directly in memory.
 * The executable runs standalone without requiring external `.if` files on disk.
-
----
 
 ## 4. Combining Build Tags
 

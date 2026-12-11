@@ -8,8 +8,6 @@ description: "Communicate, emote, and trade items with other players inside the 
 
 When running in multiplayer MUD mode, the engine automatically enables social commands for talking, emoting, whispering, and trading with other online players—plus script words (`mud_*`) you can call inside `.if` files.
 
----
-
 ## 1. Chat and Roleplay
 
 ### `say <message>`
@@ -50,8 +48,6 @@ Or use the `@` shortcut:
 
 Bob sees: `Alice whispers: Meet me at the tavern in five minutes.`
 
----
-
 ## 2. Trading Items (`give`)
 
 ### `give <player> <item> [amount]`
@@ -66,8 +62,6 @@ You gave iron_key to bob.
 You gave 50 gold_coin to bob.
 ```
 
----
-
 ## 3. Who Is Online (`online`)
 
 Displays every player currently logged into the MUD server (formerly `users`):
@@ -76,8 +70,6 @@ Displays every player currently logged into the MUD server (formerly `users`):
 > online
 Online users: alice, bob, wizard1
 ```
-
----
 
 ## 4. Script Words (`mud_*`) for Authors
 
@@ -96,8 +88,6 @@ While players type `say`, `'`, `whisper`, `give`, and `online`, your `.if` scrip
 | `mud_change_password` | `: mud_change_password <old> <new>` — Updates the current user's password. |
 | `mud_change_username` | `: mud_change_username <new>` — Renames the current account and migrates its save file. |
 | `mud_delete_user` | `: mud_delete_user <user>` — Deletes a user account and its save state. |
-
----
 
 ## 5. Automatic Room Presence & Movement Notices
 

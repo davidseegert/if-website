@@ -14,8 +14,6 @@ Because the generated `game.js` targets strict ES5 with zero external dependenci
 * **Node.js** (`require('./game.js')`)
 * **Embedded JS runtimes** (QuickJS, Java GraalJS / Rhino, Duktape, Goja, etc.)
 
----
-
 ## 1. Quick Start
 
 ```bash
@@ -41,8 +39,6 @@ Because the generated `game.js` targets strict ES5 with zero external dependenci
 | `-html <path>` | `""` | Optional output HTML player path using the unified `pkg/web` shell. |
 | `-bundle` | `false` | Inline `game.js` directly inside the `-html` file as a single-file web build. |
 
----
-
 ## 2. Browser Usage (`localStorage` + Multimedia)
 
 When `-html` is specified, `if-js` pairs `game.js` with the same unified `if.js` browser shell used by the [Web Server]({{< ref "docs/deployment/server.md" >}}) and [WebAssembly (WASM)]({{< ref "docs/deployment/wasm.md" >}}) targets:
@@ -50,8 +46,6 @@ When `-html` is specified, `if-js` pairs `game.js` with the same unified `if.js`
 * **No server required:** Double-click a `-bundle` HTML file (`file://`) or drop it onto any static host.
 * **Full multimedia & choices:** Renders `[[SHOW_CANVAS]]`, `[[IMAGE]]`, `[[PLAY_MUSIC]]`, `[[PLAY_SOUND]]`, `[[B]]`/`[[/B]]` bold text, `[[PASSWORD_MODE]]`, and clickable choice buttons.
 * **Save persistence:** Automatically saves and loads named slots in browser `localStorage` under `if_js:<game_id>:<slot>`.
-
----
 
 ## 3. Non-Browser & Embedded Host API
 
@@ -93,8 +87,6 @@ game.sendInput('look');
 | `game.isWaiting()` | Returns `'cmd'`, `'choice'`, `'input'`, `'input_word'`, `'input_number'`, `'input_float'`, `'input_password'`, or `null`. |
 | `game.exportState()` | Serializes the full runtime state (room, variables, overflow vars, inventory/object state) to a JSON string. |
 | `game.importState(json)` | Restores runtime state from a JSON string exported by `exportState()`; returns `true` on success. |
-
----
 
 ## 4. Supported Features & Caveats
 

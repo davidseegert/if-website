@@ -9,13 +9,9 @@ Sometimes you want something to happen *automatically* without the player typing
 
 **Callbacks** are optional `.if` scripts stored in `data/callbacks/` that run automatically at fixed moments in the game loop.
 
----
-
 ## How Callbacks Work
 
 Whenever the engine reaches one of the hook points below, it checks if `data/callbacks/<callback_name>.if` exists. If it does, that script runs automatically; if not, nothing happens.
-
----
 
 ## Game-Loop Execution Order
 
@@ -31,8 +27,6 @@ Each turn follows this exact sequence:
 8. **`afterKnownCommand.if`** / **`afterUnknownCommand.if`** — Runs immediately after the command or unknown-command message finishes.
 9. **`afterOutput.if`** — Runs at the very end of the turn, right before temporary `&` variables are cleared.
 
----
-
 ## Startup Callback (`onLoad.if`)
 
 * **`onLoad.if`**: Runs once when a new game starts, after `reset`, or when loading a saved game. Useful for initializing or refreshing global setup logic.
@@ -42,8 +36,6 @@ Each turn follows this exact sequence:
 ' Runs in global scope when the game starts or loads
 : set $session_started true
 ```
-
----
 
 ## Examples
 

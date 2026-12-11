@@ -8,8 +8,6 @@ description: "Run single-player games as a hosted web application with a graphic
 
 The single-player Web Server turns your `.if` adventure into a browser-playable web app. It wraps the core engine in a lightweight HTTP server and includes a built-in web terminal with support for clickable choice buttons, canvas graphics, background music, and sound effects.
 
----
-
 ## 1. Running the Server
 
 ### With the Unified Dev Binary (`if`)
@@ -46,8 +44,6 @@ Open your browser to `http://localhost:8080` to play.
 ./if-server -lang=DE -port=3000 -game=my_game_folder
 ```
 
----
-
 ## 2. Server Architecture & REST API
 
 Under the hood, the server uses an asynchronous `WebIO` bridge so the game loop runs in a background goroutine while the browser polls for updates:
@@ -55,8 +51,6 @@ Under the hood, the server uses an asynchronous `WebIO` bridge so the game loop 
 * **`GET /api/output`**: Returns a JSON array of output strings buffered since the last poll (e.g., `["You are in a forest.\n"]`).
 * **`POST /api/input`**: Submits the player's command or choice selection (`{"input": "go north"}`).
 * **`GET /api/choices`**: Returns currently active multiple-choice (`>`) options (or `[]` when no choice menu is active).
-
----
 
 ## 3. Customizing Look, Graphics & Audio
 

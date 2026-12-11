@@ -8,8 +8,6 @@ description: "Distribute your game as a classic terminal application, with optio
 
 Distributing your game as a Command Line Interface (CLI) application gives players a classic, distraction-free terminal experience. You can either ship your `.if` folder alongside the player executable, or encrypt and embed your story inside a **single standalone binary** so players cannot read spoilers in the script files.
 
----
-
 ## 1. Development & Standard CLI
 
 ### Unified Dev Binary (`if`)
@@ -32,8 +30,6 @@ To build a dedicated player executable without developer tools:
 go build -C if-lang -o if-cli ./cmd/if-cli
 ./if-lang/if-cli -game=data
 ```
-
----
 
 ## 2. Release Build (Embedded & Encrypted)
 
@@ -73,8 +69,6 @@ If you prefer running each step yourself (for example, with a custom game folder
    go build -C if-lang -tags embedded -o if-cli-embedded ./cmd/if-cli
    ```
    *(Omitting `-tags dev` ensures developer commands like `_save`, `_load`, `_reset`, and `--debug` logs are stripped from your release binary. See [Build Flags & Release Modes]({{< ref "docs/deployment/build-flags.md" >}}).)*
-
----
 
 ## 3. How Encryption Works
 

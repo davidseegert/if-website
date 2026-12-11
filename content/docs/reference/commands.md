@@ -9,8 +9,6 @@ Imagine you are directing a play and the player is the lead actor. You need to d
 
 Commands are defined using the **`!`** prefix. For hardcoded engine commands and standard starter commands, see [Built-in Commands]({{< ref "docs/reference/built-in-commands.md" >}}).
 
----
-
 ## Where Commands Live (Priority Order)
 
 When the player enters a command, the engine searches for a match in this order:
@@ -55,8 +53,6 @@ Defined inside an `@` object block; available whenever the object is in the room
         You pick up the key.
 ```
 
----
-
 ## Bag-of-Words Matching
 
 The command parser matches words in **any order** and ignores extra filler words unless a placeholder captures them. For example, `! open` on `@ drawer` matches:
@@ -64,8 +60,6 @@ The command parser matches words in **any order** and ignores extra filler words
 * `open drawer`
 * `drawer open`
 * `open the drawer`
-
----
 
 ## Command Placeholders
 
@@ -101,13 +95,9 @@ When the player types `buy 3 potions`:
 * `<text$...>` consumes all remaining unmatched words after the other elements and fails to match if nothing is left.
 * Captured variables are temporary and live only for the duration of that command.
 
----
-
 ## Internal Hooks (`! _...`)
 
 Commands whose name starts with an underscore `_`—such as `! _enter` and `! _exit`—are internal lifecycle hooks and can **never** be triggered directly by player input. See [Rooms]({{< ref "docs/reference/rooms.md" >}}).
-
----
 
 ## See Also
 

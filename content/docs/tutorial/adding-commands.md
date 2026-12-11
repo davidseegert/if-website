@@ -9,8 +9,6 @@ Right now, players can look at your desk and drawer, but they cannot *do* anythi
 
 In this chapter, you will teach the desk and drawer to respond to commands, and give the drawer a **variable** so it remembers whether it is open or closed.
 
----
-
 ## 1. Adding an `examine` Command
 
 Earlier, typing `desk` showed the desk's description, while typing `examine desk` did nothing. Let's define an `! examine` command on `@ desk`:
@@ -42,8 +40,6 @@ It is a heavy oak desk, stained with ancient ink.
 Why did `look at desk` work even though we didn't write `at`? The parser uses **bag-of-words** matching: it checks that the command verb (`look`) and the object (`desk`) are present in the player's sentence, regardless of filler words or word order.
 {{< /alert >}}
 
----
-
 ## 2. Giving the Drawer Memory (Variables)
 
 A drawer needs to remember whether it is **open** or **closed**. To make an object remember something, we give it a **variable** using `$`.
@@ -58,8 +54,6 @@ Think of a variable as a sticky note attached to the object. We write the variab
 
 * **`$ status "closed"`**: Creates a persistent variable named `status` with the text value `"closed"`.
 * **Quoted text**: Whenever a variable stores text in a definition or script line, wrap the text in double quotes (`"closed"`).
-
----
 
 ## 3. Opening and Closing with `:` Scripts
 
@@ -107,8 +101,6 @@ In IF, script lines after `:` are evaluated **from right to left** using a **sta
 **Stack Tip:** Imagine stacking plates on a tray. You put `"open"` on the tray first, then `$status` on top. When `set` grabs two items from the top, it sees the variable name (`$status`) first and the new value (`"open"`) second. So in `: set`, always write the **variable first** and the **value second**!
 {{< /alert >}}
 
----
-
 ## 4. Testing Open and Close
 
 Save `rooms/_main.if` and try interacting with the drawer:
@@ -130,8 +122,6 @@ You push the drawer shut.
 The drawer is currently closed.
 ```
 
----
-
 ## Indentation Recap
 
 Notice how indentation keeps everything organized:
@@ -143,8 +133,6 @@ Notice how indentation keeps everything organized:
     ! command             ' Level 1: Object command
         Action or text    ' Level 2: Runs when player types the command
 ```
-
----
 
 ## What's Next?
 

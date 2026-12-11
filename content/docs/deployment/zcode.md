@@ -10,8 +10,6 @@ The **Z-Machine** is the classic virtual machine created by Infocom for text adv
 
 Compiled story files run in any standard Z-machine interpreter such as **Frotz**, **`dfrotz`**, **Gargoyle**, **Spatterlight**, or browser-based Z-code players (e.g., Parchment).
 
----
-
 ## 1. Quick Start
 
 ```bash
@@ -33,8 +31,6 @@ Compiled story files run in any standard Z-machine interpreter such as **Frotz**
 | `-out <path>` | `story.z5` / `story.z8` | Output story file path. |
 | `-version <mode>` | `auto` | Target Z-machine version: `auto`, `5`, or `8` (also infers `8` when `-out` ends in `.z8`). |
 
----
-
 ## 2. Target Versions (`v5` vs `v8`)
 
 | Version | Max Story Size | Max Dynamic + Static RAM | When to Use |
@@ -44,8 +40,6 @@ Compiled story files run in any standard Z-machine interpreter such as **Frotz**
 
 In `auto` mode, the compiler builds `.z5` first unless the output extension is `.z8`, and automatically retries as `.z8` if the `.z5` size cap is exceeded.
 
----
-
 ## 3. Supported Language Features
 
 * **World & Parser:** Rooms (`rooms/**/*.if`), objects (`@obj, optional < parent`), inheritance (`objects/*.if`), optional-word object scoring, `?`/`~` guards around `@` objects and `!` commands, consecutive `!` aliases, global commands (`commands.if` / `commands/*.if`), `aliases.if`, and single-word object examination.
@@ -53,8 +47,6 @@ In `auto` mode, the compiler builds `.z5` first unless the output extension is `
 * **State & Inventory:** Scoped/bubble-up persistent `$` variables, global `$$` / `#room$` / `@obj$` references, per-turn `&` temp variables, system variables (`$_room`, `$_amount`, `$_location`, `$_taken`, `$_mud`), `player_take`, `player_drop`, `player_use`, `player_has`, `player_inventory`, `object_move`, `object_hide`, `object_show` (`#_hidden`), flow/logic/string/math words (`break`, `continue`, `return`, `and`, `or`, `mod`, `min`, `max`, `floor`, `abs`, `pick`, `str_*`), room lifecycle hooks (`_enter`, `_exit`), conditional choices (`? <cond>`, `0` auto-numbering), `<object$var>` / `<text$var>`, and `input` / `input_word` / `input_number`.
 * **Unicode & Localization:** Automatically generates a per-game Z-machine **Unicode Translation Table** (supporting German umlauts `ä ö ü Ä Ö Ü ß`, `» «`, em-dashes, etc.) and folds uppercase umlauts during input tokenization.
 * **Saves & Control:** `save`, `load`, `reset`, and `quit` compile to native Z-machine `@save`, `@restore`, `@restart`, and `@quit` opcodes.
-
----
 
 ## 4. Known Z-Machine Limits
 
@@ -65,8 +57,6 @@ In `auto` mode, the compiler builds `.z5` first unless the output extension is `
 * **Character Table Cap:** Up to 97 unique non-ASCII BMP characters can be registered in the Z-machine Unicode Translation Table per story.
 
 *(Need 32-bit numbers, decimals, or unlimited Unicode? Consider [Glulx 3.1.2 (`.ulx`)]({{< ref "docs/deployment/glulx.md" >}}), or see [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}).)*
-
----
 
 ## 5. Playing & Testing with Frotz
 

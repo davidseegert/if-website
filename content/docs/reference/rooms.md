@@ -9,15 +9,11 @@ weight: 40
 
 Think of a room as a scene in a movie. It represents one distinct location where the player is standing. When the player walks north, the engine transitions to the next room file.
 
----
-
 ## File Structure
 
 Rooms are stored as `.if` files in the `data/rooms/` directory. Each file represents one room, referenced in scripts with a leading `#` (for example, `data/rooms/kitchen.if` is `#kitchen`).
 
 By default, a new game starts in `data/rooms/_main.if` (`#_main`), unless `$ _start_room` is set differently in `data/config.if`.
-
----
 
 ## Room Anatomy
 
@@ -41,8 +37,6 @@ There is a door to the north.
     A wooden table.
 ```
 
----
-
 ## Room Description
 
 Plain text at the top level of the file (not indented and without a special prefix) is printed as the room description:
@@ -55,8 +49,6 @@ Portraits line the walls.
 ```
 
 Use `\n` for blank lines and `..` to join wrapped lines together.
-
----
 
 ## Navigation Commands
 
@@ -75,8 +67,6 @@ Define directional commands inside a room to move between locations using `: got
 
 *(Remember: Always include `#` before the room name in `: goto #hallway`.)*
 
----
-
 ## Room Variables
 
 You can define persistent variables (`$`) or per-turn temporary variables (`&`) inside a room file:
@@ -93,8 +83,6 @@ $ visited false
         : set $lights_on 0
         The lights click off.
 ```
-
----
 
 ## Room Lifecycle Hooks (`_enter` and `_exit`)
 
@@ -115,14 +103,10 @@ $ visits 0
 * **`look`** and **`load`** re-run the room body *without* triggering `_enter` or `_exit`.
 * Any command starting with `_` is internal and cannot be typed directly by the player.
 
----
-
 ## Current Room & `#_hidden` Sentinel
 
 * **`$_room`**: Read-only system variable holding the current room reference (e.g., `#kitchen`).
 * **`#_hidden`**: Built-in limbo room for hiding objects via `: object_move @obj #_hidden` or `: object_hide @obj`. Attempting `: goto #_hidden` is rejected with an error.
-
----
 
 ## Best Practices
 

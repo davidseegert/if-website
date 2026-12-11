@@ -10,8 +10,6 @@ The **ANSI C89 transpiler** (`if-c` or `if --c`) converts your entire `.if` stor
 
 Because C89 works on almost every desktop, server, retro, and embedded C compiler (GCC, Clang, MSVC, MinGW, TCC, DJGPP, etc.), you can build tiny, fast native executables without shipping a Go runtime or interpreter.
 
----
-
 ## 1. Quick Start
 
 ```bash
@@ -32,8 +30,6 @@ cc -std=c89 -pedantic -Wall -Wextra -Werror -O2 my_story.c -lm -o my_story
 | `-game <dir>` | `data` | Path to the `.if` game data directory. |
 | `-out <path>` | `story.c` | Output C source file path. |
 
----
-
 ## 2. Supported Features
 
 * **World & Parser:** Rooms (`rooms/**/*.if`), objects (`@obj, optional < parent`), inheritance (`objects/*.if`), optional-word object scoring, `?`/`~` guards, consecutive `!` aliases, global commands, `aliases.if`, and single-word object examination.
@@ -41,8 +37,6 @@ cc -std=c89 -pedantic -Wall -Wextra -Werror -O2 my_story.c -lm -o my_story
 * **Scoped Variables & State:** Global `$$`, `#room$`, `@obj$`, bubble-up `$var`, per-turn `&var`, overflow runtime variables, system variables (`$_room`, `$_amount`, `$_location`, `$_taken`, `$_mud`), inventory & object operations (`player_take`, `player_drop`, `player_use`, `player_has`, `player_inventory`, `object_move`, `object_hide`, `object_show`, `#_hidden`), flow/logic/string/math words (`break`, `continue`, `return`, `and`, `or`, `mod`, `min`, `max`, `floor`, `abs`, `pick`, `str_*`), room lifecycle hooks (`_enter`, `_exit`), conditional choices (`? <cond>`, `0` auto-numbering), `<object$var>` / `<text$var>`, and interactive `input`, `input_word`, `input_number`, `input_float`.
 * **Save & Load Persistence:** `save` and `load` serialize runtime state directly to local save files (`IFSAVE1` format, optionally keyed by slot name).
 * **Unicode Input Folding:** Case-folds ASCII and common Latin-1/German UTF-8 characters (`ä ö ü Ä Ö Ü`) during command tokenization while preserving UTF-8 text output.
-
----
 
 ## 3. CLI-Mode Caveats
 

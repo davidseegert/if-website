@@ -10,8 +10,6 @@ When you run your game in a browser, typography, colors, and page layout shape t
 
 **Custom Layouts** let you replace the built-in web UI of `if-server` and `if-mud-server` with your own HTML, CSS, JavaScript, images, and audio—without touching or recompiling the Go server.
 
----
-
 ## How Override Resolution Works
 
 When the web server receives a request (such as `/`, `/style.css`, or `/logo.svg`), it looks in two places in order:
@@ -20,8 +18,6 @@ When the web server receives a request (such as `/`, `/style.css`, or `/logo.svg
 2. **Embedded defaults** compiled inside the server binary
 
 If a matching file exists inside `<GameDir>/server/`, the server serves your custom file instead of the built-in default.
-
----
 
 ## Example: Custom `index.html`
 
@@ -36,8 +32,6 @@ If a matching file exists inside `<GameDir>/server/`, the server serves your cus
 ```
 
 Your custom `index.html` is now served at `http://localhost:8080/`.
-
----
 
 ## HTTP API Endpoints
 
