@@ -69,4 +69,4 @@ $ torch_lit false
 | `$_amount` | Quantity of an item currently in inventory. |
 | `$_taken` | `"true"` if the item has ever been picked up into inventory. |
 | `$_mud` | `"true"` in multiplayer MUD mode, `"false"` otherwise. |
-| `#command` | Exact command entered by the player (Go runtime only). |
+| `$_input` | Trimmed raw input line entered by the player for the current turn. |

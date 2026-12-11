@@ -313,7 +313,7 @@
           "name": "variable.language.system.if"
         },
         {
-          "match": "(#command|#_hidden)\\b",
+          "match": "(#_hidden)\\b",
           "name": "variable.language.command.if"
         },
         {

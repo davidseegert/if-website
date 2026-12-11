@@ -71,7 +71,7 @@ Submit what the player typed or clicked:
 
 * **Payload:** `{"input": "take sword"}`
 
-### Minimal Custom Frontend Example
+### Minimal Custom Frontend Example (HTTP Server API)
 
 ```javascript
 // Poll output and active choices every 200ms
@@ -112,3 +112,109 @@ async function sendCommand(commandText) {
 
 gamePollLoop();
 ```
+
+---
+
+## 4. Tutorial: Building Your Own HTML, CSS & JS
+
+You have two ways to customize the browser frontend—either keep `if.js` and style/extend it, or build a 100% custom frontend from scratch.
+
+### Option A: Custom HTML & CSS (Reusing `if.js`)
+
+Create `data/server/index.html` and drop in your own CSS and layout. As long as your page includes `#output`, `#form`, `#input`, `#choices` (or `#choice-container`), and `<script src="if.js"></script>`, the built-in shell handles polling, WASM, compiled ES5 JS, choices, `localStorage` saves, and media tags automatically:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>My Adventure</title>
+    <style>
+        body { max-width: 44rem; margin: 2rem auto; font-family: Georgia, serif; }
+        #output { white-space: pre-wrap; margin-bottom: 1rem; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div id="output"></div>
+    <div id="choices" class="hidden"></div>
+    <form id="form">
+        <input type="text" id="input" autofocus autocomplete="off" placeholder="Command...">
+        <button type="submit">Go</button>
+    </form>
+    <audio id="music-player" loop></audio>
+    <audio id="sound-player"></audio>
+
+    <script>
+        // Optional: register custom [[...]] tags before loading if.js
+        window.IF_TAGS = {
+            'B': function (ctx) { ctx.pushElement(document.createElement('strong')); },
+            '/B': function (ctx) { ctx.popElement('strong'); }
+        };
+    </script>
+    <script src="if.js"></script>
+</body>
+</html>
+```
+
+See **[Client Control Codes]({{< ref "docs/deployment/server-control-codes.md" >}})** for the full `IFShell.registerTag` and `IFShell.registerTagParser` API.
+
+### Option B: Writing Your Own Frontend from Scratch (Without `if.js`)
+
+If you compile with `if --js -game data -out game.js`, your own HTML/CSS/JS can drive the compiled game directly with no server and no `if.js`:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Custom JS Frontend</title>
+    <style>
+        #out { white-space: pre-wrap; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <pre id="out"></pre>
+    <div id="btns"></div>
+    <form id="f"><input id="in" autocomplete="off"><button>Send</button></form>
+
+    <script src="game.js"></script>
+    <script>
+        var out = document.getElementById('out');
+        var btns = document.getElementById('btns');
+        var inp = document.getElementById('in');
+
+        var game = IFGame.create({
+            onOutput: function (text) {
+                out.appendChild(document.createTextNode(text));
+            },
+            onChoices: function (options) {
+                btns.innerHTML = '';
+                options.forEach(function (opt) {
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = opt.label || opt.text;
+                    b.onclick = function () { game.sendInput(opt.key); };
+                    btns.appendChild(b);
+                });
+            },
+            onClearChoices: function () {
+                btns.innerHTML = '';
+            }
+        });
+
+        document.getElementById('f').onsubmit = function (e) {
+            e.preventDefault();
+            var val = inp.value;
+            inp.value = '';
+            out.appendChild(document.createTextNode(val + '\n'));
+            game.sendInput(val);
+        };
+
+        game.start();
+    </script>
+</body>
+</html>
+```
+
+*(For HTTP server mode, replace `game.start()` / `game.sendInput(val)` with the `/api/output`, `/api/choices`, and `/api/input` calls shown in Section 3 above.)*

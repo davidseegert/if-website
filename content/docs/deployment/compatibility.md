@@ -37,10 +37,11 @@ While `.if` projects share the same core language across the **Go runtime** (CLI
 * **Compiled targets (C89, ES5 JavaScript, Z-Machine, Glulx)** resolve built-in words and `words/*.if` statically at compile time and emit compile warnings for unknown words.
 * **Go interpreter** resolves words dynamically during execution.
 
-### System Variable `#command`
+### System Variable `$_input`
 
-* Compiled targets (`cgen`, `jsgen`, `zcode`, `glulx`) support `$_room`, `$_mud`, `@obj$_amount`, `@obj$_location`, and `@obj$_taken`.
-* Legacy `#command` is not populated by the ahead-of-time compilers; use typed command placeholders (`<word$x>`, `<text$x>`, `<number$x>`, `<object$x>`) instead.
+* All targets (Go runtime, `cgen`, `jsgen`, `zcode`, `glulx`) support `$_room`, `$_mud`, `$_input`, `@obj$_amount`, `@obj$_location`, and `@obj$_taken`.
+* On Z-Machine (`.z5` / `.z8`), `@aread` lowercases ASCII input at the VM level, so `$_input` reflects the lowercased line; Go, C89, ES5 JS, and Glulx preserve the player's casing.
+* For structured command arguments (`<word$x>`, `<text$x>`, `<number$x>`, `<object$x>`), prefer typed command placeholders.
 
 ## 3. Compiled Backend Runtime & Memory Limits
 

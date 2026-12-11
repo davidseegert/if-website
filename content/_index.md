@@ -47,8 +47,18 @@ IF is designed to make writing text-based games simple and enjoyable—even if y
 {{< /section >}}
 
 {{< section >}}
+# Play Wherever You Want
 
-# Example
+Run your game in any browser, on retro Z-Machine players, or compile down to C to build for nearly any device.
+
+![](img/compile.jpg)
+
+{{< /section >}}
+
+{{< section >}}
+
+# What IF Looks Like
+
 ~~~
 ' data/rooms/entrance.if
 You are standing in front of a door.
@@ -64,4 +74,11 @@ You are standing in front of a door.
         ~
             The door is locked. You need a key to open it.
 ~~~
+
+IF's syntax is designed to be fast to type and easy to read. Regular text gets printed. Objects are declared with `@` commands are defined with `!`.
+
+{{< button-primary url="/docs/" >}}
+    Learn more
+{{< /button-primary >}}
+
 {{< /section >}}

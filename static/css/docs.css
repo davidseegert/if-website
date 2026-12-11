@@ -1,6 +1,6 @@
 :root {
     --sidebar-width: 260px;
-    --docs-body: #232323;
+    --docs-body: #1a1a1a;
     --docs-muted: #616161;
     --docs-line: #e3e3e3;
     --docs-accent: #0b5ed7;
@@ -64,8 +64,6 @@ aside {
     line-height: 1.7;
     color: var(--docs-body);
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
     overflow-wrap: break-word;
 }
 

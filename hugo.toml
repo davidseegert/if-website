@@ -8,6 +8,7 @@ title = 'Interactive Fiction Programming Language'
       # Set 'unsafe = true' to allow raw HTML in Markdown.
       unsafe = true
     [markup.goldmark.parser]
+      wrapStandAloneImageWithinParagraph = false
       [markup.goldmark.parser.attribute]
         title = true
 

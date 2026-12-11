@@ -44,7 +44,7 @@ Because the generated `game.js` targets strict ES5 with zero external dependenci
 When `-html` is specified, `if-js` pairs `game.js` with the same unified `if.js` browser shell used by the [Web Server]({{< ref "docs/deployment/server.md" >}}) and [WebAssembly (WASM)]({{< ref "docs/deployment/wasm.md" >}}) targets:
 
 * **No server required:** Double-click a `-bundle` HTML file (`file://`) or drop it onto any static host.
-* **Full multimedia & choices:** Renders `[[SHOW_CANVAS]]`, `[[IMAGE]]`, `[[PLAY_MUSIC]]`, `[[PLAY_SOUND]]`, `[[B]]`/`[[/B]]` bold text, `[[PASSWORD_MODE]]`, and clickable choice buttons.
+* **Minimal UI + Multimedia & Choices:** Uses the clean browser-native `if.js` shell supporting `[[SHOW_CANVAS]]`, `[[IMAGE]]`, `[[PLAY_MUSIC]]`, `[[PLAY_SOUND]]`, `[[PASSWORD_MODE]]`, and clickable choice buttons—plus `IFShell.registerTag` / `window.IF_TAGS` for custom `[[...]]` tags (see [Client Control Codes]({{< ref "docs/deployment/server-control-codes.md" >}}) and [Web Customization]({{< ref "docs/deployment/server-customization.md" >}})).
 * **Save persistence:** Automatically saves and loads named slots in browser `localStorage` under `if_js:<game_id>:<slot>`.
 
 ## 3. Non-Browser & Embedded Host API

@@ -5,7 +5,7 @@ weight: 100
 
 # System Variables & Configuration
 
-While you create your own variables (`$gold`, `$has_key`) to track story state, the engine also maintains built-in **System Variables** (`$_*` and `#command`) and **Configuration Keys** (`config.if`) to manage where the player is, what they are carrying, and how the engine behaves.
+While you create your own variables (`$gold`, `$has_key`) to track story state, the engine also maintains built-in **System Variables** (`$_*`) and **Configuration Keys** (`config.if`) to manage where the player is, what they are carrying, and how the engine behaves.
 
 ## Read-Only System Variables (`$_*`)
 
@@ -27,6 +27,15 @@ These variables are maintained automatically by the engine and persisted in `sav
   ```
 * **`$_taken`**: Set to `"true"` on an object (`@key$_taken`) the first time it is picked up with `player_take`, so you can check whether an item was ever collected—even if it was later dropped or used.
 * **`$_mud`**: Evaluates dynamically to `"true"` in multiplayer MUD mode, or `"false"` in single-player CLI/Web/compiled modes.
+* **`$_input`**: Holds the trimmed raw input line entered by the player for the current turn (`""` before the first input or after a reset). It is updated once per turn for main player input and is not overwritten by script prompts (`input`, `input_word`, `input_number`, `input_float`, `input_password`, `input_choice`).
+  ```text
+  ! north
+  ! south
+  ! east
+  ! west
+      You can't go $_input .. .
+  ```
+  *(Note: The Z-Machine `@aread` instruction lowercases ASCII input at the VM level, whereas Go, C89, ES5 JS, and Glulx preserve input casing.)*
 
 ### Example State File (`save/data/_current.if`)
 
@@ -42,20 +51,6 @@ $_room #kitchen
 {{< alert type="warning" >}}
 **Read-Only Protection:** All variables containing `$_` are protected system variables. Trying to overwrite them with `: set` produces `ERROR: System variable [$_...] is read-only.`
 {{< /alert >}}
-
-## Command Input Variable (`#command`)
-
-In the Go runtime, `#command` holds the command word entered by the player inside a command block:
-
-```text
-! north
-! south
-! east
-! west
-    You can't go #command .. .
-```
-
-*(Note: Ahead-of-time compilers—C89, Z-Machine, and Glulx—do not populate `#command`. Use typed placeholders like `<word$dir>` for cross-target stories; see [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}).)*
 
 ## Engine Configuration (`data/config.if`)
 
