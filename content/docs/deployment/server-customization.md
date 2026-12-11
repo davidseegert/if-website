@@ -6,85 +6,101 @@ description: "Learn how to replace the default HTML, CSS, and media assets to br
 
 # Customizing the Web Interface
 
-By default, the server provides a built-in web interface. However, you can completely customize the look and feel of your game by providing your own frontend files.
+The built-in web player works right out of the box, but you can replace its HTML, CSS, JavaScript, and media assets with your own custom design—without editing or recompiling the Go server.
 
 ---
 
-## 1. Custom Asset Directory
-To override the default frontend, create a folder named `server` inside your game folder (the directory passed to the `-game` flag).
+## 1. Custom Asset Directory (`<GameDir>/server/`)
 
-The server looks for assets in this order:
-1.  **`<GameDir>/server/`**: Custom files provided by your game folder.
-2.  **Embedded Defaults**: Built-in default files compiled into the engine.
+To override the default frontend, create a folder named `server` inside your game directory (the folder passed to `-game`).
+
+When a browser requests a file, the server checks locations in this order:
+
+1. **`<GameDir>/server/`** — Your custom files.
+2. **Embedded defaults** — The built-in web UI compiled into the server.
 
 ### Example File Layout
+
 ```text
 my-game-data/
-  ├── _main.if
-  ├── rooms/
-  └── server/
-      ├── index.html       <-- Your custom interface
-      ├── style.css        <-- Your custom styles
-      ├── logo.svg
-      └── music.mp3
+├── rooms/
+│   └── _main.if
+├── commands.if
+└── server/
+    ├── index.html       <-- Your custom web interface
+    ├── style.css        <-- Your custom stylesheet
+    ├── logo.svg
+    └── music.mp3
 ```
-
-## 2. Serving Mechanics
-Files placed in your custom `server` directory are mapped directly to the root of the server URL:
-- `my-game-data/server/index.html` matches `http://localhost:8080/`
-- `my-game-data/server/style.css` matches `http://localhost:8080/style.css`
-- `my-game-data/server/logo.svg` matches `http://localhost:8080/logo.svg`
 
 ---
 
-## 3. Communication Protocols
-If you write a completely custom `index.html`, your JavaScript must poll the REST API to receive outputs and post player commands.
+## 2. URL Mapping
 
-### Receiving Text (Polling)
-Because the server operates over standard HTTP, the web client must periodically ask for new lines.
+Files inside your `server/` folder are served straight from the root of the web server:
 
-*   **Endpoint**: `GET /api/output`
-*   **Response**: A JSON array of strings, e.g. `["A shiny sword is on the table.", "[[PASSWORD_MODE]]"]`.
-*   **Action**: Loop through the array, filter out any control codes (enclosed in `[[` and `]]`), and append the remaining text to your terminal interface.
+* `my-game-data/server/index.html` → `http://localhost:8080/`
+* `my-game-data/server/style.css` → `http://localhost:8080/style.css`
+* `my-game-data/server/logo.svg` → `http://localhost:8080/logo.svg`
 
-For full information on control signals, see the **[Client Control Codes]({{< ref "server-control-codes.md" >}})** reference page.
+---
 
-### Receiving Choices (Multiple Choice Menus)
-When the game enters a multiple-choice block (`>`), active options can be retrieved:
+## 3. Communication Protocol (HTTP API)
 
-*   **Endpoint**: `GET /api/choices`
-*   **Response**: A JSON array of choice objects, e.g. `[{"Text": "1 Nothing"}, {"Text": "2 Run"}]`. When no choice prompt is active, it returns `[]`.
-*   **Action**: Render clickable buttons or links so users can click to submit their choice without typing.
+If you write your own `index.html`, your JavaScript communicates with the engine using three JSON endpoints:
 
-### Sending Text (Inputs)
-When the user submits a command:
+### Receiving Text (`GET /api/output`)
 
-*   **Endpoint**: `POST /api/input`
-*   **Payload**: `{"input": "take sword"}`
-*   **Action**: Clear the input field and wait for the next polling interval to capture the response.
+Poll periodically to fetch new output strings:
+
+* **Response:** JSON array of strings, e.g., `["A shiny sword rests on the table.\n", "[[PASSWORD_MODE]]\n"]`.
+* **Action:** Inspect each line for control codes (enclosed in `[[` and `]]`), handle any visual/audio commands, and append story text to your UI.
+
+For all protocol tags, see **[Client Control Codes]({{< ref "docs/deployment/server-control-codes.md" >}})**.
+
+### Receiving Choices (`GET /api/choices`)
+
+When the game reaches a multiple-choice (`>`) menu, active options are available here:
+
+* **Response:** JSON array of choice objects (or `[]` when no menu is active):
+  ```json
+  [
+    {"key": "1", "text": "1 Nothing", "label": "Nothing", "description": "Nothing"},
+    {"key": "2", "text": "2 Run", "label": "Run", "description": "Run"}
+  ]
+  ```
+* **Action:** Render clickable buttons displaying `opt.label || opt.text`, and send `opt.key` via `POST /api/input` when clicked.
+
+### Sending Commands (`POST /api/input`)
+
+Submit what the player typed or clicked:
+
+* **Payload:** `{"input": "take sword"}`
 
 ### Minimal Custom Frontend Example
-Here is a complete, minimal JavaScript skeleton that handles the full game cycle:
 
 ```javascript
-// Poll the server every 200ms
+// Poll output and active choices every 200ms
 async function gamePollLoop() {
     try {
-        const res = await fetch('/api/output');
-        const lines = await res.json();
-        
+        const [outRes, choicesRes] = await Promise.all([
+            fetch('/api/output'),
+            fetch('/api/choices')
+        ]);
+
+        const lines = await outRes.json();
         lines.forEach(line => {
-             if (line === "[[PASSWORD_MODE]]") {
-                 // Mask the input box for secure entries
-                 document.getElementById('input').type = "password";
-             } else if (line.startsWith("[[")) {
-                 // Handle other visual or media control codes
-                 console.log("Control code received: ", line);
-             } else {
-                 // Output standard narrative text
-                 appendLineToUI(line);
-             }
+            if (line.trim() === "[[PASSWORD_MODE]]") {
+                document.getElementById('input').type = "password";
+            } else if (line.trim().startsWith("[[") && line.trim().endsWith("]]")) {
+                console.log("Control code received:", line.trim());
+            } else {
+                appendLineToUI(line);
+            }
         });
+
+        const choices = await choicesRes.json();
+        renderChoiceButtons(choices);
     } catch (err) {
         console.error("Communication error", err);
     }
@@ -100,6 +116,5 @@ async function sendCommand(commandText) {
     });
 }
 
-// Run loop on page load
 gamePollLoop();
 ```

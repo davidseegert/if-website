@@ -1,0 +1,62 @@
+---
+title: "Target Compatibility & Limits"
+weight: 50
+description: "Feature matrix, unsupported words, parser differences, and runtime limits across the Go interpreter, Web/WASM, ES5 JavaScript, C89, Z-Machine, Glulx, and MUD targets."
+---
+
+# Target Compatibility & Limits
+
+While `.if` projects share the same core language across the **Go runtime** (CLI, Web Server, WASM, MUD) and the **ahead-of-time compilers** ([ANSI C89]({{< ref "docs/deployment/c.md" >}}), [ES5 JavaScript]({{< ref "docs/deployment/js.md" >}}), [Z-Machine]({{< ref "docs/deployment/zcode.md" >}}), and [Glulx]({{< ref "docs/deployment/glulx.md" >}})), each platform has its own numeric precision, save behavior, and memory bounds. Use this guide to verify portability when targeting multiple platforms.
+
+---
+
+## 1. Feature Compatibility Matrix
+
+| Feature / Capability | Go CLI / Embedded | Web Server / WASM | ES5 JavaScript (`.js`) | ANSI C89 (`.c`) | Z-Machine (`.z5` / `.z8`) | Glulx 3.1.2 (`.ulx`) | MUD Server |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Core `.if` language** (`rooms/`, `objects/`, `commands/`, `words/`, `aliases.if`, callbacks, `?`/`~`, `%`/`%var`, `break`/`continue`/`return`, `! _enter`/`! _exit`, conditional `>` choices + `0` auto-numbering, `<word$x>`/`<number$x>`/`<object$x>`/`<text$x>`, `@obj, opt` scoring) | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| **Arithmetic / Numbers** | `float64` & int | `float64` & int | IEEE-754 `Number` (`float64`) & int | `float64` (`double`) & int | **16-bit signed int only** (`-32768..32767`) | 32-bit signed int + IEEE-754 `float32` | `float64` & int |
+| **`input_float` & `floor`** | Full `float64` | Full `float64` | Full `float64` | Full `float64` | `input_float` → integer `input_number`; `floor` → integer no-op; float literals truncate to int (warning) | Native `float32` | Full `float64` |
+| **Unicode & Case Folding** | Full UTF-8 | Full UTF-8 | Full UTF-16 / Unicode | UTF-8 output; tokenization & `str_lower`/`str_upper` fold ASCII + `ä ö ü Ä Ö Ü` | ZSCII + per-story Unicode Translation Table (max **97 unique non-ASCII BMP chars**); folds ASCII + `ä ö ü Ä Ö Ü` | Full UTF-32 Glk I/O (`str_lower`/`str_upper` fold ASCII + `ä ö ü Ä Ö Ü`) | Full UTF-8 |
+| **Multimedia Control Codes** (`[[SHOW_CANVAS]]`, `[[IMAGE ...]]`, `[[PLAY_MUSIC ...]]`, `[[PLAY_SOUND ...]]`) | Stripped | **Rendered** | **Rendered** in browser shell (stripped when `stripProtocol: true`) | Stripped | Stripped | Stripped | Stripped in terminal client |
+| **`save` / `load` Persistence** | Local `.if` files in `save/` (named slots supported) | Web Server: `save/` files; WASM: browser `localStorage` (named slots supported) | Browser `localStorage` (`if_js:<id>:<slot>`) or host-injected JSON callbacks | Local `IFSAVE1` files (named slots supported) | Native `@save` / `@restore` via interpreter prompt (slot arg ignored) | Native Glk `@save` / `@restore` via interpreter prompt (slot arg ignored) | Per-user server state files |
+| **MUD Words** (`mud_say`, `mud_emote`, `mud_whisper`, `mud_give`, `mud_online`, `mud_login`, `mud_logout`, `mud_create_user`, `mud_delete_user`, `mud_change_username`, `mud_change_password`) | Runtime only in MUD mode (`$_mud` is `"false"` in CLI) | Runtime only in MUD mode | **Unsupported** (compile warning + runtime error) | **Unsupported** (compile warning + runtime error) | **Unsupported** (compile warning + runtime message) | **Unsupported** (compile warning + runtime message) | **Yes** |
+| **`input_password`** | Yes | Yes | **Yes** (`[[PASSWORD_MODE]]` in browser shell) | **Unsupported** (compile warning + runtime error) | **Unsupported** (compile warning + runtime message) | **Unsupported** (compile warning + runtime message) | Yes |
+| **Dev Shortcuts & `--debug`** (`-tags dev`) | Yes (when built with `dev` tag) | Web Server only (disabled in WASM production build) | Not present | Not present | Not present | Not present | Yes (when built with `dev` tag) |
+
+---
+
+## 2. Known Parser & Language Differences
+
+### Stacked `@` Object Definitions (`@altname` / `@object`)
+
+* **`@object, opt1 opt2`** (comma syntax for optional modifiers/adjectives) is **supported across all targets**.
+* **Stacked `@` lines** (e.g., `@phone` followed on the next line by `@smartphone`) are **not portable**:
+  * **Go interpreter (`pkg/engine`):** Examining an earlier stacked `@` name works, but object loading creates a separate object per `@` line, so only the **last** `@` line receives the block's `!` commands and `$` variables.
+  * **Compiled targets (`pkg/ir` → C89, ES5 JavaScript, Z-Machine, Glulx):** Each `@` line is parsed independently, so earlier stacked `@` lines have an empty body, no commands, and no variables.
+* **Workaround:** Use global `data/aliases.if` (or `data/aliases/*.if`) for portable object synonyms. Stacked `!` command aliases **do** work as expected across all targets.
+
+### Static vs. Dynamic Word Resolution
+
+* **Compiled targets (C89, ES5 JavaScript, Z-Machine, Glulx)** resolve built-in words and `words/*.if` statically at compile time and emit compile warnings for unknown words.
+* **Go interpreter** resolves words dynamically during execution.
+
+### System Variable `#command`
+
+* Compiled targets (`cgen`, `jsgen`, `zcode`, `glulx`) support `$_room`, `$_mud`, `@obj$_amount`, `@obj$_location`, and `@obj$_taken`.
+* Legacy `#command` is not populated by the ahead-of-time compilers; use typed command placeholders (`<word$x>`, `<text$x>`, `<number$x>`, `<object$x>`) instead.
+
+---
+
+## 3. Compiled Backend Runtime & Memory Limits
+
+The Go runtime allocates dynamically using OS/browser memory, while compiled targets use fixed-capacity pools and VM limits:
+
+| Limit / Pool | Go Interpreter | ES5 JavaScript (`.js`) | ANSI C89 (`.c`) | Z-Machine (`.z5` / `.z8`) | Glulx 3.1.2 (`.ulx`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Story / RAM Size** | OS memory | Host JS heap | OS memory | `.z5`: 256 KB max story, 64 KB dynamic+static RAM<br>`.z8`: 512 KB max story, 64 KB dynamic+static RAM | 32-bit address space (64 KiB VM call stack) |
+| **Forth Value Stack (`stackCap`)** | Unbounded | Unbounded | `256` | `128` | `64` |
+| **Nested Iterator Loops (`loopMaxDepth` / `loopPoolCap`)** | Unbounded | Unbounded | `16` depth / `256` items | `16` depth / `128` items | `8` depth / `256` items |
+| **Dynamic String Pool (`dynStrSlots` × max length)** | Unbounded | Unbounded | `128` slots × `512` bytes | `48` slots × `80` bytes | `128` slots × `256` runes |
+| **Runtime Overflow Variables (`ovfCap`)** | Unbounded | Unbounded | `64` | `16` | `128` |
+| **Input Line / Token Caps** | Unbounded | `32` tokens per command line | Line-buffered | Interpreter line limit | `256` runes per line / `64` words per line |

@@ -6,14 +6,16 @@ description: "Distribute your game as a classic terminal application, with optio
 
 # CLI & Asset Encryption
 
-Distributing your game as a Command Line Interface (CLI) application provides a classic retro feel. The IF engine supports both uncompiled source play and compiled, encrypted standalone executables.
+Distributing your game as a Command Line Interface (CLI) application gives players a classic, distraction-free terminal experience. You can either ship your `.if` folder alongside the player executable, or encrypt and embed your story inside a **single standalone binary** so players cannot read spoilers in the script files.
 
 ---
 
 ## 1. Development & Standard CLI
 
 ### Unified Dev Binary (`if`)
+
 During development, run the unified binary directly:
+
 ```bash
 # Run CLI mode
 ./if -game=data
@@ -23,57 +25,63 @@ During development, run the unified binary directly:
 ```
 
 ### Standalone Production CLI
-To build a dedicated standalone player executable:
+
+To build a dedicated player executable without developer tools:
+
 ```bash
-go build -o if-cli ./if/cmd/if-cli
-./if-cli -game=data
+go build -C if-lang -o if-cli ./cmd/if-cli
+./if-lang/if-cli -game=data
 ```
 
 ---
 
 ## 2. Release Build (Embedded & Encrypted)
-For release distribution, you can encrypt your game scripts and embed them directly inside the Go binary. This creates a **single standalone executable** that protects your source code and is easy for players to run.
 
-### The Easy Way: Automated Build
-We provide a helper script to build a release binary automatically:
+For distribution, you can encrypt your game scripts and embed them inside the Go binary. Players receive a single executable they can run immediately.
+
+### The Easy Way: Automated Script
+
+Run the helper script from the repository root:
+
 ```bash
 ./cli-embedded.sh
 ```
+
 This script automatically:
 1. Compiles the encryptor tool (`if-encrypt`).
-2. Encrypts your `data/` folder into an `assets.blob` file.
-3. Compiles the engine using the `-tags embedded` build tag.
-4. Outputs the single binary as `if/if-cli-embedded`.
+2. Encrypts your game folder into `if-lang/pkg/engine/assets.blob`.
+3. Compiles the player binary with `-tags embedded`.
+4. Outputs the standalone executable as `if-lang/if-cli-embedded`.
 
 ### Manual Build Steps
-If you want to run the pipeline manually, follow these commands:
 
-1. **Build the Encryptor**:
+If you prefer running each step yourself (for example, with a custom game folder):
+
+1. **Build the Encryptor:**
    ```bash
-   go build -o if-encrypt ./if/cmd/if-encrypt
+   go build -C if-lang -o if-encrypt ./cmd/if-encrypt
    ```
 
-2. **Encrypt Game Data**:
-   Encrypt the files into a single bundle. **Important**: The output must be written to `if/pkg/engine/assets.blob` so Go's embedding tool can find it.
+2. **Encrypt Game Data:**
+   The encrypted archive **must** be written to `if-lang/pkg/engine/assets.blob` so Go's `go:embed` directive finds it:
    ```bash
-   ./if-encrypt -input if/data -output if/pkg/engine/assets.blob
+   ./if-lang/if-encrypt -input path/to/mygame -output if-lang/pkg/engine/assets.blob
    ```
 
-3. **Build the Engine with Embedded Assets**:
+3. **Build the Engine with Embedded Assets:**
    ```bash
-   go build -tags embedded -o if-cli-embedded ./if/cmd/if-cli
+   go build -C if-lang -tags embedded -o if-cli-embedded ./cmd/if-cli
    ```
-   *Note: Omitting the `debug` build tag ensures that developer commands (`_save`, `_load`, `_reset`, `_inventory`) and debug logs are fully stripped from your player-facing executable. See [Build Flags & Release Modes]({{< ref "build-flags.md" >}}) for full details.*
+   *(Omitting `-tags dev` ensures developer commands like `_save`, `_load`, `_reset`, and `--debug` logs are stripped from your release binary. See [Build Flags & Release Modes]({{< ref "docs/deployment/build-flags.md" >}}).)*
 
 ---
 
 ## 3. How Encryption Works
-The encryption utility uses **AES-256-GCM** to encrypt all files in your game directory into a single zip-like archive. 
 
-The encryption key is derived using SHA-256 from a salt value called `GlobalSalt`.
+The encryption utility uses **AES-256-GCM** to encrypt every file in your game folder into a single compressed archive. The encryption key is derived via SHA-256 from a salt constant called `GlobalSalt`.
 
 {{< alert type="warning" >}}
-**Security Warning**: The default salt is hardcoded in `if/pkg/engine/config.go` as `GlobalSalt`.
+**Security Warning:** The default salt is defined in `if-lang/pkg/engine/config.go` as `GlobalSalt`.
 
-To prevent reverse engineering by players, you should change the value of `GlobalSalt` in `if/pkg/engine/config.go` to a unique, secret string before building your commercial game binaries!
+Before distributing a commercial or spoiler-sensitive binary, change `GlobalSalt` in `if-lang/pkg/engine/config.go` to your own unique, secret string and rebuild both `if-encrypt` and `if-cli-embedded`!
 {{< /alert >}}

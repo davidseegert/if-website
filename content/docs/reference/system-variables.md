@@ -1,40 +1,38 @@
 ---
 title: System Variables
+weight: 100
 ---
 
-# System Variables
+# System Variables & Configuration
 
-You create your own variables to track things like "has_key" or "gold_coins." But the engine also has its own set of internal notes it keeps to run the game. These are the **System Variables**.
+While you create your own variables (`$gold`, `$has_key`) to track story state, the engine also maintains built-in **System Variables** (`$_*` and `#command`) and **Configuration Keys** (`config.if`) to manage where the player is, what they are carrying, and how the engine behaves.
 
-These variables track the fundamental physics of the world: Where is the player right now? Where is that sword located? How many coins are in that stack?
+---
 
-The engine updates these automatically, and your scripts can read them whenever they need the current room, last command, or inventory state.
+## Read-Only System Variables (`$_*`)
 
-System variables are used by the engine to track game state and provide information to scripts.
+These variables are maintained automatically by the engine and persisted in `save/<game_dir>/_current.if`:
 
-## User-Accessible Variables
+* **`$_room`**: The current room reference (for example, `#kitchen`). Updated automatically by `: goto`.
+  ```text
+  ? = $_room #kitchen
+      You smell fresh bread baking.
+  ```
+* **`$_location`**: Where a specific object currently resides (`_inventory`, `#roomname`, or `#_hidden`). Always check it with an object prefix, such as `@key$_location`:
+  ```text
+  ? = @key$_location #kitchen
+      The key is still lying in the kitchen.
+  ```
+* **`$_amount`**: How many copies of an object the player carries in inventory (`@coins$_amount`). Updated automatically by `player_take`, `player_drop`, and `player_use` (and reset to `0` by `object_move`, `object_hide`, and `object_show`).
+  ```text
+  You have @coins$_amount gold coins.
+  ```
+* **`$_taken`**: Set to `"true"` on an object (`@key$_taken`) the first time it is picked up with `player_take`, so you can check whether an item was ever collected—even if it was later dropped or used.
+* **`$_mud`**: Evaluates dynamically to `"true"` in multiplayer MUD mode, or `"false"` in single-player CLI/Web/compiled modes.
 
-*   `#command`: The command the player entered. This is available in command scripts.
+### Example State File (`save/data/_current.if`)
 
-## Dynamic Environment Variables
-
-*   `$_mud`: Evaluates dynamically to `"true"` if the engine is running in multiplayer MUD server mode, or `"false"` in single-player mode.
-
-## Internal State Variables
-
-These variables are managed automatically by the engine and are persisted in the `save/<game_dir>/_current.if` state file:
-
-*   `$_room`: Stores the current room reference (e.g., `#kitchen`). Set automatically by the `goto` command and room transitions.
-*   `$_location`: Tracks where an object is located. Used per-object (e.g., `@key$_location`).
-    *   Value `_inventory` indicates the item is in the player's inventory.
-    *   Value `#roomname` indicates the item is located in a specific room.
-*   `$_amount`: Tracks the quantity of an item in inventory (e.g., `@coins$_amount`).
-    *   Automatically incremented/decremented by `take`, `drop`, and `use` commands.
-*   `$_taken`: Automatically set to `"true"` (e.g., `@key$_taken`) the first time an item is taken into the player's inventory, allowing authors to check if an item was ever picked up.
-
-### Example State File
-
-```
+```text
 $_room #kitchen
 @key$_location _inventory
 @key$_amount 1
@@ -44,6 +42,39 @@ $_room #kitchen
 ```
 
 {{< alert type="warning" >}}
-**Read-Only Protection**: All variables containing `$_` are protected system variables. Attempting to manually overwrite them via `: set` will be rejected by the engine with `ERROR: System variable [$_...] is read-only.`
+**Read-Only Protection:** All variables containing `$_` are protected system variables. Trying to overwrite them with `: set` produces `ERROR: System variable [$_...] is read-only.`
 {{< /alert >}}
 
+---
+
+## Command Input Variable (`#command`)
+
+In the Go runtime, `#command` holds the command word entered by the player inside a command block:
+
+```text
+! north
+! south
+! east
+! west
+    You can't go #command .. .
+```
+
+*(Note: Ahead-of-time compilers—C89, Z-Machine, and Glulx—do not populate `#command`. Use typed placeholders like `<word$dir>` for cross-target stories; see [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}).)*
+
+---
+
+## Engine Configuration (`data/config.if`)
+
+You can customize engine defaults by declaring special `$ _...` keys in `data/config.if` (or `data/config/*.if`):
+
+| Key | Default | Description |
+| :--- | :--- | :--- |
+| `_title` | `"New Adventure"` | Game title used by web/config metadata. |
+| `_start_room` | `"#_main"` | Initial room loaded when starting or resetting (`#_login` in MUD mode). |
+| `_language` | `"EN"` | Default i18n message language (`EN`, `DE`, etc.). |
+| `_prompt` | `"> "` | Prompt displayed before player input. |
+| `_message_unknown_command` | (i18n default) | Custom message printed when no command matches. |
+| `_message_empty_input` | (none) | Optional message printed when the player presses Enter on a blank line. |
+| `_message_inventory_empty` | `"Inventory is empty."` | Message printed by `player_inventory` when carrying nothing. |
+| `_message_inventory_header` | `"Inventory:"` | Header printed above items by `player_inventory`. |
+| `_choice_control_codes` | `false` | Forces `[[CHOICE_START]]` / `[[CHOICE_END]]` wrapper tags on choice menus when `true`. |

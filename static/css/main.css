@@ -1,3 +1,7 @@
+:root {
+    --wrapper-max-width: 1280px;
+}
+
 body {
     margin: unset;
     font-family: 'Inter';
@@ -59,7 +63,7 @@ h1 {
 .wrapper {
     width: 100%;
     box-sizing: border-box;
-    max-width: 1280px;
+    max-width: var(--wrapper-max-width);
     padding-inline: 2rem;
     margin-inline: auto
 }

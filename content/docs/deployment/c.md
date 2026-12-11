@@ -6,9 +6,9 @@ description: "Transpile single-player CLI .if games to portable, dependency-free
 
 # ANSI C89 Transpiler (`.c`)
 
-The **ANSI C89 transpiler** (`if-c` or `if --c`) compiles single-player CLI `.if` projects into a single, self-contained **ANSI C89** (ISO C90) source file that needs only the C standard library and `-lm` at link time.
+The **ANSI C89 transpiler** (`if-c` or `if --c`) converts your entire `.if` story into a single, self-contained **ANSI C89** (ISO C90) `.c` source file that needs only the C standard library and `-lm` to compile.
 
-Because C89 is universally supported across desktop, server, retro, and embedded toolchains (GCC, Clang, MSVC, MinGW, TCC, DJGPP, etc.), you can compile the generated `.c` file to a tiny standalone native executable without shipping a Go runtime or interpreter.
+Because C89 works on almost every desktop, server, retro, and embedded C compiler (GCC, Clang, MSVC, MinGW, TCC, DJGPP, etc.), you can build tiny, fast native executables without shipping a Go runtime or interpreter.
 
 ---
 
@@ -36,16 +36,18 @@ cc -std=c89 -pedantic -Wall -Wextra -Werror -O2 my_story.c -lm -o my_story
 
 ## 2. Supported Features
 
-- **World & Parser**: Rooms (`rooms/**/*.if`), objects (`@obj, optional < parent`), inheritance (`objects/*.if`), optional-word object scoring, `?`/`~` guards, consecutive `!` aliases, global commands, `aliases.if`, and single-word object examination.
-- **Scripting & Numbers**: Full IEEE-754 double-precision arithmetic (`double`) and integers, `?`/`~` conditionals, `%` conditional loops, `%var` iterator loops, `>` interactive choices, `<word$x>` / `<number$x>` placeholders, custom `words/*.if`, and all lifecycle callbacks.
-- **Scoped Variables & State**: Global `$$`, `#room$`, `@obj$`, bubble-up `$var`, per-turn `&var`, overflow runtime variables, system variables (`$_room`, `$_amount`, `$_location`, `$_taken`, `$_mud`), inventory operations (`take`, `drop`, `use`, `has`, `display_inventory`), and interactive `input`, `input_word`, `input_number`, `input_float`.
-- **Save & Load Persistence**: `save` and `load` serialize runtime state directly to local save files (`IFSAVE1` format, optionally keyed by slot name).
-- **Unicode Input Folding**: Case-folds ASCII and common Latin-1/German UTF-8 characters (`ä ö ü Ä Ö Ü`) during command tokenization while preserving UTF-8 text output.
+* **World & Parser:** Rooms (`rooms/**/*.if`), objects (`@obj, optional < parent`), inheritance (`objects/*.if`), optional-word object scoring, `?`/`~` guards, consecutive `!` aliases, global commands, `aliases.if`, and single-word object examination.
+* **Scripting & Numbers:** Full IEEE-754 double-precision arithmetic (`double`) and integers, `?`/`~` conditionals, `%` conditional loops, `%var` iterator loops, `>` interactive choices, `<word$x>` / `<number$x>` placeholders, custom `words/*.if`, and all lifecycle callbacks.
+* **Scoped Variables & State:** Global `$$`, `#room$`, `@obj$`, bubble-up `$var`, per-turn `&var`, overflow runtime variables, system variables (`$_room`, `$_amount`, `$_location`, `$_taken`, `$_mud`), inventory & object operations (`player_take`, `player_drop`, `player_use`, `player_has`, `player_inventory`, `object_move`, `object_hide`, `object_show`, `#_hidden`), flow/logic/string/math words (`break`, `continue`, `return`, `and`, `or`, `mod`, `min`, `max`, `floor`, `abs`, `pick`, `str_*`), room lifecycle hooks (`_enter`, `_exit`), conditional choices (`? <cond>`, `0` auto-numbering), `<object$var>` / `<text$var>`, and interactive `input`, `input_word`, `input_number`, `input_float`.
+* **Save & Load Persistence:** `save` and `load` serialize runtime state directly to local save files (`IFSAVE1` format, optionally keyed by slot name).
+* **Unicode Input Folding:** Case-folds ASCII and common Latin-1/German UTF-8 characters (`ä ö ü Ä Ö Ü`) during command tokenization while preserving UTF-8 text output.
 
 ---
 
 ## 3. CLI-Mode Caveats
 
-- **Single-Player CLI Mode Only**: MUD/multiplayer and password words (`say`, `whisper`, `login`, `input_password`, etc.) emit compile warnings and a runtime error message.
-- **Multimedia Protocol Tags Stripped**: Web/audio tags (`[[SHOW_CANVAS]]`, `[[IMAGE ...]]`, `[[PLAY_MUSIC ...]]`, `[[PLAY_SOUND ...]]`) are automatically omitted.
-- **Link Math Library (`-lm`)**: On Unix/Linux/GCC toolchains, pass `-lm` when compiling the generated `.c` file.
+* **Single-Player CLI Mode Only:** MUD/multiplayer and password words (`mud_say`, `mud_whisper`, `mud_login`, `input_password`, etc.) emit compile warnings and a runtime error message.
+* **Multimedia Protocol Tags Stripped:** Web/audio tags (`[[SHOW_CANVAS]]`, `[[IMAGE ...]]`, `[[PLAY_MUSIC ...]]`, `[[PLAY_SOUND ...]]`) are automatically omitted.
+* **Link Math Library (`-lm`):** On Unix/Linux/GCC toolchains, pass `-lm` when compiling the generated `.c` file.
+
+See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}) for fixed buffer limits across compiled backends.

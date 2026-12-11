@@ -1,38 +1,71 @@
 ---
 title: Multiple Choice Input
+weight: 130
 ---
 
 # Multiple Choice Input (`>`)
 
-The `>` operator allows you to present a multiple-choice menu to the player and loop continuously until a valid selection is made.
+Sometimes you want to pause the story and offer the player a numbered menu of options—for example, during an NPC conversation, a branching dilemma, or a keypad puzzle—rather than making them guess a verb.
+
+The **`>`** prefix displays a multiple-choice prompt and keeps prompting until the player picks a valid option.
+
+---
 
 ## Basic Syntax
 
-```if
+```text
 > What do you want to do?
-  1 Nothing
-    . You stand still.
-  2 Run
-    : goto hallway
-  3 Hide
-    . You hide behind the curtain.
+    1 Nothing
+        You stand completely still.
+    2 Run
+        : goto #hallway
+    3 Hide
+        You duck behind the heavy velvet curtain.
 ```
 
-## How It Works
+### How It Works
 
-1. **Prompt Line (`> [Prompt]`)**: Displays the optional prompt message to the user.
-2. **Options**: Defined as indented lines directly under the `>` line.
-3. **Action Blocks**: Indented script lines under each option define the actions taken when that option is selected.
-4. **Validation Loop**: If the player enters an invalid input (anything other than `1`, `2`, `3`, or matching option labels), the menu re-prompts automatically until valid input is given.
+1. **Prompt line (`> [Prompt]`):** Prints the optional question (`What do you want to do?`).
+2. **Option lines:** Indented directly under `>`. Each option starts with a key (`1`, `2`, `3`, or `0` for auto-numbering) followed by its label (`Nothing`, `Run`, `Hide`).
+3. **Action blocks:** Indented under each option; only the chosen option's block runs.
+4. **Validation loop:** If the player enters anything that does not match a visible option, the menu asks again until a valid choice is made.
 
-## Matching Options
+---
 
-Players can select an option by:
-* Option index/number (e.g. `1`, `2`, `3`).
-* Full option text (e.g. `1 Nothing`).
-* Option description label (e.g. `Nothing`, `Run`, `Hide`).
+## Ways Players Can Pick an Option
 
-## Web Client Integration
+Players can select an option by typing any of:
 
-In web deployments (Single-Player Web Server, MUD Web Client, and WASM), the engine wraps choice option lines in `[[CHOICE_START]]` and `[[CHOICE_END]]` control codes. Web clients automatically detect these tags and render clickable option buttons above the command prompt, allowing players to click options directly or type standard command inputs.
+* The option number/key (`1`, `2`, `3`)
+* The full option text (`1 Nothing`)
+* The option label (`Nothing`, `Run`, `Hide`—case-insensitive)
 
+---
+
+## Conditional Options & Auto-Numbering (`0`)
+
+You can hide options dynamically by putting `? <condition>` at the end of the option line. Use key **`0`** instead of `1`, `2`, `3` so the engine numbers only the visible options sequentially (`1, 2, ...`):
+
+```text
+@ guard
+    A sleepy guard leans on his halberd.
+
+    ! talk
+        > What do you ask the guard?
+            0 Ask about the brass key ? player_has @brass_key
+                He squints at the key. "Try the old cellar door."
+            0 Bribe him (5 gold) ? >= $gold 5
+                : set $gold - 5 $gold
+                He pockets the coins and looks the other way.
+            0 Leave
+                You step back quietly.
+```
+
+* If all options in a `>` block evaluate to `false` (zero visible options), the entire choice block is skipped cleanly.
+* Running `: break`, `: continue`, or `: return` inside a chosen option propagates out to the enclosing loop, command, or custom word.
+
+---
+
+## Web & Choice Button Integration
+
+In web deployments (Web Server, MUD Web Client, and WASM), the engine automatically exposes active choices over `/api/choices` and wraps choice lines in `[[CHOICE_START]]` / `[[CHOICE_END]]` tags when `_choice_control_codes` is active, so the browser renders **clickable choice buttons** in addition to keyboard input.

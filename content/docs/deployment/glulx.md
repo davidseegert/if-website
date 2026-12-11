@@ -6,9 +6,9 @@ description: "Compile single-player CLI .if games directly into standard 32-bit 
 
 # Glulx Compilation (`.ulx`)
 
-The **Glulx compiler** (`if-glulx` or `if --glulx`) compiles single-player CLI `.if` projects directly into standard **Glulx 3.1.2 (`.ulx`)** story binaries using only the Go standard library, with no external assembler required.
+**Glulx** is a modern 32-bit virtual machine for interactive fiction designed to lift the Z-Machine's 64 KB memory and 16-bit integer limits. The IF **Glulx compiler** (`if-glulx` or `if --glulx`) compiles single-player CLI `.if` projects directly into standard **Glulx 3.1.2 (`.ulx`)** story files using only the Go standard library—no external assembler required.
 
-Compared to Z-machine `.z5`/`.z8`, Glulx offers a **32-bit virtual machine** with no 64 KB RAM cap, full UTF-32 **Glk Unicode I/O**, and native IEEE-754 **floating-point math**. Output files run in interpreters such as **Glulxe**, **Git**, **Gargoyle**, **Spatterlight**, and web interpreters like **Quixe**.
+Compared to Z-Machine `.z5`/`.z8`, Glulx adds a **32-bit address space**, full UTF-32 **Glk Unicode I/O**, and native IEEE-754 **floating-point math**. Output files run in interpreters such as **Glulxe**, **Git**, **Gargoyle**, **Spatterlight**, and web interpreters like **Quixe**.
 
 ---
 
@@ -40,19 +40,21 @@ Compared to Z-machine `.z5`/`.z8`, Glulx offers a **32-bit virtual machine** wit
 | **Unicode Text** | ZSCII + up to 97 extra BMP characters | Full UTF-32 Glk (`glk_put_char_stream_uni` / line input) |
 | **Save / Restore / Restart** | Native `@save` / `@restore` / `@restart` | Native Glk prompt `@save` / `@restore` / `@restart` |
 
+*(Need `.z5`/`.z8` for classic Frotz? See [Z-Machine Compilation]({{< ref "docs/deployment/zcode.md" >}}).)*
+
 ---
 
 ## 3. Supported Language Features
 
-- **World & Parser**: Rooms (`rooms/**/*.if`), objects (`@obj, optional < parent`), inheritance (`objects/*.if`), optional-word object scoring, `?`/`~` guards, consecutive `!` aliases, global commands, `aliases.if`, and single-word object examination.
-- **Scripting & Math**: Right-to-left Forth stack execution, integer & `float32` arithmetic (`+`, `-`, `*`, `/`), comparisons, `%` conditional loops, `%var` iterator loops, synchronous `>` choice menus, `<word$x>` / `<number$x>` placeholders, custom `words/*.if`, and all callbacks.
-- **Scoped Variables & Inventory**: Bubble-up `$var`, explicit `$$` / `#room$` / `@obj$` scopes, per-turn `&` temp variables, overflow runtime variables, system variables (`$_room`, `$_amount`, `$_location`, `$_taken`, `$_mud`), `take`, `drop`, `use`, `has`, `display_inventory`, and `input` / `input_word` / `input_number` / `input_float`.
-- **Full VM Snapshot Saves**: `save`, `load`, and `reset` map directly to Glk fileref/stream selectors + Glulx `@save`, `@restore`, and `@restart`, capturing all RAM variables, object states, dynamic strings, and VM call stack.
+* **World & Parser:** Rooms (`rooms/**/*.if`), objects (`@obj, optional < parent`), inheritance (`objects/*.if`), optional-word object scoring, `?`/`~` guards, consecutive `!` aliases, global commands, `aliases.if`, and single-word object examination.
+* **Scripting & Math:** Right-to-left Forth stack execution, integer & `float32` arithmetic (`+`, `-`, `*`, `/`), comparisons, `%` conditional loops, `%var` iterator loops, synchronous `>` choice menus, `<word$x>` / `<number$x>` placeholders, custom `words/*.if`, and all callbacks.
+* **Scoped Variables & Inventory:** Bubble-up `$var`, explicit `$$` / `#room$` / `@obj$` scopes, per-turn `&` temp variables, overflow runtime variables, system variables (`$_room`, `$_amount`, `$_location`, `$_taken`, `$_mud`), `player_take`, `player_drop`, `player_use`, `player_has`, `player_inventory`, `object_move`, `object_hide`, `object_show` (`#_hidden`), flow/logic/string/math words (`break`, `continue`, `return`, `and`, `or`, `mod`, `min`, `max`, `floor`, `abs`, `pick`, `str_*`), room lifecycle hooks (`_enter`, `_exit`), conditional choices (`? <cond>`, `0` auto-numbering), `<object$var>` / `<text$var>`, and `input` / `input_word` / `input_number` / `input_float`.
+* **Full VM Snapshot Saves:** `save`, `load`, and `reset` map directly to Glk fileref/stream selectors + Glulx `@save`, `@restore`, and `@restart`, capturing all RAM variables, object states, dynamic strings, and VM call stack.
 
 ---
 
 ## 4. CLI-Mode Caveats
 
-- **Single-Player CLI Mode Only**: MUD/multiplayer and password words (`say`, `whisper`, `login`, `input_password`, etc.) emit compile warnings and a runtime unsupported message.
-- **Multimedia Protocol Tags Stripped**: Web/audio tags (`[[SHOW_CANVAS]]`, `[[IMAGE ...]]`, `[[PLAY_MUSIC ...]]`, `[[PLAY_SOUND ...]]`) are omitted cleanly.
-- **Interpreter-Native Saves**: `save` and `load` use the Glk interpreter's file prompt rather than `.if` slot names.
+* **Single-Player CLI Mode Only:** MUD/multiplayer and password words (`mud_say`, `mud_whisper`, `mud_login`, `input_password`, etc.) emit compile warnings and a runtime unsupported message.
+* **Multimedia Protocol Tags Stripped:** Web/audio tags (`[[SHOW_CANVAS]]`, `[[IMAGE ...]]`, `[[PLAY_MUSIC ...]]`, `[[PLAY_SOUND ...]]`) are omitted cleanly.
+* **Interpreter-Native Saves:** `save` and `load` use the Glk interpreter's file prompt rather than `.if` slot names.

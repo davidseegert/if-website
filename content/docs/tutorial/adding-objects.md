@@ -5,153 +5,90 @@ weight: 300
 
 # Adding Objects
 
-A room description sets the scene, and **objects** give players things to examine, pick up, and interact with.
+A room description sets the stage, while **objects** are the props inside it—furniture, keys, notes, or doors that players can inspect and interact with.
 
-In this chapter, we're going to furnish your empty room with two items: a **Desk** and a **Drawer**. Along the way, you'll learn how to make objects remember their state (is it open or closed?) and how to write scripts that change the world.
+In this chapter, you will add two objects to your starting room: a **desk** and a **drawer**.
 
-## 1. The Simple Object: A Desk
+---
 
-Start with a simple object: a heavy oak desk in the room that just exists and can be described.
+## 1. Defining Your First Object: The Desk
 
-Open your `data/rooms/_main.if` file. Beneath your room description, add the following code. Use the **Tab** key to indent the lines under `@ desk`.
-
-```text
-@ desk
-    It is a heavy oak desk, stained with ancient ink.
-```
-
-### What just happened?
-*   **`@ desk`**: The `@` symbol is how you tell the engine, "I am now defining an object called 'desk'".
-*   **The Description**: Any text you write indented under the name becomes the object's description.
-
-**Try it out!**
-Switch to your running game (or restart it) and type:
-```text
-> look at desk
-It is a heavy oak desk, stained with ancient ink.
-```
-
-## 2. Objects with Memory (Variables)
-
-Now for something more interesting. A desk is usually static, but a **Drawer** is dynamic. It can be **open** or it can be **closed**.
-
-To make an object "remember" something, we use a **Variable**. Think of a variable as a sticky note attached to the object where we can write down its current status.
-
-Add this below your desk definition:
-
-```text
-@ drawer
-    $ status "closed"
-    A small wooden drawer.
-```
-
-*   **`$ status "closed"`**: We created a variable named `status` and wrote "closed" on it.
-*   **Scope**: This variable lives *inside* the drawer. If you had five different drawers, each would have its own `status` sticky note.
-
-## 3. Making it Move (Commands & Scripts)
-
-If you run the game now, you can look at the drawer, but you can't open it. Let's teach the drawer how to respond to the **open** command.
-
-Update your drawer code to look like this:
-
-```text
-@ drawer
-    $ status "closed"
-    
-    ! open
-        : set "open" $status
-        You pull the drawer open with a creak.
-```
-
-### The Scripting Language (`:`)
-
-You've just written your first line of code! The line starting with **`:`** is a script.
-
-*   **`!`**: Defines a command (something the player types).
-*   **`:`**: Defines an action (logic the computer runs).
-
-When the player types `open drawer`, the engine runs your script:
-`set $status "open"`
-
-This essentially peels off the "current status" sticky note and replaces it with one that says "open".
-
-### How the Stack & RPN Work
-
-In the IF engine, scripts beginning with `:` are evaluated using **Reverse Polish Notation (RPN)** on a value stack:
-
-`: set "open" $status`
-
-1. **Left-to-Right Pushing**: As the line is read, `"open"` is pushed onto the stack first, followed by `$status`.
-2. **Execution (`set`)**: The `set` instruction pops top-of-stack (`$status`, the target variable) and then pops the value (`"open"`).
-3. **Assignment**: It sets `$status` to `"open"`.
-
-{{< alert type="tip" >}}
-**Stack Tip**: Think of the stack as a tray of plates. You put `"open"` on the tray first, then put `$status` on top of it. When `set` runs, it takes `$status` off top first, then takes `"open"` right under it!
-{{< /alert >}}
-
-## 4. Dynamic Descriptions (Conditionals)
-
-We have a problem. Even if we open the drawer, looking at it still says "A small wooden drawer." It doesn't *look* open.
-
-We need the description to change based on the variable. We do this with **`?`** (If) and **`~`** (Else).
-
-Replace your drawer description with this:
-
-```text
-@ drawer
-    $ status "closed"
-
-    ! examine
-        The drawer is ..
-        ? = $status "open"
-            open.
-        ~
-            closed.
-```
-
-### Glueing Text Together (`..`)
-Notice the **`..`** at the end of "The drawer is ..". This tells the engine **"Don't stop! Keep reading the next lines and glue them onto this sentence."**
-
-### How the Logic Flows
-1.  The engine prints "The drawer is ".
-2.  **`? = $status "open"`**: It asks, "Does the status variable equal 'open'?"
-3.  **If YES**: It prints "open." -> *"The drawer is open."*
-4.  **If NO (~)**: It prints "closed." -> *"The drawer is closed."*
-
-## 5. Putting it All Together
-
-Let's polish it up. We want to be able to close the drawer too. Here is the final code for your `_main.if` file.
-
-Type this in, verify your indentation, and give it a spin!
+Open `escape-room/rooms/_main.if`. Keep your room description at the top, leave a blank line, and add the `@ desk` block below it. Use **4 spaces** (or a **Tab**) to indent the line underneath `@ desk`:
 
 ```text
 You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
 
 @ desk
-    It is a heavy oak desk.
-
-@ drawer
-    $ status "closed"
-
-    ! examine
-        The drawer is ..
-        ? = $status "open"
-            open.
-        ~
-            closed.
-
-    ! open
-        : set "open" $status
-        You open the drawer.
-
-    ! close
-        : set "closed" $status
-        You close the drawer.
+    It is a heavy oak desk, stained with ancient ink.
 ```
 
-## Challenge
+### How It Works
 
-Can you add a third state? Maybe if the player opens the drawer, they find it's actually **locked**? 
-(Hint: You might need a new variable, like `$ locked "true"`!)
+* **`@ desk`**: The `@` symbol tells the engine, *"Define an object named `desk` here."*
+* **Indentation**: Any lines indented under `@ desk` belong to that object. Plain text indented right under `@ desk` becomes its description.
 
-In the next chapter, we will connect rooms together and let the player walk around!
+### Testing the Desk
+
+Save `rooms/_main.if`, switch to your running game, and type the object's name (`desk`):
+
+```text
+> desk
+It is a heavy oak desk, stained with ancient ink.
+```
+
+Whenever a player types the name of a visible object by itself, the engine automatically displays that object's description!
+
+*(Want players to also type `examine desk` or `look at desk`? We will add explicit commands like `! examine` in the next chapter.)*
+
+---
+
+## 2. Adding a Second Object: The Drawer
+
+Now let's add a **drawer** to the room, just below `@ desk`:
+
+```text
+@ desk
+    It is a heavy oak desk, stained with ancient ink.
+
+@ drawer
+    A small wooden drawer built into the desk.
+```
+
+Save the file and test both objects:
+
+```text
+> desk
+It is a heavy oak desk, stained with ancient ink.
+
+> drawer
+A small wooden drawer built into the desk.
+```
+
+---
+
+## 3. Giving Objects Better Names (Optional Words)
+
+Right now, a player who types `wooden desk` won't match `@ desk` unless `"wooden"` is recognized. You can attach optional descriptive words (like adjectives) after a comma when you want to distinguish two similar objects—for example, `@ key , red` and `@ key , blue` (or `@ red_key` when both words should be required):
+
+```text
+@ red_key
+    A crimson iron key.
+```
+
+With `@ red_key`:
+* `red key` and `key red` match.
+* `key` alone does **not** match, because both words joined by `_` are required.
+
+For our escape room, simple one-word names (`@ desk`, `@ drawer`) are easiest for players to type. See [Objects]({{< ref "docs/reference/objects.md" >}}) for full details on multi-word names and optional adjectives.
+
+---
+
+## Try It Yourself
+
+Try adding another piece of scenery to `rooms/_main.if`—for example, `@ window, dusty` or `@ painting, faded`. Test typing its name in the terminal to verify your indentation is right.
+
+In the next chapter, we will bring the drawer to life so players can actually **open** and **close** it!
+
+**Key Takeaway:** Define objects with `@ name` (plus optional adjectives after `,`). Indent the description beneath `@` so the engine knows it belongs to that object.
+
+**Previous:** [Your First Room]({{< ref "docs/tutorial/your-first-room.md" >}}) · **Next:** [Adding Commands]({{< ref "docs/tutorial/adding-commands.md" >}})

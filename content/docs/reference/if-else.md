@@ -1,104 +1,118 @@
 ---
 title: Conditional Logic
+weight: 110
 ---
 
 # Conditional Logic
 
-A story that never changes isn't interactive. To make your game react to the player's choices, your code needs to make decisions. "If the player has the key, unlock the door. Otherwise, say it's locked."
+A story that never reacts to the player isn't interactive. To make your world respond—*"If the player has the key, unlock the door; otherwise, tell them it's locked"*—you use **Conditional Logic**.
 
-This decision-making process is handled by **Conditional Logic**.
+Think of a condition as a fork in the road: the engine checks a true-or-false fact and runs only the matching indented branch.
 
-Think of it as a fork in the road. The game looks at a certain fact (a variable), and based on whether that fact is true or false, it sends the player down a different path. This page explains the symbols we use to create these branching paths.
-
-The engine supports conditional execution of code blocks using `if`, `else`, and `elseif` constructs.
+---
 
 ## If (`?`)
 
-The `?` command is used to start a conditional block. It evaluates a Forth expression or word (such as `=` or `has`). If the result on the stack is `true` or non-zero, the indented block following it is executed.
+The `?` prefix evaluates a script condition. If the condition pushes **`true`**, the indented block beneath `?` runs.
 
 **Syntax:**
-```
+```text
 ? <condition>
-    <code to execute if true>
+    <lines to execute if true>
 ```
 
 **Example:**
-```
-? = 1 $hasKey
+```text
+? = $has_key 1
     You unlock the door.
 ```
 
-## Else / Elseif (`~`)
+{{< alert type="warning" >}}
+**Booleans are strict (`true` / `false`):** `?` expects an actual `Boolean` value (`true` or `false`), **not** a number. Writing `? $coins` or `? 1` triggers a type error. Always use a comparison (`? > $coins 0`, `? = $flag 1`) or a boolean word (`? player_has @key`).
+{{< /alert >}}
 
-The `~` command provides `else` and `elseif` functionality. It must be placed at the exact same indentation level as the preceding `?`.
+---
 
-### Elseif
+## Elseif & Else (`~`)
 
-You can chain multiple conditions by adding a condition after `~`.
+Use `~` at the **exact same indentation level** as its matching `?` to chain alternatives:
 
-**Syntax:**
-```
-~ <condition>
-    <code to execute if elseif condition is true>
-```
+### Elseif (`~ <condition>`)
 
-**Example:**
-```
-? = 100 $health
+Runs only if all earlier branches in the chain were false **and** this condition is `true`:
+
+```text
+? = $health 100
     You are in perfect health.
-~ = 50 $health
-    You are wounded.
+~ >= $health 50
+    You are bruised, but steady.
 ~
-    You are clinging to life.
+    You are clinging to life!
 ```
 
-### Else
+### Else (bare `~`)
 
-A bare `~` acts as a catch-all `else` block, executing if none of the previous conditions were met.
+A bare `~` with nothing after it acts as a catch-all `else` branch if every previous branch was `false`:
 
-**Syntax:**
-```
-~
-    <code to execute if all previous conditions failed>
-```
-
-**Example:**
-```
-? = 1 $status
+```text
+? = $status 1
     Status is 1.
-~ = 2 $status
+~ = $status 2
     Status is 2.
 ~
     Status is unknown.
 ```
 
+---
+
+## Combining Conditions (`and`, `or`, `not`)
+
+Combine multiple checks using `not`, `and`, or `or` (remembering right-to-left stack evaluation):
+
+```text
+? and player_has @key = $door_locked true
+    You unlock the heavy iron door.
+    : set $door_locked false
+
+? or player_has @torch = $lights_on true
+    You can see clearly in the cavern.
+~
+    It is pitch dark!
+
+? not player_has @ticket
+    The conductor blocks the train car.
+```
+
+---
+
 ## Nested Conditions
 
-You can nest conditional blocks by increasing indentation.
+You can nest `?` / `~` blocks by indenting further:
 
-```
-? has key
-    ? = 0 $doorOpen
+```text
+? player_has @key
+    ? = $door_open 0
         You use the key to open the door.
-        : set 1 $doorOpen
+        : set $door_open 1
     ~
         The door is already open.
 ~
     You don't have the key.
 ```
 
+---
+
 ## Conditional Definitions
 
-You can use conditional logic at the top level of a file to conditionally define objects or commands. These conditions are evaluated when the room is loaded.
+You can also wrap `@` objects or `!` commands inside `?` / `~` blocks. The engine evaluates them when loading the room or command:
 
-**Example:**
-```
-? = 1 $hardMode
+```text
+? = $hard_mode true
     @ dragon
         A terrifying dragon blocks your path!
-        
+
         ! fight
             : print "The dragon is too strong!"
 ```
 
-In this example, the `dragon` object will only exist in the room if the `$hardMode` variable is 1 when the player enters the room.
+In this example, `@ dragon` only exists in the room while `$hard_mode` is `true`.

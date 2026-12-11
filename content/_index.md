@@ -8,7 +8,7 @@ title: IF Programming Language
 
 IF is a scripting language for writing text adventures and interactive fiction.
 
-{{< button-primary url="/" >}}
+{{< button-primary url="/docs/tutorial/getting-started/" >}}
     Start Your Adventure
 {{< /button-primary >}}
 
@@ -20,27 +20,27 @@ IF is a scripting language for writing text adventures and interactive fiction.
 
 # Why Choose IF?
 
-IF is designed to be the best tool for creating text-based games. Here are a few reasons why you'll love it. 
+IF is designed to make writing text-based games simple and enjoyable—even if you have never written code before.
 
 {{< cards >}}
     {{< card >}}
         **Free and Open Source**
         ![Open Source](/img/icons/open-source.svg)
-        Released under the MIT License. Free for personal and commercial projects.
-        [Learn more](#)
+        Released under the Mozilla Public License 2.0 (MPL-2.0). Free for personal and commercial games.
+        [Learn more]({{< ref "docs/_index.md" >}})
     {{< /card >}}
     {{< card >}}
         **Easy to Learn**
-        ![Open Source](/img/icons/learn.svg)
-        IF's syntax is to designed to be fast to write and easy to learn.
+        ![Easy to Learn](/img/icons/learn.svg)
+        IF's line-based syntax is designed to be fast to write and easy to read.
         Get started within minutes.
-        [Learn more](#)
+        [Learn more]({{< ref "docs/tutorial/getting-started.md" >}})
     {{< /card >}}
     {{< card >}}
-        **Online by Default**
-        ![Open Source](/img/icons/cross-platform.svg)
-        Turn your adventure into a multiplayer online game with at click of a button.
-        [Learn more](#) 
+        **Play Anywhere**
+        ![Play Anywhere](/img/icons/cross-platform.svg)
+        Run your story in the terminal, in a browser, on retro Z-Machine/Glulx players, or as a multiplayer MUD.
+        [Learn more]({{< ref "docs/deployment/mud.md" >}})
     {{< /card >}}
 {{< /cards >}}
 
@@ -50,21 +50,18 @@ IF is designed to be the best tool for creating text-based games. Here are a few
 
 # Example
 ~~~
+' data/rooms/entrance.if
 You are standing in front of a door.
 
 @ door
-
     ! examine
-        A large wodden door.
+        A large wooden door.
 
     ! open
-
-        ? not has @key
-            The door is locked. You can't open it.
-
-        ? has @key
-            You're opening the door with the key you found. As you go through the door, you enter a hallway.
+        ? player_has @key
+            You open the door with the key you found and step into a hallway.
             : goto #hallway
-
+        ~
+            The door is locked. You need a key to open it.
 ~~~
 {{< /section >}}

@@ -1,102 +1,129 @@
 ---
 title: Loops
+weight: 120
 ---
 
 # Loops
 
-Sometimes you need to do the same thing over and over again. Maybe you want to count down a timer from 10 to 1, or print a message five times. Instead of writing the command five times, you can use a **Loop**.
+Sometimes you want to repeat an action several times—counting down a fuse, rolling three dice, or printing a row of items—without copying and pasting the same lines over and over.
 
-A loop repeats a block of script lines until a condition stops holding or a list of items is exhausted.
+IF provides two kinds of loops using the **`%`** prefix: **While Loops** (`% <condition>`) and **Iterator Loops** (`%var <values>`).
 
-Here we explain the syntax for creating these repeating cycles.
+---
 
-The engine supports `while` loops using the `%` command.
+## While Loops (`%`)
 
-## While Loop (`%`)
+A `%` loop repeats its indented block as long as `<condition>` evaluates to the boolean `true`.
 
-The `%` command starts a loop that continues to execute its indented block as long as the condition evaluates to a non-zero value.
-
-**Syntax:**
+```text
+& tries 3
+% > &tries 0
+    Tries remaining: &tries
+    : set &tries - 1 &tries
 ```
-% <condition>
-    <code to execute while true>
+
+**Output:**
+```text
+Tries remaining: 3
+Tries remaining: 2
+Tries remaining: 1
 ```
 
-**Example:**
+You can also use a boolean variable directly:
 
-```if
-& running true
-% &running
+```text
+& searching true
+% &searching
     Searching for clues...
-    : set false &running
+    : set &searching false
 ```
 
-## Loop Control
+*(Just like `?`, `%` requires a `true` or `false` boolean—never a bare number—and make sure your loop body updates the condition so it doesn't loop forever!)*
 
-Loops automatically terminate when the condition evaluates to `0` or `false`. Ensure your loop condition eventually changes to false to avoid infinite loops.
+---
 
+## Iterator Loops (`%variable`)
 
-## Iterator Loop (`%variable`)
+An iterator loop (`%name`) runs once for each value placed on the stack, binding that value to `$name` inside the loop body.
 
-The `%variable` command iterates over a list of values provided on the stack. For each iteration, the specified variable (referenced as `$variable` inside the loop) is set to the current value.
-
-**Syntax:**
-```
-%<variable_name> <value1> <value2> ...
-    <code to execute>
-```
-
-**Example:**
-```
-%fruit apple banana orange
+```text
+%fruit "apple" "banana" "orange"
     I like $fruit
 ```
 
 **Output:**
-```
+```text
 I like apple
 I like banana
 I like orange
 ```
 
-### Range Operator (`..`)
+{{< alert type="note" >}}
+Inside the loop, `$fruit` shadows any outer variable named `$fruit`. Once the loop ends, the outer variable is untouched.
+{{< /alert >}}
 
-You can use the `..` operator to easily generate a sequence of numbers for iteration.
+### Numeric Ranges (`..`)
 
-**Example:**
-```
+Use `start..end` to generate an integer sequence automatically (counting either up or down):
+
+```text
 %i 1..3
     Count: $i
 ```
 
 **Output:**
-```
+```text
 Count: 1
 Count: 2
 Count: 3
 ```
 
-You can also count down:
+Counting down works the exact same way:
 
-```
+```text
 %i 3..1
     Blastoff in $i
 ```
 
+---
+
 ## Nested Loops
 
-Iterator loops can be nested within other loops or conditional blocks:
+Loops can be nested inside other loops or `?` conditionals by increasing indentation:
 
-```if
+```text
 %x 1 2
-    %y A B
+    %y "A" "B"
         $x - $y
 ```
 
 **Output:**
-```
+```text
 1 - A
 1 - B
 2 - A
 2 - B
+```
+
+---
+
+## Early Loop & Script Control (`break`, `continue`, `return`)
+
+* **`: break`**: Immediately exits the innermost loop (`%` or `%var`).
+* **`: continue`**: Skips the rest of the current iteration and jumps to the next check/item.
+* **`: return`**: Immediately exits the enclosing command, lifecycle hook (`_enter` / `_exit`), or custom word (unwinding any active loops).
+
+```text
+%i 1..5
+    ? = $i 2
+        : continue
+    ? = $i 4
+        : break
+    Step $i
+```
+
+**Output:**
+```text
+Step 1
+Step 3
 ```

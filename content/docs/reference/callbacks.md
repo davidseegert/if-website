@@ -1,62 +1,64 @@
 ---
 title: Callbacks
+weight: 150
 ---
+
 # Callbacks
 
-sometimes you want something to happen *automatically*, without the player explicitly asking for it. Maybe the sun sets a little bit more after every turn. Maybe the player gets hungrier with every step they take.
+Sometimes you want something to happen *automatically* without the player typing a special command—perhaps poison ticks down every turn, a lantern loses oil, or a global turn counter increments after each move.
 
-**Callbacks** are scripts that run automatically at specific points in the game loop, such as right before asking for input or right after printing output.
+**Callbacks** are optional `.if` scripts stored in `data/callbacks/` that run automatically at fixed moments in the game loop.
 
-This chapter serves as a guide to these hidden hooks, allowing you to create living worlds that change and breathe on their own.
+---
 
-Callbacks allow you to execute custom scripts at specific points in the game loop. This is useful for implementing global game logic, such as tracking turns, handling status effects, or customizing the input/output process.
+## How Callbacks Work
 
-## How it works
+Whenever the engine reaches one of the hook points below, it checks if `data/callbacks/<callback_name>.if` exists. If it does, that script runs automatically; if not, nothing happens.
 
-The game engine looks for specific `.if` files in the `data/callbacks/` directory. If a file exists for a specific callback point, it is executed.
+---
 
-## Available Callbacks
+## Game-Loop Execution Order
 
-The following callbacks are available, executed in this order during the game loop:
+Each turn follows this exact sequence:
 
-1.  **`beforeInput`**: Executed before the game waits for user input.
-2.  *(User enters input)*
-3.  **`afterInput`**: Executed immediately after the user enters input, before it is processed.
-4.  **`beforeOutput`**: Executed before the game generates any output (e.g., printing the room description).
-5.  *(Game processes input)*
-6.  **`beforeKnownCommand`** / **`beforeUnknownCommand`**: Executed immediately before the specific command logic runs (if recognized) or before the default error message is shown (if not recognized).
-7.  *(Command executes or error prints)*
-8.  **`afterKnownCommand`** / **`afterUnknownCommand`**: Executed immediately after the command logic finishes or the error message is displayed.
-9.  **`afterOutput`**: Executed after all interaction cycle output has been displayed.
+1. **`beforeInput.if`** — Runs right before the engine waits for player input.
+2. *(Player types a command and presses Enter)*
+3. **`afterInput.if`** — Runs immediately after input arrives, before any output or command matching.
+4. **`beforeOutput.if`** — Runs before the room description is reprinted and before command matching.
+5. *(Room prints and engine matches the player's command)*
+6. **`beforeKnownCommand.if`** / **`beforeUnknownCommand.if`** — Runs right before the matched command runs (or right before the unknown-command message).
+7. *(Matched command executes, or unknown-command message prints)*
+8. **`afterKnownCommand.if`** / **`afterUnknownCommand.if`** — Runs immediately after the command or unknown-command message finishes.
+9. **`afterOutput.if`** — Runs at the very end of the turn, right before temporary `&` variables are cleared.
 
-## Special Callbacks
+---
 
-*   **`onLoad`**: Executed when a new game starts or a save game is loaded. This is useful for initializing global variables or setting up the game state.
+## Startup Callback (`onLoad.if`)
 
-## Usage
+* **`onLoad.if`**: Runs once when a new game starts, after `reset`, or when loading a saved game. Useful for initializing or refreshing global setup logic.
 
-To use a callback, simply create a file with the callback name in the `data/callbacks/` directory.
+```text
+' data/callbacks/onLoad.if
+' Runs in global scope when the game starts or loads
+: set $session_started true
+```
 
-**File Path:** `data/callbacks/<callback_name>.if`
+---
 
-### Example: Turn Counter
+## Examples
 
-To implement a turn counter that increments every time the player enters a command, you can use the `afterInput` callback.
+*(Remember to declare persistent global variables like `$turn_count` and `$has_poison` in `data/variables.if` first!)*
 
-**File:** `data/callbacks/afterInput.if`
+### Turn Counter (`data/callbacks/afterInput.if`)
 
-```if
+```text
 : set $turn_count + 1 $turn_count
 ```
 
-### Example: Status Effects
+### Poison Status Effect (`data/callbacks/afterOutput.if`)
 
-To apply status effects (like poison damage) after every turn, you can use the `afterOutput` callback.
-
-**File:** `data/callbacks/afterOutput.if`
-
-```if
-? $has_poison
+```text
+? = $has_poison true
     : set $health - 1 $health
     You take 1 damage from poison!
 ```

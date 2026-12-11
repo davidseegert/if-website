@@ -1,157 +1,168 @@
 ---
 title: Objects
+weight: 50
 ---
 
 # Objects
 
-A room without **Objects** is just an empty box. Objects are the furniture, the keys, the swords, and the mysterious notes that fill your world. They are the things players want to pick up, examine, and use.
+A room without **Objects** is just an empty stage. Objects are the props, furniture, keys, doors, and characters that players can examine, pick up, and interact with.
 
-If Rooms are the stage, Objects are the props. And just like props in a movie, they can be simple decoration or critical plot devices.
-
-In this chapter, we will learn how to create these items, describe them, and give them special behaviors that make them unique.
-
-Objects are interactive elements in your game world. They can be items, furniture, characters, or anything the player can interact with.
+---
 
 ## Defining Objects
 
-Objects are defined using the `@` character followed by the object name:
+Define an object with `@` followed by its name. Plain text indented beneath `@` becomes the object's description, shown automatically when the player types the object's name by itself (e.g., `> key`):
 
-```
+```text
 @ key
     A small brass key.
 ```
 
-The indented text below the object name is the object's description, shown when the player examines it.
+---
 
-## Multi-word Names
+## Multi-word Names (`_`)
 
-You can define objects with multiple words in their name using underscores `_` as spaces. All words in the main name are required to match the object.
+Join multiple required words with underscores `_`. Every mandatory word must appear in the player's input (in any order) to match:
 
-```
+```text
 @ red_key
-    A red key.
+    A crimson iron key.
 ```
 
-- Matches: "red key", "key red"
-- Does not match: "key", "red"
+* Matches: `"red key"`, `"key red"`
+* Does not match: `"key"`, `"red"`
 
-## Optional Words (Adjectives)
+---
 
-You can add optional words (like adjectives) separated by a comma `,`. These words are not required to match the object, but if the player types them, this object will be prioritized over others.
+## Optional Words (Adjectives with `,`)
 
-```
+Add optional adjectives after a comma `,`. They are not required to match the object, but if the player includes them, this object scores higher than similar objects:
+
+```text
 @ key, red
     A small red key.
 ```
 
-- Matches: "key", "red key", "key red"
-- Does not match: "red" (the mandatory "key" part is missing)
+* Matches: `"key"`, `"red key"`, `"key red"`
+* Does not match: `"red"` (the mandatory `"key"` part is missing)
 
-This is useful for disambiguation. If you have `@key, red` and `@key, blue`:
-- "take key": Matches both (game logic decides, usually first found).
-- "take red key": Matches `@key, red` with a higher score.
+If a room has `@ key, red` and `@ key, blue`, typing `take red key` automatically selects the red key.
+
+---
 
 ## Object Commands
 
-You can define commands specific to an object:
+Define commands indented under an object using `!`:
 
-```
+```text
 @ key
     A small brass key.
-    
+
     ! take
-        : take key
-        You take the key.
-    
+        : player_take @key
+        You pick up the key.
+
     ! use
         You unlock the door with the key.
-        : goto next_room
+        : goto #next_room
 ```
 
-Object commands are only available when the player is in the same room as the object.
+Object commands are active whenever the object is **in the current room** or **in the player's inventory**.
 
-## Multiple Names
+---
 
-You can define multiple names for the same object by listing them on separate lines:
+## Object Synonyms (Portable Best Practice)
 
+If you want players to refer to an object by completely different nouns (for example, `phone`, `smartphone`, `cellphone`), define those synonyms in `data/aliases.if` rather than stacking multiple `@` lines:
+
+```text
+' In data/aliases.if
+phone
+smartphone
+cellphone
 ```
-@ umbrella
-@ parasol
-@ brolly
-    A red umbrella.
+
+{{< alert type="warning" >}}
+**Avoid stacking `@` lines:** Writing `@ phone` followed directly by `@ smartphone` behaves inconsistently across targets—only the last `@` line receives commands and variables in the Go interpreter, while compiled targets treat each `@` line as an empty separate object. Use `data/aliases.if` for portable object synonyms; stacking `!` command aliases (like `! take` / `! grab`), however, works everywhere. See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}).
+{{< /alert >}}
+
+---
+
+## Object Inheritance (`<`)
+
+Objects can inherit commands and variables from a global template object using `<`:
+
+**In `data/objects/furniture.if`:**
+```text
+@ furniture
+    ! sit
+        You take a moment to sit down and rest.
 ```
 
-Now the player can refer to this object as "umbrella", "parasol", or "brolly".
-
-## Object Inheritance
-
-Objects can inherit from other objects using the `<` syntax:
-
-```
+**In `data/rooms/study.if`:**
+```text
 @ chair < furniture
-    A wooden chair.
+    A creaky wooden chair.
 ```
 
-This object inherits all commands and properties from the `furniture` object.
+Now typing `chair` prints `"A creaky wooden chair."`, while typing `sit chair` runs the inherited `! sit` command from `@ furniture`.
+
+---
 
 ## Global Objects
-Global objects are defined in `data/objects/` and can be inherited by objects in rooms. They serve as templates for common object types.
 
-## Organizing Objects
-Global objects can be defined in:
-1.  **`data/objects.if`**: A single file for all global objects.
-2.  **`data/objects/<object_name>.if`**: A file specifically for one object (e.g., `data/objects/lamp.if`).
-3.  **`data/objects/*.if`**: Any `.if` file in the `data/objects/` folder.
+Global objects live in `data/objects/` (or `data/objects.if`) and serve either as reusable templates (`< furniture`) or as shared objects moved between rooms with `: object_move @item #room`:
 
-**Example:** `data/objects/furniture.if`
+1. **`data/objects.if`**: A single file containing multiple global objects.
+2. **`data/objects/<object_name>.if`**: One file per object (e.g., `data/objects/lamp.if`).
+3. **`data/objects/*.if`**: Any `.if` file inside `data/objects/`.
 
-```
-@ furniture
-    ! examine
-        It's a piece of furniture.
-```
+---
 
-## Object Variables
+## Object Variables & Scoping
 
-Objects can have their own variables:
+Objects can hold their own persistent (`$`) or temporary (`&`) variables:
 
-```
+```text
 @ lamp
     A brass lamp.
     $ is_lit 0
-    
+
     ! light
-        ? = 0 $is_lit
+        ? = $is_lit 0
             : set $is_lit 1
             The lamp is now lit.
+        ~
+            It is already lit.
 ```
 
-## Variable Scoping
+When reading or writing variables from inside an object:
 
-When accessing variables from within an object:
+* `$var` — Bubble-up lookup: checks this object → current room → global `variables.if`.
+* `$$var` — Explicit global variable in `variables.if` / `config.if`.
+* `@object$var` — Variable on a specific object (checks current room first, then `data/objects/`).
+* `@@object$var` — Variable explicitly on a global object in `data/objects/`.
 
-- `$var` - Bubble-up: checks object scope, then room scope, then global scope
-- `$$var` - Explicitly access global variables
-- `@object$var` - Access a variable from a local object (room scope first, then global objects)
-- `@@object$var` - Access a variable from a global object (objects folder)
+---
 
-## Referencing Objects
+## Referencing Objects in Scripts
 
-You can reference objects in text and scripts:
+In script lines (`:`, `?`, `~`, `%`), reference an object by prefixing its name with `@`:
 
-```
+```text
 @ key
     ! take
-        : take key
-        You now have @key.
+        : player_take @key
+        You put the key in your pocket.
 ```
 
-The `@key` reference will be replaced with the object's name.
+*(Note: Plain text lines only interpolate `$`, `$$`, `&`, `#room$`, and `@obj$var` variables—writing `@key` in plain narrative text prints literally as `@key`.)*
+
+---
 
 ## Best Practices
 
-- Keep object descriptions short and focused
-- Use inheritance for common object types (furniture, containers, etc.)
-- Use object variables for object-specific state
-- Group related commands together
-- Use descriptive command names that match player expectations
+* Keep object descriptions focused and vivid.
+* Use `<` inheritance for shared behaviors like containers, doors, or furniture.
+* Use object variables (`$`) for per-object state (`is_lit`, `locked`, `opened`).
+* Use `data/aliases.if` for alternative nouns instead of stacking `@` lines.

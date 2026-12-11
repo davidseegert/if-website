@@ -1,34 +1,77 @@
 ---
 title: Aliases
+weight: 80
 ---
+
 # Aliases
 
-Sometimes we have different names for the same thing. You might call your friend "Robert," "Bob," or "Bobby." In your game, players might try to "take mobile," "take phone," or "take cell." You don't want the game to say "I don't know what a cell is" just because you only defined "phone"!
+Players rarely guess the exact single word an author had in mind. One person types `look`, another types `l`; one types `take phone`, another types `grab cellphone` or `pick smartphone`.
 
-**Aliases** are essentially nicknames. They allow you to define multiple words that mean the exact same thing to the game engine.
+**Aliases** are game-wide synonyms. Whenever the parser sees a synonym, it automatically substitutes the **canonical** (main) word before matching commands or objects.
 
-In this section, we'll learn how to set up these synonyms to make your game smarter and less frustrating for players who might guess the "wrong" word.
+---
 
-Aliases are used to define synonyms for commands and objects.
+## Global Aliases (`data/aliases.if`)
 
-## Organizing Aliases
-Aliases can be defined in three ways, which are checked in this order:
+Global aliases are grouped into **paragraphs separated by a blank line**, with **one word per line**:
 
-1.  **`data/aliases.if`**: The main file for global aliases.
-2.  **`data/aliases/word.if`**: A specific file for the word you are aliasing (e.g., `data/aliases/look.if` for "look").
-3.  **`data/aliases/*.if`**: Any `.if` file inside the `data/aliases/` directory.
+* The **first line** of each group is the **canonical word** (the word your `.if` scripts actually use).
+* Every **subsequent line** in that group is treated as an alias for that canonical word.
 
-This flexibility allows you to keep your project organized, especially as the number of aliases grows. For example, you could have a file `data/aliases/navigation.if` containing all movement-related shortcuts.
+### Example (`data/aliases.if`)
 
-## Local Aliases
+```text
+' Shortcuts for common actions
+look
+l
 
-You can define local aliases by defining multiple objects or commands under each other
+north
+n
 
+examine
+x
+inspect
+
+take
+grab
+pick
+
+' Synonyms for an object (@ phone)
+phone
+smartphone
+cellphone
+mobile
 ```
-@ phone
-@ smartphone
-@ cellphone
-    ! call
-    ! use
-        You are using the cellphone for a call.
+
+With this file in place:
+* Typing `l` is treated identically to `look`.
+* Typing `x smartphone` or `inspect mobile` matches `! examine` on `@ phone`!
+
+---
+
+## Organizing Alias Files
+
+The engine loads global aliases in this order:
+
+1. **`data/aliases.if`** — Your main alias file.
+2. **`data/aliases/*.if`** — Every `.if` file inside the `data/aliases/` folder (for example, `data/aliases/navigation.if` or `data/aliases/verbs.if`).
+
+Splitting aliases into topic files inside `data/aliases/` keeps larger games tidy and easy to maintain.
+
+---
+
+## Local Command Aliases (Stacked `!`)
+
+Inside a room or object, you do not need `aliases.if` just to share an action between two verbs—simply stack multiple `!` lines directly above the same indented block:
+
+```text
+@ door
+    ! open
+    ! unlock
+    ! push
+        You push the heavy oak door open.
 ```
+
+{{< alert type="warning" >}}
+**Use `aliases.if` for object synonyms, not stacked `@` lines:** Stacking `!` commands works identically across all engines and compilers, whereas stacking multiple `@` object lines (like `@ phone` above `@ smartphone`) is not portable across compiled targets. Always define alternative object nouns in `data/aliases.if`. See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}).
+{{< /alert >}}

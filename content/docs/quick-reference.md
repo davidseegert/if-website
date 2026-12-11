@@ -4,46 +4,77 @@ title: Quick Reference
 
 # Quick Reference
 
-This pages gives you a cheatsheet to look up the most common features of IF. If you want to learn IF, take a look at the tutorial section. If you have a more detailed question, consider reading the reference.
+This page gives you a cheat sheet for the most common syntax, symbols, and rules in IF. If you are learning IF for the first time, start with the [Tutorial]({{< ref "docs/tutorial/getting-started.md" >}}). For full details, see the Reference pages in the sidebar.
 
-
-
+---
 
 ## Syntax Overview
 
+An `.if` file is read top-to-bottom. Plain lines print text, prefixes mark structure or code, and **indentation** (spaces or tabs) groups lines into blocks:
 
+```text
+' Comments start with an apostrophe and a space
+You stand in a quiet hall.
 
-## Special Characters
+$ torch_lit false
 
-| Char | Meaning                                                       |
-|------|---------------------------------------------------------------|
-| ..   | Prevent linebreak / continue text (end of line) or blank line (alone) |
-| #    | Room reference (e.g. `#kitchen`)                              |
-| @    | Object (e.g. `@key`)                                          |
-| !    | Command (e.g. `! north`)                                      |
-| :    | Executed code (clears stack first)                            |
-| ;    | Executed code (preserves caller stack)                        |
-| ?    | Conditional "if" statement                                    |
-| ~    | Conditional "else" or "elseif" statement                      |
-| %    | While loop                                                    |
-| %var | Iterator loop over values or ranges (e.g. `%i 1..3`)          |
-| >    | Multiple choice input prompt                                  |
-| $    | Variable reference (persisted to disk)                        |
-| &    | Temporary variable reference (in-memory, cycle lifetime)      |
-| $$   | Explicit global variable reference                            |
-| @@   | Explicit global object reference                              |
-| '    | Comment (line is ignored)                                     |
-| \n   | Linebreak inside text                                         |
-| <number$var> | Command placeholder for capturing numbers             |
-| <word$var>   | Command placeholder for capturing words               |
+@ torch, wooden
+    A resin-soaked torch.
+    ! light
+        ? = $torch_lit false
+            : set $torch_lit true
+            You light the torch.
+        ~
+            It is already burning.
+```
 
-## System Variables
+---
+
+## Special Characters & Placeholders
+
+| Syntax | Meaning | Example |
+| :--- | :--- | :--- |
+| `'` | Comment (must have a space after `'`; ignored by engine) | `' Room setup` |
+| `..` | End of line: join next line with a space; start of line: attach to previous line; mid-line: remove space before `..` | `You have $gold .. !` |
+| `\n` | Standalone token that prints a blank line | `\n` |
+| `#` | Room reference | `#kitchen` |
+| `@` | Object definition or reference | `@key` |
+| `!` | Command definition | `! open` |
+| `:` | Execute script line (clears the stack first) | `: goto #hallway` |
+| `;` | Execute script line (keeps caller stack; used in `words/*.if`) | `; +` |
+| `?` | Conditional `if` block (expects a `true`/`false` boolean) | `? player_has @key` |
+| `~` | Conditional `else` (bare `~`) or `elseif` (`~ <cond>`) | `~ = $hp 0` |
+| `%` | While loop (repeats while condition is `true`) | `% > &tries 0` |
+| `%var` | Iterator loop over values or numeric ranges | `%i 1..3` |
+| `>` | Multiple-choice prompt with indented options | `> What do you do?` |
+| `$` | Persistent variable (saved to disk) | `$ gold 10` |
+| `&` | Temporary variable (in-memory only, resets each turn) | `& roll 0` |
+| `$$` | Explicit global variable (bypasses local shadowing) | `$$score` |
+| `@@` | Explicit global object reference | `@@sword$damage` |
+| `<number$var>` | Command placeholder capturing a number | `! pay <number$coins>` |
+| `<word$var>` | Command placeholder capturing a single non-numeric word | `! greet <word$name>` |
+| `<object$var>` | Command placeholder capturing an accessible object | `! give <object$item>` |
+| `<text$var>` | Command placeholder capturing remaining words as text | `! sayto <object$npc> <text$msg>` |
+| `#_hidden` | Built-in hidden limbo room (`object_move` / `object_hide`) | `: object_move @key #_hidden` |
+
+---
+
+## Common Scripting Gotchas
+
+* **Right-to-left evaluation:** Script lines (`:` and `;`) push tokens onto the stack from right to left. Write the variable **first** and the value **second**: `: set $gold 10`, `: set $gold + 5 $gold`, `: set $hp - 1 $hp`.
+* **Booleans are strict:** `?` and `%` require `true` or `false` (unquoted). Numbers like `1` or `0` are *not* treated as booleans—write `? = $has_key 1` or `? > $hp 0`.
+* **Prefixes are required in scripts:** Rooms need `#` (`: goto #kitchen`), objects need `@` (`: player_take @key`), and text literals need double quotes (`: set $status "open"`).
+* **Plain text needs no prefix:** Write story text directly without any leading symbol. Only use `..` when joining lines or removing spaces before punctuation (`You found $coins .. coins!`).
+
+---
+
+## System Variables (Read-Only)
 
 | Variable | Description |
 | :--- | :--- |
-| `$_room` | Current room reference (e.g. `#kitchen`). Read-only. |
-| `$_location` | Location of an object (`_inventory` or `#room`). Read-only. |
-| `$_amount` | Quantity of stackable item in inventory. Read-only. |
-| `$_taken` | Evaluates to `"true"` if item was ever taken into inventory. Read-only. |
-| `$_mud` | Evaluates to `"true"` in MUD multiplayer mode, `"false"` otherwise. Read-only. |
-| `#command` | Contains the exact command entered by the player in command scripts. |
+| `$_room` | Current room reference (e.g., `#kitchen`). |
+| `$_location` | Location of an object (`_inventory`, `#room`, or `#_hidden`). |
+| `$_amount` | Quantity of an item currently in inventory. |
+| `$_taken` | `"true"` if the item has ever been picked up into inventory. |
+| `$_mud` | `"true"` in multiplayer MUD mode, `"false"` otherwise. |
+| `#command` | Exact command entered by the player (Go runtime only). |

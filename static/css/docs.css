@@ -1,11 +1,6 @@
-/*
-.main-content.wrapper {
-    position: relative;
-    left: -120px;
+:root {
+    --sidebar-width: 260px;
 }
-*/
-
-
 
 body {
     display: flex;
@@ -27,7 +22,8 @@ body {
 
 aside {
     border-right: 1px solid var(--line-gray);
-    width: 260px;
+    width: var(--sidebar-width);
+    box-sizing: border-box;
     flex-shrink: 0;
     min-height: 0;
     overflow-y: auto;
@@ -40,6 +36,9 @@ aside {
     overflow-y: auto;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
+    padding-left: max(0px, calc((100% - var(--wrapper-max-width)) / 2 - var(--sidebar-width)));
+    padding-right: max(0px, calc((100% - var(--wrapper-max-width)) / 2));
 }
 
 .docs-content main {
@@ -126,6 +125,7 @@ table td {
 
     .docs-content {
         overflow-y: visible;
+        padding-inline: 0;
     }
 
     aside {

@@ -5,111 +5,113 @@ weight: 200
 
 # Your First Room
 
-Every IF game starts with a room. A room is the basic unit of space: it can be a bedroom, a forest clearing, or the cockpit of a starship.
+Every IF game starts in a **room**. In interactive fiction, a "room" simply means one distinct place—it can be a locked bedroom, a forest clearing, or the bridge of a starship.
 
-In this chapter, we will create your very first room. We will write the text that sets the scene for your player and defines the atmosphere of your game.
+Think of a room as a stage set. Before we add props and puzzles, we need to paint the scenery for the player.
 
-Think of this as painting the background for your play. Before we add actors or props, we need a stage for them to stand on.
+---
 
-Now that you have the IF engine set up, it's time to create your first room. In our escape room scenario, this will be the bedroom where the player wakes up.
+## Editing the Starting Room
 
-## Creating the Main Entry Point
+By default, the engine begins every new game in the file `rooms/_main.if`.
 
-Every IF game starts with a special file called `_main.if` in the `data/rooms/` directory. This file has already been created for you and will be executed when the game begins.
+Open `escape-room/rooms/_main.if` in your text editor, replace its starter lines with the following description, and save the file:
 
-Open the file `data/rooms/_main.if` and add the following content:
-
-```
+```text
 You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
 ```
 
+---
+
 ## Testing Your Room
 
-Save the file and run the `./interactive-fiction` executable again. You should see:
+Run the game from your terminal:
 
+```bash
+./if -game escape-room
 ```
+
+You should see the exact text you wrote, followed by the `>` input prompt:
+
+```text
 You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
 
 >
 ```
 
-Thats the text you just wrote! A room-file will be evaluated every time you enter that room. Regular text gets printed on the screen. 
+That's it! Every plain line in a room file is printed directly to the screen when the player enters the room.
 
-The `>` prompt is where you type commands. Try typing `look`:
+Now type `look` at the prompt and press **Enter**:
 
-```
-> look
-```
-
-This will show you the room description again: 
-
-```
-You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
-
+```text
 > look
 You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
 ```
 
 {{< alert type="note" >}}
-The look command is predefined under ./data/commands/look.if. For now we just take it as given, but later on you can delete, rename or modify it as you like.
+Where did the `look` command come from? When you ran `./if --new`, the engine created `escape-room/commands.if` with `! look` wired to `: look`, plus a shortcut `l` in `escape-room/aliases.if`. Later you can add more global commands there, like `inventory` and `quit`.
 {{< /alert >}}
 
+---
 
 ## Hot Reloading
 
-One of the best features of the IF engine is that you don't need to restart the game to see your changes.
+One of the best things about writing in IF is that you do **not** have to restart the game every time you tweak your writing.
 
 Try this experiment:
 
-1. Keep the game running.
-2. Open your `_main.if` file in your text editor.
-3. Change the description to something else, for example:
+1. Leave your game running in the terminal.
+2. Open `escape-room/rooms/_main.if` in your text editor.
+3. Change the text to something else and save the file:
 
 ```text
-You are in a large, cold room. The air smells of dust.
+You wake up in a small, dusty room. A heavy wooden desk sits in the corner, and a closed door leads north.
 ```
 
-4. Save the file.
-5. Switch back to your running game and type `look`:
+4. Switch back to your running game and type `look`:
 
 ```text
-You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
 > look
-You are in a large, cold room. The air smells of dust.
+You wake up in a small, dusty room. A heavy wooden desk sits in the corner, and a closed door leads north.
 ```
 
-The engine reloads the room file immediately. This makes writing and testing your game incredibly fast!
+The new description appears immediately!
 
 {{< alert type="tip" >}}
-**Instant Hot-Reloading**: The engine invalidates all static file caches at the start of every input/output cycle. Any changes you save to rooms, objects, commands, or aliases on disk take effect on the **very next turn**, without restarting.
+**Instant Hot Reloading:** At the start of each turn, the engine clears its file cache so edits to rooms, objects, commands, and aliases take effect on the very next turn.
 {{< /alert >}}
 
+---
 
-## Understanding Room Files
+## Controlling Line Breaks
 
-Let's understand the structure:
+Each line in an `.if` file normally prints on its own line. Two simple tokens give you full control over spacing:
 
-1. **Room Description**: Any text at the top of the file (not indented, not starting with special characters) is the room description
-2. **Line Control**: Lines break automatically. Use `..` at the end of a line to continue text without breaking
-3. **The Prompt**: The `>` is where players type their commands
+* **`..` (joining lines):** Put `..` at the end of a line (or the start of the next line) to keep two lines on the same paragraph without a line break.
+* **`\n` (blank line):** Put `\n` on its own line (or separated by spaces) to print an empty line between paragraphs.
 
+Try replacing `rooms/_main.if` with this two-paragraph description:
 
+```text
+You are in a small room. You can see a door to the north. ..
+In the corner of the room there is a wooden desk.
+\n
+The air is quiet and still.
+```
 
+When you type `look`, the first two lines join smoothly, followed by a blank line and the final sentence.
+
+---
 
 ## Try It Yourself
 
-Before moving on, try modifying the room description. For example:
+Before moving on, rewrite the room description to match the mood you want:
 
-- Make it scarier: *"You wake up in a dark, musty bedroom. Cobwebs hang from the corners."*
-- Make it cozier: *"You wake up in a small, cozy bedroom. Sunlight streams through a window."*
-- Add more details: *"Old paintings hang on the walls. Dust particles dance in the air."*
+* Make it eerie: *"Cobwebs hang from the rafters, and the floorboards creak beneath your boots."*
+* Make it cozy: *"Morning sunlight spills across a worn rug, warming a heavy oak desk."*
 
-Try using `..` to control line breaks - experiment with putting it at the end of lines to see how text flows together.
+When you're happy with your starting scene, let's put real objects inside it.
 
-Run the game after each change to see how it affects the experience.
+**Key Takeaway:** Plain lines in `rooms/_main.if` print as your starting room. Use `..` to join lines and `\n` for blank lines.
 
-## What's Next?
-
-You've created your first room! But it's pretty boring right now. You can't interact with anything! In the next chapter, you'll add objects that players can examine and eventually interact with!
-
-**Key Takeaway**: Rooms are defined by text at the top of `.if` files. Lines break automatically. Use `..` at the end of a line to continue without breaking, or use `..` alone to create blank lines.
+**Previous:** [Getting Started]({{< ref "docs/tutorial/getting-started.md" >}}) · **Next:** [Adding Objects]({{< ref "docs/tutorial/adding-objects.md" >}})

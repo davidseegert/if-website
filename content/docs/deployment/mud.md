@@ -6,59 +6,86 @@ description: "Host a persistent Multi-User Dungeon (MUD) for real-time multiplay
 
 # Multiplayer MUD Server
 
-The Interactive Fiction engine includes a specialized multiplayer mode called **MUD** (Multi-User Dungeon). Running the engine in MUD mode compiles a persistent, multiplayer server where multiple people can log in simultaneously, see each other, chat, explore rooms, and share elements of the game world in real-time.
+A **MUD** (Multi-User Dungeon) turns your interactive fiction story into a shared online world. Multiple players can log in at the same time, see who else is in the room, talk, emote, trade items, and interact with shared rooms in real time.
 
 ---
 
-## 1. MUD Architecture
-Unlike standard CLI or single-player web servers, a MUD server maintains a persistent, shared state in memory:
-- **Shared Rooms**: If a player opens a door, takes an item, or triggers a room switch in-game, it affects the environment for everyone in that room.
-- **Private Inventories**: Each player has an individual, secure inventory backed by server disk storage.
-- **Asynchronous Broadcasting**: The server uses session-based cookies and channels to broadcast events (such as players arriving or talking) instantly to all connected terminals.
+## 1. How MUD Architecture Differs from Single-Player
+
+* **Shared world state:** If one player opens a door or flips a switch in a room, everyone in the world sees that change.
+* **Private player state & inventories:** Each player has their own account, current room (`$_room`), and personal inventory stored under `save/<game_dir>/<username>.if`.
+* **Live broadcasts:** Session channels deliver arrivals, departures, room speech, emotes, and whispers to connected players in real time.
 
 ---
 
-## 2. Running MUD Components
+## 2. Running the MUD Server & Client
 
-### Using the Unified Dev Binary (`if`)
-During development, run the server and client directly using the unified binary:
+### With the Unified Dev Binary (`if`)
+
+Open two terminals—one for the server, one for a terminal player client (or open `http://localhost:8080` in a browser):
+
 ```bash
-# Start MUD server
+# Terminal 1: Start the MUD server
 ./if --mud-server -port=8080 -game=data
 
-# Launch terminal MUD client in another window
+# Terminal 2: Connect with the terminal MUD client
 ./if --mud-client -server http://localhost:8080
 ```
-*Tip: Pass `--debug` to `./if --mud-server --debug` to enable developer live inspection.*
+
+*(Tip: Pass `--debug` to `./if --mud-server --debug` during testing to enable developer inspection.)*
 
 ### Standalone Production Builds
-For production hosting or distribution, compile dedicated standalone binaries without dev flags:
+
+Build production server and client executables without developer flags:
+
 ```bash
-# Build standalone server and client
-go build -o if-mud-server ./if/cmd/if-mud-server
-go build -o if-mud-client ./if/cmd/if-mud-client
+go build -C if-lang -o if-mud-server ./cmd/if-mud-server
+go build -C if-lang -o if-mud-client ./cmd/if-mud-client
 
-# Run standalone server
-./if-mud-server -port=8080 -game=data
-
-# Run standalone client
-./if-mud-client -server http://localhost:8080
+./if-lang/if-mud-server -port=8080 -game=data
+./if-lang/if-mud-client -server http://localhost:8080
 ```
 
 ---
 
-## 5. MUD Game Design Considerations
+## 3. Setting Up the Login Room (`rooms/_login.if`)
 
-When designing a game intended for multiplayer play, keep these specialized rules in mind:
+In MUD mode, new connections start in **`#_login`** (`data/rooms/_login.if`) instead of `#_main` so players can sign in or register an account before entering the world.
 
-### The Login Screen
-For the server to identify users, you **must** supply a special login room:
-- Create a room named `#_login` in the file `rooms/_login.if`.
-- When a user connects, the engine runs the `#_login` scripts, prompting for credentials.
-- Use the `: create_user` and `: login` Forth instructions inside the script to authenticate.
+Here is a minimal working `data/rooms/_login.if`:
 
-### User Persistence
-User accounts are dynamically created and stored inside the `users/` subdirectory on the server. Passwords are encrypted using **SHA-512** combined with your secret salt key.
+```text
+Welcome to the Interactive Fiction MUD!
+Authentication required. Type "login" or "create_user".
 
-### Next Steps
-- **[MUD Commands]({{< ref "mud-commands.md" >}})**: Learn how players communicate and exchange items in MUD mode.
+$ username ""
+$ password ""
+
+! login
+    Username:
+    : set $username input
+    Password:
+    : set $password input_password
+    : mud_login $username $password
+
+! create_user
+    Username:
+    : set $username input
+    Password:
+    : set $password input_password
+    : mud_create_user $username $password
+
+! quit
+    : quit
+```
+
+### User Account Storage
+
+Registered accounts are stored inside `users/<game_dir>/<username>`, where passwords are salted and hashed with **SHA-512** (remember to customize `GlobalSalt` in `if-lang/pkg/engine/config.go` for production servers).
+
+---
+
+## Next Steps
+
+* **[MUD Commands]({{< ref "docs/deployment/mud-commands.md" >}})**: Learn the chat, emote, trading, and `mud_*` account script words.
+* **[Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}})**: Review which features are MUD-only versus portable across compilers.

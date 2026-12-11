@@ -3,102 +3,78 @@ title: Introduction
 layout: single
 ---
 
-# Documentation
-
-This guide will walk you through the first steps of creating your own interactive fiction game.
-
-## Installation
-
-First, you need to have Go installed on your system. You can download it from [https://golang.org/](https://golang.org/).
-
-Once you have Go installed, you can build the interactive fiction engine by running the following command in the project root directory:
-
-```bash
-go build -o ./interactive-fiction
-```
-
-This will create an executable file named `interactive-fiction` in the project root directory.
-
-## Running the game
-
-To start the game, run the following command:
-
-```bash
-./interactive-fiction
-```
-
-
 # Introduction
 
-This book is the official documentation for the IF programming language. IF is short for **interactive fiction**, and this documentation contains a tutorial, a user guide, and a reference guide.
+This guide is the official documentation for the **IF** programming language. IF stands for **Interactive Fiction**, and this site includes a step-by-step tutorial, a quick cheat sheet, a language reference, and deployment guides.
 
-Interactive Fiction (IF) is a unique medium. It transports players into worlds made entirely of words, relying on their imagination to paint the scenery. Unlike video games where every pixel is drawn for you, IF asks the player to co-create the experience.
+Interactive Fiction is a unique medium. Instead of drawing every pixel for the player, it uses words to spark their imagination and invites them to decide what happens next.
 
-The IF programming language is designed with a single goal: to strip away the complex barriers of traditional coding and let you focus on the writing. We believe that if you can write a story, you can make a game. You don't need to worry about memory management or complex algorithms here.
+The IF language is built around a simple idea: **if you can write a story, you can make a game**. You do not need any prior programming experience, and you don't have to worry about memory management, boilerplate, or complicated project setup.
 
-You can read the tutorial from start to finish to build a small game, or jump straight into the reference pages when you need to look up a specific detail.
+## What Does IF Look Like?
 
-> Right now IF is under heavy development and there is no released version yet. If you want, you can download the current development snapshot and play around with it.
+Here is a complete room file (`data/rooms/house.if`). Even before learning the symbols, you can probably guess what most of it does:
 
-## Quick Links
-* [GitHub](https://github.com/davidseegert/interactive-fiction)
-* Download
-  * Windows
-  * Mac
-  * Linux
-
----
-
-## What is IF?
-
-**IF** is a **domain-specific language** specifically designed for building your own interactive fiction games. While you can use the engine to create any kind of interactive fiction, there is a heavy focus on developing **classical text adventures**.
-
-This is, what an .if-file looks like:
 ~~~
-
-* house.if
-
+' data/rooms/house.if
 You are standing inside a small house. There is a chest in one corner of the room.
 
 @ chest
     A wooden chest.
     ? player_has @dagger
-        It's empty.
-    ? not player_has @dagger
+        It is empty.
+    ~
         There is a dagger inside.
 
 @ dagger
     ! take
         ? not player_has @dagger
-            : take @dagger
-        ~ You've already taken the dagger.
-
+            : player_take @dagger
+            You take the dagger.
+        ~
+            You have already taken the dagger.
 ~~~
 
+### Reading the Example
 
-
-## Core Philosophy
-
-**What makes IF special?**
-
-The main goal of **IF** is to make creating text adventures as easy as possible. Because of this specific focus, it doesn't matter if you already know other programming languages or not, because IF probabbly is unlike any other programming language you may have encountered.
-
-* **Text-adventures first:** There might be some things, you can't do in IF. That's okay. If you want to do something more complex, there are plenty of other good options out there. If tries to be good at one thing specifically: Creating text-adventures.
-* **Everything on disk:** There is no such thing as non persistent storage in IF. Every variable is directly stored on disk. You can inspect edit every game-file and variable value while running the game with nothing but a text editor. Also you don't have to worry about things like data serialization for savegames. 
-* **Language independency:** IF should be usable by anyone who wants to create text-adventures. This includes undergraduate students from non-english speaking countries. Because of that IF favoures symbols over keywords and supports translations for things like compiler messages and reserved words.
-
+* **Plain lines** (like `You are standing inside a small house...`) are printed directly to the player.
+* **`'` (apostrophe)** starts a comment for the author—the engine ignores it.
+* **`@` (at sign)** defines an object in the room (`@ chest`, `@ dagger`), and indented lines belong to it.
+* **`!` (exclamation mark)** defines a player command (`! take`).
+* **`?` and `~`** create `if` / `else` branches, and **`:`** runs an engine instruction (like `: player_take @dagger`).
 
 ---
 
-## Getting Started
+## Core Philosophy
 
-Right now, games created with the **IF** engine run directly in the **console**. However, other user interfaces, such as a web-based one and basic graphic support, are planned for future versions.
+IF can feel quite different from general-purpose programming languages, because it focuses on a few deliberate principles:
 
-If you are new to the engine, we highly recommend you start with the **tutorial** for getting up and running quickly. The **demo game** created during the tutorial is included with every download of the **IF** engine.
+* **Text adventures first:** IF is purpose-built for interactive fiction rather than trying to be a general-purpose language. Its syntax favors storytelling and clean, readable scenes.
+* **Plain-text state on disk:** Persistent game variables (`$`) are saved directly in readable `.if` files on disk. You don't have to write custom save/load serialization code, and you can inspect or edit saved state with any text editor. (When you need throwaway values for a single turn, `&` temporary variables stay in memory.)
+* **Symbol-driven and translatable:** IF relies on short punctuation prefixes (`@`, `!`, `?`, `~`, `:`, `$`) instead of English-heavy keywords, and supports localized system messages (`i18n/`) so creators anywhere can write in their own language.
 
-You have two main options for getting the software: you can download the **precompiled binaries** for immediate use, or you can choose to **build the software from scratch** using the source code.
+---
 
-Start with the tutorial to build your first text adventure:
+## Where Your Game Can Run
 
-## IF is Free
-IF is released under the open source MIT license. You can use and modify it however you want, without any restrictions. This includes commercial usage.
+You write your story once in `.if` files, and the IF toolchain can run or compile it for multiple platforms:
+
+* **Terminal CLI** (`./if` or `./if-cli`) for classic text-only play or single encrypted executables.
+* **Web Server & WebAssembly (WASM)** for browser play with clickable choices, canvas graphics, music, and sound effects.
+* **Multiplayer MUD** (`./if --mud-server`) so multiple players can explore rooms, chat, and trade items together in real time.
+* **Retro & Native Compilers** (`--zcode`, `--glulx`, `--c`) to export standalone `.z5`/`.z8`, `.ulx`, or portable ANSI C89 programs.
+
+---
+
+## How to Use This Documentation
+
+* **New to IF?** Start with the **[Tutorial]({{< ref "docs/tutorial/_index.md" >}})** to build a complete escape-room game in seven short chapters.
+* **Need a quick reminder?** Keep the **[Quick Reference]({{< ref "docs/quick-reference.md" >}})** open while you write.
+* **Looking up a specific feature?** Browse the **Reference** pages in the sidebar (starting with **[Installation]({{< ref "docs/reference/installation.md" >}})** and **[Basic Syntax]({{< ref "docs/reference/basic-syntax.md" >}})**).
+* **Ready to share your game?** Check the **[Deployment Guides]({{< ref "docs/deployment/_index.md" >}})** or visit the **[Download]({{< ref "download.md" >}})** page.
+
+---
+
+## License
+
+IF is released under the open-source **Mozilla Public License 2.0 (MPL-2.0)**. You are free to use, modify, and distribute it—including for commercial games. Any modifications to IF's own engine source files must remain open source under MPL-2.0, while your `.if` stories and assets remain yours under any license you choose.

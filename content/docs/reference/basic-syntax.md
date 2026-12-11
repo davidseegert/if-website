@@ -1,103 +1,150 @@
 ---
 title: Basic Syntax
+weight: 30
 ---
+
 # Basic Syntax
 
-Every language has rules. English has grammar, music has notation, and the IF engine has **Syntax**. Syntax is just the set of formatting rules and prefixes the engine expects when reading your script files.
+Every language has rules. English has grammar, music has notation, and IF has **syntax**—the simple set of line prefixes and indentation rules the engine expects when reading your `.if` files.
 
-Think of writing code like writing a screenplay. You have specific formats to tell the difference between what a character says, what the scene looks like, and what actions occur. Similarly, in IF, we use simple symbols to tell the computer: "This is a room," or "This is an object," or "This is something the character says."
+Think of writing an `.if` script like writing a screenplay. You don't write boilerplate functions or semicolons; instead, a single symbol at the start of a line tells the engine whether a line is story text, an object, a player command, or a line of logic.
 
-This page serves as your guidebook to these symbols. You don't need to memorize every single rule right now, but reading through this will give you a feel for the "rhythm" of the language.
+Game code lives in `.if` files, which are read from top to bottom. Any plain line without a special prefix is printed directly to the player with a line break at the end.
 
-Game code is stored in `.if` files. These files are interpreted from top to bottom. By default, each line of text gets printed to the screen with an automatic line break.
+---
 
 ## Syntax Quick Reference
 
-| Char | Meaning          |
-|------|------------------|
-| ..   | Prevent linebreak / Continue text / Blank line |
-| @    | Object           |
-| !    | Command          |
-| :    | Script Command (clears stack before executing) |
-| ;    | Script Command (preserves stack from caller) |
-| ?    | If condition     |
-| ~    | Else / Elseif    |
-| %    | While Loop / Iterator Loop (`%var`) |
-| $    | Variable (persisted to disk) |
-| &    | Temporary Variable (in-memory, cycle lifetime) |
-| >    | Multiple Choice  |
-| #    | Room Reference   |
-| '    | Comment          |
-| \n   | Explicit Linebreak (inside text lines) |
+| Prefix / Token | Meaning | Example |
+| :--- | :--- | :--- |
+| `'` | **Comment** (must have a space after `'`; ignored by engine) | `' Opening scene` |
+| `..` | **Line continuation** (join lines or trim space before punctuation) | `Hello ..` |
+| `\n` | **Blank line** (standalone token inside text) | `\n` |
+| `@` | **Object** definition or reference | `@ lamp` |
+| `!` | **Command** definition | `! open` |
+| `:` | **Script line** (clears the stack before running) | `: goto #hallway` |
+| `;` | **Script line** (keeps caller stack; used in `words/*.if`) | `; +` |
+| `?` | **If condition** (expects a `true`/`false` boolean) | `? player_has @key` |
+| `~` | **Else / Elseif** branch (same indent as its `?`) | `~ = $hp 0` |
+| `%` | **While loop** (`% <cond>`) or **Iterator loop** (`%var ...`) | `%i 1..3` |
+| `>` | **Multiple-choice menu** prompt | `> Choose a path:` |
+| `$` | **Persistent variable** (saved to disk) | `$ gold 10` |
+| `&` | **Temporary variable** (in-memory only, resets each turn) | `& roll 0` |
+| `#` | **Room reference** | `#kitchen` |
 
-## Text Formatting
+---
 
-Each line in an `.if` file automatically creates a line break in the game output. To control line breaks, use `..`:
+## Comments (`'`)
 
-### Preventing Line Breaks
+Lines starting with an apostrophe followed by a space (`' `) are comments for human readers and are completely ignored by the engine:
 
-Place `..` at the end of a line to continue text on the next line without breaking:
-
-**Example:**
+```text
+' This is a note to myself. The player will never see it.
+You step into a dimly lit tavern.
 ```
+
+*(Note: Do not omit the space after `'`. A bare `'` without trailing text or used inside a word like `don't` is treated normally.)*
+
+---
+
+## Indentation
+
+Indentation (using spaces or tabs consistently) shows **which lines belong inside a block**:
+
+```text
+@ chest
+    A heavy oak chest.
+
+    ! open
+        ? player_has @key
+            You unlock and open the chest.
+        ~
+            The chest is locked.
+```
+
+Every line indented under `@ chest` belongs to the chest. Every line indented under `! open` runs when the player opens it, and every line indented under `?` or `~` runs only for that branch.
+
+---
+
+## Text Formatting & Line Breaks
+
+By default, every plain text line ends with a line break. You can control spacing with `..` and `\n`:
+
+### Joining Lines with Trailing `..`
+
+Place `..` at the end of a line to continue onto the next line with a single space instead of a line break:
+
+```text
 Hello ..
 World!
 ```
 
-This will display as:
-```
+Displays as:
+
+```text
 Hello World!
 ```
 
-### Joining Lines
+### Joining Lines with Leading `..`
 
-You can also start a line with `..` to join it to the previous line. This uses the same logic as if you ended the previous line with `..`.
+You can also start the *next* line with `..` to attach it to the previous line:
 
-**Example:**
-```
-This is a very long sentence that I want to 
-.. split across two lines in the code but show as one line.
-```
-
-This will display as:
-```
-This is a very long sentence that I want to split across two lines in the code but show as one line.
+```text
+This is a very long sentence that I want to
+.. split across two lines in my editor but print on one line.
 ```
 
-### Creating Blank Lines
+Displays as:
 
-Use `..` alone on a line to create a blank line in the output:
-
-**Example:**
+```text
+This is a very long sentence that I want to split across two lines in my editor but print on one line.
 ```
+
+### Creating Blank Lines (`\n`)
+
+Place `\n` as its own word/line to print a blank line between paragraphs:
+
+```text
 First paragraph.
-..
+\n
 Second paragraph.
 ```
 
-This will display as:
-```
+Displays as:
+
+```text
 First paragraph.
 
 Second paragraph.
 ```
 
-### Connecting Words
+### Variable Interpolation & Mid-Line `..`
 
-You can use `..` to connect words across lines, even removing spaces:
+When you write `$var`, `$$var`, `&var`, `#room$var`, or `@obj$var` as a space-separated word inside plain text, the engine replaces it with the variable's value:
 
-**Example:**
-```
-hello ..
-!
+```text
+You currently carry $gold gold coins.
 ```
 
-This becomes: `hello!`
+Because tokens are matched by spaces, punctuation attached directly to `$gold!` would prevent the engine from recognizing `$gold`. Use `..` right before the punctuation to remove the space before `..`:
 
-## Control Flow
+```text
+You found $gold .. !
+```
 
-- [Conditional Logic (If / Else / Elseif)]({{< ref "docs/reference/if-else.md" >}})
-- [Loops]({{< ref "docs/reference/loops.md" >}})
+If `$gold` is `15`, this prints:
 
-You can use `?` for `if` conditions, `~` for `else` or `elseif` logic, and `%` for `while` loops.
+```text
+You found 15!
+```
 
+---
+
+## Scripts (`:` vs `;`) and Control Flow
+
+* Use **`:`** for normal script instructions (`: goto #kitchen`, `: set $gold 10`). Each `:` line clears any leftover values on the stack before running.
+* Use **`;`** inside custom reusable words (`data/words/*.if`) when you want to read arguments left on the stack by the caller.
+* Use **`?`** / **`~`** for conditionals and **`%`** for loops:
+  * [Conditional Logic (If / Else / Elseif)]({{< ref "docs/reference/if-else.md" >}})
+  * [Loops]({{< ref "docs/reference/loops.md" >}})
+  * [Scripting Words]({{< ref "docs/reference/words.md" >}})

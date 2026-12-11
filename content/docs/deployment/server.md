@@ -6,61 +6,59 @@ description: "Run single-player games as a hosted web application with a graphic
 
 # Single-Player Web Server
 
-The single-player Web Server allows you to host your Interactive Fiction games online as a web application. It wraps the core engine in a lightweight HTTP server, providing a polished web-based terminal interface.
+The single-player Web Server turns your `.if` adventure into a browser-playable web app. It wraps the core engine in a lightweight HTTP server and includes a built-in web terminal with support for clickable choice buttons, canvas graphics, background music, and sound effects.
 
 ---
 
 ## 1. Running the Server
 
-### With Unified Dev Binary (`if`)
-During development, launch the web server directly with the unified binary:
+### With the Unified Dev Binary (`if`)
+
+During development, launch the web server directly:
+
 ```bash
 ./if --server -port=8080 -game=data
 ```
-*Tip: Add `--debug` to enable live variable inspection and verbose room dumps in the web interface.*
+
+*(Tip: Add `--debug` to enable live variable inspection and verbose room dumps while testing.)*
 
 ### Standalone Production Build
+
 To compile a lightweight, standalone production server without developer tools:
+
 ```bash
-go build -o if-server ./if/cmd/if-server
-./if-server -port=8080 -game=data
+go build -C if-lang -o if-server ./cmd/if-server
+./if-lang/if-server -port=8080 -game=data
 ```
 
-By default, this will host the game at `http://localhost:8080`.
+Open your browser to `http://localhost:8080` to play.
 
-### Command Line Flags
+### Command-Line Flags
 
 | Flag | Default | Description |
-|------|---------|-------------|
-| `-port` | `8080` | The port the HTTP server listens on. |
-| `-lang` | `EN` | The language setting for the game (e.g. `DE`, `EN`). |
-| `-game` | `data` | The directory containing the game data `.if` files. |
+| :--- | :--- | :--- |
+| `-port` | `8080` | HTTP port the web server listens on. |
+| `-lang` | `EN` | Language setting for system messages (e.g., `DE`, `EN`). |
+| `-game` | `data` | Directory containing your `.if` game files. |
 
-**Example (Running a German game on port 3000):**
+**Example (running a German game on port 3000):**
 ```bash
 ./if-server -lang=DE -port=3000 -game=my_game_folder
 ```
 
 ---
 
-## 3. Server Architecture
-The server uses an asynchronous `WebIO` interface to bridge the Go engine's input/output streams with HTTP:
-- The game loop runs in a background goroutine.
-- Text outputs are buffered in a queue.
-- The web client periodically polls the server for new lines.
+## 2. Server Architecture & REST API
 
-### REST API Endpoints
-If you are developing a custom client, you will interact with the server via these two endpoints:
+Under the hood, the server uses an asynchronous `WebIO` bridge so the game loop runs in a background goroutine while the browser polls for updates:
 
-*   **`GET /api/output`**
-    - Retrieves all output lines that have accumulated since the last check.
-    - **Response Format**: A JSON array of strings, e.g. `["You are in a forest.", "It is dark."]`.
-*   **`POST /api/input`**
-    - Submits the player's next text command to the engine.
-    - **Payload Format**: `{"input": "go north"}`.
+* **`GET /api/output`**: Returns a JSON array of output strings buffered since the last poll (e.g., `["You are in a forest.\n"]`).
+* **`POST /api/input`**: Submits the player's command or choice selection (`{"input": "go north"}`).
+* **`GET /api/choices`**: Returns currently active multiple-choice (`>`) options (or `[]` when no choice menu is active).
 
 ---
 
-## 4. Advanced Configurations
-- **[Customizing the Interface]({{< ref "server-customization.md" >}})**: Replace the HTML, CSS, and assets to style your web client.
-- **[Client Control Codes]({{< ref "server-control-codes.md" >}})**: Use special script syntax to control the web client's canvas, draw graphics, and play media.
+## 3. Customizing Look, Graphics & Audio
+
+* **[Customizing the Web Interface]({{< ref "docs/deployment/server-customization.md" >}})**: Replace the built-in HTML, CSS, JavaScript, and media files.
+* **[Client Control Codes]({{< ref "docs/deployment/server-control-codes.md" >}})**: Draw images on the canvas and trigger music or sound effects directly from `.if` scripts.

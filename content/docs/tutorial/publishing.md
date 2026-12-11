@@ -5,174 +5,115 @@ weight: 700
 
 # Next Steps
 
-You've done it! You've built a world, filled it with objects, scripted logic, and created a complete experience. But a game isn't truly finished until someone else plays it.
+You've done it! You built a room, furnished it with interactive objects, tracked state with variables, hid an item behind conditional logic, and connected rooms into a playable adventure.
 
-In this final chapter, we'll look at how to package your game and share it with your friends. We'll also give you a roadmap for where to go next to learn even more advanced techniques.
+In this final chapter, we will recap what you mastered, share a few common scripting patterns, and show you how to check and publish your game.
 
-You now have a working interactive fiction game. Here is a quick recap of what you built and where to go next.
+---
 
-## What You've Accomplished
+## What You Accomplished
 
-Through building the escape room game, you've mastered:
+By building the escape room, you learned the core tools of the IF language:
 
-### Core Concepts
-- **Project setup**: Installing Go, building the engine, understanding the file structure
-- **Room creation**: Writing room descriptions, controlling line breaks with `..`
-- **Objects**: Defining objects with `@`, creating descriptions, making them interactive
-- **Commands**: Creating custom commands with `!` and chaining actions
-- **Scripting**: Using `:` syntax for `goto`, `set`, `get`, and `print`
-- **Variables**: Tracking game state in `variables.if`, changing values during gameplay
-- **Conditional logic**: Using `?` for if statements and `~` for else
-- **Multiple rooms**: Creating connected spaces and moving between them
+* **Project layout:** Organizing rooms (`rooms/`), global commands (`commands.if`), and aliases (`aliases.if`).
+* **Rooms & formatting:** Writing scene descriptions and controlling line breaks with `..` and `\n`.
+* **Objects:** Defining props with `@` and adding optional adjectives with `,`.
+* **Commands:** Creating interactions with `!` and stacking aliases.
+* **Variables & state:** Storing persistent values with `$` and modifying them with `: set $var <value>`.
+* **Conditionals & inventory:** Branching with `?` / `~`, and using `player_take`, `player_has`, and `player_inventory`.
+* **Room transitions:** Moving players between `.if` files with `: goto #room`.
 
-### The Complete Escape Room
+---
 
-Your game now includes:
-- A bedroom with a closeable chest
-- A key that can be taken from the chest
-- A locked door that requires the key
-- A hallway representing freedom
-- State tracking for chest, key, and door
-- Conditional responses based on player actions
+## Ideas to Expand Your Game
 
-## Taking Your Game Further
+* **Easy additions:** Add a `painting` or `window` to examine, or add shortcuts in `aliases.if` (like `x` for `examine` and `n` for `north`).
+* **Intermediate features:** Track a turn counter using [Callbacks]({{< ref "docs/reference/callbacks.md" >}}), add consumable items with `: player_use @item`, or create a third room before the exit.
+* **Advanced challenges:** Build NPC conversations using [Multiple Choice Input (`>`)]({{< ref "docs/reference/choices.md" >}}), loop over items with [Loops (`%`)]({{< ref "docs/reference/loops.md" >}}), or add custom reusable actions in `words/`.
 
-Here are some ideas to expand your escape room:
+---
 
-### Easy Additions
-- **More rooms**: Add a bathroom, closet, or basement
-- **More objects**: Add a bed, mirror, or painting to examine
-- **Flavor text**: Add atmospheric descriptions and details
-- **Aliases**: Create shortcuts (add `n` for `north` in `data/aliases.if`)
+## Common Patterns You Will Use Often
 
-### Intermediate Features
-- **Inventory system**: Use `: take` and `: drop` to manage items (see [Scripting Words](../reference/words.md))
-- **Multiple keys**: Different keys for different doors
-- **Consumable items**: Candles that burn out, food that can be eaten
-- **Turn counter**: Track how many moves the player has made
+### Check Inventory Before an Action
 
-### Advanced Challenges
-- **NPCs**: Create characters the player can talk to
-- **Puzzles**: Combine multiple items to solve problems
-- **Score system**: Award points for discoveries and achievements
-- **Multiple endings**: Different outcomes based on player choices
-
-## Exploring the Reference Documentation
-
-Now that you understand the basics, dive deeper into the reference docs:
-
-### Essential Reading
-- **[Commands](../reference/commands.md)** - Learn about command placeholders like `<number$var>`
-- **[Variables](../reference/variables.md)** - Master variable scopes (global, room, object)
-- **[Scripting Words](../reference/words.md)** - Explore all available scripting words
-- **[If-Else Logic](../reference/if-else.md)** - Advanced conditional statements with `elseif`
-- **[Loops](../reference/loops.md)** - Use `%` for while loops
-
-### Advanced Features
-- **[Callbacks](../reference/callbacks.md)** - Execute code at specific points in the game loop
-- **[System Variables](../reference/system-variables.md)** - Access internal engine state
-- **[File Structure](../reference/file-structure.md)** - Understand the complete project layout
-
-## Common Patterns
-
-Here are some useful patterns you'll use frequently:
-
-### Check if Player Has Item
-```
-? has key
-    You have the key.
+```text
+? player_has @key
+    You unlock the door.
 ~
     You don't have the key.
 ```
 
-### Multiple Conditions (elseif)
-```
+### Multiple Branches (`elseif`)
+
+```text
 ? = $health 100
-    You're at full health!
-~ = $health 50
-    You're hurt.
+    You are at full health!
+~ >= $health 50
+    You are bruised, but still standing.
 ~
-    You're in critical condition!
+    You are in critical condition!
 ```
 
 ### Counting Actions
-```
+
+```text
 ! pull lever
-    : add $lever_pulls 1
+    : set $lever_pulls + 1 $lever_pulls
     You pull the lever.
     ? = $lever_pulls 3
-        The lever breaks off!
+        The lever snaps off!
 ```
 
-### Room Visit Tracking
-```
-$ kitchen_visited 0
+*(Remember: `+ 1 $lever_pulls` pushes `$lever_pulls` and `1`, adds them, and `: set` stores the result back into `$lever_pulls`.)*
 
-~ In kitchen.if:
-? = $kitchen_visited 0
-    You enter the kitchen for the first time. It's huge!
-    : set $kitchen_visited 1
+### First-Time Room Visit
+
+```text
+' Inside data/rooms/kitchen.if
+$ kitchen_visited false
+
+? = $kitchen_visited false
+    You enter the kitchen for the first time. Dust swirls in the sunlight.
+    : set $kitchen_visited true
 ~
-    You're back in the kitchen.
+    You are back in the kitchen.
 ```
-
-## Debugging Tips
-
-When things don't work:
-
-1. **Check indentation** - Every level should be consistent (2 or 4 spaces)
-2. **Verify variable names** - `$chestOpen` vs `$chest_open` are different
-3. **Use `--debug` mode** - Type variable names directly (e.g. `$chest_open`) to inspect their current value in real time
-4. **Test incrementally** - Add one feature at a time
-5. **Check `data/variables.if`** - Make sure variables are defined
-
-## Sharing Your Game
-
-Ready to share your creation?
-
-### Packaging
-1. Compile a standalone release executable via `./build.sh` or create a single encrypted release using `./cli-embedded.sh`
-2. Share the executable with players (or zip your `data/` folder and `if-cli`)
-3. Players run `./if-cli` to start the adventure immediately
-
-### Tips for Distribution
-- Include a README with the story premise
-- List the first few commands to get players started
-- Consider adding a "help" command that lists available actions
-- Test on the target platform (Windows, Mac, Linux)
-
-## Getting Help
-
-Stuck or want to learn more?
-
-- **Reference Documentation** - In the `docs/reference/` section
-- **Code Examples** - Look at the test files in the engine repository
-- **Community** - Check the project's GitHub for issues and discussions
-
-## Where to Go Next
-
-From here, check the [reference documentation](../reference/basic-syntax.md) for full language details, or pick a target under [Deployment](../deployment/_index.md) when you are ready to build and share your game.
 
 ---
 
-## Quick Reference Card
+## Checking & Debugging Your Story
 
-Here's a cheat sheet of what you learned:
+Before sharing your game, run the built-in static linter to catch typos in `#room` links, `@object` references, unknown words, or dangling `~` branches:
 
-| Syntax | Purpose | Example |
-|--------|---------|---------|
-| `..` | Prevent line break (end of line) or blank line (alone) | `Hello .. World!` or just `..` |
-| `@` | Define object | `@ chest` |
-| `!` | Define command | `! open` |
-| `:` | Execute script | `: goto hallway` |
-| `$` | Variable | `$chest_open` |
-| `?` | If condition | `? get $has_key` |
-| `~` | Else | `~` |
+```bash
+./if --check escape-room
+```
 
-### Common Scripting Commands
-- `: goto room` - Move to another room
-- `: set $var value` - Change variable
-- `: get $var` - Read variable (puts on stack)
-- `: print "text"` - Display text
-- `: take item` - Add to inventory
-- `: has item` - Check if player has item
+If something behaves unexpectedly while playtesting:
+
+1. **Check indentation:** Lines inside a block (`@`, `!`, `?`, `~`) must share consistent indentation.
+2. **Check variable names:** `$drawer_open` and `$drawerOpen` are two different variables.
+3. **Use `--debug` mode:** Run `./if --debug -game escape-room`. You can type `$` to list active variables, `$status` to inspect a variable, or `#end` to teleport straight to a room.
+
+---
+
+## Sharing Your Game
+
+Once your story is ready for players, you have several ways to distribute it:
+
+* **Standalone Encrypted Executable (Terminal):** Bundle your story into a single spoiler-free binary with `./cli-embedded.sh` (see [CLI & Encryption]({{< ref "docs/deployment/cli.md" >}})).
+* **Hosted Web App or Serverless WASM:** Play in any browser with clickable choice buttons, images, and music (see [Web Server]({{< ref "docs/deployment/server.md" >}}) and [WebAssembly]({{< ref "docs/deployment/wasm.md" >}})).
+* **Retro & Native Exports:** Compile your `.if` story to Z-Machine (`.z5`/`.z8`), Glulx (`.ulx`), or portable ANSI C89 (see [Deployment Overview]({{< ref "docs/deployment/_index.md" >}})).
+
+---
+
+## Essential Reference Pages
+
+* **[Quick Reference]({{< ref "docs/quick-reference.md" >}})** — One-page cheat sheet for all symbols.
+* **[Commands]({{< ref "docs/reference/commands.md" >}})** — Dynamic placeholders like `<number$var>` and `<object$var>`.
+* **[Variables]({{< ref "docs/reference/variables.md" >}})** — Scopes (`$`, `$$`, `#room$`, `@obj$`) and temporary `&` variables.
+* **[Scripting Words]({{< ref "docs/reference/words.md" >}})** — Full dictionary of built-in Forth words and operand order.
+* **[If-Else Logic]({{< ref "docs/reference/if-else.md" >}})** and **[Loops]({{< ref "docs/reference/loops.md" >}})** — Branching and repeating code.
+
+**Previous:** [Connecting Rooms]({{< ref "docs/tutorial/adding-rooms.md" >}})

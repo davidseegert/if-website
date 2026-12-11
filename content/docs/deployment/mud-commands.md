@@ -6,102 +6,100 @@ description: "Communicate, emote, and trade items with other players inside the 
 
 # Multiplayer MUD Commands
 
-When running in multiplayer MUD mode, the engine registers a set of specialized commands specifically designed for real-time player interaction.
+When running in multiplayer MUD mode, the engine automatically enables social commands for talking, emoting, whispering, and trading with other online players—plus script words (`mud_*`) you can call inside `.if` files.
 
 ---
 
 ## 1. Chat and Roleplay
 
 ### `say <message>`
-Sends a message to all other players who are currently present in your **current room**.
 
-*   **Example**:
-    ```text
-    > say Greetings, fellow travelers!
-    You say: Greetings, fellow travelers!
-    ```
-*   **Other players see**:
-    `Alice says: Greetings, fellow travelers!`
+Broadcasts a message to every other player currently in your **same room**:
+
+```text
+> say Greetings, fellow travelers!
+You say: Greetings, fellow travelers!
+```
+
+Other players in the room see: `Alice says: Greetings, fellow travelers!`
 
 ### `' <action>` (Apostrophe Emote)
-Allows you to express actions or roleplay. Your name is prepended directly to the text message.
-*(Note: This command was formerly known as `do`)*.
 
-*   **Example**:
-    ```text
-    > ' smiles warmly.
-    ```
-*   **Other players see**:
-    `Alice smiles warmly.`
+Performs a roleplay action in your current room (formerly `do`):
 
-### `whisper <player> <message>`
-Sends a private message to a specific player anywhere on the server. The target player must be currently online.
+```text
+> ' smiles warmly.
+```
 
-*   **Example**:
-    ```text
-    > whisper bob Meet me at the tavern in five minutes.
-    You whisper to bob: Meet me at the tavern in five minutes.
-    ```
-*   **Target player sees**:
-    `Alice whispers: Meet me at the tavern in five minutes.`
+Other players in the room see: `Alice smiles warmly.`
 
-### `@<player> <message>` (Whisper Shortcut)
-You can whisper to any player quickly by prefixing their username with `@`.
+### `whisper <player> <message>` (or `@<player> <message>`)
 
-*   **Example**:
-    ```text
-    > @bob Meet me at the tavern in five minutes.
-    ```
+Sends a private message to a specific online player anywhere in the world:
+
+```text
+> whisper bob Meet me at the tavern in five minutes.
+You whisper to bob: Meet me at the tavern in five minutes.
+```
+
+Or use the `@` shortcut:
+
+```text
+> @bob Meet me at the tavern in five minutes.
+```
+
+Bob sees: `Alice whispers: Meet me at the tavern in five minutes.`
 
 ---
 
-## 2. Trading and Economy
+## 2. Trading Items (`give`)
 
 ### `give <player> <item> [amount]`
-Transfers an item (or a specific quantity of currency/stackable items) from your inventory to another player in the same room. You must have the item in your inventory.
 
-*   **Examples**:
-    ```text
-    # Give a key to Bob
-    > give bob iron_key
-    You gave iron_key to bob.
-    
-    # Give 50 gold coins to Bob
-    > give bob gold_coin 50
-    You gave 50 gold_coin to bob.
-    ```
+Transfers an item (or a specific stack quantity) from your inventory to another player in the same room:
+
+```text
+> give bob iron_key
+You gave iron_key to bob.
+
+> give bob gold_coin 50
+You gave 50 gold_coin to bob.
+```
 
 ---
 
-## 3. Server Utilities
+## 3. Who Is Online (`online`)
 
-### `online`
-Displays a list of all players currently logged into the MUD server.
-*(Note: This command was formerly known as `users`)*.
+Displays every player currently logged into the MUD server (formerly `users`):
 
-*   **Example**:
-    ```text
-    > online
-    Online users: alice, bob, wizard1
-    ```
+```text
+> online
+Online users: alice, bob, wizard1
+```
 
 ---
 
-## 4. User Account & Authentication
+## 4. Script Words (`mud_*`) for Authors
 
-These commands manage player identities and credentials in MUD mode. They can be typed at the prompt or called from scripts:
+While players type `say`, `'`, `whisper`, `give`, and `online`, your `.if` scripts can call the corresponding `mud_*` Forth words (remembering right-to-left stack evaluation, so write the recipient/username **first** and the message/password **second**, e.g., `: mud_whisper "bob" "Meet me at the tavern."`):
 
-| Command | Description |
+| Forth Script Word | Usage / Description |
 | :--- | :--- |
-| `create_user <username> <password>` | Registers a new user account with hashed password storage. |
-| `login <username> <password>` | Authenticates and restores the player's saved room and inventory. |
-| `logout` | Logs out the current user session and clears the active session state. |
-| `change_password <old> <new>` | Updates the password for the currently authenticated user. |
-| `change_username <new>` | Renames the current account and moves the player's save file. |
-| `delete_user <username>` | Deletes the user account and associated save game state. |
+| `mud_say` | `: mud_say <msg>` — Broadcasts a message to players in the current room. |
+| `mud_emote` | `: mud_emote <action>` — Broadcasts an action emote to players in the room. |
+| `mud_whisper` | `: mud_whisper <user> <msg>` — Sends a private message to an online player. |
+| `mud_give` | `: mud_give <user> <@item> [<amt>]` — Transfers inventory items to another player in the room. |
+| `mud_online` | `: mud_online` — Lists all online users. |
+| `mud_create_user` | `: mud_create_user <user> <password>` — Registers a new user account. |
+| `mud_login` | `: mud_login <user> <password>` — Authenticates and loads the player's room and inventory. |
+| `mud_logout` | `: mud_logout` — Logs out the current user session. |
+| `mud_change_password` | `: mud_change_password <old> <new>` — Updates the current user's password. |
+| `mud_change_username` | `: mud_change_username <new>` — Renames the current account and migrates its save file. |
+| `mud_delete_user` | `: mud_delete_user <user>` — Deletes a user account and its save state. |
 
 ---
 
-## 5. Room Presence & Navigation
-- **Automatic Look Listings**: When looking at a room (using the `look` command or entering), the names of all other players present are automatically printed at the end (e.g. `Bob is here.`, `Wizard1 is here.`).
-- **Movement Notifications**: You will receive real-time notifications in your terminal or web log whenever a player enters or exits your room (e.g. `Bob has arrived.`, `Wizard1 has left towards north.`).
+## 5. Automatic Room Presence & Movement Notices
+
+* **Room listings:** Whenever you enter a room or run `look`, the engine lists other players present (`Bob is here.`).
+* **Arrivals & departures:** Players see real-time notices when someone enters or leaves (`Bob has arrived.`, `Wizard1 has left.`).

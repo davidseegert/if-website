@@ -6,96 +6,88 @@ description: "Compile and deploy your game as a standalone, serverless browser a
 
 # WebAssembly (WASM) Deployment
 
-The WebAssembly (WASM) build target compiles both the engine interpreter and your encrypted story scripts into a single `.wasm` binary.
+The **WebAssembly (WASM)** target compiles both the IF engine and your encrypted `.if` story into a single `.wasm` file that runs **100% inside the player's browser**—no backend server required.
 
-This enables players to experience your game completely client-side in their browsers. Save files and variables are persisted locally to the browser's `localStorage`, making your game **100% serverless**!
+Player progress and variables are saved locally in the browser's `localStorage`, so you can host your game for free on any static site host.
 
 ---
 
-## 1. Quick Start: Building the Web Target
-We provide a unified script to build, encrypt, and bundle your WASM web package automatically:
+## 1. Quick Start: Building the WASM Package
+
+Run the automated build script from the repository root:
 
 ```bash
 # Set executable permissions if needed
 chmod +x ./wasm.sh
 
-# Run the build script
+# Build the WASM bundle
 ./wasm.sh
 ```
 
-### What does `wasm.sh` do?
-1. Compiles the game encryptor tool (`if-encrypt`).
-2. Encrypts your `data/` folder into `if/pkg/engine/assets.blob`.
-3. Cross-compiles the engine to WebAssembly (`GOOS=js GOARCH=wasm`) with the `-tags embedded` tag to include your assets (and without `debug`, keeping production WASM bundles lean and developer shortcuts disabled).
-4. Copies the Go WebAssembly JavaScript bridge (`wasm_exec.js`) from your local Go installation.
-5. Packages everything neatly into a self-contained **`wasm-dist/`** directory.
+### What `wasm.sh` Does
+
+1. Compiles the asset encryptor (`if-encrypt`).
+2. Encrypts your game folder into `if-lang/pkg/engine/assets.blob`.
+3. Cross-compiles the engine to WebAssembly (`GOOS=js GOARCH=wasm`) with `-tags embedded` (and without `dev`, so developer shortcuts stay disabled).
+4. Copies Go's WebAssembly bridge (`wasm_exec.js`), the unified web shell (`if-lang/pkg/web/static/if.js`), and the HTML player (`if-lang/pkg/wasm/index.html`) into **`wasm-dist/`**.
 
 ---
 
-## 2. Local Testing
-Due to modern browser security policies, you cannot open `wasm-dist/index.html` directly using double-click (`file://` URLs). You must serve the folder using a local web server:
+## 2. Testing Locally
+
+Because browsers restrict WebAssembly loading over `file://` URLs, serve `wasm-dist/` using a local HTTP server instead of double-clicking `index.html`:
 
 ```bash
-# Serve the folder on port 8080
 python3 -m http.server -d wasm-dist 8080
 ```
-Open your browser and navigate to `http://localhost:8080` to playtest your client-side game!
+
+Then visit `http://localhost:8080` in your browser to playtest.
 
 ---
 
 ## 3. Server Configuration (MIME Types)
-When uploading your game to a production server, the server must serve `.wasm` files with the `application/wasm` MIME type.
 
-If the server sends the wrong MIME type, browsers will refuse to initialize the game and throw a console error:
+If you host `wasm-dist/` on your own web server, ensure `.wasm` files are served with the `application/wasm` MIME type; otherwise browsers will reject startup with:
 > `TypeError: Failed to execute 'compile' on 'WebAssembly': Incorrect response MIME type`
 
-### Web Server Configuration Examples:
-- **Nginx**: Ensure your `mime.types` file includes:
+* **Nginx:** Ensure `mime.types` includes:
   ```nginx
   types {
       application/wasm wasm;
   }
   ```
-- **Apache**: Add this line to your virtual host configuration or `.htaccess` file:
+* **Apache:** Add to your site config or `.htaccess`:
   ```apache
   AddType application/wasm .wasm
   ```
 
 ---
 
-## 4. Free Deployment Targets
-
-Because the WASM game runs entirely client-side, you can host your game on any free static file host:
+## 4. Free Static Hosting Options
 
 ### GitHub Pages (Recommended)
-1. Initialize git inside your `wasm-dist/` folder:
+
+1. Push the contents of `wasm-dist/` to a GitHub repository:
    ```bash
    cd wasm-dist
    git init
    git add .
    git commit -m "Deploy WebAssembly game"
-   ```
-2. Create a new repository on GitHub.
-3. Add your remote and push your code:
-   ```bash
    git remote add origin <your-repo-url>
    git branch -M main
    git push -u origin main
    ```
-4. Navigate to your repository settings on GitHub, choose **Pages** from the sidebar, select your branch, and click save. Your game will be live in minutes!
+2. Open your repository **Settings → Pages**, pick the `main` branch, and click **Save**.
 
 ### Netlify
-1. Log into your [Netlify](https://www.netlify.com/) account.
-2. Go to the "Deploys" dashboard.
-3. Simply drag and drop the entire `wasm-dist/` folder into the upload box.
-4. Your site will instantly go live with a secure HTTPS link.
+
+1. Log in to [Netlify](https://www.netlify.com/) and open the **Deploys** tab.
+2. Drag and drop the `wasm-dist/` folder into the deploy box.
 
 ### Vercel
-1. Install the Vercel CLI tool:
-   ```bash
-   npm install -g vercel
-   ```
-2. Deploy the game directly from inside the build folder:
+
+1. Install the Vercel CLI (`npm install -g vercel`).
+2. Deploy directly from `wasm-dist/`:
    ```bash
    cd wasm-dist
    vercel deploy --prod
@@ -103,7 +95,6 @@ Because the WASM game runs entirely client-side, you can host your game on any f
 
 ---
 
-## 5. Customizing the HTML5 Web Player
-You can fully customize the look and feel of the web player by editing the template file: `if/pkg/wasm/index.html`. 
+## 5. Customizing the Web Player
 
-You can add custom fonts, background designs, split-screen settings, logos, and customize style rules inside the `<style>` block to match your game's narrative tone.
+To customize the fonts, colors, layout, or canvas styling of your WASM player, edit the HTML template at `if-lang/pkg/wasm/index.html` (and shared behavior in `if-lang/pkg/web/static/if.js`) and re-run `./wasm.sh`.

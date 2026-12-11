@@ -1,147 +1,131 @@
 ---
 title: File Structure
+weight: 20
 ---
 
 # File Structure
 
-Just like a well-organized library makes it easy to find books, a well-organized project makes it easy to build a game. The IF engine expects to find your files in specific places so it knows what is a room, what is a customized command, and what is a save file.
+Just like a well-organized library makes it easy to find books, a clean folder layout lets the IF engine automatically discover your rooms, objects, commands, and saved progress—without needing a central manifest file.
 
-The engine expects your project files to follow this layout so it can locate rooms, commands, variables, and callbacks.
+---
 
-Below is the map of a standard project. Use this as a checklist to make sure everything is in its right home.
+## Minimal vs. Full Projects
 
-A complete IF game project has the following directory structure:
+You do **not** need every folder listed below to start a game. A minimal playable project only needs `rooms/_main.if`! When you run `./if --new mygame`, the engine creates a small starter layout (`rooms/_main.if`, `commands.if`, `aliases.if`, `variables.if`, and `config.if`), and you can add optional folders like `objects/`, `words/`, or `callbacks/` whenever your story grows.
 
-```
+---
+
+## Complete Project Layout
+
+```text
 project/
-├── data/                    # Game content
-│   ├── callbacks/           # Callback scripts
+├── data/                    # Game content directory (customizable with -game)
+│   ├── rooms/               # Room definitions (one .if file per location)
+│   │   ├── _main.if         # Default starting room (#_main)
+│   │   ├── kitchen.if       # Example room (#kitchen)
+│   │   └── _login.if        # Login room used in multiplayer MUD mode (#_login)
+│   ├── objects/             # Global objects and reusable parent templates
+│   │   └── furniture.if
+│   ├── words/               # Custom scripting words (used via : word_name)
+│   │   └── heal.if
+│   ├── callbacks/           # Automatic game-loop hook scripts
+│   │   ├── onLoad.if
 │   │   ├── beforeInput.if
 │   │   ├── afterInput.if
 │   │   ├── beforeOutput.if
 │   │   └── afterOutput.if
-│   ├── objects/             # Global object templates
-│   │   └── furniture.if
-│   ├── rooms/               # Room definitions
-│   │   ├── kitchen.if
-│   │   └── hallway.if
-│   ├── words/               # Custom scripting commands
-│   │   └── heal.if
-│   ├── main.if              # Entry point
-│   ├── commands.if          # Global commands
-│   ├── commands/            # Global command files
+│   ├── commands.if          # Global player commands
+│   ├── commands/            # Optional extra global command files
 │   │   └── logout.if
-│   ├── aliases.if           # Word aliases
-│   ├── config.if            # System configuration & default outputs
-│   ├── config/              # Modular configuration files
-│   ├── variables.if         # Initial variable values
-│   └── server/              # Custom web interface & media assets
-│       ├── index.html
-│       ├── style.css
-│       └── logo.svg
-├── save/                    # Save game data
-│   └── data/                # Per-game save directory
-│       ├── _current.if      # Active game state
-│       └── slot_1/          # Named save slot
+│   ├── aliases.if           # Word synonyms (blank-line-separated groups)
+│   ├── aliases/             # Optional modular alias files
+│   ├── config.if            # Engine settings (_start_room, _prompt, messages)
+│   ├── config/              # Optional modular config files
+│   ├── variables.if         # Initial global persistent variables
+│   └── server/              # Optional custom web UI (index.html, CSS, images, audio)
+├── save/                    # Saved game state (created automatically)
+│   └── data/                # Saves for the 'data' game folder
+│       ├── _current.if      # Active session state
+│       └── slot_1/          # Named save slot created by : save "slot_1"
 │           └── _current.if
-├── users/                   # User accounts (MUD)
-│   └── data/                # Per-game user accounts
+├── users/                   # User accounts (MUD multiplayer mode only)
+│   └── data/                # Accounts for the 'data' game folder
 │       └── player1          # Salted SHA-512 password hash
-├── i18n/                    # Translations
+├── i18n/                    # System message translations
 │   ├── en.json
 │   └── de.json
-├── if                       # Unified dev binary (CLI, web server, MUD, encrypt, scaffold)
-├── if-cli                   # Standalone single-player CLI interpreter (production)
-├── if-server                # Standalone single-player web server (production)
-├── if-mud-server            # Standalone multiplayer MUD server (production)
-├── if-mud-client            # Standalone MUD terminal client (production)
-└── if-encrypt               # Asset encryption tool
+└── if                       # Unified dev executable (CLI, server, MUD, compilers, LSP)
 ```
 
-## Core Directories
+*(Note: Running `./build.sh` also builds standalone production binaries such as `if-cli`, `if-server`, `if-mud-server`, `if-mud-client`, `if-encrypt`, `if-lsp`, `if-zcode`, `if-glulx`, and `if-c`.)*
 
-### `data/`
+---
 
-The `data/` directory contains all game content and logic.
+## Core Files & Directories Explained
 
+### `data/` (Your Game Folder)
+
+By default, the engine reads your game from `data/`. Pass `-game=mygame` to load a different folder.
 
 {{< alert type="note" >}}
-In a **Release Build**, this directory is embedded directly into the executable (as a virtual filesystem). You do not need to distribute the `data/` folder separately.
+In an **Embedded Release Build** (`-tags embedded`), the game folder is encrypted and baked directly into the executable, so you do not need to distribute `data/` separately. See [CLI & Encryption]({{< ref "docs/deployment/cli.md" >}}).
 {{< /alert >}}
 
+#### `data/rooms/` and `data/rooms/_main.if`
 
-#### `data/main.if`
+Every `.if` file in `data/rooms/` defines one location (`#room_name`).
 
-The entry point of your game. This file is executed when the game starts or resets. Typically contains:
+When a new single-player game starts or resets, the engine begins in **`data/rooms/_main.if`** (`#_main`). You can choose a different starting room in `data/config.if`:
 
+```text
+$ _start_room "#intro"
 ```
-Welcome to my game!
-: goto starting_room
-```
 
-#### `data/rooms/`
+#### `data/objects/` (and `data/objects.if`)
 
-Contains room definition files. Each `.if` file represents one room in your game.
+Stores global objects and parent templates that room objects can inherit from (for example, `@ chair < furniture`). See [Objects]({{< ref "docs/reference/objects.md" >}}).
 
-**Example:** `data/rooms/kitchen.if`
+#### `data/commands.if` and `data/commands/`
 
-#### `data/objects/`
+Defines global commands available in every room—such as `look`, `inventory`, `save`, `load`, or `quit`:
 
-Contains global object templates that can be inherited by objects in rooms.
-
-**Example:** `data/objects/furniture.if`
-
-#### `data/callbacks/`
-
-Contains callback scripts executed at specific points in the game loop:
-
-- `beforeInput.if` - Before waiting for player input
-- `afterInput.if` - After receiving player input
-- `beforeOutput.if` - Before processing and displaying output
-- `afterOutput.if` - After displaying output
-
-See [Callbacks](callbacks.md) for more details.
-
-#### `data/words/`
-
-Contains custom scripting commands. The filename becomes the command name.
-
-**Example:** `data/words/heal.if` creates the `: heal` command.
-
-#### `data/commands.if`
-
-Defines global commands available everywhere in the game.
-
-**Example:**
-```
+```text
 ! look
-    ! look
-    : examine room
+    : look
+
+! inventory
+! i
+    : player_inventory
 ```
 
-#### `data/commands/`
+#### `data/aliases.if` and `data/aliases/`
 
-Contains additional global command files. Commands defined here are available everywhere.
+Groups synonymous words into **paragraphs separated by blank lines**, one word per line. The first word in each group is the canonical word:
 
-**Example:** `data/commands/logout.if`
+```text
+look
+l
 
-#### `data/aliases.if`
-
-Defines word aliases for commands and objects.
-
-**Example:**
-```
-l look
-n north
-s south
+north
+n
 ```
 
-#### `data/config.if` & `data/config/`
+See [Aliases]({{< ref "docs/reference/aliases.md" >}}) for details.
 
-Defines engine system variables and default output settings. Like aliases, configuration can be placed in a single `config.if` file or split across multiple `.if` files inside a `config/` directory.
+#### `data/variables.if`
 
-**Example:**
+Declares starting values for global persistent variables:
+
+```text
+$ player_health 100
+$ game_started false
 ```
+
+#### `data/config.if` and `data/config/`
+
+Configures built-in engine settings (`_start_room`, `_language`, `_prompt`, default system messages, etc.):
+
+```text
 $ _prompt "> "
 $ _message_unknown_command "No command recognized."
 $ _message_empty_input ""
@@ -149,54 +133,42 @@ $ _message_inventory_empty "Inventory is empty."
 $ _choice_control_codes false
 ```
 
-#### `data/variables.if`
+#### `data/words/`
 
-Defines initial values for global variables.
+Contains custom reusable scripting words. The filename becomes the word name (for instance, `data/words/heal.if` lets scripts call `: heal`).
 
-**Example:**
-```
-$ player_health 100
-$ game_started 0
-```
+#### `data/callbacks/`
+
+Contains optional hook scripts (`onLoad.if`, `beforeInput.if`, `afterInput.if`, `beforeOutput.if`, `afterOutput.if`, and command hooks) that run automatically during the game loop. See [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
+
+#### `data/server/`
+
+Overrides the built-in web server frontend (`index.html`, `style.css`, images, and audio files). See [Custom Layouts]({{< ref "docs/reference/layouts.md" >}}) and [Web Customization]({{< ref "docs/deployment/server-customization.md" >}}).
+
+---
 
 ### `save/`
 
-The `save/` directory contains all persistent game state. The engine automatically manages this directory per game folder:
+Created and managed automatically by the engine—you never need to create it by hand:
 
-#### `save/<game_dir>/_current.if`
+* `save/<game_dir>/_current.if` holds the active game state (`$_room`, object locations, inventory counts, and modified variables).
+* `save/<game_dir>/<slot_name>/_current.if` stores named save slots created with `save`.
 
-Contains the active game state:
-- Current room (`$_room`)
-- Object locations (`@object$_location`)
-- Inventory quantities (`@item$_amount`, `@item$_taken`)
-- All user and room variables
-
-#### `save/<game_dir>/<slot_name>/_current.if`
-
-Save slots created by the `save <slot_name>` command.
-
-### `data/server/`
-The `server/` directory inside your game folder allows you to override the default web interface for the server. Files placed here (like `index.html`, `style.css`, images, and audio files) are served directly at the web root instead of the embedded defaults.
-
-### `users/`
-
-Contains user account information for MUD mode.
-- Users are stored as simple files where the filename is the username.
-- The content of the file is the SHA512 hash of the password (salted).
+---
 
 ### `i18n/`
 
-Contains translation files for system messages. Each file is named with a language code (e.g., `en.json`, `de.json`).
+Contains JSON translation files for engine messages (`en.json`, `de.json`, etc.). Select a language at runtime with `-lang`:
 
-Use the `-lang` flag to select a language:
 ```bash
-./interactive-fiction -lang=de
+./if -lang=DE
 ```
+
+---
 
 ## Best Practices
 
-- Keep room files focused on a single location
-- Use global objects for reusable templates
-- Define common commands in `commands.if`
-- Use callbacks for game-wide logic (turn counters, status effects)
-- Store custom scripting logic in `words/` for reusability
+* Keep each room file focused on one location and its local objects.
+* Put shared object templates in `data/objects/` and shared player commands in `data/commands.if`.
+* Use `data/callbacks/` for turn-based world logic (like timers or poison effects).
+* Put reusable script subroutines in `data/words/`.

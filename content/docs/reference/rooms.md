@@ -1,95 +1,131 @@
 ---
 title: Rooms
+weight: 40
 ---
 
 # Rooms
 
 **Rooms** are the fundamental units of space in your game. A "room" does not have to be indoors: it can be a grassy field, a city street, or the bottom of the ocean.
 
-Think of a Room as a "Scene" in a movie. It represents one distinct location where the player is currently standing. When the player moves "North," they are essentially cutting to the next scene.
+Think of a room as a scene in a movie. It represents one distinct location where the player is standing. When the player walks north, the engine transitions to the next room file.
 
-This reference guide shows you how to construct these scenes and connect them together to form a map.
-
-Rooms are the fundamental building blocks of your interactive fiction game. Each room represents a location that the player can visit and interact with.
+---
 
 ## File Structure
 
-Rooms are stored as `.if` files in the `data/rooms/` directory. Each file represents a single room.
+Rooms are stored as `.if` files in the `data/rooms/` directory. Each file represents one room, referenced in scripts with a leading `#` (for example, `data/rooms/kitchen.if` is `#kitchen`).
 
-**Example:** `data/rooms/kitchen.if`
+By default, a new game starts in `data/rooms/_main.if` (`#_main`), unless `$ _start_room` is set differently in `data/config.if`.
+
+---
 
 ## Room Anatomy
 
-A room file consists of:
+A room file can contain four parts:
 
-1. **Room description** - The text displayed when the player enters or examines the room
-2. **Room-specific commands** - Commands that only work in this room (like directional navigation)
-3. **Objects** - Items and interactive elements in the room
-4. **Room variables** - State specific to this room
+1. **Room description** — Plain text printed whenever the player enters or looks at the room.
+2. **Room variables (`$`, `&`)** — State scoped specifically to this room.
+3. **Room-specific commands (`!`)** — Actions that only work in this room (like directional exits).
+4. **Objects (`@`)** — Items, furniture, or characters placed in this room.
 
-## Basic Example
+### Basic Example (`data/rooms/kitchen.if`)
 
-```
+```text
 You are in a cozy kitchen.
 There is a door to the north.
 
 ! north
-    : goto hallway
+    : goto #hallway
 
 @ table
     A wooden table.
 ```
 
+---
+
 ## Room Description
 
-The room description is plain text at the beginning of the file. Use `\` for line breaks within the description.
+Plain text at the top level of the file (not indented and without a special prefix) is printed as the room description:
 
-```
+```text
 You are standing in a grand hall.
 The ceiling towers above you.
+\n
 Portraits line the walls.
 ```
 
+Use `\n` for blank lines and `..` to join wrapped lines together.
+
+---
+
 ## Navigation Commands
 
-Define directional commands to move between rooms:
+Define directional commands inside a room to move between locations using `: goto #room`:
 
-```
+```text
 ! north
-    : goto hallway
+    : goto #hallway
 
 ! south
-    : goto garden
+    : goto #garden
 
 ! east
-    : goto library
+    : goto #library
 ```
+
+*(Remember: Always include `#` before the room name in `: goto #hallway`.)*
+
+---
 
 ## Room Variables
 
-You can define variables specific to a room using the `$` syntax:
+You can define persistent variables (`$`) or per-turn temporary variables (`&`) inside a room file:
 
-```
+```text
 $ lights_on 0
-$ visited 0
+$ visited false
 
 ! flip switch
-    ? = 0 $lights_on
+    ? = $lights_on 0
         : set $lights_on 1
-        The lights turn on.
+        The lights flicker on.
     ~
         : set $lights_on 0
-        The lights turn off.
+        The lights click off.
 ```
 
-## Current Room
+---
 
-The special variable `$_room` always contains the current room's path. You can use this in scripts and conditions.
+## Room Lifecycle Hooks (`_enter` and `_exit`)
+
+Define `! _enter` and `! _exit` inside a room file to run setup or cleanup scripts automatically when the player enters or leaves:
+
+```text
+$ visits 0
+
+! _enter
+    : set $visits + 1 $visits
+
+! _exit
+    You step out through the archway.
+```
+
+* **`! _enter`** runs on initial game start / `reset` (before the room description) and after `goto` switches into the room (before the room body runs).
+* **`! _exit`** runs on the old room right before `goto` leaves it for a valid destination room.
+* **`look`** and **`load`** re-run the room body *without* triggering `_enter` or `_exit`.
+* Any command starting with `_` is internal and cannot be typed directly by the player.
+
+---
+
+## Current Room & `#_hidden` Sentinel
+
+* **`$_room`**: Read-only system variable holding the current room reference (e.g., `#kitchen`).
+* **`#_hidden`**: Built-in limbo room for hiding objects via `: object_move @obj #_hidden` or `: object_hide @obj`. Attempting `: goto #_hidden` is rejected with an error.
+
+---
 
 ## Best Practices
 
-- Keep room descriptions concise but evocative
-- Use `\` for line breaks instead of multiple text lines
-- Group related commands together
-- Use room variables for room-specific state (like whether lights are on/off)
-- Use global variables for game-wide state (like inventory or quest progress)
+* Keep room descriptions concise and evocative.
+* Use `..` to wrap long sentences in your editor without adding line breaks, and `\n` for paragraph breaks.
+* Use room variables (`$`) for room-specific state (such as `$lights_on`) and global variables in `data/variables.if` for player-wide state.

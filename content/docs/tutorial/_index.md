@@ -1,3 +1,17 @@
 ---
+title: Tutorial
 ---
-# Tutorial
+
+# Tutorial: Build Your First Escape Room
+
+Welcome to the IF tutorial! Across seven short chapters, you will build a complete, playable escape-room adventure from scratch—no prior programming experience required.
+
+## Chapters
+
+1. **[Getting Started]({{< ref "docs/tutorial/getting-started.md" >}})** — Install the engine, create your project folder, and launch the game.
+2. **[Your First Room]({{< ref "docs/tutorial/your-first-room.md" >}})** — Write your opening scene in `rooms/_main.if` and try live hot reloading.
+3. **[Adding Objects]({{< ref "docs/tutorial/adding-objects.md" >}})** — Furnish the room with a wooden desk and a drawer that players can inspect.
+4. **[Adding Commands]({{< ref "docs/tutorial/adding-commands.md" >}})** — Let players open and close the drawer, and track its state with variables.
+5. **[Logic and State]({{< ref "docs/tutorial/adding-logic.md" >}})** — Hide a key inside the drawer using conditionals (`?` / `~`) and inventory commands.
+6. **[Connecting Rooms]({{< ref "docs/tutorial/adding-rooms.md" >}})** — Add a locked door, connect a second room, and complete the escape.
+7. **[Next Steps]({{< ref "docs/tutorial/publishing.md" >}})** — Explore useful patterns, debugging tips, and ways to share your game.

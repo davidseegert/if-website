@@ -5,117 +5,207 @@ weight: 500
 
 # Logic and State
 
-In the last chapter, we made a drawer that opens and closes. But an empty drawer isn't very helpful! We need a key.
+In the last chapter, we made a drawer that opens and closes. Now let's put something worth finding inside it: a **key**.
 
-In this chapter, we'll cover **Conditional Objects**: objects that only appear when certain conditions are met.
+In this chapter, you will learn how to make decisions with **conditionals** (`?` and `~`), hide objects until a condition is met, and add items to the player's **inventory**.
 
-## The Conditional Key
+---
 
-We want the key to *only* be visible and interactable when the drawer is open.
+## 1. Conditional Objects (`?`)
 
-Open `data/rooms/_main.if` and add this code at the bottom of the file (outside of any other object):
+We want the key to exist *only* while the drawer is open. If the drawer is closed, the player should not be able to see or take the key.
 
-```
+Open `escape-room/rooms/_main.if` and add this block at the bottom of the file (at the top indentation level, outside `@ desk` and `@ drawer`):
+
+```text
 ? = @drawer$status "open"
     @ key
-        A small key.
+        A small brass key.
+
+        ! examine
+        ! look
+            A small brass key glints in the light.
+
         ! take
-            You take the key.
-            : take @key
+            ? not player_has @key
+                : player_take @key
+                You take the brass key.
+            ~
+                You already have the key.
 ```
 
-### How it Works
+### How It Works
 
-1.  **`? = @drawer$status "open"`**: The engine checks this condition first.
-2.  **`@ key`**: The key object is *indented* under the condition. This means the key **does not exist** unless the drawer is open.
-3.  **`! take`**: A custom command to pick up the key.
-4.  **`: take @key`**: The scripting command that actually puts the item in your inventory.
+1. **`? = @drawer$status "open"`**: The `?` prefix starts an **if** check. It asks: *"Does `@drawer`'s `$status` variable equal `"open"`?"*
+   * Notice `@drawer$status`: because we are outside `@ drawer`, we prefix `$status` with `@drawer` to read that specific object's variable.
+2. **`@ key, small brass`**: Because `@ key` is indented underneath the `?` line, the key **only exists in the room when the drawer is open**.
+3. **`? not player_has @key`**: Checks whether `@key` is already in the player's inventory.
+   * If not, `: player_take @key` moves the key into inventory and prints `"You take the brass key."`
+   * Otherwise (`~`, meaning **else**), it prints `"You already have the key."`
 
-If the drawer is closed, the key effectively disappears from the game world. You can't see it, and you can't take it.
+---
 
-{{< alert type="tip" >}}
-**Variable Scoping Tip**: Notice `@drawer$status` in the condition. The `@object$variable` notation lets you reference variables owned by another object anywhere in the game!
-{{< /alert >}}
+## 2. Smarter Drawer Descriptions (`?` and `~`)
 
-## Updating the Drawer Description
+Now let's update `@ drawer` so examining it tells a richer story:
 
-Let's make sure the drawer acknowledges the key appropriately. Update your `@ drawer` object:
+* If the drawer is closed → `"The drawer is closed."`
+* If the drawer is open and the player already took the key → `"The drawer is empty."`
+* If the drawer is open and the key is still inside → `"There is a small brass key inside the drawer."`
 
-```
+We can also prevent `"You pull the drawer open"` from printing twice if the drawer is already open! Update `@ drawer` in `rooms/_main.if`:
+
+```text
 @ drawer
     $ status "closed"
+    A small wooden drawer built into the desk.
 
     ! examine
+    ! look
         ? = $status "closed"
             The drawer is closed.
-        ~ 
-            ? has @key
+        ~
+            ? player_has @key
                 The drawer is empty.
-            ~ 
-                There is a key inside the drawer.
+            ~
+                There is a small brass key inside the drawer.
+
+    ! open
+        ? = $status "open"
+            The drawer is already open.
+        ~
+            : set $status "open"
+            You pull the drawer open with a creak.
+
+    ! close
+        ? = $status "closed"
+            The drawer is already closed.
+        ~
+            : set $status "closed"
+            You push the drawer shut.
 ```
 
-*   **`? has @key`**: This checks if the player already has the key in their inventory.
-    *   If **yes**, say "The drawer is empty."
-    *   If **no** (and the drawer is open), say "There is a key inside."
+Look closely at the indentation under `! examine`:
+* The outer `?` and `~` align at the same indentation (8 spaces).
+* Inside the `~` (else) branch, a nested `? player_has @key` / `~` checks whether the key is still there (indented 12 spaces).
 
-## Testing the Logic
+---
 
-Run the game:
+## 3. Adding an `inventory` Command
 
-```bash
-./interactive-fiction
+Once the player picks up the key, they should be able to check what they are carrying.
+
+Open `escape-room/commands.if` and add `! inventory`, `! i`, and `! inv` right below `! look`:
+
+```text
+' Global commands
+! look
+    : look
+
+! inventory
+! i
+! inv
+    : player_inventory
 ```
 
-```
+---
+
+## 4. Testing the Puzzle
+
+Save both files and try playing through what we have so far:
+
+```text
 > examine drawer
 The drawer is closed.
 
 > take key
-I don't see any 'key' here.  <-- Key doesn't exist yet!
+No command recognized.
 
 > open drawer
-You open the drawer.
+You pull the drawer open with a creak.
 
 > examine drawer
-There is a key inside the drawer.
+There is a small brass key inside the drawer.
 
 > take key
-You take the key.
+You take the brass key.
+
+> i
+Inventory:
+key: 1
 
 > examine drawer
 The drawer is empty.
 ```
 
-## Reviewing the Full Code
+Notice how `take key` didn't work while the drawer was closed, appeared as soon as the drawer opened, and updated the drawer's description once taken!
 
-Your `data/rooms/_main.if` should now look something like this:
+---
 
-```
+## Full Checkpoint (`rooms/_main.if`)
+
+Here is what `escape-room/rooms/_main.if` should look like right now:
+
+```text
 You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
 
 @ desk
-    ... (desk code) ...
+    It is a heavy oak desk, stained with ancient ink.
+
+    ! examine
+    ! look
+        It is a heavy oak desk, stained with ancient ink.
 
 @ drawer
     $ status "closed"
+    A small wooden drawer built into the desk.
+
     ! examine
+    ! look
         ? = $status "closed"
-             The drawer is closed.
+            The drawer is closed.
         ~
-             ? has @key
-                 The drawer is empty.
-             ~
-                 There is a key inside the drawer.
-    ... (open/close commands) ...
+            ? player_has @key
+                The drawer is empty.
+            ~
+                There is a small brass key inside the drawer.
+
+    ! open
+        ? = $status "open"
+            The drawer is already open.
+        ~
+            : set $status "open"
+            You pull the drawer open with a creak.
+
+    ! close
+        ? = $status "closed"
+            The drawer is already closed.
+        ~
+            : set $status "closed"
+            You push the drawer shut.
 
 ? = @drawer$status "open"
     @ key
-        A small key.
+        A small brass key.
+
+        ! examine
+        ! look
+            A small brass key glints in the light.
+
         ! take
-            You take the key.
-            : take @key
+            ? not player_has @key
+                : player_take @key
+                You take the brass key.
+            ~
+                You already have the key.
 ```
 
+---
+
 ## What's Next?
-You have the key! Now you need something to unlock. In the next chapter, we will create the locked door and the ending to your game.
+
+You found the key! Now all we need is a locked door and an exit room to complete the escape.
+
+**Key Takeaway:** Use `?` (if) and `~` (else) to branch logic or reveal objects conditionally, and `: player_take` / `player_has` / `player_inventory` to manage items.
+
+**Previous:** [Adding Commands]({{< ref "docs/tutorial/adding-commands.md" >}}) · **Next:** [Connecting Rooms]({{< ref "docs/tutorial/adding-rooms.md" >}})

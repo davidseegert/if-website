@@ -6,16 +6,30 @@ description: "Deploying and distributing your Interactive Fiction games."
 
 # Deploying Your Interactive Fiction Game
 
-Once your `.if` game is ready, you can package or compile it for several targets:
+Once your `.if` game is ready, you can package or compile it for almost anywhere players play.
 
-1. **[Build Flags & Release Modes]({{< ref "build-flags.md" >}})**: Configure compilation with build tags like `dev` (developer shortcuts and `--debug` inspection) and `embedded` (single standalone binary).
-2. **[CLI & Encryption (Terminal)]({{< ref "cli.md" >}})**: Distribute standard terminal-based executables, or bundle your game into a single AES-256-GCM encrypted binary.
-3. **[Web Server (HTML)]({{< ref "server.md" >}})**: Run a lightweight single-player web server with customizable graphics, music, and sound.
-4. **[WebAssembly (WASM)]({{< ref "wasm.md" >}})**: Compile your entire game into a standalone WASM application that runs client-side in the browser and saves progress to `localStorage`.
-5. **[Z-Machine (`.z5` / `.z8`)]({{< ref "zcode.md" >}})**: Compile single-player CLI stories directly into standard Z-code binaries playable in Frotz, `dfrotz`, Gargoyle, or web Z-machine interpreters.
-6. **[ANSI C89 Native (`.c`)]({{< ref "c.md" >}})**: Transpile single-player CLI stories into portable, dependency-free C89 code you can compile natively with any C compiler.
-7. **[Glulx 3.1.2 (`.ulx`)]({{< ref "glulx.md" >}})**: Compile single-player CLI stories into 32-bit Glulx binaries with full Glk Unicode I/O and floating-point support.
-8. **[Multiplayer MUD]({{< ref "mud.md" >}})**: Host a multiplayer MUD (Multi-User Dungeon) server where players can explore the world, interact, and play together.
+### Which Target Should You Pick?
+
+* **Want players to open a link in any web browser with zero server setup?** Pick **[WebAssembly (WASM)]({{< ref "docs/deployment/wasm.md" >}})** or **[ES5 JavaScript]({{< ref "docs/deployment/js.md" >}})** (works even from `file://` and embedded JS engines).
+* **Want a single downloadable terminal app with your `.if` scripts encrypted inside?** Pick **[CLI & Encryption]({{< ref "docs/deployment/cli.md" >}})**.
+* **Want custom HTML/CSS, background music, sound effects, or images?** Pick **[Web Server (HTML)]({{< ref "docs/deployment/server.md" >}})** or **[WebAssembly (WASM)]({{< ref "docs/deployment/wasm.md" >}})**.
+* **Want players to explore and chat together online?** Pick **[Multiplayer MUD]({{< ref "docs/deployment/mud.md" >}})**.
+* **Want to play on classic IF interpreters or native desktop/retro hardware?** Pick **[Z-Machine]({{< ref "docs/deployment/zcode.md" >}})**, **[Glulx]({{< ref "docs/deployment/glulx.md" >}})**, or **[ANSI C89]({{< ref "docs/deployment/c.md" >}})**.
+
+---
+
+## All Deployment Guides
+
+1. **[Build Flags & Release Modes]({{< ref "docs/deployment/build-flags.md" >}})**: Configure compilation with Go build tags (`dev` for `--debug` tools, `embedded` for single-file encrypted binaries).
+2. **[CLI & Encryption (Terminal)]({{< ref "docs/deployment/cli.md" >}})**: Distribute terminal executables or bundle your story into a single AES-256-GCM encrypted binary.
+3. **[Web Server (HTML)]({{< ref "docs/deployment/server.md" >}})**: Run a single-player HTTP web server with customizable graphics, music, and sound.
+4. **[WebAssembly (WASM)]({{< ref "docs/deployment/wasm.md" >}})**: Compile your entire game into a serverless browser app that saves progress to `localStorage`.
+5. **[Z-Machine (`.z5` / `.z8`)]({{< ref "docs/deployment/zcode.md" >}})**: Compile single-player CLI stories into standard Z-code binaries playable in Frotz, `dfrotz`, Gargoyle, or web interpreters.
+6. **[ANSI C89 Native (`.c`)]({{< ref "docs/deployment/c.md" >}})**: Transpile single-player CLI stories into portable, dependency-free C89 source code you can compile with any C compiler.
+7. **[ES5 JavaScript (`.js` / UMD)]({{< ref "docs/deployment/js.md" >}})**: Compile single-player stories into a standalone ES5 UMD module (or bundled HTML player) for browsers, Node.js, and embedded JS engines.
+8. **[Glulx 3.1.2 (`.ulx`)]({{< ref "docs/deployment/glulx.md" >}})**: Compile single-player CLI stories into 32-bit Glulx binaries with full Glk Unicode I/O and floating-point support.
+9. **[Multiplayer MUD]({{< ref "docs/deployment/mud.md" >}})**: Host a persistent Multi-User Dungeon server where players explore, emote, chat, and trade together.
+10. **[Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}})**: Compare supported features, unsupported words, parser caveats, and runtime limits across all targets.
 
 ---
 
@@ -30,4 +44,5 @@ Once your `.if` game is ready, you can package or compile it for several targets
 | **Z-Machine (`.z5`/`.z8`)** | `if-zcode` / `if --zcode` | `.z5` or `.z8` story file | Classic Z-machine text + Unicode (`[[...]]` stripped) | Interpreter native (`@save` / `@restore`) | Retro interpreters (Frotz, Gargoyle) & Z-code players |
 | **Glulx 3.1.2 (`.ulx`)** | `if-glulx` / `if --glulx` | `.ulx` story file | 32-bit Glk UTF-32 text + floats (`[[...]]` stripped) | Glk prompt `@save` / `@restore` | Large stories, decimals, modern Glulx interpreters (Gargoyle, Quixe) |
 | **ANSI C89 (`.c`)** | `if-c` / `if --c` | `.c` source → native binary | Plain terminal (`[[...]]` stripped) | Local `IFSAVE1` files | Native executables on nearly any OS / architecture |
-| **Multiplayer MUD** | `if-mud-server` + `if-mud-client` | REST server + terminal/web clients | Shared rooms, broadcasts, emotes, whispers | Per-user server state + auth | Online multi-player adventures |
+| **ES5 JavaScript (`.js`)** | `if-js` / `if --js` | `.js` (UMD) or bundled `.html` | Canvas, music, SFX, choice buttons (or stripped via host flag) | `localStorage` or host JSON storage | Serverless HTML (`file://`), legacy browsers, Node.js, QuickJS/Rhino |
+| **Multiplayer MUD** | `if-mud-server` + `if-mud-client` | REST server + terminal/web clients | Shared rooms, broadcasts, emotes, whispers | Per-user server state + auth | Online multiplayer adventures |

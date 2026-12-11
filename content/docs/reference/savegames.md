@@ -1,145 +1,84 @@
 ---
 title: Savegames
+weight: 160
 ---
 
 # Savegames
 
-Real life doesn't assume you can tackle everything in one sitting, and neither should your game. **Savegames** allow players to put a bookmark in their story and come back to it later.
+Players don't always finish an adventure in one sitting, and authors often want to inspect game state while debugging. **Savegames** let players bookmark their progress and resume later, with zero manual serialization code from you.
 
-Knowing how save files are laid out also helps when debugging, because you can inspect the exact game state on disk.
+---
 
-This section explains how the engine remembers the past, so your players don't have to start over every time they take a break.
+## How Persistence Works
 
-The IF engine writes and restores game state automatically, so you do not have to serialize variables yourself.
+All **persistent** state (`$` variables, current room `$_room`, object locations `$_location`, and inventory counts `$_amount`) is stored on disk inside `save/<game_dir>/_current.if` as plain, human-readable text.
 
-## How It Works
-
-All game state is stored on disk in the `save/` directory. There is no distinction between "runtime" and "saved" state - everything is always persisted.
+*(In-memory **`&` temporary variables** exist only for a single interaction cycle and are **not** saved to disk.)*
 
 ### Directory Structure
 
-```
+```text
 save/
-└── data/             # Saves for the 'data' game
-    ├── _current.if   # Current game state
-    └── test/         # Save slot 'test'
+└── data/                 ' Saves for the default 'data' game folder
+    ├── _current.if       ' Active game state
+    └── myslot/           ' Named save slot "myslot"
         └── _current.if
-
 ```
 
-## Built-in Commands
+---
 
-### Save
+## Enabling Save, Load, and Reset Commands
 
-```
-save <slot_name>
-```
+Because IF lets you choose your own player vocabulary, you wire `save`, `load`, and `reset` in `data/commands.if` using the built-in Forth words (`save`, `load`, `reset`):
 
-Saves the current game state to a named slot.
-
-**Example:**
-```
-> save mysave
-Game saved to slot: mysave
-```
-
-### Load
-
-```
-load <slot_name>
-```
-
-Loads a previously saved game from a named slot.
-
-**Example:**
-```
-> load mysave
-Game loaded from slot: mysave
-```
-
-### Reset
-
-```
-reset
-```
-
-Resets the game to its initial state by clearing the `save/current/` directory and reloading `main.if`.
-
-## Scripting Custom Save/Load
-
-As a developer, you can implement custom save and load mechanics in your game scripts (e.g. within `data/commands/save.if`) using the built-in Forth-style interpreter words `save` and `load`.
-
-### Custom Save
-To support saving with an optional slot name:
-```
-! save <word$savename>
-    : save get $savename
-    Game saved!
+```text
+' In data/commands.if
+! save <word$slot>
+    : save $slot
+    Game saved to slot: $slot
 
 ! save
     : save
     Game saved!
+
+! load <word$slot>
+    : load $slot
+
+! reset
+    : reset
 ```
 
-### Custom Load
-To support loading from a slot name:
-```
-! load <word$savename>
-    : load get $savename
-    Game loaded!
+*(When running in `--debug` mode during development, `_save`, `_load`, and `_reset` are also available automatically without adding them to `commands.if`.)*
 
-! load
-    Please specify a save slot name to load.
+---
+
+## Example Usage
+
+```text
+> save before_boss
+Game saved to slot: before_boss
+
+> load before_boss
+You stand before the iron gate...
 ```
 
-> [!NOTE]
-> Since the scripting language interprets words from right to left, you must place the operator `save`/`load` on the left and its resolved argument on the right (e.g., `: save get $savename`). This ensures `$savename` is pushed first, resolved by `get`, and then consumed as the slot name by the `save` word.
+* **`: save` (no argument)** writes to the default active save file (`_current.if`).
+* **`: save $slot`** copies `_current.if` into `save/<game_dir>/<slot>/_current.if`.
+* **`: load $slot`** restores that slot's `_current.if` and re-renders the saved room.
+* **`: reset`** clears active state and restarts from the starting room (`rooms/_main.if` or `$_start_room`).
+
+*(Note: When compiling for Z-Machine or Glulx, `save` and `load` use the interpreter's native file save dialog and ignore slot name arguments. In WASM builds, saves are stored in browser `localStorage`.)*
+
+---
 
 ## What Gets Saved
 
-The save system preserves:
+* **Current room** (`$_room`)
+* **Object locations & inventory** (`@obj$_location`, `@obj$_amount`, `@obj$_taken`)
+* **All persistent variables** (`$var`, `$$var`, `#room$var`, `@obj$var`)
 
-- **Current room** - Where the player is located
-- **All variables** - Global, room, and object variables
-- **Inventory** - Items the player has collected
-- **Game state** - All state changes made during gameplay
+---
 
-## Implementation Details
+## Debugging with Save Files
 
-### Current State
-
-The `save/<game_dir>/` directory contains the active game state in a file named `_current.if`. This file contains:
-
-- **Current room** (`$_room` variable)
-- **All variables** (state, inventory locations, amounts)
-
-### Save Slots
-
-When you save to a slot, the `_current.if` file is copied to a subdirectory named after the slot (e.g., `save/<game_dir>/<slot_name>/_current.if`).
-
-When you load, the file is copied back.
-
-## Variables and Persistence
-
-All variables are automatically persisted to disk:
-
-- Global variables are stored in `data/variables.if`
-- Room variables are stored in the room files
-- Object variables are stored with their objects
-- The current state is always in `save/current/`
-
-## Best Practices
-
-- Use descriptive save slot names
-- Save before risky actions
-- Test your game's save/load functionality regularly
-- Remember that all state is persistent - there's no "temporary" state
-
-## Technical Notes
-
-The save system uses file-based storage, making it easy to:
-
-- Inspect game state with a text editor
-- Debug issues by examining save files
-- Manually edit save files if needed (for debugging)
-- Share save files between players
+Because `_current.if` is plain text, you can open `save/<game_dir>/_current.if` in any text editor to inspect variable values, check which room an object moved to, or test late-game states directly.

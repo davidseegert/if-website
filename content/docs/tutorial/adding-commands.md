@@ -5,170 +5,151 @@ weight: 400
 
 # Adding Commands
 
-A game where you can only look around is static. Commands let players open, take, break, and use things.
+Right now, players can look at your desk and drawer, but they cannot *do* anything with them. **Commands** are the verbs of your game—they let players open, close, examine, take, or push objects.
 
-In this chapter, we will turn your static description into an interactive toy. We will teach the game how to understand new verbs, allowing the player to actually *do* things with the objects you've created.
+In this chapter, you will teach the desk and drawer to respond to commands, and give the drawer a **variable** so it remembers whether it is open or closed.
 
-Let's breathe some life into that chest we made.
+---
 
-Now that you have a chest in your room, let's make it interactive. In this chapter, you'll learn how to add custom commands and use the `:` scripting syntax.
+## 1. Adding an `examine` Command
 
-## What Are Commands?
+Earlier, typing `desk` showed the desk's description, while typing `examine desk` did nothing. Let's define an `! examine` command on `@ desk`:
 
-Commands are actions that players can perform. Some commands are built into the engine (like `examine`), but you can create your own custom commands for objects.
+```text
+@ desk
+    It is a heavy oak desk, stained with ancient ink.
 
-## Adding an "Open" Command
-
-Let's allow players to open the chest. Modify your chest object in `data/rooms/_main.if`:
-
+    ! examine
+    ! look
+        It is a heavy oak desk, stained with ancient ink.
 ```
-@ chest
-    An old wooden chest with ornate brass hinges.
-    
-    The wood is dark with age, and you can see scratches on the lock.
-    Something valuable might be inside...
-    
+
+Notice two new things:
+* **`! examine`**: The `!` prefix defines a command that works on this object.
+* **Stacked `!` lines**: Placing `! examine` and `! look` directly above the same indented block makes *both* commands run that block.
+
+Test it in your game:
+
+```text
+> examine desk
+It is a heavy oak desk, stained with ancient ink.
+
+> look at desk
+It is a heavy oak desk, stained with ancient ink.
+```
+
+{{< alert type="note" >}}
+Why did `look at desk` work even though we didn't write `at`? The parser uses **bag-of-words** matching: it checks that the command verb (`look`) and the object (`desk`) are present in the player's sentence, regardless of filler words or word order.
+{{< /alert >}}
+
+---
+
+## 2. Giving the Drawer Memory (Variables)
+
+A drawer needs to remember whether it is **open** or **closed**. To make an object remember something, we give it a **variable** using `$`.
+
+Think of a variable as a sticky note attached to the object. We write the variable's name (`status`) and its starting value (`"closed"`):
+
+```text
+@ drawer
+    $ status "closed"
+    A small wooden drawer built into the desk.
+```
+
+* **`$ status "closed"`**: Creates a persistent variable named `status` with the text value `"closed"`.
+* **Quoted text**: Whenever a variable stores text in a definition or script line, wrap the text in double quotes (`"closed"`).
+
+---
+
+## 3. Opening and Closing with `:` Scripts
+
+Now let's add `! open` and `! close` commands to `@ drawer` so players can change `$status` while playing.
+
+Update `@ drawer` in `escape-room/rooms/_main.if`:
+
+```text
+@ drawer
+    $ status "closed"
+    A small wooden drawer built into the desk.
+
+    ! examine
+    ! look
+        The drawer is currently $status .. .
+
     ! open
-        You open the chest and find a rusty key inside!
-```
+        : set $status "open"
+        You pull the drawer open with a creak.
 
-New elements explained:
-
-- **`! open`**: The `!` symbol defines a command named "open"
-- **Indented under `! open`**: The action that happens when the player types "open chest"
-- **Command text**: The `\` starts a line of text displayed to the player
-
-## Testing the Command
-
-Save and run the game:
-
-```bash
-./interactive-fiction
-```
-
-Now try:
-
-```
-> open chest
-```
-
-You should see:
-
-```
-You open the chest and find a rusty key inside!
-```
-
-Your first custom command is now working.
-
-## Understanding the `:` Scripting Syntax
-
-The text output is nice, but what if we want to do more complex things? That's where the `:` syntax comes in.
-
-The `:` symbol tells the engine to execute a scripting command. Let's use it to display a message:
-
-```
-@ chest
-    An old wooden chest with ornate brass hinges.
-    
-    ! open
-        : print "You open the chest slowly..."
-        
-        Inside, you find a rusty old key!
-```
-
-The `: print` command outputs text to the player. Unlike plain text lines, you can combine it with other script instructions.
-
-## Multiple Script Commands
-
-You can chain multiple scripting commands together. Each line starting with `:` is executed in order:
-
-```
-@ chest
-    An old wooden chest with ornate brass hinges.
-    
-    ! open
-        : print "You hear the hinges creak as you open the chest..."
-        : print "Inside, you find a rusty old key!"
-        
-        The key might unlock something...
-```
-
-## Mixing Text and Scripts
-
-You can freely mix regular text (starting with `\`) and script commands (starting with `:`):
-
-```
-! open
-    The chest creaks open.
-    : print "You found a key!"
-    
-    It's rusty but might still work.
-```
-
-Both styles work; use whichever reads better in your script.
-
-## Adding a Close Command
-
-Let's also add a command to close the chest:
-
-```
-@ chest
-    An old wooden chest with ornate brass hinges.
-    
-    ! open
-        You open the chest and find a rusty key inside!
-    
     ! close
-        You close the chest.
+        : set $status "closed"
+        You push the drawer shut.
 ```
 
-Now players can both open and close the chest!
+### Understanding Every New Piece
 
-## Try It Yourself
+1. **Inline variable printing (`$status .. .`):** When plain text contains `$status`, the engine swaps in the variable's current value (`open` or `closed`). Because punctuation directly attached to `$status.` would break the lookup, we put `..` before the period so `You ... $status .. .` prints cleanly as `The drawer is currently closed.`!
+2. **Script lines (`:`):** Any line starting with `:` executes engine instructions instead of printing text.
+3. **Changing variables (`: set $status "open"`):** Replaces the sticky note on `$status` with `"open"`.
 
-Practice by adding more commands to the chest:
+### How Right-to-Left Execution Works
 
-```
-! kick
-    You kick the chest. Ouch! That hurt.
-    
-! examine lock
-    The lock looks old but sturdy.
-```
+In IF, script lines after `:` are evaluated **from right to left** using a **stack**:
 
-Get creative! What other interactions make sense for a chest?
-
-## Important Notes
-
-### Command Matching
-
-The engine matches commands using a "bag of words" approach. This means:
-
-- `open chest` matches the `open` command on the chest
-- `chest open` also matches (word order doesn't matter for simple commands)
-- `open` alone might not work if there are multiple openable objects
-
-### Indentation Hierarchy
-
-Remember the structure:
-```
-@ object
-    Description
-    
-    ! command
-        What happens
+```text
+: set $status "open"
 ```
 
-Each level of indentation has meaning:
-1. `@` level: Object definition
-2. Text under `@`: Object description
-3. `!` level: Command definition (indented under object)
-4. Text under `!`: Command action (indented under command)
+1. Reading from right to left, `"open"` is placed onto the stack first.
+2. Next, `$status` is placed on top of `"open"`.
+3. Finally, `set` pops the top item (`$status`, the target variable) and the item beneath it (`"open"`, the new value), and saves `"open"` into `$status`.
+
+{{< alert type="tip" >}}
+**Stack Tip:** Imagine stacking plates on a tray. You put `"open"` on the tray first, then `$status` on top. When `set` grabs two items from the top, it sees the variable name (`$status`) first and the new value (`"open"`) second. So in `: set`, always write the **variable first** and the **value second**!
+{{< /alert >}}
+
+---
+
+## 4. Testing Open and Close
+
+Save `rooms/_main.if` and try interacting with the drawer:
+
+```text
+> examine drawer
+The drawer is currently closed.
+
+> open drawer
+You pull the drawer open with a creak.
+
+> examine drawer
+The drawer is currently open.
+
+> close drawer
+You push the drawer shut.
+
+> drawer examine
+The drawer is currently closed.
+```
+
+---
+
+## Indentation Recap
+
+Notice how indentation keeps everything organized:
+
+```text
+@ object_name             ' Level 0: Object definition
+    $ var "value"         ' Level 1: Object variable
+    Description text      ' Level 1: Shown when typing just the object name
+    ! command             ' Level 1: Object command
+        Action or text    ' Level 2: Runs when player types the command
+```
+
+---
 
 ## What's Next?
 
-You can now open and close the chest, but there's a problem: you can open it over and over, and the message is always the same. What if we want to track whether the chest is already open? 
+You can open and close the drawer, and it remembers its state! Next, we will hide a **key** inside the drawer that only appears once the drawer is open, and let the player pick it up.
 
-In the next chapter, you'll learn how to use **variables** to track object state across turns.
+**Key Takeaway:** Define commands with `!`, store state with `$`, and modify state with `: set $variable <value>`.
 
-**Key Takeaway**: Commands are defined with `!` followed by the command name. Use `:` to execute scripting commands like `print`. Mix `\` text and `:` scripts to create rich interactions.
+**Previous:** [Adding Objects]({{< ref "docs/tutorial/adding-objects.md" >}}) · **Next:** [Logic and State]({{< ref "docs/tutorial/adding-logic.md" >}})

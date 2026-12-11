@@ -1,84 +1,116 @@
 ---
 title: Commands
+weight: 60
 ---
+
 # Commands
 
-Imagine you are the director of a play, and the player is the lead actor. You need to tell the actor what specific actions they are allowed to perform in each scene. Can they "open" the door? "Talk" to the wizard? "Take" the sword? In Interactive Fiction, these allowed actions are called **Commands**.
+Imagine you are directing a play and the player is the lead actor. You need to decide which actions the actor can perform in each scene—can they `"open"` a door, `"talk"` to a merchant, or `"buy"` a potion? In IF, those actions are defined as **Commands**.
 
-Commands are the verbs of your game world. They are the bridge between the player's mind and the game's logic. Without defined commands, a player might want to "unlock the chest," but the game simply won't know that "unlock" is a word it should listen for.
+Commands are defined using the **`!`** prefix. For hardcoded engine commands and standard starter commands, see [Built-in Commands]({{< ref "docs/reference/built-in-commands.md" >}}).
 
-In this chapter, we will look at how to define these verbal triggers. We'll start with the simple actions that work everywhere, and then move to specific commands that only work in special situations.
+---
 
-Commands are the way the player interacts with the game world. They are defined using the `!` character.
+## Where Commands Live (Priority Order)
 
-For a list of hardcoded system commands (like `save`, `load`), see [Built-in Commands](built-in-commands.md).
+When the player enters a command, the engine searches for a match in this order:
 
-## Global Commands
+1. **Objects in the current room** (including objects dynamically moved in via `object_move`)
+2. **Objects in the player's inventory**
+3. **Room-specific commands** (top level of the current room `.if` file)
+4. **Global commands** (`data/commands.if` and `data/commands/*.if`)
 
-Global commands are defined in the `data/commands.if` file or in individual `.if` files within the `data/commands/` directory. They are available everywhere in the game.
+### Global Commands (`data/commands.if` / `data/commands/`)
 
-Example:
+Available everywhere in the game:
 
-```
+```text
 ! look
-    : examine room
+    : look
+
+! inventory
+! i
+    : player_inventory
 ```
 
-This defines a global command `look` that is an alias for the built-in `examine room` command.
+*(You can stack multiple `!` lines above one indented body so all of them share the same action.)*
 
-## Room-specific Commands
+### Room-Specific Commands
 
-Room-specific commands are defined in the room files in the `data/rooms/` directory. They are only available when the player is in that room.
+Available only while the player is in that room:
 
-Example:
-
-```
+```text
 ! north
-    : goto kitchen
+    : goto #kitchen
 ```
+
+### Object-Specific Commands
+
+Defined inside an `@` object block; available whenever the object is in the room or in the player's inventory:
+
+```text
+@ key
+    ! take
+        : player_take @key
+        You pick up the key.
+```
+
+---
+
+## Bag-of-Words Matching
+
+The command parser matches words in **any order** and ignores extra filler words unless a placeholder captures them. For example, `! open` on `@ drawer` matches:
+
+* `open drawer`
+* `drawer open`
+* `open the drawer`
+
+---
 
 ## Command Placeholders
 
-Commands can include placeholders that capture dynamic values from user input into temporary variables. These variables are only available during the command's execution.
+Commands can capture dynamic values from what the player typed into temporary variables that exist for that command's execution:
 
-### Syntax
-
-- `<number$varname>` - Captures a numeric value
-- `<word$varname>` - Captures a single word (any non-numeric text)
+* `<number$varname>` — Captures a numeric value.
+* `<word$varname>` — Captures a single non-numeric word.
+* `<object$varname>` — Matches an accessible object (in the room or inventory, picking the highest match score) and binds `@obj`.
+* `<text$varname>` — Captures all remaining unused input words joined with spaces (requires at least 1 word).
 
 ### Example
 
-```if
+```text
 ! buy <number$amount> <word$item>
-    You bought $amount $item.
+    You bought $amount $item .. .
+
+! tell <object$target> <text$msg>
+    You tell $target .. : "$msg"
 ```
 
-When the player types `buy 3 potions`, the engine:
-1. Matches the command pattern
-2. Sets temporary variable `$amount` to `3`
-3. Sets temporary variable `$item` to `potions`
-4. Executes the command logic
+When the player types `buy 3 potions`:
 
-### Placeholder Behavior
+1. The engine matches `! buy <number$amount> <word$item>`.
+2. `$amount` is temporarily set to `3`.
+3. `$item` is temporarily set to `potions`.
+4. The body prints: `You bought 3 potions.`
 
-- Placeholders work with the bag-of-words parser (order-independent matching)
-- Variables are temporary and only exist during command execution
-- Multiple placeholders can be used in a single command
-- Numeric placeholders only match valid numbers
-- Word placeholders match any non-numeric input word
+*(Notice `..` before `:` and `.` so punctuation attaches cleanly right next to `$item` and `$target` without an extra space!)*
 
-## Object-specific Commands
+### Placeholder Rules
 
-Object-specific commands are defined within an object definition. They are only available when the player is in the same room as the object.
+* Placeholders work alongside the bag-of-words parser (order-independent for `<number$...>`, `<word$...>`, and `<object$...>`).
+* `<text$...>` consumes all remaining unmatched words after the other elements and fails to match if nothing is left.
+* Captured variables are temporary and live only for the duration of that command.
 
-Example:
+---
 
-```
-@ key
-    ! take
-        : take key
-```
+## Internal Hooks (`! _...`)
+
+Commands whose name starts with an underscore `_`—such as `! _enter` and `! _exit`—are internal lifecycle hooks and can **never** be triggered directly by player input. See [Rooms]({{< ref "docs/reference/rooms.md" >}}).
+
+---
 
 ## See Also
 
-- [Scripting Words](words.md) for a list of words you can use in your scripts (like `take`, `drop`, `if`).
+* [Built-in Commands]({{< ref "docs/reference/built-in-commands.md" >}}) — Hardcoded commands, starter `commands.if` setup, and `--debug` shortcuts.
+* [Aliases]({{< ref "docs/reference/aliases.md" >}}) — Define word synonyms across your whole game.
+* [Scripting Words]({{< ref "docs/reference/words.md" >}}) — Built-in words like `player_take`, `player_drop`, `player_has`, and `goto`.
