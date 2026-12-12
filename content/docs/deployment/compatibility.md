@@ -27,10 +27,9 @@ While `.if` projects share the same core language across the **Go runtime** (CLI
 ### Stacked `@` Object Definitions (`@altname` / `@object`)
 
 * **`@object, opt1 opt2`** (comma syntax for optional modifiers/adjectives) is **supported across all targets**.
-* **Stacked `@` lines** (e.g., `@phone` followed on the next line by `@smartphone`) are **not portable**:
-  * **Go interpreter (`pkg/engine`):** Examining an earlier stacked `@` name works, but object loading creates a separate object per `@` line, so only the **last** `@` line receives the block's `!` commands and `$` variables.
-  * **Compiled targets (`pkg/ir` → C89, ES5 JavaScript, Z-Machine, Glulx):** Each `@` line is parsed independently, so earlier stacked `@` lines have an empty body, no commands, and no variables.
-* **Workaround:** Use global `data/aliases.if` (or `data/aliases/*.if`) for portable object synonyms. Stacked `!` command aliases **do** work as expected across all targets.
+* **Stacked `@` lines** (e.g., `@phone` followed on the next line by `@smartphone` above one shared body) are **supported across all targets**: consecutive `@` lines at the same indent form one object whose alternatives each carry their own mandatory/optional word sets. The canonical name (always the first stacked line — put `< parent` there) owns all state (`$_location`/`$_amount`, inventory display, `$_object`), and script references by any alternative name resolve to it. See [Objects]({{< ref "docs/reference/objects.md" >}}).
+* **Caveat (compiled targets):** object references *constructed at runtime* as strings (e.g. a `&temp` holding `"@alias"` passed to `player_take`) resolve by canonical name in compiled targets — literal `@alias`/`@alias$var` references in scripts are canonicalized at compile time and work everywhere. Use canonical names for dynamically constructed references in portable games.
+* Global `data/aliases.if` (or `data/aliases/*.if`) remains the tool for equating *words* game-wide; stacked `!` command aliases work as expected across all targets.
 
 ### Static vs. Dynamic Word Resolution
 

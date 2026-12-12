@@ -24,7 +24,7 @@ These variables are maintained automatically by the engine and persisted in `sav
           : player_take $_object
           You pick up $_object .. .
   ```
-* **`$_location`**: Where a specific object currently resides (`_inventory`, `#roomname`, or `#_hidden`). Always check it with an object prefix such as `@key$_location`, or bare `$_location` inside an object or inherited template (resolves dynamically to the active child object):
+* **`$_location`**: Parent pointer of a specific object — where it currently resides: `_inventory`, `#roomname`, `#_hidden`, or another object (`@chest`, or fully-qualified `#hall@chest` for a room-local parent). Always check it with an object prefix such as `@key$_location`, or bare `$_location` inside an object or inherited template (resolves dynamically to the active child object). Declare an object's starting parent with `$ _location @chest` in its definition (on the instance, not a `<` template); state written by `object_move`/`player_take`/`player_drop` overrides the authored default. Scope follows the parent chain transitively and stops at closed containers (`$open false`), so closing a chest hides its contents without touching their state:
   ```text
   ? = @key$_location #kitchen
       The key is still lying in the kitchen.

@@ -66,6 +66,4 @@ Inside a room or object, you do not need `aliases.if` just to share an action be
         You push the heavy oak door open.
 ```
 
-{{< alert type="warning" >}}
-**Use `aliases.if` for object synonyms, not stacked `@` lines:** Stacking `!` commands works identically across all engines and compilers, whereas stacking multiple `@` object lines (like `@ phone` above `@ smartphone`) is not portable across compiled targets. Always define alternative object nouns in `data/aliases.if`. See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}).
-{{< /alert >}}
+Stacking `@` object lines works the same way and identically across all engines and compilers: consecutive `@` lines above one body are alternative names for a single object (see [Objects — Object Nicknames]({{< ref "docs/reference/objects.md" >}})). Use stacked `@` lines when the alternative names belong to one specific object; use `data/aliases.if` when the *words themselves* should be synonyms everywhere in the game (verbs, topics, and nouns across many objects).

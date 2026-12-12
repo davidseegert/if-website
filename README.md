@@ -36,3 +36,5 @@ hugo --minify
 
 - **Engine & Compiler (`if-lang`)**: <https://github.com/davidseegert/if-lang>
 - **VS Code Extension (`if-vscode`)**: <https://github.com/davidseegert/if-vscode>
+- **Zed Extension (`if-zed`)**: <https://github.com/davidseegert/if-zed>
+- **Agent Skills (`if-skill`)**: <https://github.com/davidseegert/if-skills>

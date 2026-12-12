@@ -61,9 +61,25 @@ Define commands indented under an object using `!`:
 
 Object commands are active whenever the object is **in the current room** or **in the player's inventory**.
 
-## Object Synonyms (Portable Best Practice)
+## Object Nicknames (Stacked `@` Lines)
 
-If you want players to refer to an object by completely different nouns (for example, `phone`, `smartphone`, `cellphone`), define those synonyms in `data/aliases.if` rather than stacking multiple `@` lines:
+Stack multiple `@` lines directly above an object's body to give it alternative names. Consecutive `@` lines at the same indent (a blank line ends the group) form **one** object: the body, `!` commands, `$` variables, and `< parent` belong to all of them. Each line carries its own mandatory words and optional words, exactly as if it were a separate definition:
+
+```text
+@ regenschirm, black < takeable
+@ umbrella, black
+@ brolly, black
+    A sturdy umbrella.
+    ! use
+        You open the umbrella.
+```
+
+* Any of the names matches on its own (`brolly`, `umbrella`, and `regenschirm` all work, in any room where the object is present or carried).
+* The **first line is always the canonical name** (put `< parent` on that line, mirroring stacked `!` commands whose first line is primary); blank lines and comments between stacked lines do not split the group. State is always stored under the canonical name (`@regenschirm$_location`, inventory lists it as `regenschirm`), and `$_object` inside its commands is the canonical name — no matter which name the player typed.
+* Scripts may use any of the names interchangeably: `player_take @brolly`, `player_has @umbrella`, and `: set @brolly$polished 1` all resolve to the same object and variable.
+* This works identically in the Go interpreter and in compiled targets (C89, ES5 JavaScript, Z-Machine, Glulx), for room-local and global (`objects/`) objects alike.
+
+`data/aliases.if` is still the right tool for equating *words* everywhere in the game (for example `phone` / `smartphone` as interchangeable vocabulary for verbs and topics across many objects):
 
 ```text
 ' In data/aliases.if
@@ -72,9 +88,7 @@ smartphone
 cellphone
 ```
 
-{{< alert type="warning" >}}
-**Avoid stacking `@` lines:** Writing `@ phone` followed directly by `@ smartphone` behaves inconsistently across targets—only the last `@` line receives commands and variables in the Go interpreter, while compiled targets treat each `@` line as an empty separate object. Use `data/aliases.if` for portable object synonyms; stacking `!` command aliases (like `! take` / `! grab`), however, works everywhere. See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}).
-{{< /alert >}}
+Stacked `@` nicknames, by contrast, are scoped to the one object and can carry their own optional words per name.
 
 ## Object Inheritance (`<`)
 
@@ -101,6 +115,22 @@ Now typing `chair` prints `"A creaky wooden chair."`, while typing `sit chair` r
 * **Self-referencing in templates (`$_object`)**: Use `$_object` inside a `< parent` template to target the active child instance with inventory and movement words (`player_take $_object`, `player_drop $_object`, `player_has $_object`, `object_hide $_object`, etc.), and bare `$_amount` / `$_location` / `$_taken` to inspect the child's own inventory state.
 * **Inherited variables & copy-on-write**: Reading `$var`, `@obj$var`, `@@obj$var`, or `#room@obj$var` walks the object's `< parent` chain if not set on the child. Writing `: set $var <value>` on a child performs **copy-on-write** onto that child instance without mutating the shared parent template or sibling objects.
 * **Inherited `&` temporary variables**: Default `&` variables on parent templates are seeded automatically at the start of each turn (with child definitions overriding parent defaults).
+
+## Nested Objects (Containers)
+
+An object's `$_location` is a parent pointer, so any object can sit inside any other. Declare the starting parent in the child's own definition:
+
+```text
+@ chest
+    $ open false
+    An oak chest.
+
+@ silver_key
+    $ _location @chest
+    A silver key.
+```
+
+Scope follows the parent chain: the key is reachable only while the chest is open (`$open false` seals its contents) and the chest itself is in scope. Move objects at runtime with `: object_move @silver_key @chest` (or `: player_take @silver_key` to take it out), and inspect the tree with `object_parent`, `object_inside`, `object_count`, `object_children_print`, and `object_children`. Note `< parent` remains inheritance (*is like*), never placement (*is inside*).
 
 ## Global Objects
 
@@ -152,4 +182,4 @@ In script lines (`:`, `?`, `~`, `%`), reference an object by prefixing its name 
 * Keep object descriptions focused and vivid.
 * Use `<` inheritance for shared behaviors like containers, doors, or furniture.
 * Use object variables (`$`) for per-object state (`is_lit`, `locked`, `opened`).
-* Use `data/aliases.if` for alternative nouns instead of stacking `@` lines.
+* Stack `@` lines for per-object nicknames; use `data/aliases.if` only when words should be synonyms everywhere in the game.

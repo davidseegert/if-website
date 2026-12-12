@@ -140,12 +140,18 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 | `player_take` | Adds 1 of `@item` to inventory and sets location to `_inventory`. | `player_take <@item>` → (void) |
 | `player_drop` | Removes 1 from inventory and places `@item` in the current room. | `player_drop <@item>` → (void) |
 | `player_use` | Consumes 1 of `@item` from inventory (decrements `$_amount`). | `player_use <@item>` → (void) |
-| `player_has` | Checks if item is in `_inventory` with `$_amount > 0`. | `player_has <@item>` → `<bool>` |
+| `player_has` | Checks if item is in `_inventory` with `$_amount > 0`, or anywhere inside a carried container (transitive). | `player_has <@item>` → `<bool>` |
 | `exists` | True if the reference is defined: a room (`#room`), an object (`@obj`, defined anywhere), or a variable (`$var`, `@obj$var`, `#room$var`, resolving by bubble-up). `&temp` holding a constructed reference string (e.g. `"@pia$price_bread"`) is resolved first — the dynamic-key membership test. | `exists <ref>` → `<bool>` |
-| `player_inventory` | Prints all carried items and quantities. | (void) → (void) |
-| `object_move` | Moves `@obj` to `#room` (or `#_hidden`) and resets `$_amount` to `0`. | `object_move <@obj> <#room>` → (void) |
+| `player_inventory_print` | Prints all carried items: bare name per item, `name (xN)` when amount > 1. | (void) → (void) |
+| `player_inventory` | Pushes refs to all direct inventory items (first on top) for `%var` loops — the default (stack) counterpart of `player_inventory_print`, e.g. `%item player_inventory` with `: player_drop $item` in the body drops everything. | (void) → `<item>...` |
+| `object_move` | Moves `@obj` to a `#room`, `#_hidden`, `_inventory`, or inside another object (`@parent`, nesting via the `$_location` parent pointer) and resets `$_amount` to `0`. Moves that would create a cycle are rejected. | `object_move <@obj> <#room\|@parent\|_inventory>` → (void) |
 | `object_hide` | Moves `@obj` to `#_hidden` (inaccessible in all rooms). | `object_hide <@obj>` → (void) |
 | `object_show` | Moves `@obj` into the **current room**. | `object_show <@obj>` → (void) |
+| `object_parent` | Pushes the object's direct parent: `@parent`, `#room`, `_inventory`, or `#_hidden`. State `$_location` wins over the authored `$ _location` default. | `object_parent <@obj>` → `<parent>` |
+| `object_inside` | Pushes `true` if the ancestor (object or room) appears anywhere in the object's parent chain. | `object_inside <@obj> <@ancestor\|#room>` → `<bool>` |
+| `object_count` | Pushes the number of direct children of `@obj`. | `object_count <@obj>` → `<n>` |
+| `object_children_print` | Prints `@obj`'s direct children, one per line (like `player_inventory_print` for containers). Prints the `_message_contents_empty` config text when empty. | `object_children_print <@obj>` → (void) |
+| `object_children` | Pushes refs to all direct children (first child on top) for `%var` loops — `%var` pops the whole stack into its snapshot: `%item object_children @chest` with `: player_take $item` in the body takes everything. Pushes nothing when empty. Bare name = stack (default). | `object_children <@obj>` → `<child>...` |
 
 ### Interactive Input
 
