@@ -99,15 +99,19 @@ Persistent variables can live in three places: **Object**, **Room**, or **Global
 
 ### 1. Bubble-Up Lookup (`$variable`)
 
-When you read or update a plain `$variable`, the engine checks from innermost scope outward:
+When you read a plain `$variable`, the engine checks from innermost scope outward, walking any `< parent` inheritance chain on an object before falling back to the room or global scope:
 
 1. Active command placeholder (`<word$var>`, etc.) or `%var` loop variable (reads only)
-2. Current **local object** (if inside an object block)
-3. Current **room**
-4. Current **global object** (if inside a global object)
+2. Current **local object** (`#room@obj$var`), then its `< parent` template chain (`@Parent$var` → `@GrandParent$var` → ...)
+3. Current **room** (`#room$var`)
+4. Current **global object** (`@obj$var`), then its `< parent` template chain
 5. **Global scope** (`data/variables.if` or `data/config.if`)
 
-If a brand-new variable has never been declared anywhere yet, `: set $var <value>` creates it in the innermost active scope (local object → room → global).
+When updating with `: set $var <value>`:
+
+* If `$var` is already defined on the active object, that object's copy is updated.
+* If `$var` is inherited from a `< parent` template (and not yet overridden on the child), `: set` performs **copy-on-write** onto the child object—never mutating the shared parent template or sibling instances.
+* Otherwise, `: set` bubbles up to update the room or global variable if defined there, or creates a brand-new variable in the innermost active scope (local object → room → global).
 
 ```text
 ' data/variables.if
@@ -148,9 +152,9 @@ Kitchen temperature: #kitchen$temperature
 
 ### 4. Explicit Object (`@obj$variable`, `@@obj$variable`, `#room@obj$variable`)
 
-* **`@obj$var`**: Accesses `$var` on an object (checks current room first, then `data/objects/`).
-* **`@@obj$var`**: Explicitly accesses `$var` on a global object in `data/objects/`.
-* **`#room@obj$var`**: Explicitly accesses `$var` on an object in a specific room.
+* **`@obj$var`**: Accesses `$var` on an object (checks current room's `obj` and its `< parent` chain first, then `data/objects/` and its `< parent` chain). Writes target the local object if present in the current room, otherwise the global object (copy-on-write for inherited variables).
+* **`@@obj$var`**: Explicitly accesses `$var` on a global object in `data/objects/` (walking its `< parent` chain on reads). Writing to a parent template via `@@parent$var` is immediately visible to unmodified children.
+* **`#room@obj$var`**: Explicitly accesses `$var` on an object in a specific room (walking its `< parent` chain on reads).
 
 ```text
 ? = @drawer$status "open"
@@ -187,10 +191,10 @@ A loop variable **shadows** any regular `$var` with the same name for the durati
 
 | Syntax | Scope | Resolution Order | Persisted? |
 | :--- | :--- | :--- | :--- |
-| `$var` | Bubble-up | Placeholder/Loop → Object → Room → Global | Yes |
+| `$var` | Bubble-up | Placeholder/Loop → Object (+ parents) → Room → Global (+ parents) | Yes |
 | `$$var` | Global only | `variables.if` / `config.if` | Yes |
 | `#room$var` | Specific room | Room `room` | Yes |
-| `@obj$var` | Specific object | Current room's `obj` → `objects/obj.if` | Yes |
-| `@@obj$var` | Global object | `data/objects/` | Yes |
-| `#room@obj$var` | Object in room | Object `obj` inside room `room` | Yes |
+| `@obj$var` | Specific object | Current room's `obj` (+ parents) → `objects/obj.if` (+ parents) | Yes |
+| `@@obj$var` | Global object | `data/objects/` (+ parents on read) | Yes |
+| `#room@obj$var` | Object in room | Object `obj` inside room `room` (+ parents on read) | Yes |
 | `&var` | Temporary | In-memory (resets each turn) | No |

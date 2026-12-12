@@ -29,9 +29,9 @@ Step by step (reading right to left):
 
 {{< alert type="tip" >}}
 **Operand Order Cheat Sheet:**
-Because tokens are pushed right-to-left, binary operations read almost like normal prefix functions—with **one important exception (`-`)**:
+Because tokens are pushed right-to-left, binary operations read almost like normal prefix functions:
 * **Assignment (`set`):** Variable **first**, value **second** → `: set $gold 10`, `: set $gold + 5 $gold`
-* **Subtraction (`-`):** Subtrahend **first**, minuend **second** (`second - first`) → `: print - 3 10` prints `7`; `: set $hp - 1 $hp` subtracts `1` from `$hp`.
+* **Subtraction (`-`):** Left-to-right (`first - second`) → `: print - 10 3` prints `7`; `: set $hp - $hp 1` subtracts `1` from `$hp`.
 * **Division & Modulo (`/`, `mod`):** Left-to-right (`first / second`) → `: print / 10 2` prints `5`; `: print mod 10 3` prints `1`.
 * **Comparisons (`>`, `<`, `>=`, `<=`):** Left-to-right (`first op second`) → `? >= $gold 5` checks `$gold >= 5`.
 {{< /alert >}}
@@ -77,7 +77,7 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 | `and_n` | Pops count `N`, then computes AND of `N` booleans. | `and_n <N> <b1>...<bN>` → `<bool>` |
 | `or_n` | Pops count `N`, then computes OR of `N` booleans. | `or_n <N> <b1>...<bN>` → `<bool>` |
 | `+` | Adds two numbers. | `+ <n1> <n2>` → `<sum>` |
-| `-` | Subtracts first number from second (`n2 - n1`). | `- <subtrahend> <minuend>` → `<diff>` |
+| `-` | Subtracts second number from first (`n1 - n2`). | `- <minuend> <subtrahend>` → `<diff>` |
 | `*` | Multiplies two numbers. | `* <n1> <n2>` → `<product>` |
 | `/` | Divides first number by second (`n1 / n2`). | `/ <n1> <n2>` → `<quotient>` |
 | `mod` | Remainder (`n1 % n2`). | `mod <n1> <n2>` → `<rem>` |
@@ -99,7 +99,7 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 : set $damage random 1 6
 : set $taunt pick 3 "Missed!" "Too slow!" "Nice try!"
 : set $counter + 1 $counter
-: set $health - 5 $health
+: set $health - $health 5
 ```
 
 ### Strings
@@ -141,6 +141,7 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 | `player_drop` | Removes 1 from inventory and places `@item` in the current room. | `player_drop <@item>` → (void) |
 | `player_use` | Consumes 1 of `@item` from inventory (decrements `$_amount`). | `player_use <@item>` → (void) |
 | `player_has` | Checks if item is in `_inventory` with `$_amount > 0`. | `player_has <@item>` → `<bool>` |
+| `exists` | True if the reference is defined: a room (`#room`), an object (`@obj`, defined anywhere), or a variable (`$var`, `@obj$var`, `#room$var`, resolving by bubble-up). `&temp` holding a constructed reference string (e.g. `"@pia$price_bread"`) is resolved first — the dynamic-key membership test. | `exists <ref>` → `<bool>` |
 | `player_inventory` | Prints all carried items and quantities. | (void) → (void) |
 | `object_move` | Moves `@obj` to `#room` (or `#_hidden`) and resets `$_amount` to `0`. | `object_move <@obj> <#room>` → (void) |
 | `object_hide` | Moves `@obj` to `#_hidden` (inaccessible in all rooms). | `object_hide <@obj>` → (void) |

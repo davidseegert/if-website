@@ -31,6 +31,9 @@ In development builds, the single unified `if` binary includes every mode: termi
 # Static Story Linter & Validator
 ./if --check [dir]
 
+# Story Tests (.iftest files in the test folder next to data/)
+./if --test [-game <dir>] [--test-dir <dir>] [testFileOrDir]
+
 # Language Server Protocol (LSP) over stdio
 ./if --lsp [options]
 
@@ -75,6 +78,18 @@ Validate your `.if` files for broken `#room` links, missing `@object` references
 ```
 
 Exits with code `0` if clean, or `1` if errors are detected.
+
+## Story Tests (`--test`)
+
+Run automated `.iftest` scenarios against your game (see [Testing]({{< ref "docs/reference/tests.md" >}})):
+
+```bash
+./if --test                 # all .iftest files in test/ next to data/, recursively
+./if --test -game data --test-dir tests
+./if --test -game data test/shop.iftest
+```
+
+Each `TEST` block arranges state with normal `:` script lines, feeds player turns with `INPUT` (or `>`), asserts output with `OUTPUT` (or `<`), and asserts game state with `EXPECT <condition>`. Tests run isolated (fresh engine, in-memory save) and the command exits `1` if any test fails.
 
 ## Language Server (`--lsp`)
 
@@ -138,6 +153,7 @@ Both single (`-game`) and double (`--game`) dashes work across all flags:
 | `-game=<dir>` | `data` | Directory containing your story `.if` files. |
 | `-lang=<code>` | `EN` | Language for system messages (`EN`, `DE`, etc.). |
 | `-port=<num>` | `8080` | HTTP port for `--server` and `--mud-server`. |
+| `-test-dir=<dir>` | `test` (next to `data`) | Folder scanned for `.iftest` files by `--test`. |
 | `-log` | `false` | Logs player inputs to `log.txt`. |
 
 ## Production Standalone Binaries

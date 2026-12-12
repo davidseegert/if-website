@@ -78,22 +78,29 @@ cellphone
 
 ## Object Inheritance (`<`)
 
-Objects can inherit commands and variables from a global template object using `<`:
+Objects can inherit commands and variables (including multi-level chains like `child < parent < grandparent`) from global template objects using `<`:
 
 **In `data/objects/furniture.if`:**
 ```text
 @ furniture
+    $ comfort "cozy"
     ! sit
-        You take a moment to sit down and rest.
+        You sit down; it feels $comfort.
 ```
 
 **In `data/rooms/study.if`:**
 ```text
 @ chair < furniture
     A creaky wooden chair.
+    $ comfort "creaky"
 ```
 
-Now typing `chair` prints `"A creaky wooden chair."`, while typing `sit chair` runs the inherited `! sit` command from `@ furniture`.
+Now typing `chair` prints `"A creaky wooden chair."`, while typing `sit chair` runs the inherited `! sit` command **in `@ chair`'s context**, printing `"You sit down; it feels creaky."`.
+
+* **Inherited commands & guards**: Commands and `?` guards inherited from a parent template execute in the **child** object's scope (`#room@chair`), so child overrides of `$` variables take precedence over parent defaults.
+* **Self-referencing in templates (`$_object`)**: Use `$_object` inside a `< parent` template to target the active child instance with inventory and movement words (`player_take $_object`, `player_drop $_object`, `player_has $_object`, `object_hide $_object`, etc.), and bare `$_amount` / `$_location` / `$_taken` to inspect the child's own inventory state.
+* **Inherited variables & copy-on-write**: Reading `$var`, `@obj$var`, `@@obj$var`, or `#room@obj$var` walks the object's `< parent` chain if not set on the child. Writing `: set $var <value>` on a child performs **copy-on-write** onto that child instance without mutating the shared parent template or sibling objects.
+* **Inherited `&` temporary variables**: Default `&` variables on parent templates are seeded automatically at the start of each turn (with child definitions overriding parent defaults).
 
 ## Global Objects
 
@@ -122,10 +129,10 @@ Objects can hold their own persistent (`$`) or temporary (`&`) variables:
 
 When reading or writing variables from inside an object:
 
-* `$var` — Bubble-up lookup: checks this object → current room → global `variables.if`.
+* `$var` — Bubble-up lookup: checks this object (and its `< parent` chain) → current room → global object (and parents) → global `variables.if`. Writes copy-on-write inherited variables onto the child.
 * `$$var` — Explicit global variable in `variables.if` / `config.if`.
-* `@object$var` — Variable on a specific object (checks current room first, then `data/objects/`).
-* `@@object$var` — Variable explicitly on a global object in `data/objects/`.
+* `@object$var` — Variable on a specific object (checks current room first, then `data/objects/`, walking `< parent` chains).
+* `@@object$var` — Variable explicitly on a global object in `data/objects/` (walking `< parent` chains on read).
 
 ## Referencing Objects in Scripts
 

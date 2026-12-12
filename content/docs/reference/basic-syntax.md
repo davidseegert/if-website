@@ -130,6 +130,31 @@ If `$gold` is `15`, this prints:
 You found 15!
 ```
 
+### Raw Text Blocks (`[[RAW]]`)
+
+Normally, leading whitespace is *structure*: a text line's indented
+following lines belong to its block and are not printed separately.
+For preformatted output (ASCII maps, tables, aligned columns) wrap
+the lines in a raw block:
+
+```text
+[[RAW]]
+    [Library] -- [Hall]
+           |
+        [Crypt]
+[[/RAW]]
+```
+
+The opener's indentation decides where the block sits (top level, or
+inside a `?` branch like any other line). Everything between
+`[[RAW]]` and the `[[/RAW]]` terminator line (matched by
+trimmed content at any indentation) is printed **verbatim**: leading
+spaces and blank lines are preserved, and content lines are never
+parsed as directives, commands, or objects. `$variables` still
+interpolate per token; `..` glue and `\n` escapes are *not* processed
+inside a raw block. An unterminated block runs to the end of the
+enclosing section.
+
 ## Scripts (`:` vs `;`) and Control Flow
 
 * Use **`:`** for normal script instructions (`: goto #kitchen`, `: set $gold 10`). Each `:` line clears any leftover values on the stack before running.

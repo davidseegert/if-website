@@ -16,16 +16,24 @@ These variables are maintained automatically by the engine and persisted in `sav
   ? = $_room #kitchen
       You smell fresh bread baking.
   ```
-* **`$_location`**: Where a specific object currently resides (`_inventory`, `#roomname`, or `#_hidden`). Always check it with an object prefix, such as `@key$_location`:
+* **`$_object`**: The active object reference inside an object's description, command, guard, or inherited template handler (for example, `@key`). Lets `< parent` templates use `player_take $_object`, `player_drop $_object`, `player_has $_object`, `object_hide $_object`, etc. Evaluates to `ERROR` outside an object context.
+  ```text
+  ' In data/objects/takeable.if
+  @ takeable
+      ! take
+          : player_take $_object
+          You pick up $_object .. .
+  ```
+* **`$_location`**: Where a specific object currently resides (`_inventory`, `#roomname`, or `#_hidden`). Always check it with an object prefix such as `@key$_location`, or bare `$_location` inside an object or inherited template (resolves dynamically to the active child object):
   ```text
   ? = @key$_location #kitchen
       The key is still lying in the kitchen.
   ```
-* **`$_amount`**: How many copies of an object the player carries in inventory (`@coins$_amount`). Updated automatically by `player_take`, `player_drop`, and `player_use` (and reset to `0` by `object_move`, `object_hide`, and `object_show`).
+* **`$_amount`**: How many copies of an object the player carries in inventory (`@coins$_amount`, or bare `$_amount` inside an object/template). Updated automatically by `player_take`, `player_drop`, and `player_use` (and reset to `0` by `object_move`, `object_hide`, and `object_show`).
   ```text
   You have @coins$_amount gold coins.
   ```
-* **`$_taken`**: Set to `"true"` on an object (`@key$_taken`) the first time it is picked up with `player_take`, so you can check whether an item was ever collected—even if it was later dropped or used.
+* **`$_taken`**: Set to `"true"` on an object (`@key$_taken`, or bare `$_taken` inside an object/template) the first time it is picked up with `player_take`, so you can check whether an item was ever collected—even if it was later dropped or used.
 * **`$_mud`**: Evaluates dynamically to `"true"` in multiplayer MUD mode, or `"false"` in single-player CLI/Web/compiled modes.
 * **`$_input`**: Holds the trimmed raw input line entered by the player for the current turn (`""` before the first input or after a reset). It is updated once per turn for main player input and is not overwritten by script prompts (`input`, `input_word`, `input_number`, `input_float`, `input_password`, `input_choice`).
   ```text

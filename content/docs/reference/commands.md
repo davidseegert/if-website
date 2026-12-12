@@ -61,6 +61,18 @@ The command parser matches words in **any order** and ignores extra filler words
 * `drawer open`
 * `open the drawer`
 
+Each input word can be spent **only once** across the whole match. The words
+that matched the object (its mandatory and optional names) are consumed first;
+the command pattern then matches against the remaining words. So with a
+`Polly` object that has both `! ask polly` and `! ask banana` handlers,
+`ask polly about banana` fires the banana handler — the typed `polly` was
+already spent identifying the object. The polly-topic handler only fires when
+the player genuinely types the word twice: `ask polly about polly`. The same
+rule applies inside a single pattern: `! double double` does not match the
+input `double`. This pooling is implemented identically in the Go engine and
+in every compiled runtime (C, JS, Z-machine, Glulx) — see conformance case
+`14_parrot_word_once`.
+
 ## Command Placeholders
 
 Commands can capture dynamic values from what the player typed into temporary variables that exist for that command's execution:
