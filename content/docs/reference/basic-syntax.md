@@ -18,7 +18,7 @@ Game code lives in `.if` files, which are read from top to bottom. Any plain lin
 | `'` | **Comment** (must have a space after `'`; ignored by engine) | `' Opening scene` |
 | `..` | **Line continuation** (join lines or trim space before punctuation) | `Hello ..` |
 | `\n` | **Blank line** (standalone token inside text) | `\n` |
-| `@` | **Object** definition or reference | `@ lamp` |
+| `@` | **Object** definition or reference (also a command-pattern object reference, e.g. `! take @lamp`) | `@ lamp` |
 | `!` | **Command** definition | `! open` |
 | `:` | **Script line** (clears the stack before running) | `: goto #hallway` |
 | `;` | **Script line** (keeps caller stack; used in `words/*.if`) | `; +` |

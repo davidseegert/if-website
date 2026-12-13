@@ -73,6 +73,29 @@ input `double`. This pooling is implemented identically in the Go engine and
 in every compiled runtime (C, JS, Z-machine, Glulx) — see conformance case
 `14_parrot_word_once`.
 
+## Object References in Patterns
+
+A command pattern can name a specific object with `@name` or `#room@name`. The token expands to every stacked `@` name of that object, so one command covers all of its aliases:
+
+```text
+@ regenschirm
+@ brolly, black
+    A sturdy umbrella.
+
+! take @regenschirm
+    : player_take @regenschirm
+    You take the umbrella.
+```
+
+Both `take regenschirm` and `take brolly` fire the same handler.
+
+* `@name` uses the first definition found: the current room, then `objects/`, then other rooms.
+* `#room@name` looks only in that room (`#attic@chest`).
+* This is **name expansion**, not object binding. The referenced object does not need to be present, and optional words (`@ brolly, black`) stay ordinary optional names. Use `<object$var>` when you want whichever accessible object the player names.
+* Use these references from room/global commands, or to a different object. A command already inside `@ name` covers all of that object's names without a reference (its name is already spent identifying it).
+
+Works identically in the Go engine and all compiled runtimes (conformance case `21_object_ref_commands`).
+
 ## Command Placeholders
 
 Commands can capture dynamic values from what the player typed into temporary variables that exist for that command's execution:

@@ -33,8 +33,8 @@ $ torch_lit false
 | `'` | Comment (must have a space after `'`; ignored by engine) | `' Room setup` |
 | `..` | End of line: join next line with a space; start of line: attach to previous line; mid-line: remove space before `..` | `You have $gold .. !` |
 | `\n` | Standalone token that prints a blank line | `\n` |
-| `#` | Room reference | `#kitchen` |
-| `@` | Object definition or reference | `@key` |
+| `#` | Room reference; `#room@obj` names an object in a specific room | `#kitchen`, `#attic@chest` |
+| `@` | Object definition, reference, or command-pattern object reference | `@key`, `! take @key` |
 | `!` | Command definition | `! open` |
 | `:` | Execute script line (clears the stack first) | `: goto #hallway` |
 | `;` | Execute script line (keeps caller stack; used in `words/*.if`) | `; +` |
