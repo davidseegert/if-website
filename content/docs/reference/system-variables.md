@@ -24,6 +24,12 @@ These variables are maintained automatically by the engine and persisted in `sav
           : player_take $_object
           You pick up $_object .. .
   ```
+* **`$_focus`**: The last object the player explicitly referenced (for example, `@mara`). When a later command omits the object, the engine tries that object's commands as a late fallback. It is cleared whenever the player changes rooms, and it is stored in the active state file so a reload can continue the same interaction.
+  ```text
+  > ask mara about batavia
+  > ask treasure
+  ' The second command is tried against Mara first.
+  ```
 * **`$_location`**: Parent pointer of a specific object — where it currently resides: `_inventory`, `#roomname`, `#_hidden`, or another object (`@chest`, or fully-qualified `#hall@chest` for a room-local parent). Always check it with an object prefix such as `@key$_location`, or bare `$_location` inside an object or inherited template (resolves dynamically to the active child object). Declare an object's starting parent with `$ _location @chest` in its definition (on the instance, not a `<` template); state written by `object_move`/`player_take`/`player_drop` overrides the authored default. Scope follows the parent chain transitively and stops at closed containers (`$open false`), so closing a chest hides its contents without touching their state:
   ```text
   ? = @key$_location #kitchen
@@ -49,6 +55,7 @@ These variables are maintained automatically by the engine and persisted in `sav
 
 ```text
 $_room #kitchen
+$_focus @mara
 @key$_location _inventory
 @key$_amount 1
 @key$_taken true

@@ -13,6 +13,9 @@
       "include": "#protocol"
     },
     {
+      "include": "#preformatted"
+    },
+    {
       "include": "#command-placeholders"
     },
     {
@@ -75,6 +78,38 @@
               "name": "punctuation.definition.tag.end.if"
             }
           }
+        }
+      ]
+    },
+    "preformatted": {
+      "patterns": [
+        {
+          "name": "meta.preformatted.if",
+          "begin": "^\\s*(\\|)",
+          "end": "$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.preformatted.if"
+            }
+          },
+          "patterns": [
+            {
+              "name": "variable.language.system.if",
+              "match": "(?:\\$_[a-zA-Z0-9_]+|#_hidden)\\b"
+            },
+            {
+              "name": "variable.other.compound.if",
+              "match": "(?:#[a-zA-Z0-9_]+(?:@@?[a-zA-Z0-9_]+)?|@@?[a-zA-Z0-9_]+)\\$[a-zA-Z0-9_]+"
+            },
+            {
+              "name": "variable.other.constant.global.if",
+              "match": "\\$\\$[a-zA-Z0-9_]+"
+            },
+            {
+              "name": "variable.other.if",
+              "match": "(?:\\$|\\&)[a-zA-Z0-9_]+"
+            }
+          ]
         }
       ]
     },

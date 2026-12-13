@@ -142,7 +142,7 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 | `player_use` | Consumes 1 of `@item` from inventory (decrements `$_amount`). | `player_use <@item>` → (void) |
 | `player_has` | Checks if item is in `_inventory` with `$_amount > 0`, or anywhere inside a carried container (transitive). | `player_has <@item>` → `<bool>` |
 | `exists` | True if the reference is defined: a room (`#room`), an object (`@obj`, defined anywhere), or a variable (`$var`, `@obj$var`, `#room$var`, resolving by bubble-up). `&temp` holding a constructed reference string (e.g. `"@pia$price_bread"`) is resolved first — the dynamic-key membership test. | `exists <ref>` → `<bool>` |
-| `player_inventory_print` | Prints all carried items: bare name per item, `name (xN)` when amount > 1. | (void) → (void) |
+| `player_inventory_print` | Prints all carried items: bare name per item, `name (xN)` when amount > 1. Displayed names render `_` as spaces (e.g. `@silver_key` shows as `silver key`). | (void) → (void) |
 | `player_inventory` | Pushes refs to all direct inventory items (first on top) for `%var` loops — the default (stack) counterpart of `player_inventory_print`, e.g. `%item player_inventory` with `: player_drop $item` in the body drops everything. | (void) → `<item>...` |
 | `object_move` | Moves `@obj` to a `#room`, `#_hidden`, `_inventory`, or inside another object (`@parent`, nesting via the `$_location` parent pointer) and resets `$_amount` to `0`. Moves that would create a cycle are rejected. | `object_move <@obj> <#room\|@parent\|_inventory>` → (void) |
 | `object_hide` | Moves `@obj` to `#_hidden` (inaccessible in all rooms). | `object_hide <@obj>` → (void) |

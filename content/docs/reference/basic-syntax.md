@@ -130,30 +130,27 @@ If `$gold` is `15`, this prints:
 You found 15!
 ```
 
-### Raw Text Blocks (`[[RAW]]`)
+### Preformatted Lines (`|`)
 
 Normally, leading whitespace is *structure*: a text line's indented
 following lines belong to its block and are not printed separately.
-For preformatted output (ASCII maps, tables, aligned columns) wrap
-the lines in a raw block:
+For preformatted output (ASCII maps, tables, aligned columns), prefix
+each line with `|`:
 
 ```text
-[[RAW]]
-    [Library] -- [Hall]
-           |
-        [Crypt]
-[[/RAW]]
+|    [Library] -- [Hall]
+|           |
+|        [Crypt]
 ```
 
-The opener's indentation decides where the block sits (top level, or
-inside a `?` branch like any other line). Everything between
-`[[RAW]]` and the `[[/RAW]]` terminator line (matched by
-trimmed content at any indentation) is printed **verbatim**: leading
-spaces and blank lines are preserved, and content lines are never
-parsed as directives, commands, or objects. `$variables` still
+A line whose first non-whitespace character is `|` is preformatted:
+everything after the `|` is printed **verbatim** — leading spaces are
+content (not structure), and the content is never parsed as a
+directive, command, or object. The marker's own indentation decides
+where the line sits (top level, or inside a `?` branch like any other
+line). A bare `|` prints an empty line. `$variables` still
 interpolate per token; `..` glue and `\n` escapes are *not* processed
-inside a raw block. An unterminated block runs to the end of the
-enclosing section.
+on preformatted lines.
 
 ## Scripts (`:` vs `;`) and Control Flow
 
