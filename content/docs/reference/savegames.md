@@ -1,6 +1,20 @@
 ---
 title: Savegames
 weight: 160
+keywords:
+  - savegames
+  - save
+  - load
+  - save game
+  - savegame
+  - bookmark
+  - resume
+  - persistence
+  - storage
+  - reset
+  - state file
+  - current.if
+  - debugging save files
 ---
 
 # Savegames

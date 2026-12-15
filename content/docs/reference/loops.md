@@ -1,6 +1,19 @@
 ---
 title: Loops
 weight: 120
+keywords:
+  - loops
+  - loop
+  - while
+  - iterator
+  - for loop
+  - range
+  - repeat
+  - break
+  - continue
+  - return
+  - script control
+  - nested loops
 ---
 
 # Loops

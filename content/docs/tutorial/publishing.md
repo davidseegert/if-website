@@ -1,6 +1,20 @@
 ---
 title: Next Steps
 weight: 700
+keywords:
+  - tutorial
+  - next steps
+  - recap
+  - patterns
+  - publishing
+  - share game
+  - debugging
+  - checking
+  - inventory check
+  - elseif
+  - counter
+  - room visits
+  - distribution
 ---
 
 # Next Steps

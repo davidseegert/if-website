@@ -1,5 +1,16 @@
 ---
 title: Quick Reference
+keywords:
+  - quick reference
+  - cheat sheet
+  - cheatsheet
+  - syntax overview
+  - symbols
+  - placeholders
+  - reference card
+  - summary
+  - gotchas
+  - system variables
 ---
 
 # Quick Reference
@@ -65,6 +76,10 @@ $ torch_lit false
 | Variable | Description |
 | :--- | :--- |
 | `$_room` | Current room reference (e.g., `#kitchen`). |
+| `$_object` | Active object reference inside object context. |
+| `$_name` | Context display name (object `$ _name`, else room `$ _name`, else humanized fallback; empty outside context). |
+| `$_room_name` | Current room display name. |
+| `$_object_name` | Active object display name (empty outside object context). |
 | `$_location` | Location of an object (`_inventory`, `#room`, or `#_hidden`). |
 | `$_amount` | Quantity of an item currently in inventory. |
 | `$_taken` | `"true"` if the item has ever been picked up into inventory. |

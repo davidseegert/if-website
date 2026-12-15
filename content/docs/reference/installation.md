@@ -1,6 +1,20 @@
 ---
 title: Installation
 weight: 10
+keywords:
+  - installation
+  - install
+  - setup
+  - download
+  - prebuilt binary
+  - release
+  - build from source
+  - go
+  - golang
+  - prerequisites
+  - editor support
+  - vscode
+  - getting started
 ---
 
 # Installation

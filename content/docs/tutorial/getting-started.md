@@ -1,6 +1,18 @@
 ---
 title: Getting Started
 weight: 100
+keywords:
+  - tutorial
+  - getting started
+  - install
+  - setup
+  - new project
+  - scaffold
+  - run game
+  - first game
+  - beginner
+  - prerequisites
+  - escape room
 ---
 
 # Getting Started

@@ -2,6 +2,21 @@
 title: "Build Flags & Release Modes"
 weight: 5
 description: "Configure build tags to toggle dev builds, --debug runtime flags, embedded asset archives, and production hardening."
+keywords:
+  - build flags
+  - build tags
+  - tags
+  - dev build
+  - development build
+  - debug
+  - release mode
+  - production
+  - hardening
+  - logging
+  - scaffolding
+  - new project
+  - embedded assets
+  - encryption
 ---
 
 # Build Flags & Release Modes
@@ -14,7 +29,7 @@ If you are building the IF engine from source with Go, **build tags** (`-tags`) 
 
 | Build Tag | Purpose | Default State (Tag Omitted) |
 | :--- | :--- | :--- |
-| `dev` | Enables developer builds containing `--debug` mode (developer input commands, variable inspection, room dumps, and verbose logs). | **Disabled** (Production mode: all debug tools and `--debug` flags are stripped from the binary). |
+| `dev` | Enables developer builds containing `--debug` mode (developer input commands, variable inspection) and `--log` session logging. | **Disabled** (Production mode: all debug tools, `--debug`, and `--log` flags are stripped from the binary). |
 | `embedded` | Compiles your encrypted `assets.blob` archive directly into the binary via `go:embed`. | **Disabled** (Filesystem mode: the engine reads `.if` files from disk). |
 
 ## 1. Dev Build (`-tags dev`) & `--debug` Flag
@@ -31,7 +46,7 @@ go build -C if-lang -tags dev -o if ./cmd/if
 
 ### Running with `--debug`
 
-In dev builds, pass `--debug` (or `--dev` / `-debug`) at runtime to activate live debug tools:
+In dev builds, pass `--debug` (or `-debug`) at runtime to activate live debug tools:
 
 ```bash
 ./if-lang/if --debug
@@ -47,8 +62,11 @@ In dev builds, pass `--debug` (or `--dev` / `-debug`) at runtime to activate liv
 * **Room Teleportation:** Type `#room_name` (e.g., `#kitchen`, `#cell`) to jump directly to any room.
 * **Variable Scope Dump:** Type `$` to list all active variables in scope, or `$$` for global variables.
 * **Interactive Stack Inspection:** Type `_stack` to view the current Forth stack contents (`STACK: [item1 item2].`).
-* **Developer Input Commands:** Registers `_save [slot]`, `_load <slot>`, `_reset`, `_inventory`, and `_stack`.
-* **Verbose Engine Logging & Room Dump:** Prints room definition JSON dumps on each turn and streams logs to stdout/stderr.
+* **Developer Input Commands:** Registers `_save [slot]`, `_load <slot>`, `_reset`, `_inventory`, `_stack`, `_log`, and `_note`.
+
+### Session Logging (`--log`)
+
+In dev builds, `--log [full|misses|inputs]` (with optional `--log-name <name>` and `--log-dir <dir>`) writes per-session playtest logs to `log/[<name>_]<timestamp>.log`. It works independently of `--debug`, so you can log regular playtests without enabling cheat commands.
 
 ### Production Release Hardening
 

@@ -2,6 +2,21 @@
 title: "Web Server (HTML)"
 weight: 20
 description: "Run single-player games as a hosted web application with a graphic/sound frontend."
+keywords:
+  - web server
+  - html
+  - browser
+  - hosted
+  - http server
+  - rest api
+  - single-player
+  - web app
+  - port
+  - flags
+  - multimedia
+  - graphics
+  - audio
+  - online hosting
 ---
 
 # Single-Player Web Server
@@ -18,7 +33,7 @@ During development, launch the web server directly:
 ./if --server -port=8080 -game=data
 ```
 
-*(Tip: Add `--debug` to enable live variable inspection and verbose room dumps while testing.)*
+*(Tip: Add `--debug` to enable live variable inspection or `--log` to record playtest sessions while testing.)*
 
 ### Standalone Production Build
 

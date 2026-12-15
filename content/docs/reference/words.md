@@ -1,6 +1,21 @@
 ---
 title: Words
 weight: 140
+keywords:
+  - words
+  - scripting words
+  - built-in words
+  - stack
+  - forth
+  - operators
+  - math
+  - strings
+  - functions
+  - custom words
+  - dynamic dispatch
+  - reference
+  - dictionary
+  - execution model
 ---
 
 # Scripting Words
@@ -93,6 +108,7 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 | `<=` | Checks `n1 <= n2`. | `<= <n1> <n2>` → `<bool>` |
 | `random` | Random integer between `min` and `max` (inclusive). | `random <min> <max>` → `<int>` |
 | `pick` | Pops `N`, then pops `N` values and pushes one at random. | `pick <N> <v1>...<vN>` → `<val>` |
+| `to_number` | Converts a number or numeric string to a number. Invalid values push `ERROR`. Z-machine supports integers only. | `to_number <value>` → `<number\|ERROR>` |
 
 **Examples:**
 ```text
@@ -111,11 +127,17 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 | `str_len` | Character (Unicode rune) length of a string. | `str_len <str>` → `<int>` |
 | `str_lower` | Converts string to lowercase (ASCII + `ÄÖÜ`). | `str_lower <str>` → `<str>` |
 | `str_upper` | Converts string to uppercase (ASCII + `äöü`). | `str_upper <str>` → `<str>` |
+| `str_trim` | Strips leading and trailing whitespace. | `str_trim <str>` → `<str>` |
+| `str_starts_with` | Checks whether the string starts with the given prefix. | `str_starts_with <str> <prefix>` → `<bool>` |
+| `str_ends_with` | Checks whether the string ends with the given suffix. | `str_ends_with <str> <suffix>` → `<bool>` |
+| `str_split` | Splits the string on a separator and pushes the pieces, first piece on top, ready for `%part str_split $line ","`. Consecutive separators yield empty pieces; an empty separator pushes the whole string as one piece. | `str_split <str> <sep>` → `<piece1>...<pieceN>` |
 
 **Example:**
 ```text
 ? str_contains str_lower $secret "open"
     The password contains "open"!
+%part str_split str_trim $line ","
+    You entered: $part
 ```
 
 ### Variables
@@ -124,6 +146,7 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 | :--- | :--- | :--- |
 | `set` | Stores a value in `$var`, `$$var`, `#room$var`, `@obj$var`, or `&temp`. | `set <$var> <value>` → (void) |
 | `get` | Pushes a variable's value onto the stack. | `get <$var>` → `<value>` |
+| `unset` | Removes a stored variable value so the authored default applies again. Runtime-created variables cease to exist (`exists` becomes false); temp variables are deleted immediately. System variables are read-only. | `unset <$var\|&temp>` → (void) |
 
 {{< alert type="note" >}}
 To increment or decrement a variable, compose `+` or `-` with `set`:
@@ -141,62 +164,73 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 | `player_drop` | Removes 1 from inventory and places `@item` in the current room. | `player_drop <@item>` → (void) |
 | `player_use` | Consumes 1 of `@item` from inventory (decrements `$_amount`). | `player_use <@item>` → (void) |
 | `player_has` | Checks if item is in `_inventory` with `$_amount > 0`, or anywhere inside a carried container (transitive). | `player_has <@item>` → `<bool>` |
-| `exists` | True if the reference is defined: a room (`#room`), an object (`@obj`, defined anywhere), or a variable (`$var`, `@obj$var`, `#room$var`, resolving by bubble-up). `&temp` holding a constructed reference string (e.g. `"@pia$price_bread"`) is resolved first — the dynamic-key membership test. | `exists <ref>` → `<bool>` |
-| `player_inventory_print` | Prints all carried items: bare name per item, `name (xN)` when amount > 1. Displayed names render `_` as spaces (e.g. `@silver_key` shows as `silver key`). | (void) → (void) |
+| `exists` | True if the reference is defined: a room (`#room`), an object (`@obj`, defined anywhere), a variable (`$var`, `@obj$var`, `#room$var`, resolving by bubble-up), or a word reference (`~word`, `~@obj^word`, `~#room^word`). `&temp` holding a reference is resolved first. | `exists <ref>` → `<bool>` |
+| `player_inventory_print` | Prints all carried items: bare name per item, `name (xN)` when amount > 1. Displayed names use the object's `$ _name` (including inherited `< parent` names) when set, otherwise `_` is rendered as spaces (e.g. `@silver_key` shows as `silver key`). The header and empty-inventory texts come from `_message_inventory_header` / `_message_inventory_empty`; unset means silent (items still print). | (void) → (void) |
+| `room_name` | Pushes the display name of a room reference: authored `$ _name` or humanized room id (no leading `#`). | `room_name <#room>` → `<string>` |
+| `object_name` | Pushes the display name of an object reference: authored `$ _name` (including inherited `< parent` names) or humanized canonical id. | `object_name <@obj>` → `<string>` |
+| `current_room_name` | Pushes the current room's display name (same as `$_room_name`). | `current_room_name` → `<string>` |
+| `current_object_name` | Pushes the active object's display name (same as `$_object_name`; empty outside object context). | `current_object_name` → `<string>` |
 | `player_inventory` | Pushes refs to all direct inventory items (first on top) for `%var` loops — the default (stack) counterpart of `player_inventory_print`, e.g. `%item player_inventory` with `: player_drop $item` in the body drops everything. | (void) → `<item>...` |
+| `ambiguous_objects` | Pushes refs to the objects tied for the most recent ambiguous command (first candidate on top) for `%var` loops; pushes nothing after an unambiguous match. Intended for `~on_ambiguous` hooks, e.g. `%key ambiguous_objects`. | (void) → `<obj>...` |
 | `object_move` | Moves `@obj` to a `#room`, `#_hidden`, `_inventory`, or inside another object (`@parent`, nesting via the `$_location` parent pointer) and resets `$_amount` to `0`. Moves that would create a cycle are rejected. | `object_move <@obj> <#room\|@parent\|_inventory>` → (void) |
 | `object_hide` | Moves `@obj` to `#_hidden` (inaccessible in all rooms). | `object_hide <@obj>` → (void) |
 | `object_show` | Moves `@obj` into the **current room**. | `object_show <@obj>` → (void) |
 | `object_parent` | Pushes the object's direct parent: `@parent`, `#room`, `_inventory`, or `#_hidden`. State `$_location` wins over the authored `$ _location` default. | `object_parent <@obj>` → `<parent>` |
 | `object_inside` | Pushes `true` if the ancestor (object or room) appears anywhere in the object's parent chain. | `object_inside <@obj> <@ancestor\|#room>` → `<bool>` |
 | `object_count` | Pushes the number of direct children of `@obj`. | `object_count <@obj>` → `<n>` |
-| `object_children_print` | Prints `@obj`'s direct children, one per line (like `player_inventory_print` for containers). Prints the `_message_contents_empty` config text when empty. | `object_children_print <@obj>` → (void) |
+| `object_children_print` | Prints `@obj`'s direct children, one per line (like `player_inventory_print` for containers), using display names (`$ _name` or humanized fallback). Prints the `_message_contents_empty` config text when empty; unset means silent. | `object_children_print <@obj>` → (void) |
 | `object_children` | Pushes refs to all direct children (first child on top) for `%var` loops — `%var` pops the whole stack into its snapshot: `%item object_children @chest` with `: player_take $item` in the body takes everything. Pushes nothing when empty. Bare name = stack (default). | `object_children <@obj>` → `<child>...` |
+| `objects_here` | Pushes refs to every direct occupant of the current room (state-placed, authored `$ _location` default, or room-local home), first on top, sorted by display name. Inventory items, hidden objects, and objects inside containers do not match. Pushes nothing when the room is empty. | `objects_here` → `<obj>...` |
 
 ### Interactive Input
 
-| Word | Description | Usage / Stack Effect |
-| :--- | :--- | :--- |
-| `input` | Waits for a line of text and pushes it as a quoted string. | (void) → `<string>` |
-| `input_word` | Keeps prompting until a single word (no spaces) is entered. | (void) → `<word>` |
-| `input_number` | Keeps prompting until an integer between `min` and `max` is entered. | `input_number <min> <max>` → `<int>` |
-| `input_float` | Keeps prompting until a number between `min` and `max` is entered. | `input_float <min> <max>` → `<float>` |
-| `input_password` | Masks input and pushes the salted SHA-512 hash string. | (void) → `<hash>` |
+Interactive prompts (`text`, `word`, `number`, `float`, `password`, `object`) use `> <type$var[:min..max]> [prompt]` statements rather than Forth stack words so `:` scripts stay purely synchronous and turn boundaries stay clean. See [Multiple Choice & Input]({{< ref "docs/reference/choices.md" >}}).
 
 **Example:**
 ```text
-Enter a number from 1 to 10:
-: set &guess input_number 1 10
+> <number&guess:1..10> Enter a number from 1 to 10:
 You guessed &guess .. !
 ```
 
-## Custom Words (`data/words/`)
+## Custom Words (`^`), References (`~`), and Dynamic Dispatch
 
-You can create your own reusable scripting words by adding `.if` files to `data/words/`. The filename (without `.if`) becomes the new word name.
+Define reusable Forth words with `^ name` in:
+* **Global scope:** `data/words.if` and `data/words/*.if` (filenames are purely organizational).
+* **Room scope:** directly inside a `rooms/<room>.if` file (including `^ _enter` and `^ _exit`).
+* **Object scope:** indented inside an `@ object` block (including `objects/*.if` templates, inherited via `< parent` and overridable by child objects).
 
-### Simple Custom Word (`data/words/hello.if`)
+Overriding a built-in word or defining duplicate `^ name` entries in the same scope is an error. Room/object words may shadow global `^` words.
+
+### Calling Custom Words
+
+* Bare `name` or `^name` resolves **Object → `< parent` → Room → Global**.
+* `^^name` explicitly calls a **global** word (bypassing local shadowing).
+* `@obj^name`, `#room^name`, `#room@obj^name`, `@@obj^name` call a scoped word directly (temporarily switching context to that object/room).
+* Lines starting with **`:`** clear the stack before running; lines starting with **`;`** preserve the caller's stack so arguments and return values flow through.
 
 ```text
-: print "Hello World!"
+' data/words.if
+^ square
+    ; * dup
 ```
 
-Call it anywhere with:
+Calling `: print square 5` pushes `5`, runs `; * dup` (`25`), and prints `25`.
+
+### Word References (`~`), `call`, and `word_of`
+
+| Word | Description | Usage / Stack Effect |
+| :--- | :--- | :--- |
+| `call` | Pops a word reference (`~word`, `~@obj^word`, `~#room^word`, or a variable holding one) and executes it, preserving remaining stack items as arguments/returns. | `call <~word>` → `(...)` |
+| `word_of` | Resolves `^ name` dynamically on a runtime `@object` (walking `< parent` templates) or `#room`. Pushes the scoped word reference, or `""` if not defined. | `word_of <@obj\|#room> <~name>` → `<~ref\|"">` |
+
+Prefixing a word with `~` pushes a **Word reference** onto the stack without executing it (`~heal`, `~^^heal`, `~@wirt^on_ask`, `~#krypta^on_tick`):
 
 ```text
-: hello
+' Dynamic dispatch to per-NPC ^ on_ask words
+! ask <object$person> <text$topic>
+    : set &fn word_of $person ~on_ask
+    ? exists &fn
+        : call &fn $topic
+    ~
+        No answer.
 ```
-
-### Custom Word with Arguments (`:` vs `;`)
-
-* Lines starting with **`:`** clear the stack before running.
-* Lines starting with **`;`** **preserve** the caller's stack so your custom word can consume arguments pushed by the caller!
-
-**Example (`data/words/square.if`):**
-```text
-; * dup
-```
-
-Calling `: print square 5`:
-1. `5` is pushed onto the stack.
-2. `square` runs `; * dup`: `dup` duplicates `5` (`5 5`), and `*` multiplies them (`25`).
-3. `print` pops `25` and displays `25`.

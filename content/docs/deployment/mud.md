@@ -2,6 +2,21 @@
 title: "Multiplayer MUD"
 weight: 40
 description: "Host a persistent Multi-User Dungeon (MUD) for real-time multiplayer exploration."
+keywords:
+  - mud
+  - multiplayer
+  - multi-user dungeon
+  - server
+  - client
+  - login
+  - accounts
+  - users
+  - real-time
+  - online
+  - persistent world
+  - hosting
+  - rooms
+  - chat
 ---
 
 # Multiplayer MUD Server
@@ -56,17 +71,13 @@ $ username ""
 $ password ""
 
 ! login
-    Username:
-    : set $username input
-    Password:
-    : set $password input_password
+    > <text$username> Username:
+    > <password$password> Password:
     : mud_login $username $password
 
 ! create_user
-    Username:
-    : set $username input
-    Password:
-    : set $password input_password
+    > <text$username> Username:
+    > <password$password> Password:
     : mud_create_user $username $password
 
 ! quit

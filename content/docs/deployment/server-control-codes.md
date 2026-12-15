@@ -2,6 +2,21 @@
 title: "Client Control Codes"
 weight: 22
 description: "Control your web interface, canvas graphics, music, and sound effects using script signals."
+keywords:
+  - control codes
+  - protocol
+  - signals
+  - canvas
+  - graphics
+  - images
+  - music
+  - audio
+  - sound effects
+  - multimedia
+  - custom tags
+  - inline tags
+  - web client
+  - client signals
 ---
 
 # Client Control Codes
@@ -20,8 +35,9 @@ In plain terminal modes (`if-cli`, Z-Machine, Glulx, C89, and ES5 JavaScript hos
 
 ### System Controls
 
-* **`[[PASSWORD_MODE]]`**: Signals the web client to switch the input box to `type="password"` for masked password entry (used automatically before `input_password`).
+* **`[[PASSWORD_MODE]]`**: Signals the web client to switch the input box to `type="password"` for masked password entry (used automatically before `> <password$var>`).
 * **`[[CHOICE_START]]`** / **`[[CHOICE_END]]`** / **`[[CHOICE_CLEAR]]`**: Marks choice option lists and instructs web clients to render or clear choice buttons.
+* **`[[PRE_START]]`** / **`[[PRE_END]]`**: Wraps a contiguous block of preformatted (`|`) output when `_pre_control_codes` is `true`. The default browser shell renders the enclosed lines inside a `<pre>` element (with no built-in styling overrides); custom clients can ignore or map these tags as needed.
 
 ### Graphical Canvas Layouts
 

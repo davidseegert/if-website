@@ -1,6 +1,22 @@
 ---
 title: File Structure
 weight: 20
+keywords:
+  - file structure
+  - project layout
+  - folders
+  - directories
+  - files
+  - data folder
+  - rooms
+  - objects
+  - commands
+  - aliases
+  - ignore
+  - variables
+  - config
+  - minimal project
+  - scaffold
 ---
 
 # File Structure
@@ -22,19 +38,23 @@ project/
 │   │   └── _login.if        # Login room used in multiplayer MUD mode (#_login)
 │   ├── objects/             # Global objects and reusable parent templates
 │   │   └── furniture.if
-│   ├── words/               # Custom scripting words (used via : word_name)
-│   │   └── heal.if
-│   ├── callbacks/           # Automatic game-loop hook scripts
-│   │   ├── onLoad.if
-│   │   ├── beforeInput.if
-│   │   ├── afterInput.if
-│   │   ├── beforeOutput.if
-│   │   └── afterOutput.if
+│   ├── words.if             # Global custom ^ words
+│   ├── words/               # Optional extra global ^ word files
+│   │   └── combat.if
+│   ├── callbacks.if         # Automatic game-loop ^ hooks
+│   ├── callbacks/           # Optional extra game-loop ^ hook files
+│   │   ├── on_load.if
+│   │   ├── before_input.if
+│   │   ├── after_input.if
+│   │   ├── before_output.if
+│   │   └── after_output.if
 │   ├── commands.if          # Global player commands
 │   ├── commands/            # Optional extra global command files
 │   │   └── logout.if
 │   ├── aliases.if           # Word synonyms (blank-line-separated groups)
 │   ├── aliases/             # Optional modular alias files
+│   ├── ignore.if            # Optional filler words for strict command matching
+│   ├── ignore/              # Optional modular ignore word files
 │   ├── config.if            # Engine settings (_start_room, _prompt, messages)
 │   ├── config/              # Optional modular config files
 │   ├── variables.if         # Initial global persistent variables
@@ -106,6 +126,10 @@ n
 
 See [Aliases]({{< ref "docs/reference/aliases.md" >}}) for details.
 
+#### `data/ignore.if` and `data/ignore/`
+
+Optional lists of filler words (articles, prepositions, polite words) separated by whitespace or newlines (`'` comments allowed). When present, commands reject unconsumed words that are not listed here. See [Commands]({{< ref "docs/reference/commands.md" >}}).
+
 #### `data/variables.if`
 
 Declares starting values for global persistent variables:
@@ -125,15 +149,16 @@ $ _message_unknown_command "No command recognized."
 $ _message_empty_input ""
 $ _message_inventory_empty "Inventory is empty."
 $ _choice_control_codes false
+$ _pre_control_codes false
 ```
 
-#### `data/words/`
+#### `data/words.if` and `data/words/`
 
-Contains custom reusable scripting words. The filename becomes the word name (for instance, `data/words/heal.if` lets scripts call `: heal`).
+Contains custom reusable scripting words defined with `^ name` (for instance, `^ heal` lets scripts call `: heal`). Filenames inside `data/words/` are purely organizational; `^` words can also be scoped locally inside rooms and `@ objects`.
 
-#### `data/callbacks/`
+#### `data/callbacks.if` and `data/callbacks/`
 
-Contains optional hook scripts (`onLoad.if`, `beforeInput.if`, `afterInput.if`, `beforeOutput.if`, `afterOutput.if`, and command hooks) that run automatically during the game loop. See [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
+Contains optional `snake_case` game-loop hooks (`^ on_load`, `^ before_input`, `^ after_input`, `^ before_output`, `^ after_output`, and command hooks) that run automatically during the game loop. See [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
 
 #### `data/server/`
 

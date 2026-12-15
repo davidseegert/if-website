@@ -1,0 +1,38 @@
+{{- $pages := where .Site.AllPages "Section" "docs" -}}
+{{- $pages = where $pages "Kind" "in" (slice "page" "section") -}}
+{{- $docs := slice -}}
+{{- range sort $pages "RelPermalink" "asc" -}}
+    {{- $dir := "" -}}
+    {{- with .File -}}{{- $dir = .Dir -}}{{- end -}}
+    {{- $section := "Overview" -}}
+    {{- if strings.HasPrefix $dir "docs/tutorial/" -}}
+        {{- $section = "Tutorial" -}}
+    {{- else if strings.HasPrefix $dir "docs/reference/" -}}
+        {{- $section = "Reference" -}}
+    {{- else if strings.HasPrefix $dir "docs/deployment/" -}}
+        {{- $section = "Deployment" -}}
+    {{- end -}}
+    {{- $headings := slice -}}
+    {{- range .Fragments.Headings -}}
+        {{- $headings = $headings | append (dict "id" .ID "text" (.Title | plainify | htmlUnescape) "level" .Level) -}}
+        {{- range .Headings -}}
+            {{- $headings = $headings | append (dict "id" .ID "text" (.Title | plainify | htmlUnescape) "level" .Level) -}}
+            {{- range .Headings -}}
+                {{- $headings = $headings | append (dict "id" .ID "text" (.Title | plainify | htmlUnescape) "level" .Level) -}}
+                {{- range .Headings -}}
+                    {{- $headings = $headings | append (dict "id" .ID "text" (.Title | plainify | htmlUnescape) "level" .Level) -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $docs = $docs | append (dict
+        "title" .Title
+        "url" .RelPermalink
+        "section" $section
+        "description" (.Description | default "" | plainify | htmlUnescape)
+        "keywords" (.Params.keywords | default slice)
+        "headings" $headings
+        "content" (.Plain | default "" | htmlUnescape)
+    ) -}}
+{{- end -}}
+{{- $docs | jsonify -}}

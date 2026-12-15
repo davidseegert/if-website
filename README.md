@@ -32,6 +32,19 @@ hugo --minify
 └── static/             # CSS, JS, images, and TextMate grammar
 ```
 
+## Docs Search
+
+Search is a vanilla-JS full-text index generated at build time to `search-index.json` (`layouts/index.search.json`, using the custom `Search` output format in `hugo.toml`). The header search bar loads the index lazily and ranks `title`, `keywords`, headings, description, and full page text.
+
+Add search terms and synonyms to a docs page with frontmatter `keywords`:
+
+```yaml
+keywords:
+  - aliases
+  - synonym
+  - shorthand
+```
+
 ## Related Repositories
 
 - **Engine & Compiler (`if-lang`)**: <https://github.com/davidseegert/if-lang>

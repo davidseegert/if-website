@@ -2,6 +2,22 @@
 title: "MUD Commands"
 weight: 41
 description: "Communicate, emote, and trade items with other players inside the MUD."
+keywords:
+  - mud commands
+  - multiplayer commands
+  - chat
+  - say
+  - emote
+  - whisper
+  - tell
+  - trade
+  - give
+  - inventory
+  - online players
+  - who
+  - social
+  - presence
+  - mud words
 ---
 
 # Multiplayer MUD Commands

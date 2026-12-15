@@ -1,6 +1,19 @@
 ---
 title: System Variables
 weight: 100
+keywords:
+  - system variables
+  - built-in variables
+  - read-only variables
+  - state file
+  - config
+  - configuration
+  - config.if
+  - messages
+  - engine settings
+  - room variable
+  - location
+  - inventory amount
 ---
 
 # System Variables & Configuration
@@ -24,6 +37,9 @@ These variables are maintained automatically by the engine and persisted in `sav
           : player_take $_object
           You pick up $_object .. .
   ```
+* **`$_name`**: Display name of the current script context: the active object's `$ _name` inside an object, otherwise the current room's `$ _name`, falling back to the humanized canonical identifier. Empty outside room/object context. `$ _name "..."` is definition metadata authored in a room or object (not persisted in save state); object names inherit through `< parent`. Explicit scoped reads `@obj$_name`, `#room$_name`, and `#room@obj$_name` work everywhere. Display names never affect parsing, aliases, matching, or save keys.
+* **`$_room_name`**: Display name of the current room (authored `$ _name` or humanized room identifier), even inside object context.
+* **`$_object_name`**: Display name of the active object context, or empty string outside object context.
 * **`$_focus`**: The last object the player explicitly referenced (for example, `@mara`). When a later command omits the object, the engine tries that object's commands as a late fallback. It is cleared whenever the player changes rooms, and it is stored in the active state file so a reload can continue the same interaction.
   ```text
   > ask mara about batavia
@@ -41,7 +57,7 @@ These variables are maintained automatically by the engine and persisted in `sav
   ```
 * **`$_taken`**: Set to `"true"` on an object (`@key$_taken`, or bare `$_taken` inside an object/template) the first time it is picked up with `player_take`, so you can check whether an item was ever collected—even if it was later dropped or used.
 * **`$_mud`**: Evaluates dynamically to `"true"` in multiplayer MUD mode, or `"false"` in single-player CLI/Web/compiled modes.
-* **`$_input`**: Holds the trimmed raw input line entered by the player for the current turn (`""` before the first input or after a reset). It is updated once per turn for main player input and is not overwritten by script prompts (`input`, `input_word`, `input_number`, `input_float`, `input_password`, `input_choice`).
+* **`$_input`**: Holds the trimmed raw input line entered by the player for the current turn (`""` before the first input or after a reset). It is updated once per turn for main player input and is not overwritten by `>` choice or typed-input prompts (`> <text$var>`, `> <number&n:1..10>`, etc.).
   ```text
   ! north
   ! south
@@ -77,8 +93,41 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | `_start_room` | `"#_main"` | Initial room loaded when starting or resetting (`#_login` in MUD mode). |
 | `_language` | `"EN"` | Default i18n message language (`EN`, `DE`, etc.). |
 | `_prompt` | `"> "` | Prompt displayed before player input. |
-| `_message_unknown_command` | (i18n default) | Custom message printed when no command matches. |
-| `_message_empty_input` | (none) | Optional message printed when the player presses Enter on a blank line. |
-| `_message_inventory_empty` | `"Inventory is empty."` | Message printed by `player_inventory` when carrying nothing. |
-| `_message_inventory_header` | `"Inventory:"` | Header printed above items by `player_inventory`. |
+| `_message_unknown_command` | (unset — silent) | Message printed when no command matches. See [Executable Messages](#executable-messages-_message_) below. |
+| `_message_empty_input` | (unset — silent) | Message printed when the player presses Enter on a blank line. |
+| `_message_inventory_empty` | (unset — silent) | Message printed by `player_inventory_print` when carrying nothing. |
+| `_message_inventory_header` | (unset — silent) | Header printed above items by `player_inventory_print` (items still print when unset). |
+| `_message_contents_empty` | (unset — silent) | Message printed by `object_children_print` when a container is empty. |
+| `_message_current_room` | (unset — silent) | Message printed by the built-in `room` command, e.g. `"ROOM: $_room_name .. ."` |
+| `_message_mud_disabled` | (unset — silent) | Message printed when a single-player command (`save`, `load`, `reset`) is used in MUD mode. `&_command` holds the command name; a legacy `%s` placeholder is also substituted by the Go engine. |
+| `_message_object_not_found` | (unset — falls back to `_message_unknown_command`) | Near-miss message when a verb that works on some object is used with an object that is not in scope (`take dragon`). `&_command` = verb, `&_object` = requested words. |
+| `_message_cant_do_that` | (unset — falls back to `_message_unknown_command`) | Near-miss message when an in-scope object has no such command (`kick duck`). `&_object` = object, `&_command` = leftover words. |
+| `_message_missing_object` | (unset — falls back to `_message_unknown_command`) | Near-miss message when a verb that works on some object is used with no object (`take`). `&_command` = verb. |
+| `_message_ambiguous` | (unset — falls back to `_message_unknown_command`) | Message printed when two or more distinct objects tie for a command. `&_objects` = comma-separated names, `&_command` = matched verb (empty for a bare object name). |
 | `_choice_control_codes` | `false` | Forces `[[CHOICE_START]]` / `[[CHOICE_END]]` wrapper tags on choice menus when `true`. |
+| `_pre_control_codes` | `false` | Enables `[[PRE_START]]` / `[[PRE_END]]` wrapper tags around contiguous preformatted (`|`) output blocks when `true`. |
+
+### Executable Messages (`_message_*`)
+
+The engine itself is **silent** whenever a `_message_*` key is unset or empty — there are no built-in English defaults for these messages. Games opt in by declaring the keys they want, for example in the starter `config.if` created by `./if --new`.
+
+A `_message_*` value is **executable `.if` text**, not a plain template string:
+
+* Ordinary text is parsed like a one-line text block, so `..` glue and variable references work: `"ROOM: $_room .. ."`, `"You don't see any &_object here."`
+* Temporary variables set by the parser for that situation are available as `&name`: `&_command`, `&_object`, and `&_objects`.
+* Or the whole value can be a word reference naming a `^` word — `$ _message_ambiguous ~on_ambiguous` runs the `^ on_ambiguous` word from `words.if` / `words/*.if`. Inside such a hook, the `ambiguous_objects` word pushes the tied objects for `%var` loops.
+
+```text
+' data/config.if
+$ _message_unknown_command "No command recognized."
+$ _message_current_room "ROOM: $_room .. ."
+$ _message_ambiguous ~on_ambiguous
+
+' data/words.if
+^ on_ambiguous
+    Which do you mean: &_objects .. ?
+    %key ambiguous_objects
+        $key .. ?
+```
+
+Near-miss diagnostics run before the unknown-command fallback, and only when the corresponding message is configured; otherwise input falls through to `_message_unknown_command` (wrapped in the `before_unknown_command` / `after_unknown_command` callbacks). See [Commands]({{< ref "docs/reference/commands.md" >}}) for the exact cases. The same behavior applies in the Go engine and every compiled runtime (C, JS, Z-machine, Glulx).

@@ -1,6 +1,21 @@
 ---
 title: Commands
 weight: 60
+keywords:
+  - commands
+  - command
+  - verb
+  - action
+  - parser
+  - command patterns
+  - placeholders
+  - filler words
+  - ignore.if
+  - matching
+  - priority
+  - ambiguity
+  - object references
+  - commands.if
 ---
 
 # Commands
@@ -42,6 +57,8 @@ Available only while the player is in that room:
     : goto #kitchen
 ```
 
+When multiple commands match an input, the parser selects the **most specific** pattern (most tokens) first. Remaining ties are broken by small bonuses — an **exact** word match beats an alias match, and words appearing **in pattern order** beat the same words out of order — before falling back to earliest definition. The same scoring applies to object commands, room commands, and global commands in every runtime.
+
 ### Object-Specific Commands
 
 Defined inside an `@` object block; available whenever the object is in the room or in the player's inventory:
@@ -53,13 +70,21 @@ Defined inside an `@` object block; available whenever the object is in the room
         You pick up the key.
 ```
 
-## Bag-of-Words Matching
+## Bag-of-Words Matching & Filler Words (`data/ignore.if`)
 
-The command parser matches words in **any order** and ignores extra filler words unless a placeholder captures them. For example, `! open` on `@ drawer` matches:
+The command parser matches words in **any order**. Before matching, player input is sanitized: punctuation outside quotes (`,`, `!`, `?`, `;`, `:`, and `.` except inside decimal numbers like `3.14`) is treated as a separator, while apostrophes inside words (`captain's`) and text inside `"..."` quotes are preserved.
 
-* `open drawer`
-* `drawer open`
-* `open the drawer`
+By default (when no `data/ignore.if` or `data/ignore/*.if` exists), extra unconsumed words are ignored so `! open` on `@ drawer` matches `open drawer`, `drawer open`, and `open the drawer`.
+
+### Strict Matching with `ignore.if`
+
+If **`data/ignore.if`** (or any `.if` file in **`data/ignore/`**) is present, the parser switches to **strict leftover checking**:
+
+* Only words listed in `ignore.if` / `ignore/*.if` (plus `'` comments and blank lines) may be left unconsumed after matching a command, bare object, or the built-in `room` command.
+* If any non-ignored word remains (such as `sea` in `look at sea` when only `! look` is defined), the match is rejected instead of triggering a false positive.
+* Words listed in `ignore.if` can still be explicitly required by a pattern (for example, `! put <object$item> in <object$box>` still matches `in`).
+* `<word$var>` skips ignored filler words, and `<text$var>` skips leading ignored words while keeping interior filler words intact.
+* An empty `ignore.if` enables strict matching with zero allowed filler words.
 
 Each input word can be spent **only once** across the whole match. The words
 that matched the object (its mandatory and optional names) are consumed first;
@@ -72,6 +97,51 @@ rule applies inside a single pattern: `! double double` does not match the
 input `double`. This pooling is implemented identically in the Go engine and
 in every compiled runtime (C, JS, Z-machine, Glulx) — see conformance case
 `14_parrot_word_once`.
+
+## When Nothing Matches: Diagnostics & Ambiguity
+
+If no command executes, the parser does not immediately give up. It first
+classifies near-misses (ignoring words listed in `ignore.if`) and runs the
+matching `_message_*` config handler — if that handler is configured. These
+messages are executable `.if` text (or `~word` references); see
+[System Variables]({{< ref "docs/reference/system-variables.md" >}}). Unset
+messages fall through to the next case, ending at `_message_unknown_command`
+(silent when unset), all wrapped in `before_unknown_command` /
+`after_unknown_command`:
+
+| Situation | Example | Message | Sets |
+| :--- | :--- | :--- | :--- |
+| Object in scope, but it has no such command | `kick duck` when `@duck` only defines `! talk` | `_message_cant_do_that` | `&_command` = leftover words (`kick`), `&_object` = object (`duck`) |
+| Verb works on some object somewhere, but the named object is not in scope | `take dragon` when some object defines `! take` | `_message_object_not_found` | `&_command` = verb (`take`), `&_object` = remaining words (`dragon`) |
+| Verb works on some object, but no object was named | `take` with no global `! take` | `_message_missing_object` | `&_command` = verb (`take`) |
+| Anything else | `quit sea` when `quit` is never an object command | `_message_unknown_command` | — |
+
+Verbs that are never used on any `@` object do **not** trigger the
+`_message_object_not_found` / `_message_missing_object` messages.
+
+### Ambiguous Objects
+
+When two **distinct** objects (stacked `@` aliases of one object do not
+count) tie for the best score — for an object command or a bare object name —
+the parser runs `_message_ambiguous` instead of silently picking the first
+match. `&_objects` holds the tied display names (`red key, blue key`) and
+`&_command` the matched verb (empty for a bare name). Inside a
+`~on_ambiguous` word hook, the `ambiguous_objects` word pushes the tied refs:
+
+```text
+' data/config.if
+$ _message_ambiguous ~on_ambiguous
+
+' data/words.if
+^ on_ambiguous
+    Which do you mean: &_objects .. ?
+    %key ambiguous_objects
+        $key .. ?
+```
+
+Exact-match and word-order bonuses run before ambiguity detection, so a
+genuinely better match resolves the tie cleanly; only true ties are
+ambiguous. See conformance case `25_parser_diagnostics_ambiguity`.
 
 ## Object References in Patterns
 
@@ -98,12 +168,15 @@ Works identically in the Go engine and all compiled runtimes (conformance case `
 
 ## Command Placeholders
 
-Commands can capture dynamic values from what the player typed into temporary variables that exist for that command's execution:
+Commands can capture dynamic values from what the player typed into command-scoped (`$var`) or temporary (`&var`) variables:
 
-* `<number$varname>` — Captures a numeric value.
-* `<word$varname>` — Captures a single non-numeric word.
-* `<object$varname>` — Matches an accessible object (in the room or inventory, picking the highest match score) and binds `@obj`.
-* `<text$varname>` — Captures all remaining unused input words joined with spaces (requires at least 1 word).
+* `<number$var[:min..max]>` — Captures a numeric value, optionally bounded by an inclusive range (e.g. `<number$amount:1..100>`, `<number&n:1..>`, `<number$bet:1..$gold>`).
+* `<float$var[:min..max]>` — Captures a floating-point number with optional `:min..max` range.
+* `<word$var>` — Captures a single word.
+* `<object$var>` — Matches an accessible object (in the room or inventory, picking the highest match score) and binds `@obj`.
+* `<text$var>` — Captures all remaining unused input words joined with spaces (requires at least 1 word).
+
+Use `$var` (command-local) or `&var` (temporary variable) interchangeably in `<...>`. The same `<type$var[:min..max]>` syntax is also used for interactive `>` input prompts (see [Multiple Choice & Input]({{< ref "docs/reference/choices.md" >}})).
 
 ### Example
 
@@ -130,9 +203,9 @@ When the player types `buy 3 potions`:
 * `<text$...>` consumes all remaining unmatched words after the other elements and fails to match if nothing is left.
 * Captured variables are temporary and live only for the duration of that command.
 
-## Internal Hooks (`! _...`)
+## Lifecycle Hooks (`^ _...`)
 
-Commands whose name starts with an underscore `_`—such as `! _enter` and `! _exit`—are internal lifecycle hooks and can **never** be triggered directly by player input. See [Rooms]({{< ref "docs/reference/rooms.md" >}}).
+Room lifecycle hooks (`^ _enter` and `^ _exit`) and global game-loop hooks (`callbacks.if` / `callbacks/*.if`) are defined with `^` rather than `!`, keeping `!` strictly for player-facing commands. See [Rooms]({{< ref "docs/reference/rooms.md" >}}) and [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
 
 ## See Also
 

@@ -1,6 +1,19 @@
 ---
 title: Testing (.iftest)
 weight: 195
+keywords:
+  - testing
+  - tests
+  - test
+  - iftest
+  - automated tests
+  - test runner
+  - assertion
+  - assert
+  - failure report
+  - ci
+  - story tests
+  - regression tests
 ---
 
 # Testing Stories (`.iftest`)

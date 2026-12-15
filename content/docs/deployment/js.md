@@ -2,6 +2,21 @@
 title: "ES5 JavaScript (UMD)"
 weight: 37
 description: "Compile single-player .if games into a standalone, zero-dependency ES5 UMD JavaScript file for browsers, Node.js, and embedded JS engines."
+keywords:
+  - javascript
+  - js
+  - es5
+  - umd
+  - browser
+  - node
+  - nodejs
+  - embedded
+  - host api
+  - localstorage
+  - standalone
+  - single html
+  - module
+  - web player
 ---
 
 # ES5 JavaScript Compiler (`.js`)

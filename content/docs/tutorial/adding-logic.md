@@ -1,6 +1,18 @@
 ---
 title: Logic and State
 weight: 500
+keywords:
+  - tutorial
+  - logic
+  - state
+  - conditionals
+  - if else
+  - conditional objects
+  - inventory
+  - puzzle
+  - drawer
+  - key
+  - boolean
 ---
 
 # Logic and State

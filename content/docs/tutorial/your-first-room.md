@@ -1,6 +1,17 @@
 ---
 title: Your First Room
 weight: 200
+keywords:
+  - tutorial
+  - first room
+  - rooms
+  - starting room
+  - main room
+  - hot reload
+  - line breaks
+  - testing
+  - game loop
+  - beginner
 ---
 
 # Your First Room

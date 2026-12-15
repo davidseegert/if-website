@@ -1,6 +1,17 @@
 ---
 title: Adding Objects
 weight: 300
+keywords:
+  - tutorial
+  - objects
+  - desk
+  - drawer
+  - adjectives
+  - optional words
+  - props
+  - items
+  - defining objects
+  - adding objects
 ---
 
 # Adding Objects

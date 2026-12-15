@@ -2,6 +2,21 @@
 title: "WebAssembly (WASM)"
 weight: 30
 description: "Compile and deploy your game as a standalone, serverless browser application."
+keywords:
+  - wasm
+  - webassembly
+  - browser
+  - serverless
+  - static hosting
+  - github pages
+  - netlify
+  - vercel
+  - wasm-dist
+  - mime types
+  - localstorage
+  - offline
+  - standalone
+  - encrypt
 ---
 
 # WebAssembly (WASM) Deployment
@@ -12,22 +27,60 @@ Player progress and variables are saved locally in the browser's `localStorage`,
 
 ## 1. Quick Start: Building the WASM Package
 
-Run the automated build script from the repository root:
+Run the following commands from the repository root. Only the Go toolchain is required.
+
+### Step 1: Build the Encryptor
 
 ```bash
-# Set executable permissions if needed
-chmod +x ./wasm.sh
-
-# Build the WASM bundle
-./wasm.sh
+go build -C if-lang -o if-encrypt ./cmd/if-encrypt
 ```
 
-### What `wasm.sh` Does
+### Step 2: Encrypt Your Game
 
-1. Compiles the asset encryptor (`if-encrypt`).
-2. Encrypts your game folder into `if-lang/pkg/engine/assets.blob`.
-3. Cross-compiles the engine to WebAssembly (`GOOS=js GOARCH=wasm`) with `-tags embedded` (and without `dev`, so developer shortcuts stay disabled).
-4. Copies Go's WebAssembly bridge (`wasm_exec.js`), the unified web shell (`if-lang/pkg/web/static/if.js`), and the HTML player (`if-lang/pkg/wasm/index.html`) into **`wasm-dist/`**.
+The encrypted archive must be written to `if-lang/pkg/engine/assets.blob` so Go's `go:embed` directive finds it. Replace `if-lang/data` with your own game folder if needed:
+
+```bash
+./if-lang/if-encrypt -input if-lang/data -output if-lang/pkg/engine/assets.blob
+```
+
+### Step 3: Compile the WASM Binary
+
+Cross-compile the engine with `-tags embedded` (and without `dev`, so developer shortcuts stay disabled):
+
+```bash
+GOOS=js GOARCH=wasm go build -C if-lang -tags embedded -o if-wasm.wasm ./cmd/if-wasm
+```
+
+*(On Windows PowerShell, set the environment variables first: `$env:GOOS="js"; $env:GOARCH="wasm"`.)*
+
+### Step 4: Assemble the `wasm-dist/` Folder
+
+Create the output folder and copy in the compiled binary, Go's WebAssembly bridge (`wasm_exec.js`), the HTML player, and the unified web shell:
+
+```bash
+mkdir -p wasm-dist
+cp if-lang/if-wasm.wasm wasm-dist/
+cp "$(go env GOROOT)/misc/wasm/wasm_exec.js" wasm-dist/
+cp if-lang/pkg/wasm/index.html wasm-dist/
+cp if-lang/pkg/web/static/if.js wasm-dist/
+```
+
+On older Go versions, `wasm_exec.js` lives in `lib/wasm/` instead of `misc/wasm/`.
+
+If your game has static server assets (images, audio, custom HTML/CSS) in its `server/` folder, copy them into `wasm-dist/` as well:
+
+```bash
+cp -R if-lang/data/server/* wasm-dist/
+```
+
+Your completed bundle in `wasm-dist/` contains:
+
+| File | Purpose |
+| :--- | :--- |
+| `if-wasm.wasm` | Engine + encrypted game data |
+| `wasm_exec.js` | Go's WebAssembly JavaScript bridge |
+| `index.html` | WASM player page |
+| `if.js` | Shared browser shell (input, choices, canvas, audio) |
 
 ## 2. Testing Locally
 
@@ -87,4 +140,4 @@ If you host `wasm-dist/` on your own web server, ensure `.wasm` files are served
 
 ## 5. Customizing the Web Player
 
-To customize the fonts, colors, layout, or canvas styling of your WASM player, edit the HTML template at `if-lang/pkg/wasm/index.html` (and shared behavior in `if-lang/pkg/web/static/if.js`) and re-run `./wasm.sh`.
+To customize the fonts, colors, layout, or canvas styling of your WASM player, edit the HTML template at `if-lang/pkg/wasm/index.html` (and shared behavior in `if-lang/pkg/web/static/if.js`), then re-run Step 4 above to copy the updated files into `wasm-dist/`.

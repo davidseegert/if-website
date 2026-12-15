@@ -2,6 +2,19 @@
 title: "Target Compatibility & Limits"
 weight: 50
 description: "Feature matrix, unsupported words, parser differences, and runtime limits across the Go interpreter, Web/WASM, ES5 JavaScript, C89, Z-Machine, Glulx, and MUD targets."
+keywords:
+  - compatibility
+  - feature matrix
+  - limits
+  - differences
+  - portability
+  - unsupported
+  - parser differences
+  - runtime limits
+  - memory limits
+  - precision
+  - targets
+  - backends
 ---
 
 # Target Compatibility & Limits
@@ -38,9 +51,10 @@ While `.if` projects share the same core language across the **Go runtime** (CLI
 
 ### System Variable `$_input`
 
-* All targets (Go runtime, `cgen`, `jsgen`, `zcode`, `glulx`) support `$_room`, `$_mud`, `$_input`, `@obj$_amount`, `@obj$_location`, and `@obj$_taken`.
+* All targets (Go runtime, `cgen`, `jsgen`, `zcode`, `glulx`) support `$_room`, `$_object`, `$_mud`, `$_input`, `$_name`, `$_room_name`, `$_object_name`, `@obj$_name`, `#room$_name`, `room_name`, `object_name`, `current_room_name`, `current_object_name`, `@obj$_amount`, `@obj$_location`, and `@obj$_taken` (conformance case `27_display_names`).
 * On Z-Machine (`.z5` / `.z8`), `@aread` lowercases ASCII input at the VM level, so `$_input` reflects the lowercased line; Go, C89, ES5 JS, and Glulx preserve the player's casing.
 * For structured command arguments (`<word$x>`, `<text$x>`, `<number$x>`, `<object$x>`), prefer typed command placeholders.
+* **`to_number` on Z-Machine:** parses integer strings only (no float support); other targets accept decimals/exponents matching the Go engine.
 
 ## 3. Compiled Backend Runtime & Memory Limits
 

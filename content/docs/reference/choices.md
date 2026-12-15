@@ -1,6 +1,20 @@
 ---
 title: Multiple Choice Input
 weight: 130
+keywords:
+  - multiple choice
+  - choices
+  - menu
+  - prompt
+  - options
+  - selection
+  - numbered choices
+  - input
+  - dialog
+  - conversation
+  - choice buttons
+  - typed input
+  - range
 ---
 
 # Multiple Choice Input (`>`)
@@ -57,6 +71,25 @@ You can hide options dynamically by putting `? <condition>` at the end of the op
 
 * If all options in a `>` block evaluate to `false` (zero visible options), the entire choice block is skipped cleanly.
 * Running `: break`, `: continue`, or `: return` inside a chosen option propagates out to the enclosing loop, command, or custom word.
+
+## Typed Input Prompts (`> <type$var[:min..max]>`)
+
+`>` also handles direct typed input into a variable using the same `<type$var>` / `<type&var>` placeholder syntax as `!` commands — pausing cleanly between turns with plain-text `$_wait` state in the save file:
+
+```text
+> <text$name> What is your name?
+> <word&cmd> Enter a keyword:
+> <number&n> Enter any integer:
+> <number&n:10..20> Pick a number from 10 to 20:
+> <float&bet:0.5..$gold> How much do you bet?
+> <password&pw> Password:
+> <object&target> Choose an item:
+```
+
+* **Variable scoping:** Use `$var` / `$$var` to store persistently or `&var` for a temporary variable.
+* **Optional ranges (`:min..max`):** For `<number>` and `<float>`, bounds are optional (and can be one-sided like `:1..` or `:..100`, or reference `$var`/`&var`). Invalid input keeps waiting until a valid value is entered.
+* **Passwords (`<password>`):** Input is masked in MUD/web clients (`[[PASSWORD_MODE]]`), never written to session logs, and hashed directly with salted SHA-512 before storing.
+* **Inline prompt:** Any text after `<...>` is printed as the prompt; omit it if you don't need prompt text.
 
 ## Web & Choice Button Integration
 

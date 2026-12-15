@@ -1,6 +1,17 @@
 ---
 title: Introduction
 layout: single
+keywords:
+  - introduction
+  - overview
+  - documentation
+  - home
+  - about
+  - interactive fiction
+  - if language
+  - getting started
+  - license
+  - mpl
 ---
 
 # Introduction

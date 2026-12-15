@@ -1,6 +1,22 @@
 ---
 title: Objects
 weight: 50
+keywords:
+  - objects
+  - object
+  - prop
+  - item
+  - thing
+  - noun
+  - nicknames
+  - inheritance
+  - containers
+  - nested objects
+  - global objects
+  - object commands
+  - adjectives
+  - object variables
+  - display name
 ---
 
 # Objects
@@ -41,6 +57,22 @@ Add optional adjectives after a comma `,`. They are not required to match the ob
 * Does not match: `"red"` (the mandatory `"key"` part is missing)
 
 If a room has `@ key, red` and `@ key, blue`, typing `take red key` automatically selects the red key.
+
+## Display Names (`$ _name`)
+
+Add an optional player-facing label to any object:
+
+```text
+@ silver_key
+    $ _name "tarnished silver key"
+    A small silver key.
+```
+
+- Inventory listings, container contents (`object_children_print`), ambiguity messages, and `object_name` / `current_object_name` use the display name.
+- When `$ _name` is unset or empty, the humanized canonical identifier is used (`@silver_key` → `silver key`).
+- Objects inherit `_name` through `< parent` templates unless they override it; the fallback uses the child's canonical identifier.
+- Display names are metadata only: they are not stored in save files and do not change parsing, aliases, object matching, or state keys.
+- Inside object context, `$_name` and `$_object_name` resolve to the active object's label; `$_room_name` still resolves to the room's label.
 
 ## Object Commands
 

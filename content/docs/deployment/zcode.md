@@ -2,6 +2,21 @@
 title: "Z-Machine (.z5 / .z8)"
 weight: 35
 description: "Compile single-player CLI .if games directly into standard Z-machine (.z5 or .z8) story files."
+keywords:
+  - z-machine
+  - zcode
+  - z5
+  - z8
+  - infocom
+  - frotz
+  - dfrotz
+  - interpreter
+  - story file
+  - compiler
+  - retro
+  - 256 kb
+  - text adventure
+  - portable
 ---
 
 # Z-Machine Compilation (`.z5` / `.z8`)
@@ -44,7 +59,7 @@ In `auto` mode, the compiler builds `.z5` first unless the output extension is `
 
 * **World & Parser:** Rooms (`rooms/**/*.if`), objects (`@obj, optional < parent`), inheritance (`objects/*.if`), optional-word object scoring, `?`/`~` guards around `@` objects and `!` commands, consecutive `!` aliases, global commands (`commands.if` / `commands/*.if`), `aliases.if`, and single-word object examination.
 * **Scripting & Control Flow:** Right-to-left Forth stack execution (`:` / `;`), `?`/`~` conditionals, `%` conditional loops, `%var` iterator loops (ranges `1..3`, `3..1`, and shadowing), `>` interactive choices, `<word$x>` / `<number$x>` command placeholders, custom `words/*.if`, and lifecycle callbacks (`onLoad`, `beforeInput`, `afterOutput`, etc.).
-* **State & Inventory:** Scoped/bubble-up persistent `$` variables, global `$$` / `#room$` / `@obj$` references, per-turn `&` temp variables, system variables (`$_room`, `$_amount`, `$_location`, `$_taken`, `$_mud`, `$_input`), `player_take`, `player_drop`, `player_use`, `player_has`, `player_inventory`, `player_inventory_print`, `object_move`, `object_hide`, `object_show` (`#_hidden`), flow/logic/string/math words (`break`, `continue`, `return`, `and`, `or`, `mod`, `min`, `max`, `floor`, `abs`, `pick`, `str_*`), room lifecycle hooks (`_enter`, `_exit`), conditional choices (`? <cond>`, `0` auto-numbering), `<object$var>` / `<text$var>`, and `input` / `input_word` / `input_number`.
+* **State & Inventory:** Scoped/bubble-up persistent `$` variables, global `$$` / `#room$` / `@obj$` references, per-turn `&` temp variables, system variables (`$_room`, `$_object`, `$_room_name`, `$_object_name`, `$_name`, `$_amount`, `$_location`, `$_taken`, `$_mud`, `$_input`), `player_take`, `player_drop`, `player_use`, `player_has`, `player_inventory`, `player_inventory_print`, `object_move`, `object_hide`, `object_show` (`#_hidden`), flow/logic/string/math words (`break`, `continue`, `return`, `and`, `or`, `mod`, `min`, `max`, `floor`, `abs`, `pick`, `str_*`), room lifecycle hooks (`_enter`, `_exit`), conditional choices (`? <cond>`, `0` auto-numbering), `<object$var>` / `<text$var>`, and `input` / `input_word` / `input_number`.
 * **Unicode & Localization:** Automatically generates a per-game Z-machine **Unicode Translation Table** (supporting German umlauts `ä ö ü Ä Ö Ü ß`, `» «`, em-dashes, etc.) and folds uppercase umlauts during input tokenization.
 * **Saves & Control:** `save`, `load`, `reset`, and `quit` compile to native Z-machine `@save`, `@restore`, `@restart`, and `@quit` opcodes.
 

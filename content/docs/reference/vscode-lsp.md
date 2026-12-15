@@ -1,6 +1,21 @@
 ---
 title: VS Code Extension & Language Server
 weight: 190
+keywords:
+  - vscode
+  - visual studio code
+  - extension
+  - lsp
+  - language server
+  - editor
+  - autocomplete
+  - completion
+  - hover documentation
+  - diagnostics
+  - linting
+  - go to definition
+  - document outline
+  - ide
 ---
 
 # VS Code Extension & Language Server

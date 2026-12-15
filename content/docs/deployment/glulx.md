@@ -2,6 +2,19 @@
 title: "Glulx 3.1.2 (.ulx)"
 weight: 37
 description: "Compile single-player CLI .if games directly into standard 32-bit Glulx 3.1.2 (.ulx) binaries with Unicode and floating-point support."
+keywords:
+  - glulx
+  - ulx
+  - glulxe
+  - git interpreter
+  - 32-bit
+  - unicode
+  - floating point
+  - compiler
+  - story file
+  - interpreter
+  - z-machine alternative
+  - retro
 ---
 
 # Glulx Compilation (`.ulx`)
@@ -42,7 +55,7 @@ Compared to Z-Machine `.z5`/`.z8`, Glulx adds a **32-bit address space**, full U
 
 * **World & Parser:** Rooms (`rooms/**/*.if`), objects (`@obj, optional < parent`), inheritance (`objects/*.if`), optional-word object scoring, `?`/`~` guards, consecutive `!` aliases, global commands, `aliases.if`, and single-word object examination.
 * **Scripting & Math:** Right-to-left Forth stack execution, integer & `float32` arithmetic (`+`, `-`, `*`, `/`), comparisons, `%` conditional loops, `%var` iterator loops, synchronous `>` choice menus, `<word$x>` / `<number$x>` placeholders, custom `words/*.if`, and all callbacks.
-* **Scoped Variables & Inventory:** Bubble-up `$var`, explicit `$$` / `#room$` / `@obj$` scopes, per-turn `&` temp variables, overflow runtime variables, system variables (`$_room`, `$_amount`, `$_location`, `$_taken`, `$_mud`, `$_input`), `player_take`, `player_drop`, `player_use`, `player_has`, `player_inventory`, `player_inventory_print`, `object_move`, `object_hide`, `object_show` (`#_hidden`), flow/logic/string/math words (`break`, `continue`, `return`, `and`, `or`, `mod`, `min`, `max`, `floor`, `abs`, `pick`, `str_*`), room lifecycle hooks (`_enter`, `_exit`), conditional choices (`? <cond>`, `0` auto-numbering), `<object$var>` / `<text$var>`, and `input` / `input_word` / `input_number` / `input_float`.
+* **Scoped Variables & Inventory:** Bubble-up `$var`, explicit `$$` / `#room$` / `@obj$` scopes, per-turn `&` temp variables, overflow runtime variables, system variables (`$_room`, `$_object`, `$_room_name`, `$_object_name`, `$_name`, `$_amount`, `$_location`, `$_taken`, `$_mud`, `$_input`), `player_take`, `player_drop`, `player_use`, `player_has`, `player_inventory`, `player_inventory_print`, `object_move`, `object_hide`, `object_show` (`#_hidden`), flow/logic/string/math words (`break`, `continue`, `return`, `and`, `or`, `mod`, `min`, `max`, `floor`, `abs`, `pick`, `str_*`), room lifecycle hooks (`_enter`, `_exit`), conditional choices (`? <cond>`, `0` auto-numbering), `<object$var>` / `<text$var>`, and `input` / `input_word` / `input_number` / `input_float`.
 * **Full VM Snapshot Saves:** `save`, `load`, and `reset` map directly to Glk fileref/stream selectors + Glulx `@save`, `@restore`, and `@restart`, capturing all RAM variables, object states, dynamic strings, and VM call stack.
 
 ## 4. CLI-Mode Caveats

@@ -2,6 +2,21 @@
 title: "Web Customization"
 weight: 21
 description: "Learn how to replace the default HTML, CSS, and media assets to brand your game."
+keywords:
+  - customization
+  - customize
+  - branding
+  - theme
+  - html
+  - css
+  - media assets
+  - server folder
+  - http api
+  - frontend
+  - custom ui
+  - web interface
+  - template
+  - replace assets
 ---
 
 # Customizing the Web Interface

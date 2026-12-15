@@ -1,6 +1,20 @@
 ---
 title: Basic Syntax
 weight: 30
+keywords:
+  - syntax
+  - basic syntax
+  - comments
+  - indentation
+  - formatting
+  - text formatting
+  - line breaks
+  - preformatted
+  - scripts
+  - control flow
+  - line prefix
+  - interpolation
+  - symbols
 ---
 
 # Basic Syntax
@@ -20,10 +34,11 @@ Game code lives in `.if` files, which are read from top to bottom. Any plain lin
 | `\n` | **Blank line** (standalone token inside text) | `\n` |
 | `@` | **Object** definition or reference (also a command-pattern object reference, e.g. `! take @lamp`) | `@ lamp` |
 | `!` | **Command** definition | `! open` |
+| `^` | **Custom word** / hook definition or explicit word call (`@obj^word`, `#room^word`) | `^ heal` |
 | `:` | **Script line** (clears the stack before running) | `: goto #hallway` |
-| `;` | **Script line** (keeps caller stack; used in `words/*.if`) | `; +` |
+| `;` | **Script line** (keeps caller stack; used in `^` words) | `; +` |
 | `?` | **If condition** (expects a `true`/`false` boolean) | `? player_has @key` |
-| `~` | **Else / Elseif** branch (same indent as its `?`) | `~ = $hp 0` |
+| `~` | **Else / Elseif** at line start, or **Word reference** (`~word`) in expressions | `~ = $hp 0` / `: call ~heal` |
 | `%` | **While loop** (`% <cond>`) or **Iterator loop** (`%var ...`) | `%i 1..3` |
 | `>` | **Multiple-choice menu** prompt | `> Choose a path:` |
 | `$` | **Persistent variable** (saved to disk) | `$ gold 10` |
@@ -130,6 +145,8 @@ If `$gold` is `15`, this prints:
 You found 15!
 ```
 
+Variable names consist of letters, digits, and underscores. A standalone punctuation token such as `&` or `$` (for example in `»A. & C.«` or `$ 5`) is not a variable reference and prints literally.
+
 ### Preformatted Lines (`|`)
 
 Normally, leading whitespace is *structure*: a text line's indented
@@ -151,6 +168,12 @@ where the line sits (top level, or inside a `?` branch like any other
 line). A bare `|` prints an empty line. `$variables` still
 interpolate per token; `..` glue and `\n` escapes are *not* processed
 on preformatted lines.
+
+When `$_pre_control_codes` is `true`, contiguous emitted preformatted
+lines are wrapped in standalone `[[PRE_START]]` / `[[PRE_END]]` client
+protocol lines so web frontends can render them in a `<pre>` block. The
+tags are hidden in terminal and compiled text targets, and the default
+is `false`.
 
 ## Scripts (`:` vs `;`) and Control Flow
 

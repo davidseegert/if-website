@@ -5,6 +5,36 @@
                 <img src="{{ "img/if-logo.svg" | relURL }}" alt="Interactive Fiction Logic">
             </a>
         </div>
+        <div class="header-search" id="site-search" role="search" data-index-url="{{ "search-index.json" | relURL }}">
+            <div class="search-field">
+                <svg class="search-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8.5" cy="8.5" r="5.25" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M12.5 12.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <input
+                    id="search-input"
+                    type="search"
+                    placeholder="Search docs…"
+                    aria-label="Search documentation"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="search-results"
+                    autocomplete="off"
+                    spellcheck="false"
+                    enterkeyhint="go">
+                <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+            </div>
+            <div class="search-panel" id="search-panel" hidden>
+                <div id="search-results" class="search-results" role="listbox" aria-label="Documentation search results"></div>
+                <div class="search-hint" aria-hidden="true">
+                    <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+                    <span><kbd>Enter</kbd> open</span>
+                    <span><kbd>Esc</kbd> close</span>
+                </div>
+            </div>
+        </div>
         <div id="nav-toggle">
             <span></span>
             <span></span>

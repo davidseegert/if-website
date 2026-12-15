@@ -2,6 +2,19 @@ baseURL = 'https://if-lang.org/'
 languageCode = 'en-us'
 title = 'Interactive Fiction Programming Language'
 
+[mediaTypes]
+  [mediaTypes."application/json"]
+    suffixes = ["json"]
+
+[outputFormats.Search]
+  mediaType = "application/json"
+  baseName = "search-index"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "Search"]
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]

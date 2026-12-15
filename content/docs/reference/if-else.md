@@ -1,6 +1,21 @@
 ---
 title: Conditional Logic
 weight: 110
+keywords:
+  - conditional logic
+  - conditional
+  - if
+  - else
+  - elseif
+  - if-else
+  - branch
+  - branching
+  - conditions
+  - logic
+  - boolean
+  - and or not
+  - nested conditions
+  - question mark
 ---
 
 # Conditional Logic

@@ -1,13 +1,25 @@
-{{ partial "head" (dict "context" . "css" "main") }}
+{{ partial "head" (dict "context" . "css" "blog") }}
 {{ partial "header" . }}
-<main class="wrapper">
-    <article>
-        <header style="margin-bottom: 2rem;">
+<main class="wrapper blog-page">
+    <article class="blog-article">
+        <header class="blog-article-header">
             <h1>{{ .Title }}</h1>
-            <div style="color: #666;">{{ .Date.Format "January 2, 2006" }}</div>
+            <div class="blog-article-meta">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                {{ with .ReadingTime }}
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span>{{ . }} min read</span>
+                {{ end }}
+            </div>
+            {{ with .Description }}
+            <div class="blog-article-description">{{ . | markdownify }}</div>
+            {{ end }}
         </header>
-        <div class="content">
+        <div class="content blog-article-content">
             {{ .Content }}
+        </div>
+        <div class="blog-article-footer">
+            <a href="{{ "/blog" | relURL }}">&larr; Back to blog</a>
         </div>
     </article>
 </main>

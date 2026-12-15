@@ -1,6 +1,23 @@
 ---
 title: CLI
 weight: 180
+keywords:
+  - cli
+  - command line
+  - terminal
+  - if command
+  - usage
+  - flags
+  - options
+  - run
+  - compile
+  - serve
+  - lsp
+  - lint
+  - test
+  - new
+  - encrypt
+  - help
 ---
 
 # Command Line Interface (`if`)
@@ -126,7 +143,7 @@ Compile single-player CLI `.if` stories into portable, standalone targets using 
 
 ## Developer Debug Mode (`--debug`)
 
-In `-tags dev` builds, pass `--debug` (or `--dev`) to enable live inspection while playing:
+In `-tags dev` builds, pass `--debug` to enable live inspection and developer shortcuts while playing:
 
 ```bash
 ./if --debug
@@ -142,7 +159,44 @@ In `-tags dev` builds, pass `--debug` (or `--dev`) to enable live inspection whi
 2. **Teleport to any room:** Type `#room_name` (for example, `#cell`) to jump directly there.
 3. **Dump scope variables:** Type `$` to list active variables in scope, or `$$` to list global variables.
 4. **Inspect the stack:** Type `_stack` to print the current Forth stack.
-5. **Developer shortcuts:** `_save [slot]`, `_load <slot>`, `_reset`, `_inventory`, plus room JSON dumps and verbose logs.
+5. **Developer shortcuts:** `_save [slot]`, `_load <slot>`, `_reset`, `_inventory`, `_log`, and `_note`.
+
+## Session Logging (`--log`)
+
+In `-tags dev` builds, pass `--log` to record playtest sessions to `log/[<name>_]<timestamp>.log` (next to `data/` and `save/`). Session logging works independently of `--debug`, so playtesters can run the regular game without cheats enabled while still capturing logs across CLI, `--server`, and `--mud-server`:
+
+```bash
+./if --log                   # defaults to full mode
+./if --log full --log-name alice
+./if --log misses            # logs only parser failures (_message_unknown_command, etc.)
+./if --log inputs            # logs room headers and player inputs only
+```
+
+| Mode | Captures | Best for |
+| :--- | :--- | :--- |
+| `full` *(default)* | Intro, room transitions, inputs, choice answers, filtered output, and miss markers | End-to-end playtest review |
+| `misses` | Only turns that triggered parser-failure diagnostics (`_message_unknown_command`, `_message_object_not_found`, `_message_cant_do_that`, `_message_missing_object`, `_message_ambiguous`) | Finding missing verbs, synonyms, and scenery objects |
+| `inputs` | Room headers and player inputs (including choice selections) | Minimal replay / walkthrough capture |
+
+Use `--log-name <name>` to add a filename prefix and `--log-dir <dir>` to override the output directory. When `--debug` is enabled, you can also control logging mid-session with `_log [full|misses|inputs|off] [name]` and insert manual comments with `_note <text>`.
+
+## One-Shot Turns & Named Sessions (`--cmd`, `--session`, `--reset`)
+
+For bots, AI playtesters, scripts, or external frontends, you can run one turn per process invocation without keeping an interactive terminal open:
+
+```bash
+# Start a fresh session (prints intro, creates save/<game>/bot1.if, and exits)
+./if --session bot1 --reset
+
+# Send turns one by one (auto-resumes save/<game>/bot1.if and exits)
+./if --session bot1 --cmd "look"
+./if --session bot1 --cmd "take lamp"
+
+# Combine with --log to append all turns into a single log/bot1.log file
+./if --session bot1 --log misses --cmd "kick lamp"
+```
+
+Multiple-choice dialogs (`>`) persist their active state (`$_choice`) in the session save file, so answering a choice menu works identically across separate `--cmd` calls (`--cmd "talk elder"` → `--cmd "1"`).
 
 ## Common Options
 
@@ -154,7 +208,12 @@ Both single (`-game`) and double (`--game`) dashes work across all flags:
 | `-lang=<code>` | `EN` | Language for system messages (`EN`, `DE`, etc.). |
 | `-port=<num>` | `8080` | HTTP port for `--server` and `--mud-server`. |
 | `-test-dir=<dir>` | `test` (next to `data`) | Folder scanned for `.iftest` files by `--test`. |
-| `-log` | `false` | Logs player inputs to `log.txt`. |
+| `--cmd <text>` | *(interactive)* | Execute a single command turn and exit (auto-resumes session). |
+| `--session <name>` | `_current` | Named save session file (`save/<game>/<name>.if`). |
+| `--reset` | `false` | Delete the session save file before starting. |
+| `--log [mode]` | *(off)* | Log session to `log/` (`full`, `misses`, `inputs`; dev build only). |
+| `--log-name <name>` | *(none)* | Optional name prefix for session log filename (dev build only). |
+| `--log-dir <dir>` | `log` (next to `data`) | Override directory for session logs (dev build only). |
 
 ## Production Standalone Binaries
 

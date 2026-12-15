@@ -2,6 +2,19 @@
 title: "CLI & Encryption"
 weight: 10
 description: "Distribute your game as a classic terminal application, with options to encrypt and embed game assets."
+keywords:
+  - cli
+  - terminal
+  - command line
+  - encryption
+  - encrypt
+  - embedded assets
+  - single binary
+  - standalone executable
+  - release build
+  - assets
+  - distribution
+  - protect source
 ---
 
 # CLI & Asset Encryption

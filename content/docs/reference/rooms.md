@@ -1,6 +1,25 @@
 ---
 title: Rooms
 weight: 40
+keywords:
+  - rooms
+  - room
+  - location
+  - scene
+  - place
+  - navigation
+  - movement
+  - exits
+  - compass
+  - north
+  - south
+  - doors
+  - lifecycle hooks
+  - enter
+  - exit
+  - hidden
+  - map
+  - room variables
 ---
 
 # Rooms
@@ -86,22 +105,37 @@ $ visited false
 
 ## Room Lifecycle Hooks (`_enter` and `_exit`)
 
-Define `! _enter` and `! _exit` inside a room file to run setup or cleanup scripts automatically when the player enters or leaves:
+Define `^ _enter` and `^ _exit` inside a room file to run setup or cleanup scripts automatically when the player enters or leaves:
 
 ```text
 $ visits 0
 
-! _enter
+^ _enter
     : set $visits + 1 $visits
 
-! _exit
+^ _exit
     You step out through the archway.
 ```
 
-* **`! _enter`** runs on initial game start / `reset` (before the room description) and after `goto` switches into the room (before the room body runs).
-* **`! _exit`** runs on the old room right before `goto` leaves it for a valid destination room.
+* **`^ _enter`** runs on initial game start / `reset` (before the room description) and after `goto` switches into the room (before the room body runs).
+* **`^ _exit`** runs on the old room right before `goto` leaves it for a valid destination room.
 * **`look`** and **`load`** re-run the room body *without* triggering `_enter` or `_exit`.
-* Any command starting with `_` is internal and cannot be typed directly by the player.
+* Room files can also define any other room-scoped `^ helper` words.
+
+## Display Names (`$ _name`)
+
+Rooms can declare an optional player-facing name as metadata:
+
+```text
+$ _name "The Old Kitchen"
+[[B]]$_name [[/B]]
+You are standing in a cozy kitchen.
+```
+
+- `$_name` inside the room resolves to this label, falling back to the humanized room identifier (`#old_kitchen` → `old kitchen`) when unset/empty.
+- `$_room_name`, `room_name #room`, and `current_room_name` expose the same display name in scripts and messages.
+- `$ _name` is not persisted in save state and never affects navigation or matching.
+- Use `$_room` for the raw room reference (`#old_kitchen`).
 
 ## Current Room & `#_hidden` Sentinel
 

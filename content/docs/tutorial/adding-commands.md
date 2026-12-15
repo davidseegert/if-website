@@ -1,6 +1,19 @@
 ---
 title: Adding Commands
 weight: 400
+keywords:
+  - tutorial
+  - commands
+  - examine
+  - open
+  - close
+  - drawer
+  - variables
+  - scripts
+  - right-to-left
+  - actions
+  - verbs
+  - adding commands
 ---
 
 # Adding Commands

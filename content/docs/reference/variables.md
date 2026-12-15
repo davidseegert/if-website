@@ -1,6 +1,20 @@
 ---
 title: Variables
 weight: 90
+keywords:
+  - variables
+  - variable
+  - state
+  - persistent variables
+  - temporary variables
+  - global variables
+  - scope
+  - set
+  - get
+  - interpolation
+  - data types
+  - display name
+  - bubble-up
 ---
 
 # Variables
@@ -92,6 +106,16 @@ On script lines (`:` or `;`), words like `=`, `+`, `print`, and `set` automatica
 ```
 
 *(If an undefined variable is looked up, the engine reports a missing variable error—so always declare variables before reading them.)*
+
+## Display Names (`$ _name`)
+
+Rooms and objects may declare an optional player-facing label with `$ _name "..."`:
+
+```text
+$ _name "Der Dorfplatz von Rabental"
+```
+
+When unset or empty, the humanized canonical identifier is used (`@silver_key` → `silver key`, `#dorfplatz` → `dorfplatz`). Object names inherit through `< parent`. Use `$_name`, `$_room_name`, `$_object_name`, or explicit `@obj$_name` / `#room$_name` in text; display-name metadata is never written to save state and does not affect matching or variable lookup. See [Objects]({{< ref "docs/reference/objects.md" >}}) and [System Variables]({{< ref "docs/reference/system-variables.md" >}}).
 
 ## Variable Scopes & Resolution
 

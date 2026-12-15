@@ -1,6 +1,20 @@
 ---
 title: Built-in Commands
 weight: 70
+keywords:
+  - built-in commands
+  - default commands
+  - hardcoded
+  - look
+  - inventory
+  - examine
+  - save
+  - load
+  - reset
+  - quit
+  - meta commands
+  - commands.if
+  - debug commands
 ---
 
 # Built-in Commands
@@ -16,7 +30,7 @@ These work automatically without adding anything to `data/commands.if`:
 | Input | Behavior |
 | :--- | :--- |
 | `<object>` (single word) | Typing the name of an object in the room or inventory prints its top-level description (unless overridden by a command). |
-| `room` | Prints the current room reference (for example, `Current room is: #kitchen`). |
+| `room` | Prints `_message_current_room` from `config.if` (for example `"ROOM: $_room .. ."` → `ROOM: #kitchen.`). Silent when that key is unset. |
 
 *(In multiplayer MUD mode, `say`, `'` / `do`, `whisper` / `@player`, `give`, and `online` are also registered automatically—see [MUD Commands]({{< ref "docs/deployment/mud-commands.md" >}}).)*
 
@@ -66,5 +80,7 @@ When you compile with `-tags dev` and launch with `--debug` (such as `./if --deb
 | `_reset` | Resets the game back to the initial state. |
 | `_inventory` | Displays the player's inventory. |
 | `_stack` | Prints the current Forth stack contents. |
+| `_log [full\|misses\|inputs\|off] [name]` | Shows logging status, starts/switches session logging in `log/`, or stops logging. |
+| `_note <text>` | Appends a playtester note to the active session log. |
 
 These `_` developer commands are completely stripped from production builds (when `-tags dev` is omitted). See [Build Flags & Release Modes]({{< ref "docs/deployment/build-flags.md" >}}).

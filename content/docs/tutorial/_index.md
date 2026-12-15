@@ -1,5 +1,16 @@
 ---
 title: Tutorial
+keywords:
+  - tutorial
+  - guide
+  - walkthrough
+  - beginner
+  - learn if
+  - getting started
+  - escape room
+  - chapters
+  - course
+  - step by step
 ---
 
 # Tutorial: Build Your First Escape Room

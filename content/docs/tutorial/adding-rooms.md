@@ -1,6 +1,17 @@
 ---
 title: Connecting Rooms
 weight: 600
+keywords:
+  - tutorial
+  - rooms
+  - connecting rooms
+  - door
+  - locked door
+  - navigation
+  - goto
+  - second room
+  - escape room
+  - movement
 ---
 
 # Connecting Rooms

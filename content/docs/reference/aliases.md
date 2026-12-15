@@ -1,6 +1,19 @@
 ---
 title: Aliases
 weight: 80
+keywords:
+  - aliases
+  - alias
+  - synonyms
+  - synonym
+  - thesaurus
+  - shorthand
+  - abbreviation
+  - word substitution
+  - multi-word phrases
+  - separable verbs
+  - aliases.if
+  - parser
 ---
 
 # Aliases
@@ -53,6 +66,24 @@ The engine loads global aliases in this order:
 2. **`data/aliases/*.if`** — Every `.if` file inside the `data/aliases/` folder (for example, `data/aliases/navigation.if` or `data/aliases/verbs.if`).
 
 Splitting aliases into topic files inside `data/aliases/` keeps larger games tidy and easy to maintain.
+
+## Multi-Word Phrases & Separable Verbs
+
+Alias groups can also match **multi-word phrases** and **split (separable) verbs** across the input before command matching runs:
+
+* **Contiguous phrases**: list multiple words on a line (for example `look at` under `examine`, or `pick up` under `take`). Longer phrases match before shorter ones.
+* **Split / separable verbs (`first ... last`)**: use `...` between two words to recombine separated verb particles, such as German separable verbs (`mach ... auf` under `oeffne`, or `schau ... an` under `examine`). For example, `mach die tuer auf` rewrites to `oeffne die tuer`, and `mach auf` rewrites to `oeffne`.
+
+```text
+examine
+look at
+schau ... an
+
+oeffne
+mach ... auf
+```
+
+Quoted `"..."` tokens are never rewritten by phrase or split aliases.
 
 ## Local Command Aliases (Stacked `!`)
 

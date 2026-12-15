@@ -2,6 +2,20 @@
 title: "Layouts"
 weight: 170
 description: "How to customize the web interface with custom layouts."
+keywords:
+  - layouts
+  - custom layout
+  - template
+  - theme
+  - html
+  - css
+  - javascript
+  - override
+  - web interface
+  - frontend
+  - index.html
+  - http api
+  - custom ui
 ---
 
 # Custom Layouts
