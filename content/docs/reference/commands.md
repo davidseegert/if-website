@@ -106,8 +106,8 @@ matching `_message_*` config handler — if that handler is configured. These
 messages are executable `.if` text (or `~word` references); see
 [System Variables]({{< ref "docs/reference/system-variables.md" >}}). Unset
 messages fall through to the next case, ending at `_message_unknown_command`
-(silent when unset), all wrapped in `before_unknown_command` /
-`after_unknown_command`:
+(silent when unset), all wrapped in `_before_unknown_command` /
+`_after_unknown_command`:
 
 | Situation | Example | Message | Sets |
 | :--- | :--- | :--- | :--- |
@@ -205,7 +205,7 @@ When the player types `buy 3 potions`:
 
 ## Lifecycle Hooks (`^ _...`)
 
-Room lifecycle hooks (`^ _enter` and `^ _exit`) and global game-loop hooks (`callbacks.if` / `callbacks/*.if`) are defined with `^` rather than `!`, keeping `!` strictly for player-facing commands. See [Rooms]({{< ref "docs/reference/rooms.md" >}}) and [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
+Room lifecycle hooks (`^ _enter` and `^ _exit`) and global game-loop hooks (`^ _load`, `^ _before_input`, etc. in `words.if` / `words/*.if`) are defined with `^` rather than `!`, keeping `!` strictly for player-facing commands. Leading-underscore lifecycle hooks are invoked by the engine and cannot be called directly from scripts. See [Rooms]({{< ref "docs/reference/rooms.md" >}}) and [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
 
 ## See Also
 

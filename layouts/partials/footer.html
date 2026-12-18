@@ -1,9 +1,53 @@
-<footer>
-    <div class="wrapper">
-        <div>
-            © {{ now.Format "2006" }} David Seegert
+<footer id="site-footer" class="site-footer">
+    <div class="wrapper footer-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="footer-logo" href="{{ "/" | relURL }}" aria-label="Interactive Fiction Programming Language: home">
+                    <img src="{{ "img/if-logo.svg" | relURL }}" alt="Interactive Fiction Logic">
+                </a>
+                <p class="footer-tagline">
+                    A scripting language for writing text adventures and interactive fiction.
+                    Easy to read, even if you have never written code before.
+                </p>
+            </div>
+
+            <nav class="footer-column footer-nav" aria-label="Site navigation">
+                <h2>Navigate</h2>
+                <ul>
+                    {{ range .Site.Menus.main }}
+                    <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+                    {{ end }}
+                </ul>
+            </nav>
+
+            <nav class="footer-column footer-repos" aria-label="Repositories on GitHub">
+                <h2>Repositories</h2>
+                <ul>
+                    {{ range .Site.Params.repositories }}
+                    <li>
+                        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+                            <span class="footer-repo-name">{{ .name }}<span class="footer-external-icon" aria-hidden="true">↗</span></span><span class="footer-visually-hidden">(opens in new tab)</span>
+                            <span class="footer-repo-description">{{ .description }}</span>
+                        </a>
+                    </li>
+                    {{ end }}
+                </ul>
+            </nav>
+
+            <nav class="footer-column footer-legal" aria-label="Legal">
+                <h2>Legal</h2>
+                <ul>
+                    <li><a href="{{ "/privacy-policy/" | relURL }}">Privacy Policy</a></li>
+                    <li><a href="{{ "/impressum/" | relURL }}">Impressum</a></li>
+                    <li><a href="{{ "/legal-notice/" | relURL }}">Legal notice</a></li>
+                    <li><a href="{{ "/datenschutzerklärung/" | relURL }}">Datenschutzerklärung</a></li>
+                </ul>
+            </nav>
         </div>
-        <a href="{{ "/legal" | relURL }}">Legal</a> 
+
+        <div class="footer-bottom">
+            <span>© {{ now.Format "2006" }} David Seegert</span>
+        </div>
     </div>
 </footer>
 </body>

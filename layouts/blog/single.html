@@ -2,18 +2,21 @@
 {{ partial "header" . }}
 <main class="wrapper blog-page">
     <article class="blog-article">
-        <header class="blog-article-header">
-            <h1>{{ .Title }}</h1>
-            <div class="blog-article-meta">
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-                {{ with .ReadingTime }}
-                <span class="meta-sep" aria-hidden="true">·</span>
-                <span>{{ . }} min read</span>
+        <header class="blog-article-header{{ with .Resources.GetMatch "featured.*" }} has-featured{{ end }}">
+            {{ partial "blog-featured.html" (dict "page" . "imgClass" "blog-article-featured-img" "figureClass" "blog-article-featured" "eager" true) }}
+            <div class="blog-article-header-text">
+                <h1>{{ .Title }}</h1>
+                <div class="blog-article-meta">
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                    {{ with .ReadingTime }}
+                    <span class="meta-sep" aria-hidden="true">·</span>
+                    <span>{{ . }} min read</span>
+                    {{ end }}
+                </div>
+                {{ with .Description }}
+                <div class="blog-article-description">{{ . | markdownify }}</div>
                 {{ end }}
             </div>
-            {{ with .Description }}
-            <div class="blog-article-description">{{ . | markdownify }}</div>
-            {{ end }}
         </header>
         <div class="content blog-article-content">
             {{ .Content }}

@@ -85,7 +85,15 @@ If you prefer running each step yourself (for example, with a custom game folder
 
 ## 3. How Encryption Works
 
-The encryption utility uses **AES-256-GCM** to encrypt every file in your game folder into a single compressed archive. The encryption key is derived via SHA-256 from a salt constant called `GlobalSalt`.
+The encryption utility uses **AES-256-GCM** to encrypt the engine-readable story payload into a single compressed archive. The encryption key is derived via SHA-256 from a salt constant called `GlobalSalt`.
+
+The packager uses an explicit story whitelist. It includes:
+
+- Root files: `config.if`, `variables.if`, `aliases.if`, `ignore.if`, `commands.if`, `words.if`, and `objects.if`
+- Folder files: `rooms/**/*.if`, `objects/*.if`, `commands/*.if`, `words/*.if`, `aliases/*.if`, `ignore/*.if`, and `config/*.if`
+- Optional AI hints: `ai/prompt.if`
+
+Everything else is excluded, including `server/` browser assets, images, saves, users, logs, tests, build outputs, and hidden metadata files. The web server and WASM packaging steps handle `server/` assets separately because browsers load them directly from the output directory.
 
 {{< alert type="warning" >}}
 **Security Warning:** The default salt is defined in `if-lang/pkg/engine/config.go` as `GlobalSalt`.

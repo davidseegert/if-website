@@ -60,7 +60,7 @@ When `-html` is specified, `if-js` pairs `game.js` with the same unified `if.js`
 
 * **No server required:** Double-click a `-bundle` HTML file (`file://`) or drop it onto any static host.
 * **Minimal UI + Multimedia & Choices:** Uses the clean browser-native `if.js` shell supporting `[[SHOW_CANVAS]]`, `[[IMAGE]]`, `[[PLAY_MUSIC]]`, `[[PLAY_SOUND]]`, `[[PASSWORD_MODE]]`, and clickable choice buttons—plus `IFShell.registerTag` / `window.IF_TAGS` for custom `[[...]]` tags (see [Client Control Codes]({{< ref "docs/deployment/server-control-codes.md" >}}) and [Web Customization]({{< ref "docs/deployment/server-customization.md" >}})).
-* **Save persistence:** Automatically saves and loads named slots in browser `localStorage` under `if_js:<game_id>:<slot>`.
+* **Save persistence:** Automatically saves and loads named slots in browser `localStorage` under `if:<id>:js:<slot>`, where `<id>` is the game's `$ _id` config value (or an 8-character hash fallback when unset).
 
 ## 3. Non-Browser & Embedded Host API
 
@@ -85,6 +85,7 @@ var game = IFGame.create({
         save: function (slot, jsonData) { return true; },
         load: function (slot) { return null; }
     },
+    now: function () { return Date.now(); }, // optional: monotonic millisecond clock for time_ms (defaults to performance.now / Date.now)
     stripProtocol: true // set true for plain-text hosts to strip [[...]] tags
 });
 
@@ -105,7 +106,7 @@ game.sendInput('look');
 
 ## 4. Supported Features & Caveats
 
-* **Full Single-Player `.if` Support:** Rooms, objects (`@obj, opt < parent`), inheritance, `?`/`~` guards, `%`/`%var` loops, `break`/`continue`/`return`, conditional `>` choices + `0` auto-numbering, `float64` + integer arithmetic, `<word$x>`/`<number$x>`/`<object$x>`/`<text$x>` placeholders, `words/*.if`, all callbacks, `input_password`, and Unicode text.
+* **Full Single-Player `.if` Support:** Rooms, objects (`@obj, opt < parent`), inheritance, `?`/`~` guards, `%`/`%var` loops, `break`/`continue`/`return`, conditional `>` choices + `0` auto-numbering, `float64` + integer arithmetic, `time_ms` (monotonic milliseconds; `host.now` optional override), `<word$x>`/`<number$x>`/`<object$x>`/`<text$x>` placeholders, `words/*.if`, all callbacks, `input_password`, and Unicode text.
 * **Single-Player Mode Only:** MUD/multiplayer words (`mud_say`, `mud_whisper`, `mud_login`, etc.) emit compile warnings and a runtime error message.
 
 See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}) for cross-target comparisons.

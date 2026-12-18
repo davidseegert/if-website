@@ -80,4 +80,4 @@ You write your story once in `.if` files, and the IF toolchain can run or compil
 
 ## License
 
-IF is released under the open-source **Mozilla Public License 2.0 (MPL-2.0)**. You are free to use, modify, and distribute it—including for commercial games. Any modifications to IF's own engine source files must remain open source under MPL-2.0, while your `.if` stories and assets remain yours under any license you choose.
+IF is released under the open-source **Mozilla Public License 2.0 (MPL-2.0)**. You are free to use, modify, and distribute it, including for commercial games. Any modifications to IF's own engine source files must remain open source under MPL-2.0, while your `.if` stories and assets remain yours under any license you choose. For the reasoning behind this choice and worked examples, see the blog post [“Why IF Uses the Mozilla Public License 2.0 (MPL-2.0)”]({{< ref "blog/why-if-uses-mpl-2/index.md" >}}).

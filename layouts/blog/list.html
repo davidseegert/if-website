@@ -4,24 +4,34 @@
     <div class="blog-overview">
         <header class="blog-overview-header">
             <h1>Blog</h1>
+            {{ with .Content }}
+            <div class="blog-overview-intro">
+                {{ . }}
+            </div>
+            {{ end }}
         </header>
         <div class="blog-list">
             {{ range .Pages }}
-            <article class="blog-post">
-                <h2 class="blog-post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-                <div class="blog-article-meta blog-post-meta">
-                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-                    {{ with .ReadingTime }}
-                    <span class="meta-sep" aria-hidden="true">·</span>
-                    <span>{{ . }} min read</span>
-                    {{ end }}
-                </div>
-                {{ if .Description }}
-                <div class="blog-post-summary">{{ .Description | markdownify }}</div>
-                {{ else }}
-                <div class="blog-post-summary">{{ .Summary | plainify | truncate 200 }}</div>
-                {{ end }}
-                <a class="button-light blog-post-readmore" href="{{ .RelPermalink }}">Read more <span aria-hidden="true">&rarr;</span></a>
+            <article class="blog-post-card">
+                <a class="blog-post-card-link" href="{{ .RelPermalink }}">
+                    {{ partial "blog-featured.html" (dict "page" . "imgClass" "blog-post-card-image") }}
+                    <span class="blog-post-card-text">
+                        <span class="blog-post-card-meta">
+                            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                            {{ with .ReadingTime }}
+                            <span class="meta-sep" aria-hidden="true">·</span>
+                            <span>{{ . }} min read</span>
+                            {{ end }}
+                        </span>
+                        <h2 class="blog-post-card-title">{{ .Title }}</h2>
+                        {{ if .Summary }}
+                        <span class="blog-post-card-summary">{{ .Summary | plainify | truncate 340 }}</span>
+                        {{ else if .Description }}
+                        <span class="blog-post-card-summary">{{ .Description | markdownify | plainify | truncate 340 }}</span>
+                        {{ end }}
+                        <span class="blog-post-card-more" aria-hidden="true">Read more &rarr;</span>
+                    </span>
+                </a>
             </article>
             {{ else }}
             <p class="blog-overview-empty">No posts yet.</p>

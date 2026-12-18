@@ -47,8 +47,9 @@ $ torch_lit false
 | `#` | Room reference; `#room@obj` names an object in a specific room | `#kitchen`, `#attic@chest` |
 | `@` | Object definition, reference, or command-pattern object reference | `@key`, `! take @key` |
 | `!` | Command definition | `! open` |
-| `:` | Execute script line (clears the stack first) | `: goto #hallway` |
-| `;` | Execute script line (keeps caller stack; used in `words/*.if`) | `; +` |
+| `^` | Custom word definition with optional inputs / trailing `...` (`^ name &a <number&b> ...`) or lifecycle hook (`^ _load`, `^ _enter`) | `^ heal &amount`, `^ sum ...` |
+| `:` | Execute script line (clears current stack / word frame first) | `: goto #hallway` |
+| `;` | Execute script line (keeps current stack; useful for multi-value returns) | `; +` |
 | `?` | Conditional `if` block (expects a `true`/`false` boolean) | `? player_has @key` |
 | `~` | Conditional `else` (bare `~`) or `elseif` (`~ <cond>`) | `~ = $hp 0` |
 | `%` | While loop (repeats while condition is `true`) | `% > &tries 0` |
@@ -70,8 +71,11 @@ $ torch_lit false
 * **Booleans are strict:** `?` and `%` require `true` or `false` (unquoted). Numbers like `1` or `0` are *not* treated as booleans—write `? = $has_key 1` or `? > $hp 0`.
 * **Prefixes are required in scripts:** Rooms need `#` (`: goto #kitchen`), objects need `@` (`: player_take @key`), and text literals need double quotes (`: set $status "open"`).
 * **Plain text needs no prefix:** Write story text directly without any leading symbol. Only use `..` when joining lines or removing spaces before punctuation (`You found $coins .. coins!`).
+* **Timing:** `time_ms` pushes a monotonic millisecond timestamp (zero point unspecified). Take two readings and subtract (`: set &elapsed / - time_ms &t0 1000` for seconds). It is a real clock in Go, C89 and ES5 JS; targets without a clock (Z-machine, Glulx) return `-1` as a sentinel.
 
 ## System Variables (Read-Only)
+
+Target flags (`$_go`, `$_js`, `$_c`, `$_z`, `$_glulx`, `$_mud`) are read-only `"true"`/`"false"` values; exactly one is true. Use them directly as conditions: `? $_js`.
 
 | Variable | Description |
 | :--- | :--- |
@@ -83,5 +87,11 @@ $ torch_lit false
 | `$_location` | Location of an object (`_inventory`, `#room`, or `#_hidden`). |
 | `$_amount` | Quantity of an item currently in inventory. |
 | `$_taken` | `"true"` if the item has ever been picked up into inventory. |
-| `$_mud` | `"true"` in multiplayer MUD mode, `"false"` otherwise. |
+| `$_mud` | Target flag: `"true"` in multiplayer MUD mode, `"false"` otherwise. |
+| `$_go` | Target flag: `"true"` on the Go interpreter/runtime in single-player mode (CLI/Web/WASM/embedded). |
+| `$_js` | Target flag: `"true"` on the ES5 JavaScript compiled target. |
+| `$_c` | Target flag: `"true"` on the ANSI C89 compiled target. |
+| `$_z` | Target flag: `"true"` on the Z-machine/Z-code compiled target. |
+| `$_glulx` | Target flag: `"true"` on the Glulx compiled target. |
 | `$_input` | Trimmed raw input line entered by the player for the current turn. |
+| `$_ai_mode` | Effective AI intent resolution mode (`"off"`, `"fallback"`, or `"always"`); updated via `: ai "<mode>"`. |

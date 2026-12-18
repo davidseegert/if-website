@@ -1,5 +1,5 @@
-<header id="header" class="page-header">
-    <div class="wrapper">
+<header id="header" class="page-header{{ if ne .Section "docs" }} no-mobile-search{{ end }}">
+    <div class="header-inner">
         <div class="logo">
             <a href="{{ "/" | relURL }}">
                 <img src="{{ "img/if-logo.svg" | relURL }}" alt="Interactive Fiction Logic">

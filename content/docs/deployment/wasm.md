@@ -23,7 +23,7 @@ keywords:
 
 The **WebAssembly (WASM)** target compiles both the IF engine and your encrypted `.if` story into a single `.wasm` file that runs **100% inside the player's browser**—no backend server required.
 
-Player progress and variables are saved locally in the browser's `localStorage`, so you can host your game for free on any static site host.
+Player progress and variables are saved locally in the browser's `localStorage` under the game's `$ _id` namespace (`if:<id>:...`), so you can host multiple games on the same origin without collisions and for free on any static site host.
 
 ## 1. Quick Start: Building the WASM Package
 
@@ -42,6 +42,8 @@ The encrypted archive must be written to `if-lang/pkg/engine/assets.blob` so Go'
 ```bash
 ./if-lang/if-encrypt -input if-lang/data -output if-lang/pkg/engine/assets.blob
 ```
+
+Only the engine-readable story files (`.if` files in `rooms/`, `objects/`, `commands/`, `words/`, `aliases/`, `ignore/`, `config/`, root story files, and `ai/prompt.if`) are embedded in the encrypted archive. Browser assets in `data/server/` are not embedded because the WASM player loads them by URL, so copy them separately in Step 4.
 
 ### Step 3: Compile the WASM Binary
 
@@ -77,7 +79,7 @@ Your completed bundle in `wasm-dist/` contains:
 
 | File | Purpose |
 | :--- | :--- |
-| `if-wasm.wasm` | Engine + encrypted game data |
+| `if-wasm.wasm` | Engine + encrypted story files (no `server/` assets) |
 | `wasm_exec.js` | Go's WebAssembly JavaScript bridge |
 | `index.html` | WASM player page |
 | `if.js` | Shared browser shell (input, choices, canvas, audio) |

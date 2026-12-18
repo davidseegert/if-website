@@ -75,7 +75,7 @@ You stand before the iron gate...
 * **`: load $slot`** restores that slot's `_current.if` and re-renders the saved room.
 * **`: reset`** clears active state and restarts from the starting room (`rooms/_main.if` or `$_start_room`).
 
-*(Note: When compiling for Z-Machine or Glulx, `save` and `load` use the interpreter's native file save dialog and ignore slot name arguments. In WASM builds, saves are stored in browser `localStorage`.)*
+*(Note: When compiling for Z-Machine or Glulx, `save` and `load` use the interpreter's native file save dialog and ignore slot name arguments. In WASM builds, saves are stored in browser `localStorage` under `if:<id>:...`, where `<id>` comes from `$ _id` in `config.if`.)*
 
 ## What Gets Saved
 

@@ -86,8 +86,6 @@ Plain lines containing *only* a `[[...]]` tag are passed through verbatim withou
     : print str_concat "[[IMAGE portraits/" str_concat $name ".png 100 150]]"
 ```
 
----
-
 ## 4. Tutorial: Registering Custom `[[...]]` Control Codes
 
 The default browser shell (`if.js`) intentionally stays minimal and exposes a plugin API (`window.IFShell` / `window.IF_TAGS`) so you can add your own formatting or UI tags without rewriting the shell.

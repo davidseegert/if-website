@@ -8,13 +8,46 @@ title: IF Programming Language
 
 IF is a scripting language for writing text adventures and interactive fiction.
 
-{{< button-primary url="/docs/tutorial/getting-started/" >}}
+<div class="button-group">
+{{< button-primary url="/download/" >}}
+    Download
+{{< /button-primary >}}
+{{< button-primary url="/docs/tutorial/getting-started/" variant="light" >}}
     Start Your Adventure
 {{< /button-primary >}}
+</div>
 
 
 {{< /stage >}}
 
+
+{{< section >}}
+
+# What IF Looks Like
+
+~~~
+' data/rooms/entrance.if
+You are standing in front of a door.
+
+@ door
+    ! examine
+        A large wooden door.
+
+    ! open
+        ? player_has @key
+            You open the door with the key you found and step into a hallway.
+            : goto #hallway
+        ~
+            The door is locked. You need a key to open it.
+~~~
+
+IF's syntax is designed to be fast to type and easy to read. Regular text gets printed. Objects are declared with `@` commands are defined with `!`.
+
+{{< button-primary url="/docs/" >}}
+    Learn more
+{{< /button-primary >}}
+
+{{< /section >}}
 
 {{< section >}}
 
@@ -57,28 +90,12 @@ Run your game in any browser, on retro Z-Machine players, or compile down to C t
 
 {{< section >}}
 
-# What IF Looks Like
+# Latest Articles
 
-~~~
-' data/rooms/entrance.if
-You are standing in front of a door.
+{{< latest-articles >}}
 
-@ door
-    ! examine
-        A large wooden door.
-
-    ! open
-        ? player_has @key
-            You open the door with the key you found and step into a hallway.
-            : goto #hallway
-        ~
-            The door is locked. You need a key to open it.
-~~~
-
-IF's syntax is designed to be fast to type and easy to read. Regular text gets printed. Objects are declared with `@` commands are defined with `!`.
-
-{{< button-primary url="/docs/" >}}
-    Learn more
+{{< button-primary url="/blog/" variant="light" >}}
+    Read the Blog
 {{< /button-primary >}}
 
 {{< /section >}}

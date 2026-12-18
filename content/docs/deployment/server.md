@@ -63,6 +63,7 @@ Open your browser to `http://localhost:8080` to play.
 
 Under the hood, the server uses an asynchronous `WebIO` bridge so the game loop runs in a background goroutine while the browser polls for updates:
 
+* **`GET /api/meta`**: Returns game metadata JSON (`{"id":"neon-rain","title":"Neon Rain"}`), including the resolved `$ _id` used to namespace browser session storage.
 * **`GET /api/output`**: Returns a JSON array of output strings buffered since the last poll (e.g., `["You are in a forest.\n"]`).
 * **`POST /api/input`**: Submits the player's command or choice selection (`{"input": "go north"}`).
 * **`GET /api/choices`**: Returns currently active multiple-choice (`>`) options (or `[]` when no choice menu is active).

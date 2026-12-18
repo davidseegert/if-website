@@ -1,0 +1,54 @@
+{{ partial "head" (dict "context" . "css" "playground") }}
+{{ partial "header" . }}
+<main class="playground-main">
+    <div class="playground-intro wrapper">
+        {{ .Content }}
+    </div>
+    <section class="playground-workspace" aria-label="Interactive fiction playground">
+        <aside class="file-sidebar" aria-label="Project folders and files">
+            <div class="sidebar-header">Explorer</div>
+            <div class="file-tree" id="file-tree"></div>
+        </aside>
+        <div class="playground-editor-pane">
+            <div class="editor-toolbar">
+                <span class="active-file-label" id="active-file-label">rooms/_main.if</span>
+                <span class="toolbar-spacer"></span>
+                <button type="button" class="toolbar-btn" id="reset-sample-btn" title="Restore the starter example">Reset sample</button>
+            </div>
+            <div class="editor-body">
+                <pre class="line-numbers" id="line-numbers" aria-hidden="true">1</pre>
+                <div class="editor-code">
+                    <div class="current-line" id="current-line" aria-hidden="true"></div>
+                    <pre class="highlight-layer" id="highlight-layer" aria-hidden="true"></pre>
+                    <textarea id="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" aria-label="Code editor"></textarea>
+                </div>
+            </div>
+            <div class="editor-status" id="editor-status">rooms/_main.if</div>
+        </div>
+        <div class="playground-terminal-pane">
+            <div class="terminal-header">
+                <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Terminal</span>
+            </div>
+            <div id="game-container">
+                <div id="output" aria-live="polite"></div>
+                <div id="controls">
+                    <div id="choices" class="hidden"></div>
+                    <form id="form">
+                        <span class="terminal-prompt" aria-hidden="true">&gt;</span>
+                        <input type="text" id="input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a command..." aria-label="Game command" />
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<script>
+    window.IF_MANUAL_BOOT = true;
+    window.IF_PLAYGROUND_WASM_URL = {{ "playground/if-playground.wasm" | relURL }};
+</script>
+<script src="{{ "playground/wasm_exec.js" | relURL }}"></script>
+<script src="{{ "playground/if.js" | relURL }}"></script>
+<script src="{{ "js/playground.js" | relURL }}"></script>
+{{ partial "footer" . }}

@@ -1,0 +1,14 @@
+{{- $page := .page -}}
+{{- $imgClass := .imgClass -}}
+{{- $figureClass := .figureClass -}}
+{{- $eager := .eager -}}
+{{- with $page.Resources.GetMatch "featured.*" -}}
+{{- if $figureClass }}<figure class="{{ $figureClass }}">{{ end }}
+{{- /* Card images omit width/height attributes: in a flex column they make
+       the browser use the natural height and ignore the CSS aspect-ratio crop.
+       The article hero keeps them when Hugo can read the dimensions (formats
+       such as JPEG XL have no built-in metadata support). */}}
+{{- $hasDims := reflect.IsImageResourceWithMeta . -}}
+<img class="{{ $imgClass }}" src="{{ .RelPermalink }}" alt="{{ $page.Title }}"{{ if and $figureClass $hasDims }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ if not $eager }} loading="lazy" decoding="async"{{ end }}>
+{{- if $figureClass }}</figure>{{ end }}
+{{- end -}}

@@ -67,6 +67,7 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 | `break` | Exits the innermost active loop (`%` or `%var`). | (void) → (void) |
 | `continue` | Skips to the next iteration of the innermost active loop. | (void) → (void) |
 | `return` | Exits the current command, lifecycle hook, or custom word early. | (void) → (void) |
+| `ai` | Sets the runtime AI intent resolution mode (`"off"`, `"fallback"`, or `"always"`). No effect when no `if-ai` resolver is configured. | `<mode>` → (void) |
 
 ### Stack Operations
 
@@ -100,6 +101,7 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 | `max` | Larger of two numbers. | `max <n1> <n2>` → `<max>` |
 | `floor` | Largest integer `<= num` (integer no-op on Z-Machine). | `floor <num>` → `<int>` |
 | `abs` | Absolute value. | `abs <num>` → `<num>` |
+| `time_ms` | Monotonic timestamp in milliseconds (zero point unspecified); subtract two readings to measure elapsed time. Returns `-1` on targets without a clock (Z-machine, Glulx). | `time_ms` → `<number>` |
 | `=` | Checks if two resolved values are equal. | `= <v1> <v2>` → `<bool>` |
 | `!=` | Checks if two resolved values are not equal. | `!= <v1> <v2>` → `<bool>` |
 | `>` | Checks `n1 > n2`. | `> <n1> <n2>` → `<bool>` |
@@ -201,20 +203,45 @@ Define reusable Forth words with `^ name` in:
 
 Overriding a built-in word or defining duplicate `^ name` entries in the same scope is an error. Room/object words may shadow global `^` words.
 
+### Defining Inputs, Variadic `...`, & Isolated Word Stack
+
+Declare stack inputs directly on the `^` header using `&var` (any value) or `<type&var>` (`number`, `integer`/`int`, `float`, `string`/`text`, `boolean`/`bool`, `room`, `object`, `word`), optionally followed by a trailing `...` to capture the rest of the caller's stack frame:
+
+```text
+' data/words.if
+^ heal &amount
+    : set $hp + $hp &amount
+
+^ sub_pair <number&a> <number&b>
+    : - &a &b
+
+^ double &n
+    : * 2 &n
+
+^ sum ...
+    & total 0
+    % < 0 stack_size
+        ; set &total + &total
+    : &total
+
+^ weighted_sum <number&factor> ...
+    ; sum
+    ; * &factor
+```
+
+* **Right-to-left binding:** Calling `: sub_pair 10 3` pushes `3`, then `10`; `sub_pair` pops `10` into `&a` and `3` into `&b`, returning `7`.
+* **Variadic `...` (consume remaining frame):** Ending a `^` header with `...` moves all remaining items (0 or more) from the caller's current stack frame onto the word's stack after popping any fixed leading inputs (`^ weighted_sum 10 2 3 4` binds `&factor = 10` and leaves `2`, `3`, `4` on `weighted_sum`'s stack). Variable references in the `...` slice are resolved in the caller's context before binding `&` inputs. Start lines that operate on those items with `;` (not `:`), and write loops as `% < 0 stack_size` rather than `% > stack_size 0` (since RPN evaluates right-to-left and `0` would already be on the stack when `stack_size` runs).
+* **Temp-variable safety:** Declared `&` input variables save and restore any outer `&` variable of the same name across calls (including recursion and early `return`).
+* **Isolated stack:** Fixed-arity custom words start with an empty stack after popping their declared inputs. Inside any word, `:` clears only that word's own stack (never an outer caller's stack), while `;` keeps values across lines inside the word (for multi-value returns or forwarding `...` items). Any values left on the word's stack on exit are returned to the caller's stack.
+
+Calling `: print * double 5 3` prints `30` because `double` runs on its own stack and leaves `10` on top of the caller's `3`.
+
 ### Calling Custom Words
 
 * Bare `name` or `^name` resolves **Object → `< parent` → Room → Global**.
 * `^^name` explicitly calls a **global** word (bypassing local shadowing).
 * `@obj^name`, `#room^name`, `#room@obj^name`, `@@obj^name` call a scoped word directly (temporarily switching context to that object/room).
-* Lines starting with **`:`** clear the stack before running; lines starting with **`;`** preserve the caller's stack so arguments and return values flow through.
-
-```text
-' data/words.if
-^ square
-    ; * dup
-```
-
-Calling `: print square 5` pushes `5`, runs `; * dup` (`25`), and prints `25`.
+* On top-level/command lines, **`:`** clears the stack before running while **`;`** preserves it. Inside a custom word, `:` clears only the word's own stack frame and `;` accumulates multiple return values.
 
 ### Word References (`~`), `call`, and `word_of`
 

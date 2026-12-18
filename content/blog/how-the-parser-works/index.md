@@ -15,7 +15,7 @@ This is the parser that makes IF feel conversational. It is also the parser that
 
 Everything starts with `tokenizePlayerInput`. The input is lowercased and split into tokens. This is not a naïve split on spaces. The tokenizer has a few rules:
 
-Punctuation outside quotes—`,`, `!`, `?`, `;`, `:`, and a `.` that is not part of a decimal number—acts as a separator. A period inside `3.14` does not split the number. Quoted strings stay together as one token, including spaces. Apostrophes inside words, as in `captain's`, are preserved.
+Punctuation outside quotes (`,`, `!`, `?`, `;`, `:`, and a `.` that is not part of a decimal number) acts as a separator. A period inside `3.14` does not split the number. Quoted strings stay together as one token, including spaces. Apostrophes inside words, as in `captain's`, are preserved.
 
 So:
 
@@ -29,7 +29,7 @@ becomes the tokens `take`, `the`, `lamp`. The exclamation mark disappears as a s
 say "hello there"
 ```
 
-becomes `say` and `"hello there"`—two tokens, with the quote preserved so the parser knows the second one was quoted.
+becomes `say` and `"hello there"`, two tokens, with the quote preserved so the parser knows the second one was quoted.
 
 An empty input has its own path: if the game defines an `_message_empty_input` handler, that message runs instead of the normal parser.
 
@@ -39,11 +39,11 @@ The raw tokens are not necessarily the words the parser compares. IF supports **
 
 A phrase alias replaces a contiguous sequence of words. For example, a game could map `pick up` to `take`. Phrase aliases are applied longest-first, so a longer phrase wins over a shorter one that overlaps it. Quoted tokens are left alone.
 
-A split alias handles constructions where a phrase is separated by other words—most famously German separable verbs. A rule such as `mach ... auf` can rewrite the relevant first and last words into a single canonical form while leaving the words in between in place.
+A split alias handles constructions where a phrase is separated by other words, most famously German separable verbs. A rule such as `mach ... auf` can rewrite the relevant first and last words into a single canonical form while leaving the words in between in place.
 
 After the phrase pass, individual words are compared through `getAlias`, which maps a word to its canonical form. That means a command written as `! take` and an input word `grab` can meet in the middle if `grab` is an alias for `take`.
 
-There is one more input-level concept: **ignore words**. A project can define a file of words that should not count as meaningful input—articles and filler words such as `the`, `a`, or `please`. The presence of that file changes the matching rules. Without it, the parser is a bag-of-words matcher and extra words are allowed. With it, a command match must leave behind only ignored words; otherwise the match is rejected.
+There is one more input-level concept: **ignore words**. A project can define a file of words that should not count as meaningful input, articles and filler words such as `the`, `a`, or `please`. The presence of that file changes the matching rules. Without it, the parser is a bag-of-words matcher and extra words are allowed. With it, a command match must leave behind only ignored words; otherwise the match is rejected.
 
 That is why the same game can accept both of these:
 
@@ -73,7 +73,7 @@ Object matching is bag-of-words. Order does not matter, and the words do not hav
 
 Exact matches are tracked separately. A word that matches the object name exactly is worth more than a word that only matches through an alias. The object’s total score is combined with that exact-match count, and the alternative with the best total wins.
 
-The parser also removes the words that the object consumed from the input. This is called the **word pool**. If `lamp` is the object, then `lamp` is marked as used before command matching starts. That prevents a command pattern such as `! take lamp` from being satisfied by the same `lamp` that already identified the object. If the player really wants a command that mentions `lamp`, they have to type it twice—which is exactly the sort of ambiguity the pool is designed to expose.
+The parser also removes the words that the object consumed from the input. This is called the **word pool**. If `lamp` is the object, then `lamp` is marked as used before command matching starts. That prevents a command pattern such as `! take lamp` from being satisfied by the same `lamp` that already identified the object. If the player really wants a command that mentions `lamp`, they have to type it twice, which is exactly the sort of ambiguity the pool is designed to expose.
 
 For `take lamp`, the object search is straightforward. `lamp` is a mandatory name of the `lamp` object, so the object matches with a base score of 11, and the word pool becomes `take` plus an empty slot where `lamp` used to be.
 
@@ -127,12 +127,7 @@ Commands with placeholders are treated specially during the final fallback: a gl
 
 Now the parser has candidates with scores. The winner is not simply the first match it found; it is the best-scoring match.
 
-The order of the search is important:
-
-1. Object commands are considered first, using the objects that matched the input.
-2. If no object command wins, room commands are scored.
-3. If no room command wins, global commands are scored.
-4. If no command matches, the parser falls back to bare-object examination, focus, and the configured failure messages.
+The order of the search is important. Object commands get the first chance, using the objects that matched the input. Only when no object command wins do room commands get scored, and global commands are considered after that. If nothing at all matches, the parser falls back to bare-object examination, focus, and the configured failure messages.
 
 Within the object stage, every matching object command is compared. If two different objects have the same top score, the parser does not silently pick one. It raises an ambiguity: it sets `&_objects` to the competing object names, sets `&_command` to the command that matched, and runs `_message_ambiguous`. The game author can then ask the player which object they meant.
 
@@ -162,13 +157,13 @@ The command body itself is ordinary IF: text, script lines, conditionals, loops,
 
 A good parser is defined as much by its fallbacks as by its successes.
 
-If the input names an accessible object but no command matches, the parser does not immediately say “I don’t understand.” Once command matching has failed, it checks whether the input was *only* an object reference. If so, it prints that object’s description by running the object body—the block under `@lamp` before any `!` commands. Typing just `lamp` is therefore a valid way to examine the lamp.
+If the input names an accessible object but no command matches, the parser does not immediately say “I don’t understand.” Once command matching has failed, it checks whether the input was *only* an object reference. If so, it prints that object’s description by running the object body, the block under `@lamp` before any `!` commands. Typing just `lamp` is therefore a valid way to examine the lamp.
 
 If the player previously referred to an object and then types a command without naming it again, the parser can use the remembered **focus** as a late fallback. The focus is deliberately a fallback: an explicitly named object, a room command, or a specific global command gets its chance first. The focus is also dropped if the object is no longer accessible.
 
 If the player named an object and used an unrecognized verb, the parser can run `_message_cant_do_that`, passing the object and the leftover command words. If a known object-command word appears without an object, it can run `_message_missing_object`; if it appears with words that do not name any known object, it can run `_message_object_not_found`. And if nothing at all fits, `_message_unknown_command` is the final fallback.
 
-These messages are not hard-coded prose. They are part of the project, which means a game can phrase its failures in its own voice—or replace them with hints, jokes, or in-world responses.
+These messages are not hard-coded prose. They are part of the project, which means a game can phrase its failures in its own voice, or replace them with hints, jokes, or in-world responses.
 
 ## Why the parser feels forgiving
 

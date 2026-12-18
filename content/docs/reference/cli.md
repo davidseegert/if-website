@@ -214,6 +214,8 @@ Both single (`-game`) and double (`--game`) dashes work across all flags:
 | `--log [mode]` | *(off)* | Log session to `log/` (`full`, `misses`, `inputs`; dev build only). |
 | `--log-name <name>` | *(none)* | Optional name prefix for session log filename (dev build only). |
 | `--log-dir <dir>` | `log` (next to `data`) | Override directory for session logs (dev build only). |
+| `--version`, `-V` | `false` | Print the binary version and exit. |
+| `--help`, `-h` | `false` | Show CLI usage help and exit. |
 
 ## Production Standalone Binaries
 

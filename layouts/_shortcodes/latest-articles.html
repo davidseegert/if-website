@@ -1,0 +1,5 @@
+{{- $blogPages := where site.RegularPages "Section" "blog" -}}
+{{- $latest := first 4 ($blogPages.ByDate.Reverse) -}}
+{{- if $latest }}
+<ul class="latest-articles">{{ range $latest }}<li><a class="latest-article-card" href="{{ .RelPermalink }}">{{ partial "blog-featured.html" (dict "page" . "imgClass" "latest-article-image") }}<span class="latest-article-text"><time class="latest-article-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time><span class="latest-article-title">{{ .Title }}</span>{{ if .Description }}<span class="latest-article-summary">{{ .Description | markdownify | plainify | truncate 260 }}</span>{{ else }}<span class="latest-article-summary">{{ .Summary | plainify | truncate 260 }}</span>{{ end }}<span class="latest-article-more" aria-hidden="true">Read more &rarr;</span></span></a></li>{{ end }}</ul>
+{{- end }}

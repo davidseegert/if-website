@@ -4,7 +4,7 @@
     --blog-line: #e3e3e3;
     --blog-accent: #0b5ed7;
     --blog-code-bg: #f2f3f5;
-    --blog-width: 896px;
+    --blog-width: 800px;
     --blog-measure: 80ch;
 }
 
@@ -25,12 +25,28 @@
     overflow-wrap: break-word;
 }
 
+/* The overview uses the full site wrapper width for its card grid,
+   unlike single articles which keep the narrow reading measure. */
+.blog-overview {
+    max-width: none;
+}
+
+.blog-overview-intro {
+    color: var(--blog-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.blog-overview-intro p {
+    margin: 0;
+    max-width: 65ch;
+}
+
 /* ---- Header ---- */
 
 .blog-article-header {
     margin-bottom: 2rem;
     padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--blog-line);
 }
 
 .blog-article-header h1,
@@ -75,96 +91,193 @@
     font-size: 0.86em;
 }
 
+.blog-article-featured {
+    margin: 0 0 2rem;
+}
+
+/* With a featured image, the header becomes two columns on desktop:
+   image left, headline, metadata, and description right. */
+.blog-article-header.has-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2rem;
+    align-items: start;
+    /* Wider than the article text column, centered on it. */
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(64rem, calc(100vw - 4rem));
+    padding-bottom: 0;
+}
+
+/* Headline sits lower than the image top by the same 2rem gap that
+   separates the header block from the article text below it. */
+.blog-article-header.has-featured .blog-article-header-text h1 {
+    margin-top: 2rem;
+}
+
+.blog-article-header.has-featured .blog-article-featured {
+    margin: 0;
+    min-width: 0;
+}
+
+.blog-article-header-text {
+    min-width: 0;
+}
+
+@media only screen and (max-width: 860px) {
+    .blog-article-header.has-featured {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        position: static;
+        left: auto;
+        transform: none;
+        width: auto;
+    }
+
+    /* On mobile the headline block comes first, image below it. */
+    .blog-article-header.has-featured .blog-article-header-text {
+        order: 1;
+    }
+
+    .blog-article-header.has-featured .blog-article-featured {
+        order: 2;
+    }
+
+    .blog-article-header.has-featured .blog-article-header-text h1 {
+        margin-top: 0;
+    }
+}
+
+.blog-article-featured-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+}
+
 /* ---- Overview ---- */
 
 .blog-overview-header {
     margin-bottom: 0;
     padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--blog-line);
 }
 
-.blog-post {
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--blog-line);
+/* Large horizontal cards stacked in one column: featured image on the
+   left at portrait height, text on the right. This suits portrait images,
+   which a top banner crop would cut badly. */
+.blog-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    max-width: 64rem;
+    margin: 2rem auto 0;
 }
 
-.blog-post:last-child {
-    border-bottom: none;
+.blog-post-card {
+    display: flex;
+    min-width: 0;
 }
 
-.blog-post-title {
-    font-size: 1.55rem;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-    margin: 0 0 0.5rem;
-}
-
-.blog-post-title a {
+.blog-post-card-link {
+    --blog-card-pad: 1.75rem;
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    box-sizing: border-box;
+    border: 1px solid var(--blog-line);
+    border-radius: 0.5rem;
+    background-color: #fff;
     color: inherit;
     text-decoration: none;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
 }
 
-.blog-post-title a:hover {
-    color: var(--blog-accent);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+.blog-post-card-image {
+    display: block;
+    flex: 0 0 300px;
+    align-self: stretch;
+    max-width: none;
+    width: 300px;
+    object-fit: cover;
+    background-color: var(--blog-code-bg);
 }
 
-.blog-post-title a:focus-visible {
-    outline: 2px solid var(--blog-accent);
-    outline-offset: 3px;
-    border-radius: 0.125rem;
+.blog-post-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: var(--blog-card-pad);
 }
 
-.blog-post-meta {
-    margin-bottom: 0.75rem;
+.blog-post-card-link:hover {
+    border-color: #bbb;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
 }
 
-.blog-post-summary {
-    max-width: var(--blog-measure);
-    margin: 0 0 1rem;
-}
-
-.blog-post-summary p {
-    margin: 0;
-}
-
-.blog-post-summary a {
-    color: var(--blog-accent);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-}
-
-.blog-post-summary a:hover {
-    text-decoration-thickness: 2px;
-}
-
-.blog-post-readmore,
-.blog-post-readmore:hover,
-.blog-post-readmore:focus-visible {
-    text-decoration: none;
-}
-
-.blog-post-readmore {
-    display: inline-block;
-    margin: 0;
-    padding: 0.55rem 1rem;
-    font-size: 0.95rem;
-    line-height: 1.4;
-}
-
-.blog-post-readmore:focus-visible {
-    outline: 2px solid var(--blog-accent);
+.blog-post-card-link:focus-visible {
+    outline: 2px solid #111;
     outline-offset: 2px;
+}
+
+.blog-post-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: var(--blog-muted);
+}
+
+.blog-post-card-meta .meta-sep {
+    color: #bbb;
+}
+
+.blog-post-card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0;
+    color: var(--blog-body);
+}
+
+.blog-post-card-summary {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #555;
+}
+
+.blog-post-card-more {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #111;
 }
 
 .blog-overview-empty {
     padding: 2rem 0 0;
     color: var(--blog-muted);
+}
+
+@media only screen and (max-width: 640px) {
+    .blog-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .blog-post-card-image {
+        flex-basis: 150px;
+        width: 150px;
+    }
 }
 
 /* ---- Article typography ---- */
@@ -192,8 +305,11 @@
     font-size: 1.55rem;
     font-weight: 700;
     margin: 2.5rem 0 0.9rem;
-    padding-bottom: 0.45rem;
-    border-bottom: 1px solid var(--blog-line);
+}
+
+/* Match the main.css content heading specificity so no underline remains. */
+main .blog-article-content h2 {
+    border-bottom: none;
 }
 
 .blog-article-content h3 {
@@ -289,7 +405,7 @@
 .blog-article-content td code,
 .blog-article-content th code,
 .blog-article-content blockquote code,
-.blog-post-summary code {
+.blog-post-card-summary code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.86em;
     line-height: 1.5;
@@ -322,43 +438,15 @@
     margin-bottom: 0;
 }
 
-.blog-article-content pre code {
+/* Specificity must at least match the main.css inline code rules
+   (main .content li code) or their background leaks into pre blocks
+   that sit inside list items. */
+main .blog-article-content pre code {
     background: none;
     border: none;
     padding: 0;
     white-space: pre;
     font-size: inherit;
-}
-
-/* ---- Tables ---- */
-
-.blog-article-content table {
-    width: 100%;
-    max-width: 100%;
-    display: block;
-    overflow-x: auto;
-    border-collapse: collapse;
-    border-spacing: 0;
-    margin: 0 0 1.5rem;
-    font-size: 0.94rem;
-    line-height: 1.55;
-}
-
-.blog-article-content table th {
-    font-weight: 650;
-    text-align: left;
-    background-color: #f5f6f7;
-}
-
-.blog-article-content table th,
-.blog-article-content table td {
-    border: 1px solid var(--blog-line);
-    padding: 0.65rem 0.9rem;
-    vertical-align: top;
-}
-
-.blog-article-content table tr:nth-child(even) td {
-    background-color: rgba(0, 0, 0, 0.015);
 }
 
 /* ---- Footer ---- */
@@ -402,12 +490,12 @@
         font-size: 2rem;
     }
 
-    .blog-post {
-        padding: 1.5rem 0;
+    .blog-post-card-title {
+        font-size: 1.15rem;
     }
 
-    .blog-post-title {
-        font-size: 1.38rem;
+    .blog-post-card-link {
+        --blog-card-pad: 1.25rem;
     }
 
     .blog-article-description {

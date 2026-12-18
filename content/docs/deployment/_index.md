@@ -47,7 +47,7 @@ Once your `.if` game is ready, you can package or compile it for almost anywhere
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **CLI** | `if-cli` / `if` | Native executable + `.if` files | Plain terminal (`[[...]]` stripped) | Local `.if` save files | Fast iteration & terminal play |
 | **Embedded CLI** | `if-cli` (`-tags embedded`) + `if-encrypt` | Single native binary | Plain terminal (`[[...]]` stripped) | Local `.if` save files | Spoiler-free desktop distribution |
-| **Web Server (HTML)** | `if-server` / `if --server` | HTTP server + HTML/JS/CSS | Canvas images, looping music, SFX, choice buttons | Server-side `.if` files | Hosted multimedia & graphic-novel games |
+| **Web Server (HTML)** | `if-server` / `if --server` | HTTP server + HTML/JS/CSS | Canvas images, looping music, SFX, choice buttons | Server-side `.if` files | Hosted multimedia & visual-novel games |
 | **WebAssembly (WASM)** | `if-wasm` (`GOOS=js GOARCH=wasm` + `if-encrypt`) | `if-wasm.wasm` + `index.html` | Canvas images, looping music, SFX, choice buttons | Browser `localStorage` | Serverless static web hosting (GitHub Pages, Netlify) |
 | **Z-Machine (`.z5`/`.z8`)** | `if-zcode` / `if --zcode` | `.z5` or `.z8` story file | Classic Z-machine text + Unicode (`[[...]]` stripped) | Interpreter native (`@save` / `@restore`) | Retro interpreters (Frotz, Gargoyle) & Z-code players |
 | **Glulx 3.1.2 (`.ulx`)** | `if-glulx` / `if --glulx` | `.ulx` story file | 32-bit Glk UTF-32 text + floats (`[[...]]` stripped) | Glk prompt `@save` / `@restore` | Large stories, decimals, modern Glulx interpreters (Gargoyle, Quixe) |

@@ -1,5 +1,5 @@
 :root {
-    --desktop: 768px;
+    --desktop: 1200px;
     --line-gray: #eee;
 }
 
@@ -18,23 +18,40 @@ html {
     top: 0px;
     background-color: rgba(255, 255, 255, 0.8);
 
-    & .wrapper {
-        margin-top: 0;
-        margin-bottom: 0;
+    /* Full-bleed header: the inner container spans the viewport rather than
+       being constrained by the page content wrapper. */
+    & .header-inner {
+        width: 100%;
+        box-sizing: border-box;
+        padding-inline: 2rem;
         display: grid;
         align-items: center;
         gap: 0.75rem 1.25rem;
         grid-template-columns: 1fr auto;
-        grid-template-areas: "logo toggle" "search search" "nav nav";
+        grid-template-areas: "logo toggle" "search search";
 
-        @media only screen and (min-width: 768px) {
+        /* Once there is room for logo + search + nav on one row, place the
+           search field between the logo and the main menu. Below this width
+           the mobile header takes over (search hidden on regular pages and
+           moved to its own row on docs pages). */
+        @media only screen and (min-width: 1200px) {
             grid-template-columns: auto minmax(0, 1fr) auto;
-            grid-template-areas: "logo nav" "search search";
+            grid-template-areas: "logo search nav";
             align-items: center;
         }
+    }
 
-        @media only screen and (min-width: 1024px) {
-            grid-template-areas: "logo search nav";
+    /* On mobile, the search field is only shown on docs subpages. Other
+       sections drop the search row and hide the field entirely. */
+    &.no-mobile-search {
+        @media only screen and (max-width: 1199px) {
+            & .header-inner {
+                grid-template-areas: "logo toggle";
+            }
+
+            & .header-search {
+                display: none;
+            }
         }
     }
 
@@ -52,14 +69,26 @@ html {
     }
 
     & nav {
-        grid-area: nav;
+        grid-column: 1 / -1;
+
+        @media only screen and (min-width: 1200px) {
+            grid-area: nav;
+        }
+
+        @media only screen and (max-width: 1199px) {
+            display: none;
+
+            &:not(.hidden-mobile) {
+                display: block;
+            }
+        }
 
         & ul {
             margin: 0;
             padding: 0;
             list-style: none;
 
-            @media only screen and (min-width: 768px) {
+            @media only screen and (min-width: 1200px) {
                 margin: inherit;
                 display: flex;
                 gap: 2rem;
@@ -107,7 +136,7 @@ html {
         user-select: none;
         -webkit-tap-highlight-color: transparent;
 
-        @media only screen and (min-width: 768px) {
+        @media only screen and (min-width: 1200px) {
             display: none;
         }
 
@@ -151,11 +180,7 @@ html {
     justify-self: center;
     z-index: 101;
 
-    @media only screen and (min-width: 1024px) {
-        max-width: 340px;
-    }
-
-    @media only screen and (max-width: 767px) {
+    @media only screen and (max-width: 1199px) {
         max-width: none;
     }
 }

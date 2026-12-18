@@ -55,8 +55,24 @@
               "match": "\\\\."
             },
             {
+              "name": "variable.other.interpolated.global.if",
+              "match": "\\.\\.(?:\\$\\$|\\$|\\&)[\\p{L}\\p{N}_]+"
+            },
+            {
+              "name": "variable.language.system.interpolated.if",
+              "match": "(?:\\$_[\\p{L}\\p{N}_]+|#_hidden)\\b"
+            },
+            {
+              "name": "variable.other.interpolated.compound.if",
+              "match": "(?:#[\\p{L}\\p{N}_]+(?:@@?[\\p{L}\\p{N}_]+)?|@@?[\\p{L}\\p{N}_]+)\\$[\\p{L}\\p{N}_]+"
+            },
+            {
+              "name": "variable.other.constant.global.interpolated.if",
+              "match": "\\$\\$[\\p{L}\\p{N}_]+"
+            },
+            {
               "name": "variable.other.interpolated.if",
-              "match": "(\\$\\$|\\$|\\&)[a-zA-Z0-9_]+"
+              "match": "(?:\\$|\\&)[\\p{L}\\p{N}_]+"
             }
           ]
         }
@@ -95,19 +111,19 @@
           "patterns": [
             {
               "name": "variable.language.system.if",
-              "match": "(?:\\$_[a-zA-Z0-9_]+|#_hidden)\\b"
+              "match": "(?:\\$_[\\p{L}\\p{N}_]+|#_hidden)\\b"
             },
             {
               "name": "variable.other.compound.if",
-              "match": "(?:#[a-zA-Z0-9_]+(?:@@?[a-zA-Z0-9_]+)?|@@?[a-zA-Z0-9_]+)\\$[a-zA-Z0-9_]+"
+              "match": "(?:#[\\p{L}\\p{N}_]+(?:@@?[\\p{L}\\p{N}_]+)?|@@?[\\p{L}\\p{N}_]+)\\$[\\p{L}\\p{N}_]+"
             },
             {
               "name": "variable.other.constant.global.if",
-              "match": "\\$\\$[a-zA-Z0-9_]+"
+              "match": "\\$\\$[\\p{L}\\p{N}_]+"
             },
             {
               "name": "variable.other.if",
-              "match": "(?:\\$|\\&)[a-zA-Z0-9_]+"
+              "match": "(?:\\$|\\&)[\\p{L}\\p{N}_]+"
             }
           ]
         }
@@ -117,7 +133,7 @@
       "patterns": [
         {
           "name": "meta.placeholder.command.if",
-          "match": "(<)(number|word|object|text)(\\$)([a-zA-Z0-9_]+)(>)",
+          "match": "(<)(number|word|object|text)(\\$)([\\p{L}\\p{N}_]+)(>)",
           "captures": {
             "1": {
               "name": "punctuation.definition.placeholder.begin.if"
@@ -173,7 +189,7 @@
           }
         },
         {
-          "match": "^\\s*(%)([a-zA-Z0-9_]+)\\b",
+          "match": "^\\s*(%)([\\p{L}\\p{N}_]+)\\b",
           "captures": {
             "1": {
               "name": "keyword.control.loop.iterator.if"
@@ -208,7 +224,61 @@
     "entities": {
       "patterns": [
         {
-          "match": "(#)([a-zA-Z0-9_]+)(@)([a-zA-Z0-9_]+)(\\$)([a-zA-Z0-9_]+)",
+          "match": "(\\.\\.)(\\$\\$|\\$|&)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.continuation.if"
+            },
+            "2": {
+              "name": "punctuation.definition.variable.parent.if"
+            },
+            "3": {
+              "name": "variable.other.constant.global.if"
+            }
+          }
+        },
+        {
+          "match": "(~)(#[\\p{L}\\p{N}_]+(?:@@?[\\p{L}\\p{N}_]+)?\\^[\\p{L}\\p{N}_]+|@@?[\\p{L}\\p{N}_]+\\^[\\p{L}\\p{N}_]+|\\^\\^?[\\p{L}\\p{N}_]+|[\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.reference.if"
+            },
+            "2": {
+              "name": "entity.name.function.word.ref.if"
+            }
+          }
+        },
+        {
+          "match": "(#)([\\p{L}\\p{N}_]+)(@@?)([\\p{L}\\p{N}_]+)(\\^)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": { "name": "punctuation.definition.room.if" },
+            "2": { "name": "entity.name.section.room.if" },
+            "3": { "name": "punctuation.definition.object.if" },
+            "4": { "name": "entity.name.type.object.if" },
+            "5": { "name": "punctuation.definition.word.if" },
+            "6": { "name": "entity.name.function.word.if" }
+          }
+        },
+        {
+          "match": "(#)([\\p{L}\\p{N}_]+)(\\^)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": { "name": "punctuation.definition.room.if" },
+            "2": { "name": "entity.name.section.room.if" },
+            "3": { "name": "punctuation.definition.word.if" },
+            "4": { "name": "entity.name.function.word.if" }
+          }
+        },
+        {
+          "match": "(@@?)([\\p{L}\\p{N}_]+)(\\^)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": { "name": "punctuation.definition.object.if" },
+            "2": { "name": "entity.name.type.object.if" },
+            "3": { "name": "punctuation.definition.word.if" },
+            "4": { "name": "entity.name.function.word.if" }
+          }
+        },
+        {
+          "match": "(#)([\\p{L}\\p{N}_]+)(@@?)([\\p{L}\\p{N}_]+)(\\$)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.room.if"
@@ -231,7 +301,7 @@
           }
         },
         {
-          "match": "(#)([a-zA-Z0-9_]+)(@)([a-zA-Z0-9_]+)",
+          "match": "(#)([\\p{L}\\p{N}_]+)(@@?)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.room.if"
@@ -248,7 +318,7 @@
           }
         },
         {
-          "match": "(#)([a-zA-Z0-9_]+)(\\$)([a-zA-Z0-9_]+)",
+          "match": "(#)([\\p{L}\\p{N}_]+)(\\$)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.room.if"
@@ -265,7 +335,7 @@
           }
         },
         {
-          "match": "(@@?)([a-zA-Z0-9_]+)(\\$)([a-zA-Z0-9_]+)",
+          "match": "(@@?)([\\p{L}\\p{N}_]+)(\\$)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.object.if"
@@ -282,7 +352,7 @@
           }
         },
         {
-          "match": "(@@?)([a-zA-Z0-9_]+)(!)([a-zA-Z0-9_]+)",
+          "match": "(@@?)([\\p{L}\\p{N}_]+)(!)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.object.if"
@@ -299,7 +369,7 @@
           }
         },
         {
-          "match": "(\\$)([a-zA-Z0-9_]+)(@)([a-zA-Z0-9_]+)",
+          "match": "(\\$)([\\p{L}\\p{N}_]+)(@)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.variable.if"
@@ -316,7 +386,7 @@
           }
         },
         {
-          "match": "^\\s*(@@?)\\s*([a-zA-Z0-9_]+)(?:\\s*(,)\\s*([a-zA-Z0-9_\\s]+?))?(?=\\s*<|\\s*$|\\s*')",
+          "match": "^\\s*(@@?)\\s*([\\p{L}\\p{N}_]+)(?:\\s*(,)\\s*([\\p{L}\\p{N}_\\s]+?))?(?=\\s*<|\\s*$|\\s*')",
           "captures": {
             "1": {
               "name": "punctuation.definition.object.if"
@@ -333,7 +403,65 @@
           }
         },
         {
-          "match": "^\\s*(!)\\s*([a-zA-Z0-9_]+(?:\\s+[a-zA-Z0-9_]+)*)",
+          "begin": "^\\s*(\\^)\\s*([\\p{L}\\p{N}_]+)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.word.if"
+            },
+            "2": {
+              "name": "entity.name.function.word.if"
+            }
+          },
+          "end": "$|(?=')",
+          "patterns": [
+            {
+              "match": "(<)(?i:number|integer|int|float|string|text|boolean|bool|room|object|word)(&)([\\p{L}\\p{N}_]+)(>)",
+              "captures": {
+                "1": {
+                  "name": "punctuation.definition.tag.begin.if"
+                },
+                "2": {
+                  "name": "punctuation.definition.variable.temp.if"
+                },
+                "3": {
+                  "name": "variable.other.temp.if"
+                },
+                "4": {
+                  "name": "punctuation.definition.tag.end.if"
+                }
+              },
+              "name": "variable.parameter.typed.if"
+            },
+            {
+              "match": "(&)([\\p{L}\\p{N}_]+)",
+              "captures": {
+                "1": {
+                  "name": "punctuation.definition.variable.temp.if"
+                },
+                "2": {
+                  "name": "variable.other.temp.if"
+                }
+              }
+            },
+            {
+              "match": "(?<=\\s)\\.\\.\\.(?=\\s|$|')",
+              "name": "keyword.operator.variadic.if"
+            }
+          ]
+        },
+        {
+          "match": "(\\^\\^?)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.word.if"
+            },
+            "2": {
+              "name": "entity.name.function.word.if"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(!)\\s*([\\p{L}\\p{N}_]+(?:\\s+[\\p{L}\\p{N}_]+)*)",
           "captures": {
             "1": {
               "name": "punctuation.definition.command.if"
@@ -344,7 +472,7 @@
           }
         },
         {
-          "match": "(\\$_[a-zA-Z0-9_]+)\\b",
+          "match": "(\\$_[\\p{L}\\p{N}_]+)\\b",
           "name": "variable.language.system.if"
         },
         {
@@ -352,18 +480,18 @@
           "name": "variable.language.command.if"
         },
         {
-          "match": "(\\$\\$)\\s*([a-zA-Z0-9_]+)",
+          "match": "(\\$\\$)\\s*([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.variable.global.if"
             },
             "2": {
-              "name": "variable.other.global.if"
+              "name": "variable.other.constant.global.if"
             }
           }
         },
         {
-          "match": "(&)\\s*([a-zA-Z0-9_]+)",
+          "match": "(&)\\s*([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.variable.temp.if"
@@ -374,7 +502,7 @@
           }
         },
         {
-          "match": "(\\$)\\s*([a-zA-Z0-9_]+)",
+          "match": "(\\$)\\s*([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.variable.if"
@@ -385,7 +513,7 @@
           }
         },
         {
-          "match": "(#)\\s*([a-zA-Z0-9_]+)",
+          "match": "(#)\\s*([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.room.if"
@@ -396,7 +524,7 @@
           }
         },
         {
-          "match": "(@@?)\\s*([a-zA-Z0-9_]+)",
+          "match": "(@@?)\\s*([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.object.if"
@@ -407,7 +535,7 @@
           }
         },
         {
-          "match": "(!)\\s*([a-zA-Z0-9_]+)",
+          "match": "(!)\\s*([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.command.if"
@@ -423,38 +551,34 @@
       "patterns": [
         {
           "name": "keyword.control.game.if",
-          "match": "\\b(goto|look|save|load|reset|quit|stack_clear|break|continue|return)\\b"
+          "match": "\\b(goto|look|stack_clear|break|ai|continue|return|call|word_of|reset|save|load|quit)\\b"
         },
         {
           "name": "support.function.builtin.stack.if",
-          "match": "\\b(print|stack|stack_size|dup|drop|swap|over|mod|min|max|floor|abs|pick|str_concat|str_contains|str_len|str_lower|str_upper|str_trim|str_starts_with|str_ends_with|str_split|to_number)\\b"
+          "match": "\\b(print|stack|stack_size|dup|drop|swap|over|mod|min|max|floor|abs|time_ms|pick|str_concat|str_contains|str_len|str_lower|str_upper|str_trim|str_starts_with|str_ends_with|str_split|to_number)\\b"
         },
         {
           "name": "support.function.builtin.variable.if",
-          "match": "\\b(set|get|unset)\\b"
+          "match": "\\b(set|get|exists|unset)\\b"
         },
         {
           "name": "support.function.builtin.inventory.if",
-          "match": "\\b(player_take|player_drop|player_use|player_has|player_inventory|player_inventory_print|room_name|object_name|current_room_name|current_object_name|object_move|object_hide|object_show|object_parent|object_inside|object_count|object_children_print|object_children|objects_here|ambiguous_objects)\\b"
-        },
-        {
-          "name": "support.function.builtin.input.if",
-          "match": "\\b(input|input_word|input_number|input_float|input_password)\\b"
+          "match": "\\b(player_take|player_drop|player_use|player_has|player_inventory_print|player_inventory|ambiguous_objects|object_move|object_parent|object_inside|object_count|object_children_print|object_children|objects_here|room_name|object_name|current_room_name|current_object_name|object_hide|object_show)\\b"
         },
         {
           "name": "support.function.builtin.logic.if",
-          "match": "\\b(not|and|or|random)\\b"
+          "match": "\\b(not|and|or|and_all|or_all|and_n|or_n|random)\\b"
         },
         {
           "name": "support.function.builtin.mud.if",
-          "match": "\\b(mud_say|mud_emote|mud_whisper|mud_give|mud_online|mud_create_user|mud_login|mud_logout|mud_change_password|mud_change_username|mud_delete_user)\\b"
+          "match": "\\b(mud_say|mud_emote|mud_give|mud_online|mud_whisper|mud_login|mud_create_user|mud_logout|mud_change_password|mud_delete_user|mud_change_username)\\b"
         }
       ]
     },
     "operators": {
       "patterns": [
         {
-          "match": "(<)\\s*([a-zA-Z0-9_]+)",
+          "match": "(<)\\s*([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "keyword.operator.inheritance.if"

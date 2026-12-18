@@ -17,6 +17,124 @@
     margin: 0;
 }
 
+/* First section right after the hero: trim its usual 6rem top margin so
+   the section sits a little closer below the shifted hero card. */
+.stage + section {
+    margin-top: 2rem;
+}
+
+/* Equal width hero buttons. 13rem fits the longest label on one line;
+   max-width lets them shrink and wrap full-width on small screens. */
+.stage .button-group .button,
+.stage .button-group .button-light {
+    flex: 0 0 auto;
+    width: 13rem;
+    max-width: 100%;
+}
+
+/* Latest articles block at the bottom of the start page. Small horizontal
+   cards in a row: featured image left at full card height, text right.
+   This suits portrait images, which a top banner crop would cut badly. */
+.latest-articles {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    width: 100%;
+    text-align: left;
+}
+
+.latest-articles li {
+    display: flex;
+    min-width: 0;
+}
+
+.latest-article-card {
+    --latest-card-pad: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    box-sizing: border-box;
+    border: 1px solid #e3e3e3;
+    border-radius: 0.5rem;
+    background-color: #fff;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.latest-article-image {
+    display: block;
+    flex: 0 0 150px;
+    align-self: stretch;
+    max-width: none;
+    width: 150px;
+    object-fit: cover;
+    background-color: #f2f3f5;
+}
+
+.latest-article-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: var(--latest-card-pad);
+}
+
+.latest-article-card:hover {
+    border-color: #bbb;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.latest-article-card:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 2px;
+}
+
+.latest-article-date {
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+    color: #888;
+}
+
+.latest-article-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #111;
+}
+
+.latest-article-summary {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+.latest-article-more {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #111;
+}
+
+@media only screen and (max-width: 640px) {
+    .latest-articles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .latest-article-image {
+        flex-basis: 110px;
+        width: 110px;
+    }
+}
+
 .card img {
     width: 128px;
     height: 128px;

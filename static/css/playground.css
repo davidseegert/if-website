@@ -1,0 +1,652 @@
+.playground-main {
+    flex: none;
+    height: calc(100vh - var(--if-header-height, 81px));
+    height: calc(100dvh - var(--if-header-height, 81px));
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Keep the page heading available to assistive tech without taking space
+   from the full-viewport workspace. */
+.playground-intro {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.playground-main ~ #site-footer {
+    margin-top: 0;
+}
+
+.playground-workspace {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1px;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background: #30363d;
+    color-scheme: dark;
+}
+
+/* ---- Explorer sidebar ---- */
+
+.file-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #181825;
+    color: #cdd6f4;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 2.9rem;
+    min-height: 2.9rem;
+    padding: 0 0.8rem;
+    background: #181825;
+    border-bottom: 1px solid #313244;
+    color: #a6adc8;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.file-tree {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.4rem 0 0.75rem;
+    scrollbar-color: #45475a #181825;
+    font-size: 0.8rem;
+}
+
+.folder-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    color: #a6adc8;
+    transition: background 0.12s, color 0.12s;
+}
+
+.folder-header:hover {
+    background: #262738;
+    color: #e6e6f0;
+}
+
+.folder-toggle {
+    appearance: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.8rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.27rem 0.2rem 0.27rem 0.55rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.folder-toggle:focus-visible,
+.folder-add:focus-visible,
+.file-open:focus-visible,
+.file-delete:focus-visible {
+    outline: 1px solid #89b4fa;
+    outline-offset: -1px;
+}
+
+.folder-caret {
+    display: inline-block;
+    flex: 0 0 0.7rem;
+    width: 0.7rem;
+    color: #6c7086;
+    font-size: 0.65rem;
+    line-height: 1;
+    transition: transform 0.12s;
+}
+
+.folder-toggle.collapsed .folder-caret {
+    transform: rotate(-90deg);
+}
+
+.folder-name {
+    font-weight: 600;
+    color: #cdd6f4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.folder-add {
+    appearance: none;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-right: 0.3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: #8a91b0;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+}
+
+.folder-add:hover {
+    background: #45475a;
+    color: #ffffff;
+}
+
+.folder-files {
+    display: block;
+}
+
+.file-entry {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    border-left: 2px solid transparent;
+    color: #a6adc8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.78rem;
+    transition: background 0.12s, color 0.12s;
+}
+
+.file-entry:hover {
+    background: #262738;
+    color: #e6e6f0;
+}
+
+.file-open {
+    appearance: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.27rem 0.3rem 0.27rem 1.35rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-entry.active {
+    background: #313244;
+    border-left-color: #89b4fa;
+    color: #ffffff;
+}
+
+.file-delete {
+    appearance: none;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-right: 0.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: #a6adc8;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s, background 0.12s, color 0.12s;
+}
+
+.file-entry:hover .file-delete,
+.file-entry:focus-within .file-delete {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.file-delete:hover {
+    background: #5c2b35;
+    color: #ffb4c0;
+}
+
+@media (hover: none) {
+    .file-delete {
+        opacity: 0.7;
+        pointer-events: auto;
+    }
+}
+
+.file-icon {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 0.62rem;
+    height: 0.78rem;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    opacity: 0.55;
+}
+
+.file-entry-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---- Editor pane ---- */
+
+.playground-editor-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: #1e1e2e;
+    color: #cdd6f4;
+}
+
+.editor-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 0.55rem;
+    box-sizing: border-box;
+    height: 2.9rem;
+    min-height: 2.9rem;
+    background: #181825;
+    border-bottom: 1px solid #313244;
+    flex-wrap: nowrap;
+}
+
+.active-file-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-left: 0.15rem;
+    color: #a6adc8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.78rem;
+}
+
+.toolbar-btn {
+    appearance: none;
+    border: 1px solid #45475a;
+    border-radius: 0.35rem;
+    background: #262738;
+    color: #cdd6f4;
+    font-family: inherit;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    padding: 0.42rem 0.65rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+    background: #313244;
+    border-color: #6c7086;
+}
+
+.toolbar-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.toolbar-spacer {
+    flex: 1 1 auto;
+}
+
+.editor-body {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #1e1e2e;
+}
+
+.line-numbers {
+    margin: 0;
+    padding: 1rem 0.65rem 1rem 0.85rem;
+    min-width: 2.75rem;
+    box-sizing: border-box;
+    text-align: right;
+    color: #6c7086;
+    background: #181825;
+    border-right: 1px solid #313244;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    overflow: hidden;
+    user-select: none;
+    white-space: pre;
+}
+
+.editor-code {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: #1e1e2e;
+}
+
+.current-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1.55em;
+    background: rgba(137, 180, 250, 0.14);
+    pointer-events: none;
+    z-index: 0;
+    display: none;
+}
+
+.highlight-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1rem;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    background: transparent;
+    color: #cdd6f4;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    tab-size: 4;
+    white-space: pre;
+}
+
+#code-editor {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    caret-color: #89b4fa;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    tab-size: 4;
+    white-space: pre;
+    overflow: auto;
+    scrollbar-color: #45475a #181825;
+}
+
+#code-editor::selection {
+    background: rgba(137, 180, 250, 0.28);
+}
+
+/* Syntax highlighting tokens */
+.highlight-layer .tok-comment { color: #6c7086; font-style: italic; }
+.highlight-layer .tok-directive { color: #cba6f7; font-weight: 600; }
+.highlight-layer .tok-object { color: #f38ba8; font-weight: 600; }
+.highlight-layer .tok-control { color: #fab387; font-weight: 600; }
+.highlight-layer .tok-loop { color: #a6e3a1; font-weight: 600; }
+.highlight-layer .tok-variable { color: #89b4fa; font-weight: 600; }
+.highlight-layer .tok-instruction { color: #74c7ec; font-weight: 600; }
+.highlight-layer .tok-name { color: #f5e0dc; font-weight: 600; }
+.highlight-layer .tok-word { color: #cba6f7; }
+.highlight-layer .tok-string { color: #a6e3a1; }
+.highlight-layer .tok-number { color: #fab387; }
+.highlight-layer .tok-room { color: #94e2d5; }
+.highlight-layer .tok-object-ref { color: #f38ba8; }
+.highlight-layer .tok-var-ref { color: #89b4fa; }
+.highlight-layer .tok-tag { color: #cba6f7; }
+.highlight-layer .tok-punct { color: #6c7086; }
+
+.editor-status {
+    padding: 0.35rem 0.75rem;
+    background: #181825;
+    border-top: 1px solid #313244;
+    color: #a6adc8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---- Terminal pane ---- */
+
+.playground-terminal-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 0.75rem;
+    box-sizing: border-box;
+    height: 2.9rem;
+    min-height: 2.9rem;
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+    color: #8b949e;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.terminal-dots {
+    display: inline-flex;
+    gap: 0.3rem;
+}
+
+.terminal-dots i {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #30363d;
+}
+
+.terminal-dots i:nth-child(1) { background: #f85149; }
+.terminal-dots i:nth-child(2) { background: #d29922; }
+.terminal-dots i:nth-child(3) { background: #3fb950; }
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #0d1117;
+}
+
+#output {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1rem 1.1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #e6edf3;
+    background: #0d1117;
+    scrollbar-color: #30363d #0d1117;
+}
+
+#output .if-pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: inherit;
+}
+
+#output img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0.75em 0;
+}
+
+#canvas-container {
+    padding: 0.75rem 1rem 0;
+}
+
+#canvas-container canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.35rem;
+}
+
+#controls {
+    flex: 0 0 auto;
+    padding: 0.65rem 0.85rem 0.85rem;
+    border-top: 1px solid #30363d;
+    background: #0d1117;
+}
+
+#form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.terminal-prompt {
+    color: #3fb950;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-weight: 700;
+}
+
+#input {
+    flex: 1 1 auto;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #30363d;
+    border-radius: 0.35rem;
+    background: #161b22;
+    color: #e6edf3;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+#input:focus {
+    border-color: #58a6ff;
+    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
+}
+
+#form button {
+    appearance: none;
+    border: 1px solid #2ea043;
+    border-radius: 0.35rem;
+    background: #238636;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.55rem 0.9rem;
+    cursor: pointer;
+}
+
+#form button:hover {
+    background: #2ea043;
+}
+
+#choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+
+.choice-btn {
+    appearance: none;
+    border: 1px solid #30363d;
+    border-radius: 0.35rem;
+    background: #161b22;
+    color: #e6edf3;
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+}
+
+.choice-btn:hover {
+    border-color: #58a6ff;
+    background: #1f2937;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    .playground-workspace {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(140px, 22vh) minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .playground-editor-pane {
+        height: auto;
+        min-height: 0;
+    }
+
+    .playground-terminal-pane {
+        height: auto;
+        min-height: 0;
+    }
+}

@@ -1,0 +1,11 @@
+{{- $page := . -}}
+{{- $alt := $page.Params.cover_alt | default (printf "Cover image for %s" $page.Title) -}}
+{{- with $page.Resources.GetMatch "cover.*" -}}
+    {{- $img := . -}}
+    {{- $hasDims := reflect.IsImageResourceWithMeta $img -}}
+<img src="{{ $img.RelPermalink }}" alt="{{ $alt }}"{{ if $hasDims }} width="{{ $img.Width }}" height="{{ $img.Height }}"{{ end }} loading="lazy" decoding="async">
+{{- else -}}
+<div class="demo-cover-placeholder" role="img" aria-label="{{ $alt }}">
+    <span>{{ $page.Title }}</span>
+</div>
+{{- end -}}

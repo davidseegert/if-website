@@ -1,8 +1,25 @@
 // Navigation interaction
 // Run after DOM load
 document.addEventListener('DOMContentLoaded', () => {
+    let header = document.querySelector('#header');
     let navToggle = document.querySelector('#nav-toggle');
     let nav = document.querySelector('#nav');
+
+    function updateHeaderHeight() {
+        if (!header) {
+            return;
+        }
+        const height = Math.round(header.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--if-header-height', `${height}px`);
+    }
+
+    if (header) {
+        updateHeaderHeight();
+        window.addEventListener('resize', updateHeaderHeight);
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(updateHeaderHeight).observe(header);
+        }
+    }
 
     if (navToggle && nav) {
         navToggle.onclick = () => {

@@ -1,0 +1,38 @@
+{{ partial "head" (dict "context" . "css" "demos") }}
+{{ partial "header" . }}
+<main class="wrapper demos-page">
+    <div class="demos-overview">
+        <header class="demos-overview-header">
+            <h1>{{ .Title }}</h1>
+            {{ with .Content }}
+            <div class="demos-overview-intro">
+                {{ . }}
+            </div>
+            {{ end }}
+        </header>
+        <div class="demo-grid">
+            {{ range .Pages.ByWeight }}
+            <article class="demo-card">
+                <a class="demo-card-link" href="{{ .RelPermalink }}">
+                    <div class="demo-card-cover">
+                        {{ partial "demo-cover.html" . }}
+                        {{ with .Params.target }}
+                        <span class="demo-card-target">Compiled to {{ . }}</span>
+                        {{ end }}
+                    </div>
+                    <div class="demo-card-body">
+                        <h2 class="demo-card-title">{{ .Title }}</h2>
+                        {{ with .Description }}
+                        <p class="demo-card-desc">{{ . }}</p>
+                        {{ end }}
+                        <span class="demo-card-more">Play demo <span aria-hidden="true">&rarr;</span></span>
+                    </div>
+                </a>
+            </article>
+            {{ else }}
+            <p class="demos-empty">No demos yet.</p>
+            {{ end }}
+        </div>
+    </div>
+</main>
+{{ partial "footer" . }}

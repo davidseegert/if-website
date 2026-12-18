@@ -2,6 +2,46 @@ baseURL = 'https://if-lang.org/'
 languageCode = 'en-us'
 title = 'Interactive Fiction Programming Language'
 
+[params]
+  version = '0.1.0'
+  demosSourceBase = 'https://github.com/davidseegert/if-demos/tree/main'
+
+# Rendered in the footer "Repositories" column (layouts/partials/footer.html).
+[[params.repositories]]
+  name = 'if-lang'
+  url = 'https://github.com/davidseegert/if-lang'
+  description = 'Engine and compilers'
+
+[[params.repositories]]
+  name = 'if-ai'
+  url = 'https://github.com/davidseegert/if-ai'
+  description = 'AI sidecar'
+
+[[params.repositories]]
+  name = 'if-demos'
+  url = 'https://github.com/davidseegert/if-demos'
+  description = 'Demo games'
+
+[[params.repositories]]
+  name = 'if-vscode'
+  url = 'https://github.com/davidseegert/if-vscode'
+  description = 'VS Code extension'
+
+[[params.repositories]]
+  name = 'if-zed'
+  url = 'https://github.com/davidseegert/if-zed'
+  description = 'Zed extension'
+
+[[params.repositories]]
+  name = 'if-skills'
+  url = 'https://github.com/davidseegert/if-skills'
+  description = 'Agent skills'
+
+[[params.repositories]]
+  name = 'if-website'
+  url = 'https://github.com/davidseegert/if-website'
+  description = 'This website'
+
 [mediaTypes]
   [mediaTypes."application/json"]
     suffixes = ["json"]
@@ -34,6 +74,16 @@ title = 'Interactive Fiction Programming Language'
   name = 'Documentation'
   pageRef = '/docs'
   weight = 20
+
+[[menus.main]]
+  name = 'Playground'
+  pageRef = '/playground'
+  weight = 25
+
+[[menus.main]]
+  name = 'Demos'
+  pageRef = '/demos'
+  weight = 27
 
 [[menus.main]]
   name = 'Blog'

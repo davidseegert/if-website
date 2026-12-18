@@ -128,15 +128,17 @@ async function sendCommand(commandText) {
 gamePollLoop();
 ```
 
----
-
 ## 4. Tutorial: Building Your Own HTML, CSS & JS
 
 You have two ways to customize the browser frontend—either keep `if.js` and style/extend it, or build a 100% custom frontend from scratch.
 
 ### Option A: Custom HTML & CSS (Reusing `if.js`)
 
-Create `data/server/index.html` and drop in your own CSS and layout. As long as your page includes `#output`, `#form`, `#input`, `#choices` (or `#choice-container`), and `<script src="if.js"></script>`, the built-in shell handles polling, WASM, compiled ES5 JS, choices, `localStorage` saves, and media tags automatically:
+Create `data/server/index.html` and drop in your own CSS and layout. As long as your page includes `#output`, `#form`, `#input`, `#choices` (or `#choice-container`), and `<script src="if.js"></script>`, the built-in shell handles polling, WASM, compiled ES5 JS, choices, `localStorage` saves, and media tags automatically.
+
+The shell scopes all browser storage by the game's `$ _id` config value (`if:<id>:...`) and exposes `IFShell.clearSessionStorage(id)` to clear only that game's sessionStorage keys. If you provide your own clearing helper, define `window.IF_CLEAR_SESSION_STORAGE = function (id) { ... }` and never call `sessionStorage.clear()` or `localStorage.clear()`.
+
+```html
 
 ```html
 <!DOCTYPE html>

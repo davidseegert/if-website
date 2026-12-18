@@ -25,7 +25,7 @@ Just like a well-organized library makes it easy to find books, a clean folder l
 
 ## Minimal vs. Full Projects
 
-You do **not** need every folder listed below to start a game. A minimal playable project only needs `rooms/_main.if`! When you run `./if --new mygame`, the engine creates a small starter layout (`rooms/_main.if`, `commands.if`, `aliases.if`, `variables.if`, and `config.if`), and you can add optional folders like `objects/`, `words/`, or `callbacks/` whenever your story grows.
+You do **not** need every folder listed below to start a game. A minimal playable project only needs `rooms/_main.if`! When you run `./if --new mygame`, the engine creates a small starter layout (`rooms/_main.if`, `commands.if`, `aliases.if`, `variables.if`, and `config.if`), and you can add optional folders like `objects/` or `words/` whenever your story grows.
 
 ## Complete Project Layout
 
@@ -38,16 +38,10 @@ project/
 │   │   └── _login.if        # Login room used in multiplayer MUD mode (#_login)
 │   ├── objects/             # Global objects and reusable parent templates
 │   │   └── furniture.if
-│   ├── words.if             # Global custom ^ words
-│   ├── words/               # Optional extra global ^ word files
+│   ├── words.if             # Global custom ^ words & ^ _... lifecycle hooks
+│   ├── words/               # Optional extra ^ word and lifecycle hook files
+│   │   ├── _load.if
 │   │   └── combat.if
-│   ├── callbacks.if         # Automatic game-loop ^ hooks
-│   ├── callbacks/           # Optional extra game-loop ^ hook files
-│   │   ├── on_load.if
-│   │   ├── before_input.if
-│   │   ├── after_input.if
-│   │   ├── before_output.if
-│   │   └── after_output.if
 │   ├── commands.if          # Global player commands
 │   ├── commands/            # Optional extra global command files
 │   │   └── logout.if
@@ -154,15 +148,13 @@ $ _pre_control_codes false
 
 #### `data/words.if` and `data/words/`
 
-Contains custom reusable scripting words defined with `^ name` (for instance, `^ heal` lets scripts call `: heal`). Filenames inside `data/words/` are purely organizational; `^` words can also be scoped locally inside rooms and `@ objects`.
-
-#### `data/callbacks.if` and `data/callbacks/`
-
-Contains optional `snake_case` game-loop hooks (`^ on_load`, `^ before_input`, `^ after_input`, `^ before_output`, `^ after_output`, and command hooks) that run automatically during the game loop. See [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
+Contains custom reusable scripting words defined with `^ name` (for instance, `^ heal` lets scripts call `: heal`), as well as optional leading-underscore lifecycle hooks (`^ _load`, `^ _before_input`, `^ _after_input`, `^ _before_output`, `^ _after_output`, and command hooks) that the engine invokes automatically during the game loop. Filenames inside `data/words/` are purely organizational; normal `^` words can also be scoped locally inside rooms and `@ objects`. See [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
 
 #### `data/server/`
 
 Overrides the built-in web server frontend (`index.html`, `style.css`, images, and audio files). See [Custom Layouts]({{< ref "docs/reference/layouts.md" >}}) and [Web Customization]({{< ref "docs/deployment/server-customization.md" >}}).
+
+This folder is host-facing only. It is not included in the encrypted story archive created by `if-encrypt`; the web server reads it from disk, and WASM/static builds copy it next to the player files for the browser to load by URL.
 
 ### `save/`
 
@@ -183,5 +175,4 @@ Contains JSON translation files for engine messages (`en.json`, `de.json`, etc.)
 
 * Keep each room file focused on one location and its local objects.
 * Put shared object templates in `data/objects/` and shared player commands in `data/commands.if`.
-* Use `data/callbacks/` for turn-based world logic (like timers or poison effects).
-* Put reusable script subroutines in `data/words/`.
+* Put reusable script subroutines and `^ _...` lifecycle hooks (like `^ _after_input` for timers or poison effects) in `data/words/`.

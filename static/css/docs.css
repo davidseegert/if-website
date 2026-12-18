@@ -43,12 +43,14 @@ aside {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    padding-left: max(0px, calc((100% - var(--wrapper-max-width)) / 2 - var(--sidebar-width)));
-    padding-right: max(0px, calc((100% - var(--wrapper-max-width)) / 2));
 }
 
 .docs-content main {
     flex: 1;
+}
+
+.docs-content > .site-footer {
+    margin-top: auto;
 }
 
 /* ---- Readable measure ---- */
@@ -65,10 +67,6 @@ aside {
     color: var(--docs-body);
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     overflow-wrap: break-word;
-}
-
-.docs-content footer {
-    margin-top: auto;
 }
 
 .sidebar-nav {
@@ -243,8 +241,9 @@ aside {
     margin: 0 0 1.4rem;
     padding: 1rem 1.2rem;
     border-radius: 0.375rem;
-    font-size: 0.9rem;
-    line-height: 1.6;
+    /* Matches the homepage code block size (13px). */
+    font-size: 0.8125rem;
+    line-height: 1.55;
     overflow-x: auto;
 }
 
@@ -264,36 +263,6 @@ aside {
     margin: 0 0 1.4rem;
 }
 
-table {
-    width: 100%;
-    max-width: 100%;
-    display: block;
-    overflow-x: auto;
-    border-collapse: collapse;
-    border-spacing: 0;
-    margin: 0 0 1.5rem;
-    font-size: 0.94rem;
-    line-height: 1.55;
-}
-
-table th {
-    font-weight: 650;
-    text-align: left;
-    background-color: #f5f6f7;
-}
-
-table th,
-table td {
-    border: 1px solid var(--docs-line);
-    padding: 0.65rem 0.9rem;
-    vertical-align: top;
-}
-
-table tr:nth-child(even) td {
-    background-color: rgba(0, 0, 0, 0.015);
-}
-
-
 @media only screen and (max-width: 768px) {
     body {
         height: auto;
@@ -306,7 +275,6 @@ table tr:nth-child(even) td {
 
     .docs-content {
         overflow-y: visible;
-        padding-inline: 0;
     }
 
     .docs-content main.wrapper {
@@ -333,10 +301,11 @@ table tr:nth-child(even) td {
 
     .sidebar-nav {
         position: fixed;
-        top: 0;
+        top: var(--if-header-height, 0px);
         left: 0;
         width: 100vw;
-        height: 100vh;
+        height: calc(100vh - var(--if-header-height, 0px));
+        height: calc(100dvh - var(--if-header-height, 0px));
         background-color: white;
         z-index: 1000;
         overflow-y: scroll;

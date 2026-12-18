@@ -56,7 +56,20 @@ These variables are maintained automatically by the engine and persisted in `sav
   You have @coins$_amount gold coins.
   ```
 * **`$_taken`**: Set to `"true"` on an object (`@key$_taken`, or bare `$_taken` inside an object/template) the first time it is picked up with `player_take`, so you can check whether an item was ever collected—even if it was later dropped or used.
-* **`$_mud`**: Evaluates dynamically to `"true"` in multiplayer MUD mode, or `"false"` in single-player CLI/Web/compiled modes.
+* **`$_mud` / `$_go` / `$_js` / `$_c` / `$_z` / `$_glulx`** — Read-only **target flags** (`"true"` / `"false"`). Exactly one is `"true"`:
+  * **`$_go`**: Go interpreter/runtime in single-player mode (CLI, Web Server, WASM, embedded).
+  * **`$_js`**: ES5 JavaScript compiled target.
+  * **`$_c`**: ANSI C89 compiled target.
+  * **`$_z`**: Z-machine / Z-code compiled target.
+  * **`$_glulx`**: Glulx compiled target.
+  * **`$_mud`**: multiplayer MUD mode (in MUD mode `$_mud` is true and `$_go` is false).
+  ```text
+  ? $_z
+      This build has no real-time clock.
+  ~ $_js
+      Running in the browser shell.
+  ```
+* **`$_ai_mode`**: Effective AI intent resolution mode (`"off"`, `"fallback"`, or `"always"`). Always evaluates to `"off"` if the host has no `if-ai` resolver configured. Updated via `: ai "<mode>"`.
 * **`$_input`**: Holds the trimmed raw input line entered by the player for the current turn (`""` before the first input or after a reset). It is updated once per turn for main player input and is not overwritten by `>` choice or typed-input prompts (`> <text$var>`, `> <number&n:1..10>`, etc.).
   ```text
   ! north
@@ -89,6 +102,7 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 
 | Key | Default | Description |
 | :--- | :--- | :--- |
+| `_id` | 8-char hash fallback | Stable game identifier (sanitized). Used as the browser storage namespace (`if:<id>:...`) and available to scripts as `$_id`. Set `$ _id "my-game"` in `config.if` to keep saves/session data isolated on shared origins. |
 | `_title` | `"New Adventure"` | Game title used by web/config metadata. |
 | `_start_room` | `"#_main"` | Initial room loaded when starting or resetting (`#_login` in MUD mode). |
 | `_language` | `"EN"` | Default i18n message language (`EN`, `DE`, etc.). |
@@ -104,6 +118,7 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | `_message_cant_do_that` | (unset — falls back to `_message_unknown_command`) | Near-miss message when an in-scope object has no such command (`kick duck`). `&_object` = object, `&_command` = leftover words. |
 | `_message_missing_object` | (unset — falls back to `_message_unknown_command`) | Near-miss message when a verb that works on some object is used with no object (`take`). `&_command` = verb. |
 | `_message_ambiguous` | (unset — falls back to `_message_unknown_command`) | Message printed when two or more distinct objects tie for a command. `&_objects` = comma-separated names, `&_command` = matched verb (empty for a bare object name). |
+| `_message_ai_resolved` | (unset — silent) | Optional message printed when AI intent resolution maps player input to a canonical command (`&_command` = resolved `.if` command). |
 | `_choice_control_codes` | `false` | Forces `[[CHOICE_START]]` / `[[CHOICE_END]]` wrapper tags on choice menus when `true`. |
 | `_pre_control_codes` | `false` | Enables `[[PRE_START]]` / `[[PRE_END]]` wrapper tags around contiguous preformatted (`|`) output blocks when `true`. |
 
@@ -130,4 +145,4 @@ $ _message_ambiguous ~on_ambiguous
         $key .. ?
 ```
 
-Near-miss diagnostics run before the unknown-command fallback, and only when the corresponding message is configured; otherwise input falls through to `_message_unknown_command` (wrapped in the `before_unknown_command` / `after_unknown_command` callbacks). See [Commands]({{< ref "docs/reference/commands.md" >}}) for the exact cases. The same behavior applies in the Go engine and every compiled runtime (C, JS, Z-machine, Glulx).
+Near-miss diagnostics run before the unknown-command fallback, and only when the corresponding message is configured; otherwise input falls through to `_message_unknown_command` (wrapped in the `_before_unknown_command` / `_after_unknown_command` callbacks). See [Commands]({{< ref "docs/reference/commands.md" >}}) for the exact cases. The same behavior applies in the Go engine and every compiled runtime (C, JS, Z-machine, Glulx).
