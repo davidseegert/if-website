@@ -74,7 +74,7 @@ When you omit `-tags dev`, standalone production binaries (`if-cli`, `if-server`
 
 ### Standalone Compiler & Tooling Binaries (`if-lsp`, `if-zcode`, `if-glulx`, `if-c`, `if-js`)
 
-* **Language Server (`if-lsp`)**: For editor integration (`if-vscode`), `./build.sh` builds a dedicated `if-lsp` binary (`go build -C if-lang -ldflags="-s -w" -o if-lsp ./cmd/if-lsp`) containing only the static indexer and LSP server.
+* **Language Server (`if-lsp`)**: For editor integration (`if-vscode`), build a dedicated `if-lsp` binary (`go build -C if-lang -ldflags="-s -w" -o if-lsp ./cmd/if-lsp`) containing only the static indexer and LSP server, and put it on `PATH` (or point `if.languageServer.path` at it). The VS Code extension does not bundle `if-lsp`.
 * **Z-Machine Compiler (`if-zcode`)**: `go build -C if-lang -o if-zcode ./cmd/if-zcode`
 * **Glulx Compiler (`if-glulx`)**: `go build -C if-lang -o if-glulx ./cmd/if-glulx`
 * **ANSI C89 Transpiler (`if-c`)**: `go build -C if-lang -o if-c ./cmd/if-c`

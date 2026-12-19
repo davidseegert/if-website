@@ -26,7 +26,7 @@ Writing a large story is much easier when your editor catches typos before you r
 
 * **Excluded from `if-cli`**: The player-facing `if-cli` binary omits the linter and language server to keep game distributions small and clean.
 * **Unified Dev Binary (`if`)**: Includes both `if --check` (CLI linter) and `if --lsp` (Language Server over `stdio`).
-* **Standalone `if-lsp` Binary**: A lightweight executable built from `./cmd/if-lsp`. Running `./build.sh` automatically copies it into `if-vscode/bin/if-lsp` so the extension works out of the box with no extra configuration.
+* **Standalone `if-lsp` Binary**: A lightweight executable built from `./cmd/if-lsp` (or use the unified `if` binary via `if --lsp`). The VS Code extension does **not** bundle a language server; install `if-lang` separately and make `if` or `if-lsp` available on `PATH` (or set `if.languageServer.path`).
 
 ## Features
 
@@ -68,28 +68,40 @@ Populates the VS Code **Outline** panel and breadcrumbs with `@` objects (and th
 
 ## Installing the VS Code Extension
 
-Build and package the extension from `if-vscode/`:
+The extension does not bundle a language server. Install `if-lang` separately and put `if` or `if-lsp` on your `PATH`:
+
+```bash
+go install github.com/davidseegert/if-lang/cmd/if@latest
+# or the standalone language server
+go install github.com/davidseegert/if-lang/cmd/if-lsp@latest
+```
+
+Or download a release archive from [if-lang releases](https://github.com/davidseegert/if-lang/releases).
+
+Then install the extension from the [if-vscode latest release](https://github.com/davidseegert/if-vscode/releases/latest) VSIX (use **Extensions: Install from VSIX...** in VS Code, or the CLI):
+
+```bash
+code --install-extension interactive-fiction-syntax.vsix
+```
+
+To build and install from the `if-vscode/` source folder (requires Node/npm; no Go toolchain needed for the extension itself):
 
 ```bash
 cd if-vscode
 ./update.sh
 ```
 
-Or step by step:
+Or manually:
 
 ```bash
-# 1. Build binaries (copies if-lsp into if-vscode/bin/if-lsp)
-./build.sh
-
-# 2. Package and install the VSIX extension
 cd if-vscode
-vsce package --allow-missing-repository
+npx --yes @vscode/vsce package
 code --install-extension interactive-fiction-syntax-0.1.0.vsix
 ```
 
 ### Extension Settings
 
-* `if.languageServer.path`: Optional custom path to the `if-lsp` executable. When left empty (default), the extension uses the bundled `bin/if-lsp` binary or falls back to `./if-lang/if --lsp` in the workspace.
+* `if.languageServer.path`: Optional custom path to an `if-lsp` executable or the unified `if` binary (`--lsp` is passed automatically for `if`). When left empty (default), the extension checks workspace binaries, then `if-lsp` and `if --lsp` on `PATH`.
 * Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`): **Interactive Fiction: Restart Language Server**.
 
 ## CLI Static Checker (`if --check`)

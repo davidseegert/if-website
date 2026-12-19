@@ -53,7 +53,7 @@ This creates the `if` executable inside `if-lang/` (or run `./build.sh` from the
 
 ## Optional: Editor Support (VS Code)
 
-While you can edit `.if` files in any plain-text editor, we recommend [VS Code](https://code.visualstudio.com/) with the official **Interactive Fiction extension**. It adds syntax highlighting, live error checking, hover docs for stack execution order, and autocomplete for rooms, objects, and variables.
+While you can edit `.if` files in any plain-text editor, we recommend [VS Code](https://code.visualstudio.com/) with the official **Interactive Fiction extension**. It adds syntax highlighting and talks to the separately installed `if`/`if-lsp` language server for live error checking, hover docs for stack execution order, and autocomplete for rooms, objects, and variables.
 
 See [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}}) for setup details.
 

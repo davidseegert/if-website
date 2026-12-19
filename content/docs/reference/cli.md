@@ -226,5 +226,5 @@ Running `./build.sh` runs all Go tests and builds standalone production executab
 * `if-server` — Standalone single-player web server
 * `if-mud-server` / `if-mud-client` — Standalone multiplayer MUD server & terminal client
 * `if-encrypt` — Asset encryption utility
-* `if-lsp` — Standalone Language Server (copied into `if-vscode/bin/if-lsp`)
+* `if-lsp` — Standalone Language Server (for editor integration; put on `PATH` or set `if.languageServer.path` in `if-vscode`)
 * `if-zcode`, `if-glulx`, `if-c`, `if-js` — Standalone story compilers

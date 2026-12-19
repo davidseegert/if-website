@@ -36,7 +36,7 @@ Unzip the archive, open a terminal in that folder, and run:
 
 | Tool | Download / Install | What it's for |
 | :--- | :--- | :--- |
-| **VS Code Extension (`if-vscode`)** | [interactive-fiction-syntax.vsix](https://github.com/davidseegert/if-vscode/releases/latest/download/interactive-fiction-syntax.vsix) | Universal `.vsix` — syntax highlighting + LSP client (auto-finds `if-lsp` on `PATH` or in your workspace) |
+| **VS Code Extension (`if-vscode`)** | [interactive-fiction-syntax.vsix](https://github.com/davidseegert/if-vscode/releases/latest/download/interactive-fiction-syntax.vsix) | `.vsix` — syntax highlighting + LSP client. Requires a separate `if-lang` install (`if` or `if-lsp` on `PATH`); auto-finds it in your workspace or `PATH` |
 | **Zed Extension (`if-zed`)** | [github.com/davidseegert/if-zed](https://github.com/davidseegert/if-zed) | Tree-sitter syntax highlighting & symbol outline (install via `zed: install dev extension`) |
 | **Agent / LLM Skills (`if-skills`)** | [github.com/davidseegert/if-skills](https://github.com/davidseegert/if-skills) | Authoring & contributor skills for AI coding assistants |
 
