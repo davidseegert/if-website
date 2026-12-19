@@ -50,17 +50,17 @@ For distribution, you can encrypt your game scripts and embed them inside the Go
 
 ### The Easy Way: Automated Script
 
-Run the helper script from the repository root:
+If you are working in the source workspace, run the helper script from the repository root with your game folder:
 
 ```bash
-./cli-embedded.sh
+./cli-embedded.sh escape-room
 ```
 
-This script automatically:
+The game argument may be a project folder containing `data/` or a `data/` folder itself. The script automatically:
 1. Compiles the encryptor tool (`if-encrypt`).
-2. Encrypts your game folder into `if-lang/pkg/engine/assets.blob`.
+2. Encrypts the given game folder into `if-lang/pkg/engine/assets.blob`.
 3. Compiles the player binary with `-tags embedded`.
-4. Outputs the standalone executable as `if-lang/if-cli-embedded`.
+4. Outputs the standalone executable as `if-lang/if-cli-embedded` and restores any previous `assets.blob`.
 
 ### Manual Build Steps
 

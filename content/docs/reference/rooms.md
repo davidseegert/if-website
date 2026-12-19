@@ -127,7 +127,7 @@ Rooms can declare an optional player-facing name as metadata:
 
 ```text
 $ _name "The Old Kitchen"
-<# b #>$_name <# /b #>
+<# bold #>$_name <# /bold #>
 You are standing in a cozy kitchen.
 ```
 

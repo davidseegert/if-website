@@ -106,7 +106,7 @@ If something behaves unexpectedly while playtesting:
 
 Once your story is ready for players, you have several ways to distribute it:
 
-* **Standalone Encrypted Executable (Terminal):** Bundle your story into a single spoiler-free binary with `./cli-embedded.sh` (see [CLI & Encryption]({{< ref "docs/deployment/cli.md" >}})).
+* **Standalone Encrypted Executable (Terminal):** Bundle your story into a single spoiler-free binary with `./cli-embedded.sh escape-room` (see [CLI & Encryption]({{< ref "docs/deployment/cli.md" >}})).
 * **Hosted Web App or Serverless WASM:** Play in any browser with clickable choice buttons, images, and music (see [Web Server]({{< ref "docs/deployment/server.md" >}}) and [WebAssembly]({{< ref "docs/deployment/wasm.md" >}})).
 * **Retro & Native Exports:** Compile your `.if` story to Z-Machine (`.z5`/`.z8`), Glulx (`.ulx`), or portable ANSI C89 (see [Deployment Overview]({{< ref "docs/deployment/_index.md" >}})).
 

@@ -192,6 +192,7 @@ The door is <# red #>locked<# /red #>.
 - **Close:** prefix with `/` (`<# /red #>`, `<# /bg_red #>`, `<# /bold #>`). Closing restores the previous value of that channel; style state persists across lines/turns until closed or reset.
 - **Reset:** `<# style_reset #>` (unpaired) restores all channels to host defaults and clears open scopes.
 - **Global switch:** `$ _tags true` (default) / `$ _tags false` in `config.if`, or `--tags=true|false` on CLI/compiler commands. With tags disabled, all `<# ... #>` commands are stripped for clean plain output.
+- **Variables in tags:** `$vars` and `&temps` inside a `<# ... #>` marker are interpolated in place (each whole-token reference; string values are emitted without quotes), inline or standalone (`<# state $cash $day $city #>`, `<# image $portrait_path 100 150 #>`). Keep non-visual payloads inside the tag so text-only targets drop them together with the tag.
 
 See [Tags]({{< ref "docs/deployment/tags.md" >}}) for target-by-target rendering details.
 

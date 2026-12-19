@@ -41,6 +41,7 @@ In other words, a tag is an **event tied to a target's output registry**:
 * **Tags are commands:** Presentation tags are single-word commands (`<# red #>`, `<# bg_blue #>`, `<# bold #>`, `<# style_reset #>`); web/media and custom tags may also take space-separated arguments (`<# show_canvas 800 600 #>`). Tag names are **case-insensitive**; spaces inside `<# ... #>` are optional.
 * **Global switch:** `$ _tags true` in `config.if` (default) enables `<#...#>` output commands; `$ _tags false` or `--tags=false` suppresses all of them for clean plain output. Compilers accept `--tags=true|false` at compile time.
 * **Handled by each target's registry:** Presentation tags are rendered where supported (web spans, ANSI terminals when interactive and `NO_COLOR` is unset, Z-Machine `set_colour`/`set_text_style`, Glulx Glk style hints) and stripped in plain/piped output. Unrecognized `<# ... #>` tags are silently ignored unless you register a custom parser in the web frontend.
+* **Variables inside tags:** `$var` / `&temp` references inside a `<# ... #>` marker are interpolated in place, inline or standalone (string values are emitted without quotes). Keep machine-readable payloads **inside** the tag (`<# state $cash $day $city #>`) so text-only targets strip the payload together with the tag.
 * **Standalone Lines for Media/Canvas:** Media and canvas commands (`show_canvas`, `image`, `play_music`, etc.) should be placed on their own line so web clients parse them cleanly.
 * **Inline Styling:** Use built-in paired presentation tags (`<# red #>...<# /red #>`, `<# bold #>...<# /bold #>`) or register custom handlers as shown in Section 4.
 
@@ -106,7 +107,17 @@ You enter a dark cavern.
 
 ### Dynamic Tags with Variables
 
-Plain lines containing *only* a `<# ... #>` tag are passed through verbatim without variable substitution. When you need to build a tag dynamically from a variable (for instance, `$name`), assemble it in a script line with `str_concat` and `: print`:
+Whole-token variable references (`$var`, `&temp`, `@obj$var`, …) written inside a `<# ... #>` marker are interpolated in place before the tag is emitted — whether the tag is inline in prose or alone on its line. Quoted string values are emitted without their quotes:
+
+```text
+' Standalone machine-data tag for a custom web frontend
+<# state $cash $day $city #>
+
+' Inline media tag built from variables
+<# image $portrait_path 100 150 #>
+```
+
+Interpolation is per token (like ordinary text lines): a reference must be the whole token, so `portraits/$name.png` is printed literally. To build a complete tag from partial strings — or when the tag name itself must be computed — assemble it in a script line with `str_concat` and `: print`:
 
 ```text
 ! show_portrait <word$name>

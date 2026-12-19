@@ -37,10 +37,10 @@ go build -C if-lang -o if-encrypt ./cmd/if-encrypt
 
 ### Step 2: Encrypt Your Game
 
-The encrypted archive must be written to `if-lang/pkg/engine/assets.blob` so Go's `go:embed` directive finds it. Replace `if-lang/data` with your own game folder if needed:
+The encrypted archive must be written to `if-lang/pkg/engine/assets.blob` so Go's `go:embed` directive finds it. Pass your own game folder as `-input` (for a scaffolded project that is the project directory itself; for a demo under `if-demos/`, its `data/` folder):
 
 ```bash
-./if-lang/if-encrypt -input if-lang/data -output if-lang/pkg/engine/assets.blob
+./if-lang/if-encrypt -input my_story -output if-lang/pkg/engine/assets.blob
 ```
 
 Only the engine-readable story files (`.if` files in `rooms/`, `objects/`, `commands/`, `words/`, `aliases/`, `ignore/`, `config/`, root story files, and `ai/prompt.if`) are embedded in the encrypted archive. Browser assets in `data/server/` are not embedded because the WASM player loads them by URL, so copy them separately in Step 4.
@@ -72,7 +72,7 @@ On older Go versions, `wasm_exec.js` lives in `lib/wasm/` instead of `misc/wasm/
 If your game has static server assets (images, audio, custom HTML/CSS) in its `server/` folder, copy them into `wasm-dist/` as well:
 
 ```bash
-cp -R if-lang/data/server/* wasm-dist/
+cp -R my_story/server/* wasm-dist/
 ```
 
 Your completed bundle in `wasm-dist/` contains:

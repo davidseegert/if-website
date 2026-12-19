@@ -64,7 +64,7 @@ $ torch_lit false
 | `<object$var>` | Command placeholder capturing an accessible object | `! give <object$item>` |
 | `<text$var>` | Command placeholder capturing remaining words as text | `! sayto <object$npc> <text$msg>` |
 | `#_hidden` | Built-in hidden limbo room (`object_move` / `object_hide`) | `: object_move @key #_hidden` |
-| `<# ... #>` | Presentation/host output command (single word; pairs close with `/`; `style_reset` clears all) | `<# red #>locked<# /red #>`, `<# bg_blue #>`, `<# bold #>`, `<# style_reset #>` |
+| `<# ... #>` | Presentation/host output command (single word or payload; pairs close with `/`; `style_reset` clears all; `$vars`/`&temps` inside are interpolated in place) | `<# red #>locked<# /red #>`, `<# bold #>`, `<# style_reset #>`, `<# state $cash $day $city #>` |
 | `$ _tags` | Global switch for `<# ... #>` output commands (default `true`; `--tags=false` / `$ _tags false` strips all) | `$ _tags false` |
 
 ## Common Scripting Gotchas
