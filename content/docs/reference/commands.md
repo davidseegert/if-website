@@ -166,6 +166,21 @@ Both `take regenschirm` and `take brolly` fire the same handler.
 
 Works identically in the Go engine and all compiled runtimes (conformance case `21_object_ref_commands`).
 
+## Optional Command Words
+
+A comma in a command header introduces **optional literal words**, using the same comma syntax as object optional adjectives (`@ key, small brass`):
+
+```text
+! hang <object$item>, up
+    You hang $item.
+```
+
+This single handler matches `hang cloak`, `hang cloak up`, and `hang up cloak` (matching is bag-of-words). Each word after the comma is independently optional, so `! greet <word$who>, politely now` also accepts either word alone or both. At most 8 optional words may follow one comma (they expand to at most 256 pattern variants sharing the same body).
+
+Optional words work together with stacked `!` headers, `<...>` placeholders, and `@obj` / `#room@obj` references. A matched optional word counts toward pattern specificity, so `! hang @cloak, up` still beats `! hang <object$item>, up` for `hang cloak up`. When strict matching via `ignore.if` is enabled, an optional word is consumed as part of the match when present; commands without the optional part still match when the player omits it.
+
+For separable verbs that accept a particle in any position, aliases also support split aliases (`hang _ up` — see [Aliases]({{< ref "docs/reference/aliases.md" >}})).
+
 ## Command Placeholders
 
 Commands can capture dynamic values from what the player typed into command-scoped (`$var`) or temporary (`&var`) variables:
@@ -175,6 +190,7 @@ Commands can capture dynamic values from what the player typed into command-scop
 * `<word$var>` — Captures a single word.
 * `<object$var>` — Matches an accessible object (in the room or inventory, picking the highest match score) and binds `@obj`.
 * `<text$var>` — Captures all remaining unused input words joined with spaces (requires at least 1 word).
+* `<text>` or `_` — Anonymous remainder placeholder: same matching as `<text$var>`, but discards the captured value (no variable is bound). `_` is shorthand for `<text>` in command headers. Other anonymous placeholders are `<object>`, `<word>`, `<number>`, and `<float>`. Works in optional sections too (e.g. `! hang <object$item>, _` makes the trailing remainder optional).
 
 Use `$var` (command-local) or `&var` (temporary variable) interchangeably in `<...>`. The same `<type$var[:min..max]>` syntax is also used for interactive `>` input prompts (see [Multiple Choice & Input]({{< ref "docs/reference/choices.md" >}})).
 

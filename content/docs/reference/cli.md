@@ -198,6 +198,8 @@ For bots, AI playtesters, scripts, or external frontends, you can run one turn p
 
 Multiple-choice dialogs (`>`) persist their active state (`$_choice`) in the session save file, so answering a choice menu works identically across separate `--cmd` calls (`--cmd "talk elder"` → `--cmd "1"`).
 
+*(Storage note: `--cmd`, `--session`, and `--reset` keep the active session file on disk. In ordinary interactive play without `--debug`, active state is kept in RAM and only explicit `save`/`load` slots persist to disk; dev-build `--debug` mode writes `_current.if` for inspection.)*
+
 ## Common Options
 
 Both single (`-game`) and double (`--game`) dashes work across all flags:

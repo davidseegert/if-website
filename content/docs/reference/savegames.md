@@ -23,7 +23,9 @@ Players don't always finish an adventure in one sitting, and authors often want 
 
 ## How Persistence Works
 
-All **persistent** state (`$` variables, current room `$_room`, object locations `$_location`, and inventory counts `$_amount`) is stored on disk inside `save/<game_dir>/_current.if` as plain, human-readable text.
+All **persistent** state (`$` variables, current room `$_room`, object locations `$_location`, and inventory counts `$_amount`) is stored as plain, human-readable key-value `.if` text.
+
+In normal production CLI play (including `if-cli` and `if-cli-embedded`), the **active** session state is kept in RAM while the game is running and is discarded when the process exits—it is not rewritten to disk each turn. The active state file `save/<game_dir>/_current.if` is written to disk in dev/debug mode (`if --debug`) and for persistent session commands (`--cmd`, `--session`, `--reset`). Named save slots created with `save` always persist to disk.
 
 *(In-memory **`&` temporary variables** exist only for a single interaction cycle and are **not** saved to disk.)*
 
@@ -32,9 +34,8 @@ All **persistent** state (`$` variables, current room `$_room`, object locations
 ```text
 save/
 └── data/                 ' Saves for the default 'data' game folder
-    ├── _current.if       ' Active game state
-    └── myslot/           ' Named save slot "myslot"
-        └── _current.if
+    ├── _current.if       ' Active game state (--debug / --cmd / --session)
+    └── myslot.if         ' Named save slot written by : save myslot
 ```
 
 ## Enabling Save, Load, and Reset Commands
@@ -70,9 +71,9 @@ Game saved to slot: before_boss
 You stand before the iron gate...
 ```
 
-* **`: save` (no argument)** writes to the default active save file (`_current.if`).
-* **`: save $slot`** copies `_current.if` into `save/<game_dir>/<slot>/_current.if`.
-* **`: load $slot`** restores that slot's `_current.if` and re-renders the saved room.
+* **`: save` (no argument)** writes a timestamped save slot (`save/<game_dir>/<timestamp>.if`) and reports its path.
+* **`: save $slot`** copies the active state into `save/<game_dir>/<slot>.if`.
+* **`: load $slot`** restores that slot's file as the active state and re-renders the saved room.
 * **`: reset`** clears active state and restarts from the starting room (`rooms/_main.if` or `$_start_room`).
 
 *(Note: When compiling for Z-Machine or Glulx, `save` and `load` use the interpreter's native file save dialog and ignore slot name arguments. In WASM builds, saves are stored in browser `localStorage` under `if:<id>:...`, where `<id>` comes from `$ _id` in `config.if`.)*
@@ -85,4 +86,4 @@ You stand before the iron gate...
 
 ## Debugging with Save Files
 
-Because `_current.if` is plain text, you can open `save/<game_dir>/_current.if` in any text editor to inspect variable values, check which room an object moved to, or test late-game states directly.
+Because active and saved state files are plain text, you can open `save/<game_dir>/_current.if` (written in `--debug` mode or persistent session commands) or any named save slot in a text editor to inspect variable values, check which room an object moved to, or test late-game states directly. During normal production CLI play, run with `--debug` (dev build) when you want `_current.if` persisted for inspection.

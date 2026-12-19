@@ -44,6 +44,13 @@ go build -C if-lang -o if-cli ./cmd/if-cli
 ./if-lang/if-cli -game=data
 ```
 
+### Active State Storage
+
+* **Normal play** (`./if` without `--debug`, standalone `if-cli`, and `if-cli-embedded`) keeps active session state in RAM; it does not rewrite `_current.if` on every turn, and the active state is discarded when the process exits.
+* **`--debug`** (dev builds) persists the active state to `save/<game>/_current.if` on disk for inspection and debugging.
+* **`--cmd`, `--session`, and `--reset`** keep the active/session state file on disk so one-shot and named-session workflows persist between invocations.
+* **Explicit `save` / `load` slots** always persist to disk (or browser storage in WASM builds), regardless of how the active state is stored.
+
 ## 2. Release Build (Embedded & Encrypted)
 
 For distribution, you can encrypt your game scripts and embed them inside the Go binary. Players receive a single executable they can run immediately.
@@ -81,7 +88,7 @@ If you prefer running each step yourself (for example, with a custom game folder
    ```bash
    go build -C if-lang -tags embedded -o if-cli-embedded ./cmd/if-cli
    ```
-   *(Omitting `-tags dev` ensures developer commands like `_save`, `_load`, `_reset`, and `--debug` logs are stripped from your release binary. See [Build Flags & Release Modes]({{< ref "docs/deployment/build-flags.md" >}}).)*
+   *(Omitting `-tags dev` ensures developer commands like `_save`, `_load`, `_reset`, and `--debug` logs are stripped from your release binary. The embedded CLI uses the same runtime storage behavior as `if-cli`: active state stays in RAM unless persistent session flags or explicit `save`/`load` are used. See [Build Flags & Release Modes]({{< ref "docs/deployment/build-flags.md" >}}).)*
 
 ## 3. How Encryption Works
 

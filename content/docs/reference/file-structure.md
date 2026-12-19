@@ -55,9 +55,8 @@ project/
 │   └── server/              # Optional custom web UI (index.html, CSS, images, audio)
 ├── save/                    # Saved game state (created automatically)
 │   └── data/                # Saves for the 'data' game folder
-│       ├── _current.if      # Active session state
-│       └── slot_1/          # Named save slot created by : save "slot_1"
-│           └── _current.if
+│       ├── _current.if      # Active session state (--debug / --cmd / --session)
+│       └── slot_1.if        # Named save slot created by : save slot_1
 ├── users/                   # User accounts (MUD multiplayer mode only)
 │   └── data/                # Accounts for the 'data' game folder
 │       └── player1          # Salted SHA-512 password hash
@@ -135,7 +134,7 @@ $ game_started false
 
 #### `data/config.if` and `data/config/`
 
-Configures built-in engine settings (`_start_room`, `_language`, `_prompt`, default system messages, etc.):
+Configures built-in engine settings (`_start_room`, `_language`, `_prompt`, `_status`, default system messages, etc.):
 
 ```text
 $ _prompt "> "
@@ -143,11 +142,12 @@ $ _message_unknown_command "No command recognized."
 $ _message_empty_input ""
 $ _message_inventory_empty "Inventory is empty."
 $ _tags true
+$ _status true
 ```
 
 #### `data/words.if` and `data/words/`
 
-Contains custom reusable scripting words defined with `^ name` (for instance, `^ heal` lets scripts call `: heal`), as well as optional leading-underscore lifecycle hooks (`^ _load`, `^ _before_input`, `^ _after_input`, `^ _before_output`, `^ _after_output`, and command hooks) that the engine invokes automatically during the game loop. Filenames inside `data/words/` are purely organizational; normal `^` words can also be scoped locally inside rooms and `@ objects`. See [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
+Contains custom reusable scripting words defined with `^ name` (for instance, `^ heal` lets scripts call `: heal`), as well as optional leading-underscore lifecycle hooks (`^ _load`, `^ _status`, `^ _before_input`, `^ _after_input`, `^ _before_output`, `^ _after_output`, and command hooks) that the engine invokes automatically during the game loop. Filenames inside `data/words/` are purely organizational; normal `^` words can also be scoped locally inside rooms and `@ objects`. See [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
 
 #### `data/server/`
 
@@ -159,8 +159,8 @@ This folder is host-facing only. It is not included in the encrypted story archi
 
 Created and managed automatically by the engine—you never need to create it by hand:
 
-* `save/<game_dir>/_current.if` holds the active game state (`$_room`, object locations, inventory counts, and modified variables).
-* `save/<game_dir>/<slot_name>/_current.if` stores named save slots created with `save`.
+* `save/<game_dir>/_current.if` holds the active game state (`$_room`, object locations, inventory counts, and modified variables) when written on disk in dev/debug mode (`--debug`) or persistent session modes (`--cmd`, `--session`, `--reset`). Normal production CLI play keeps active state in RAM instead.
+* `save/<game_dir>/<slot_name>.if` stores named save slots created with `save`; these always persist to disk (or browser `localStorage` in WASM builds).
 
 ### `i18n/`
 

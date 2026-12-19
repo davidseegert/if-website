@@ -58,6 +58,7 @@ cc -std=c89 -pedantic -Wall -Wextra -Werror -O2 my_story.c -lm -o my_story
 * **Single-Player CLI Mode Only:** MUD/multiplayer and password words (`mud_say`, `mud_whisper`, `mud_login`, `input_password`, etc.) emit compile warnings and a runtime error message.
 * **Style Tags → ANSI SGR:** `<# red #>`, `<# bg_blue #>`, `<# bold #>`, `<# italic #>`, `<# reverse #>`, `<# fixed #>`, and `<# style_reset #>` compile to ANSI SGR changes. Output is coloured only when stdout is an interactive TTY and `NO_COLOR` is unset (override for tests with `IF_COLOR=1`); pipes/tests stay plain. `--tags=false` compiles all presentation calls out.
 * **Web/Media Tags Dropped:** Web/media tags (`<# show_canvas #>`, `<# image ... #>`, `<# play_music ... #>`, `<# play_sound ... #>`) are ignored by the C target registry and omitted.
+* **Status Line (`^ _status`) is Opt-In Plain Text:** Set `$ _status true` in `config.if` to run `^ _status` and print its output as a regular line before each prompt. If unset or set to any value other than `true`, the callback is not executed. No ANSI cursor/status-bar tricks are used; the line scrolls with the transcript like normal output.
 * **Link Math Library (`-lm`):** On Unix/Linux/GCC toolchains, pass `-lm` when compiling the generated `.c` file.
 
 See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}) for fixed buffer limits across compiled backends.

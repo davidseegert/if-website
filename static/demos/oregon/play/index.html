@@ -4,104 +4,40 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Oregon — 1847 Text Simulation</title>
-
+    <title>Interactive Fiction</title>
     <style>
-        html, body { min-height: 100%; }
-        body {
-            margin: 0 !important;
-            padding: 0 0 5.5rem 0 !important;
-            color: #2c2114;
-            font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-            font-size: 18px;
-            line-height: 1.55;
-            background:
-                radial-gradient(ellipse at 50% 0%, rgba(255, 249, 228, 0.95), transparent 58%),
-                repeating-linear-gradient(0deg, rgba(92, 62, 28, 0.035) 0 1px, transparent 1px 5px),
-                linear-gradient(180deg, #f4ebd6 0%, #ead8b4 100%);
-            background-attachment: fixed;
+        :root {
+            --if-black: #000000; --if-red: #cc3333; --if-green: #2e9a4a; --if-yellow: #c99700;
+            --if-blue: #3366cc; --if-magenta: #b33fc4; --if-cyan: #0e8a9c; --if-white: #ffffff;
+            --if-lightgray: #c0c0c0; --if-mediumgray: #808080; --if-darkgray: #404040;
         }
-        .demo-masthead {
-            padding: 1.35rem 1.25rem 1rem;
-            text-align: center;
-            border-bottom: 1px solid rgba(84, 55, 24, 0.28);
-            background: rgba(255, 249, 230, 0.45);
-        }
-        .demo-masthead .kicker {
-            display: block;
-            margin-bottom: 0.3rem;
-            color: #8a5a2c;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-        }
-        .demo-masthead h1 {
-            margin: 0;
-            color: #352211;
-            font-family: Rockwell, "American Typewriter", Georgia, serif;
-            font-size: clamp(2rem, 6vw, 3.1rem);
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            text-shadow: 0 1px 0 rgba(255, 248, 226, 0.8);
-        }
-        .demo-masthead .subtitle {
-            display: block;
-            margin-top: 0.4rem;
-            color: #6e4c2c;
-            font-size: 0.85rem;
-            font-style: italic;
-            letter-spacing: 0.08em;
-        }
-        #output {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 1.6rem 1.25rem 2rem;
-            white-space: pre-wrap;
-            overflow-wrap: break-word;
-        }
-        #controls {
-            background: rgba(238, 222, 190, 0.97) !important;
-            border-top: 2px solid #c9a76e;
-            box-shadow: 0 -8px 24px rgba(74, 49, 22, 0.12);
-            font-family: Georgia, "Iowan Old Style", Palatino, serif;
-        }
-        #controls form {
-            max-width: 860px;
-            margin: 0 auto;
-        }
-        #input {
-            padding: 0.55rem 0.7rem;
-            border: 1px solid #a9834f;
-            border-radius: 4px;
-            background: #fffaf0;
-            color: #2c2114;
-            font: inherit;
-        }
-        #input:focus { outline: 2px solid #b07b35; outline-offset: 1px; }
-        #controls button, #choices button {
-            padding: 0.55rem 0.95rem;
-            border: 1px solid #8f652f;
-            border-radius: 4px;
-            background: #7c5529;
-            color: #fff6e2;
-            font: inherit;
-            font-size: 0.9rem;
-            cursor: pointer;
-        }
-        #controls button:hover, #choices button:hover { background: #966833; }
-        @media (max-width: 600px) {
-            body { font-size: 16px; }
-            #output { padding: 1.1rem 1rem 1.5rem; }
-        }
-    </style>
-
-    <style>
         body { margin: 0 0 4.5em 0; padding: 1em; }
         #canvas-container { margin-bottom: 1em; }
         #canvas-container canvas { display: block; max-width: 100%; height: auto; }
-        #output { white-space: pre-wrap; }
+        #status-bar {
+            position: sticky; top: 0; z-index: 2;
+            white-space: pre-wrap; overflow-wrap: anywhere;
+            padding: 0.35em 0.5em; margin-bottom: 0.5em;
+            border-bottom: 1px solid; background: Canvas;
+        }
+        #output {
+            white-space: pre-wrap;
+        }
+        .if-fg-black { color: var(--if-black); } .if-bg-black { background-color: var(--if-black); }
+        .if-fg-red { color: var(--if-red); } .if-bg-red { background-color: var(--if-red); }
+        .if-fg-green { color: var(--if-green); } .if-bg-green { background-color: var(--if-green); }
+        .if-fg-yellow { color: var(--if-yellow); } .if-bg-yellow { background-color: var(--if-yellow); }
+        .if-fg-blue { color: var(--if-blue); } .if-bg-blue { background-color: var(--if-blue); }
+        .if-fg-magenta { color: var(--if-magenta); } .if-bg-magenta { background-color: var(--if-magenta); }
+        .if-fg-cyan { color: var(--if-cyan); } .if-bg-cyan { background-color: var(--if-cyan); }
+        .if-fg-white { color: var(--if-white); } .if-bg-white { background-color: var(--if-white); }
+        .if-fg-lightgray { color: var(--if-lightgray); } .if-bg-lightgray { background-color: var(--if-lightgray); }
+        .if-fg-mediumgray { color: var(--if-mediumgray); } .if-bg-mediumgray { background-color: var(--if-mediumgray); }
+        .if-fg-darkgray { color: var(--if-darkgray); } .if-bg-darkgray { background-color: var(--if-darkgray); }
+        .if-bold { font-weight: bold; }
+        .if-italic { font-style: italic; }
+        .if-fixed { font-family: monospace; }
+        .if-reverse { filter: invert(1); }
         #output img { display: block; max-width: 100%; height: auto; margin: 0.75em 0; }
         #controls { position: fixed; bottom: 0; left: 0; right: 0; padding: 0.5em 1em; background: Canvas; }
         #controls form { display: flex; gap: 0.5em; }
@@ -112,19 +48,15 @@
 </head>
 
 <body>
-    <header class="demo-masthead">
-        <span class="kicker">Creative Computing · May/June 1978</span>
-        <h1>Oregon</h1>
-        <span class="subtitle">The 1847 trail simulation, rebuilt in IF</span>
-    </header>
     <div id="canvas-container" class="hidden">
         <canvas id="main-canvas" width="1024" height="1024"></canvas>
     </div>
+    <div id="status-bar" class="hidden"></div>
     <div id="output"></div>
     <div id="controls">
         <div id="choices" class="hidden"></div>
         <form id="form">
-            <input type="text" id="input" autofocus autocomplete="off" placeholder="Type your answer..." />
+            <input type="text" id="input" autofocus autocomplete="off" placeholder="Type a command..." />
             <button type="submit">Send</button>
         </form>
     </div>
@@ -314,14 +246,48 @@
                 inp.type = 'password';
                 inp.placeholder = 'Password...';
             }
-        },
-        PRE_START: function (ctx) {
-            ctx.preStart();
-        },
-        PRE_END: function (ctx) {
-            ctx.preEnd();
         }
     };
+
+    // Presentation command registry (mirrors if-lang/pkg/tagreg).
+    var STYLE_COLORS = {
+        'black': true, 'red': true, 'green': true, 'yellow': true,
+        'blue': true, 'magenta': true, 'cyan': true, 'white': true,
+        'lightgray': true, 'mediumgray': true, 'darkgray': true
+    };
+    var STYLE_ATTRS = {
+        'bold': true, 'italic': true, 'reverse': true, 'fixed': true
+    };
+
+    function parseStyleCommand(content) {
+        var s = trimStr(String(content || '')).toLowerCase();
+        if (!s) return null;
+        var close = false;
+        if (s.charAt(0) === '/') {
+            close = true;
+            s = trimStr(s.slice(1));
+        }
+        if (s === 'style_reset') {
+            if (close) return null;
+            return { kind: 'reset', close: false };
+        }
+        if (s === 'color_default') {
+            return { kind: 'fg', color: 'default', close: close };
+        }
+        if (s === 'bg_default') {
+            return { kind: 'bg', color: 'default', close: close };
+        }
+        if (STYLE_COLORS[s]) {
+            return { kind: 'fg', color: s, close: close };
+        }
+        if (s.length > 3 && s.slice(0, 3) === 'bg_' && STYLE_COLORS[s.slice(3)]) {
+            return { kind: 'bg', color: s.slice(3), close: close };
+        }
+        if (STYLE_ATTRS[s]) {
+            return { kind: 'attr', attr: s, close: close };
+        }
+        return null;
+    }
 
     function createServerDriver() {
         function xhrJson(method, url, body, cb) {
@@ -552,6 +518,7 @@
                     onOutput: ui.onOutput,
                     onChoices: ui.onChoices,
                     onClearChoices: ui.onClearChoices,
+                    onStatus: ui.onStatus,
                     storage: options.storage || defaultStorage,
                     stripProtocol: false
                 });
@@ -638,6 +605,7 @@
         var loading = document.getElementById('loading');
         var gameContainer = document.getElementById('game-container');
         var canvasContainer = document.getElementById('canvas-container');
+        var statusBar = document.getElementById('status-bar');
         var canvas = document.getElementById('main-canvas');
         var ctx2d = (canvas && typeof canvas.getContext === 'function') ? canvas.getContext('2d') : null;
         var musicPlayer = document.getElementById('music-player');
@@ -654,7 +622,58 @@
         var instParsers = (opts.tagParsers && opts.tagParsers.length) ? opts.tagParsers.slice() : [];
 
         var elementStack = [];
-        var activePreElement = null;
+        // Active presentation state: persistent across lines/turns until closed
+        // or <#style_reset#>. Text is rendered as flat spans carrying the state
+        // snapshot at append time, so no styled DOM element spans turns.
+        var styleState = { fg: 'default', bg: 'default', bold: false, italic: false, reverse: false, fixed: false };
+        var styleStacks = { fg: [], bg: [], bold: [], italic: [], reverse: [], fixed: [] };
+
+        function resetStyleState() {
+            styleState = { fg: 'default', bg: 'default', bold: false, italic: false, reverse: false, fixed: false };
+            styleStacks = { fg: [], bg: [], bold: [], italic: [], reverse: [], fixed: [] };
+        }
+
+        function applyStyleCommand(cmd) {
+            if (!cmd) return;
+            if (cmd.kind === 'reset') {
+                resetStyleState();
+                return;
+            }
+            if (cmd.kind === 'fg' || cmd.kind === 'bg') {
+                var ch = cmd.kind;
+                if (cmd.close) {
+                    if (styleStacks[ch].length > 0) {
+                        styleState[ch] = styleStacks[ch].pop();
+                    }
+                    return;
+                }
+                styleStacks[ch].push(styleState[ch]);
+                styleState[ch] = cmd.color;
+                return;
+            }
+            if (cmd.kind === 'attr') {
+                var a = cmd.attr;
+                if (cmd.close) {
+                    if (styleStacks[a].length > 0) {
+                        styleState[a] = styleStacks[a].pop();
+                    }
+                    return;
+                }
+                styleStacks[a].push(styleState[a]);
+                styleState[a] = true;
+            }
+        }
+
+        function currentStyleClass() {
+            var classes = [];
+            if (styleState.fg !== 'default') classes.push('if-fg-' + styleState.fg);
+            if (styleState.bg !== 'default') classes.push('if-bg-' + styleState.bg);
+            if (styleState.bold) classes.push('if-bold');
+            if (styleState.italic) classes.push('if-italic');
+            if (styleState.reverse) classes.push('if-reverse');
+            if (styleState.fixed) classes.push('if-fixed');
+            return classes.join(' ');
+        }
 
         function scrollToBottom() {
             if (output.scrollHeight > output.clientHeight && output.clientHeight > 0) {
@@ -684,31 +703,20 @@
         }
 
         function currentTarget() {
-            if (activePreElement) {
-                return activePreElement;
-            }
             return elementStack.length > 0 ? elementStack[elementStack.length - 1] : output;
-        }
-
-        function preStart() {
-            if (activePreElement) {
-                return;
-            }
-            var pre = document.createElement('pre');
-            pre.className = 'if-pre';
-            output.appendChild(pre);
-            activePreElement = pre;
-            saveTranscript();
-            scrollToBottom();
-        }
-
-        function preEnd() {
-            activePreElement = null;
         }
 
         function appendText(text) {
             if (!text) return;
-            currentTarget().appendChild(document.createTextNode(text));
+            var cls = currentStyleClass();
+            if (cls) {
+                var span = document.createElement('span');
+                span.className = cls;
+                span.appendChild(document.createTextNode(text));
+                currentTarget().appendChild(span);
+            } else {
+                currentTarget().appendChild(document.createTextNode(text));
+            }
             saveTranscript();
             scrollToBottom();
         }
@@ -745,6 +753,7 @@
 
         var elementsMap = {
             output: output,
+            statusBar: statusBar,
             input: input,
             form: formElement,
             choices: choiceContainer,
@@ -776,8 +785,6 @@
                 appendNode: appendNode,
                 pushElement: pushElement,
                 popElement: popElement,
-                preStart: preStart,
-                preEnd: preEnd,
                 scrollToBottom: scrollToBottom,
                 sendInput: function (val) {
                     driver.sendInput(val);
@@ -804,13 +811,18 @@
                 globalTags[name](ctx);
                 return;
             }
+            var styleCmd = parseStyleCommand(content);
+            if (styleCmd) {
+                applyStyleCommand(styleCmd);
+                return;
+            }
             if (Object.prototype.hasOwnProperty.call(builtinTags, name)) {
                 builtinTags[name](ctx);
             }
         }
 
         function appendFormattedChunk(line, addNewline) {
-            var tagRe = /\[\[([^\]]*)\]\]/g;
+            var tagRe = /<#([^>]*?)#>/g;
             var lastIdx = 0;
             var match;
             while ((match = tagRe.exec(line)) !== null) {
@@ -918,7 +930,7 @@
             for (var idx = 0; idx < lines.length; idx++) {
                 var line = lines[idx];
                 var trimmed = trimStr(line);
-                if (/^\[\[[^\]]+\]\]$/.test(trimmed)) {
+                if (/^<#[^>]+#>$/.test(trimmed)) {
                     parseTag(trimmed, false);
                     continue;
                 }
@@ -929,6 +941,45 @@
                 }
             }
             scrollToBottom();
+        }
+
+        function handleStatus(text) {
+            if (!statusBar) {
+                return;
+            }
+            statusBar.innerHTML = '';
+            if (!text) {
+                addClass(statusBar, 'hidden');
+                return;
+            }
+            removeClass(statusBar, 'hidden');
+            var raw = String(text);
+            var tagRe = /<#([^>]*?)#>/g;
+            var lastIdx = 0;
+            var match;
+            function appendStatusText(chunk) {
+                if (!chunk) {
+                    return;
+                }
+                var cls = currentStyleClass();
+                if (cls) {
+                    var span = document.createElement('span');
+                    span.className = cls;
+                    span.appendChild(document.createTextNode(chunk));
+                    statusBar.appendChild(span);
+                } else {
+                    statusBar.appendChild(document.createTextNode(chunk));
+                }
+            }
+            while ((match = tagRe.exec(raw)) !== null) {
+                appendStatusText(raw.slice(lastIdx, match.index));
+                var cmd = parseStyleCommand(trimStr(match[1]));
+                if (cmd) {
+                    applyStyleCommand(cmd);
+                }
+                lastIdx = tagRe.lastIndex;
+            }
+            appendStatusText(raw.slice(lastIdx));
         }
 
         function onReady() {
@@ -1050,6 +1101,7 @@
             onOutput: handleOutput,
             onChoices: renderChoices,
             onClearChoices: clearChoices,
+            onStatus: handleStatus,
             onReady: onReady
         });
     }

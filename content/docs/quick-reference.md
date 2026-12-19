@@ -46,7 +46,8 @@ $ torch_lit false
 | `\n` | Extra line break token (attach to a line end for a single blank line) | `Text .. \n` |
 | `#` | Room reference; `#room@obj` names an object in a specific room | `#kitchen`, `#attic@chest` |
 | `@` | Object definition, reference, or command-pattern object reference | `@key`, `! take @key` |
-| `!` | Command definition | `! open` |
+| `!` | Command definition; optional literal words after `,` (`! hang <object$item>, up`) | `! open` |
+| `,` (in `!`) | Starts optional command words (each independently optional; same comma syntax as object optional adjectives) | `! hang <object$item>, up` |
 | `^` | Custom word definition with optional inputs / trailing `...` (`^ name &a <number&b> ...`) or lifecycle hook (`^ _load`, `^ _enter`) | `^ heal &amount`, `^ sum ...` |
 | `:` | Execute script line (clears current stack / word frame first) | `: goto #hallway` |
 | `;` | Execute script line (keeps current stack; useful for multi-value returns) | `; +` |
@@ -63,9 +64,11 @@ $ torch_lit false
 | `<word$var>` | Command placeholder capturing a single non-numeric word | `! greet <word$name>` |
 | `<object$var>` | Command placeholder capturing an accessible object | `! give <object$item>` |
 | `<text$var>` | Command placeholder capturing remaining words as text | `! sayto <object$npc> <text$msg>` |
+| `<text>`, `_` | Anonymous command remainder/text placeholder (discards captured words; `_` is shorthand for `<text>` in command headers; also `<object>`, `<word>`, `<number>`, `<float>`) | `! explain <object$item> _` |
 | `#_hidden` | Built-in hidden limbo room (`object_move` / `object_hide`) | `: object_move @key #_hidden` |
 | `<# ... #>` | Presentation/host output command (single word or payload; pairs close with `/`; `style_reset` clears all; `$vars`/`&temps` inside are interpolated in place) | `<# red #>locked<# /red #>`, `<# bold #>`, `<# style_reset #>`, `<# state $cash $day $city #>` |
 | `$ _tags` | Global switch for `<# ... #>` output commands (default `true`; `--tags=false` / `$ _tags false` strips all) | `$ _tags false` |
+| `$ _status` | C89/Go plain-text targets only: set `true` to print `^ _status` as a regular line before each prompt (unset/other values skip the callback; Z-Machine, Glulx and JS use native status destinations whenever `^ _status` is defined) | `$ _status true` |
 
 ## Common Scripting Gotchas
 

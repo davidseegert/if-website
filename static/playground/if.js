@@ -169,14 +169,48 @@
                 inp.type = 'password';
                 inp.placeholder = 'Password...';
             }
-        },
-        PRE_START: function (ctx) {
-            ctx.preStart();
-        },
-        PRE_END: function (ctx) {
-            ctx.preEnd();
         }
     };
+
+    // Presentation command registry (mirrors if-lang/pkg/tagreg).
+    var STYLE_COLORS = {
+        'black': true, 'red': true, 'green': true, 'yellow': true,
+        'blue': true, 'magenta': true, 'cyan': true, 'white': true,
+        'lightgray': true, 'mediumgray': true, 'darkgray': true
+    };
+    var STYLE_ATTRS = {
+        'bold': true, 'italic': true, 'reverse': true, 'fixed': true
+    };
+
+    function parseStyleCommand(content) {
+        var s = trimStr(String(content || '')).toLowerCase();
+        if (!s) return null;
+        var close = false;
+        if (s.charAt(0) === '/') {
+            close = true;
+            s = trimStr(s.slice(1));
+        }
+        if (s === 'style_reset') {
+            if (close) return null;
+            return { kind: 'reset', close: false };
+        }
+        if (s === 'color_default') {
+            return { kind: 'fg', color: 'default', close: close };
+        }
+        if (s === 'bg_default') {
+            return { kind: 'bg', color: 'default', close: close };
+        }
+        if (STYLE_COLORS[s]) {
+            return { kind: 'fg', color: s, close: close };
+        }
+        if (s.length > 3 && s.slice(0, 3) === 'bg_' && STYLE_COLORS[s.slice(3)]) {
+            return { kind: 'bg', color: s.slice(3), close: close };
+        }
+        if (STYLE_ATTRS[s]) {
+            return { kind: 'attr', attr: s, close: close };
+        }
+        return null;
+    }
 
     function createServerDriver() {
         function xhrJson(method, url, body, cb) {
@@ -245,21 +279,80 @@
         };
     }
 
+    function decodeBase64Bytes(b64) {
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes;
+    }
+
+    function loadWasmBase64Script() {
+        return new Promise(function (resolve, reject) {
+            if (typeof window.IF_WASM_B64 === 'string') {
+                resolve(window.IF_WASM_B64);
+                return;
+            }
+            var script = document.createElement('script');
+            script.src = 'if-wasm.b64.js';
+            script.onload = function () {
+                if (typeof window.IF_WASM_B64 === 'string') {
+                    resolve(window.IF_WASM_B64);
+                } else {
+                    reject(new Error('if-wasm.b64.js did not provide embedded WASM data'));
+                }
+            };
+            script.onerror = function () {
+                reject(new Error('Failed to load if-wasm.b64.js'));
+            };
+            document.head.appendChild(script);
+        });
+    }
+
     function createWasmDriver(wasmUrl) {
         var url = wasmUrl || 'if-wasm.wasm';
         return {
             start: function (ui) {
                 var go = new Go();
-                var instantiatePromise;
-                if (typeof WebAssembly.instantiateStreaming === 'function') {
-                    instantiatePromise = WebAssembly.instantiateStreaming(fetch(url), go.importObject);
-                } else {
-                    instantiatePromise = fetch(url).then(function (res) {
+                function instantiateFromFetch() {
+                    if (typeof WebAssembly.instantiateStreaming === 'function') {
+                        return WebAssembly.instantiateStreaming(fetch(url), go.importObject).catch(function () {
+                            return fetch(url).then(function (res) {
+                                if (!res.ok) {
+                                    throw new Error('HTTP ' + res.status);
+                                }
+                                return res.arrayBuffer();
+                            }).then(function (buf) {
+                                return WebAssembly.instantiate(buf, go.importObject);
+                            });
+                        });
+                    }
+                    return fetch(url).then(function (res) {
+                        if (!res.ok) {
+                            throw new Error('HTTP ' + res.status);
+                        }
                         return res.arrayBuffer();
                     }).then(function (buf) {
                         return WebAssembly.instantiate(buf, go.importObject);
                     });
                 }
+                function instantiateFromBase64() {
+                    return loadWasmBase64Script().then(function (b64) {
+                        var bytes = decodeBase64Bytes(b64);
+                        window.IF_WASM_B64 = null;
+                        return WebAssembly.instantiate(bytes, go.importObject);
+                    });
+                }
+                var isFile = window.location && window.location.protocol === 'file:';
+                var instantiatePromise = (isFile ? instantiateFromBase64() : instantiateFromFetch()).catch(function (err) {
+                    if (isFile) {
+                        throw err;
+                    }
+                    return instantiateFromBase64().catch(function () {
+                        throw err;
+                    });
+                });
                 instantiatePromise.then(function (result) {
                     go.run(result.instance);
                     wasmInit(ui.onOutput, ui.onChoices, ui.onClearChoices);
@@ -277,11 +370,45 @@
         };
     }
 
+    function shortHash(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = (h * 16777619) >>> 0;
+        }
+        var hex = h.toString(16);
+        while (hex.length < 8) {
+            hex = '0' + hex;
+        }
+        return hex;
+    }
+
+    function clearSessionStorage(gameId) {
+        if (!gameId) {
+            return;
+        }
+        if (typeof window !== 'undefined' && typeof window.IF_CLEAR_SESSION_STORAGE === 'function') {
+            try {
+                window.IF_CLEAR_SESSION_STORAGE(gameId);
+                return;
+            } catch (e) { }
+        }
+        try {
+            var prefix = 'if:' + gameId + ':';
+            for (var i = sessionStorage.length - 1; i >= 0; i--) {
+                var key = sessionStorage.key(i);
+                if (key && key.indexOf(prefix) === 0) {
+                    sessionStorage.removeItem(key);
+                }
+            }
+        } catch (e) { }
+    }
+
     function createJsDriver(gameFactory, opts) {
         var options = opts || {};
         var game = null;
         var gameId = (gameFactory && gameFactory.meta && gameFactory.meta.id) ? gameFactory.meta.id : 'default';
-        var prefix = 'if_js:' + gameId + ':';
+        var prefix = 'if:' + gameId + ':js:';
         var memFallback = {};
 
         var defaultStorage = {
@@ -314,6 +441,7 @@
                     onOutput: ui.onOutput,
                     onChoices: ui.onChoices,
                     onClearChoices: ui.onClearChoices,
+                    onStatus: ui.onStatus,
                     storage: options.storage || defaultStorage,
                     stripProtocol: false
                 });
@@ -367,11 +495,40 @@
             return;
         }
 
+        // Only server-driven sessions (whose engine state survives a page
+        // reload) should persist transcript/choices in sessionStorage. Fresh
+        // WASM/JS sessions always start a new game, and keys must be scoped to
+        // the game's $ _id so demos sharing an origin cannot leak into each
+        // other.
+        var persistSession = opts.persistSession !== false;
+        var resolvedGameId = opts.gameId || '';
+        if (!resolvedGameId && typeof window !== 'undefined') {
+            if (window.IFGame && window.IFGame.meta && window.IFGame.meta.id) {
+                resolvedGameId = window.IFGame.meta.id;
+            } else if (window.IF_GAME_ID) {
+                resolvedGameId = window.IF_GAME_ID;
+            }
+        }
+        if (!resolvedGameId) {
+            var pathSeed = (typeof location !== 'undefined' && location.pathname) ? location.pathname : 'default';
+            resolvedGameId = shortHash(pathSeed);
+        }
+        if (typeof window !== 'undefined' && !window.IF_GAME_ID) {
+            window.IF_GAME_ID = resolvedGameId;
+        }
+        var pageKey = 'if:' + resolvedGameId + ':session:';
+        var transcriptKey = pageKey + 'transcript';
+        var choicesKey = pageKey + 'choices';
+        if (!persistSession) {
+            clearSessionStorage(resolvedGameId);
+        }
+
         var choiceContainer = document.getElementById('choices') || document.getElementById('choice-container');
         var formElement = document.getElementById('form');
         var loading = document.getElementById('loading');
         var gameContainer = document.getElementById('game-container');
         var canvasContainer = document.getElementById('canvas-container');
+        var statusBar = document.getElementById('status-bar');
         var canvas = document.getElementById('main-canvas');
         var ctx2d = (canvas && typeof canvas.getContext === 'function') ? canvas.getContext('2d') : null;
         var musicPlayer = document.getElementById('music-player');
@@ -388,7 +545,58 @@
         var instParsers = (opts.tagParsers && opts.tagParsers.length) ? opts.tagParsers.slice() : [];
 
         var elementStack = [];
-        var activePreElement = null;
+        // Active presentation state: persistent across lines/turns until closed
+        // or <#style_reset#>. Text is rendered as flat spans carrying the state
+        // snapshot at append time, so no styled DOM element spans turns.
+        var styleState = { fg: 'default', bg: 'default', bold: false, italic: false, reverse: false, fixed: false };
+        var styleStacks = { fg: [], bg: [], bold: [], italic: [], reverse: [], fixed: [] };
+
+        function resetStyleState() {
+            styleState = { fg: 'default', bg: 'default', bold: false, italic: false, reverse: false, fixed: false };
+            styleStacks = { fg: [], bg: [], bold: [], italic: [], reverse: [], fixed: [] };
+        }
+
+        function applyStyleCommand(cmd) {
+            if (!cmd) return;
+            if (cmd.kind === 'reset') {
+                resetStyleState();
+                return;
+            }
+            if (cmd.kind === 'fg' || cmd.kind === 'bg') {
+                var ch = cmd.kind;
+                if (cmd.close) {
+                    if (styleStacks[ch].length > 0) {
+                        styleState[ch] = styleStacks[ch].pop();
+                    }
+                    return;
+                }
+                styleStacks[ch].push(styleState[ch]);
+                styleState[ch] = cmd.color;
+                return;
+            }
+            if (cmd.kind === 'attr') {
+                var a = cmd.attr;
+                if (cmd.close) {
+                    if (styleStacks[a].length > 0) {
+                        styleState[a] = styleStacks[a].pop();
+                    }
+                    return;
+                }
+                styleStacks[a].push(styleState[a]);
+                styleState[a] = true;
+            }
+        }
+
+        function currentStyleClass() {
+            var classes = [];
+            if (styleState.fg !== 'default') classes.push('if-fg-' + styleState.fg);
+            if (styleState.bg !== 'default') classes.push('if-bg-' + styleState.bg);
+            if (styleState.bold) classes.push('if-bold');
+            if (styleState.italic) classes.push('if-italic');
+            if (styleState.reverse) classes.push('if-reverse');
+            if (styleState.fixed) classes.push('if-fixed');
+            return classes.join(' ');
+        }
 
         function scrollToBottom() {
             if (output.scrollHeight > output.clientHeight && output.clientHeight > 0) {
@@ -409,37 +617,29 @@
         }
 
         function saveTranscript() {
+            if (!persistSession) {
+                return;
+            }
             try {
-                sessionStorage.setItem('if_transcript', output.textContent);
+                sessionStorage.setItem(transcriptKey, output.textContent);
             } catch (e) { }
         }
 
         function currentTarget() {
-            if (activePreElement) {
-                return activePreElement;
-            }
             return elementStack.length > 0 ? elementStack[elementStack.length - 1] : output;
-        }
-
-        function preStart() {
-            if (activePreElement) {
-                return;
-            }
-            var pre = document.createElement('pre');
-            pre.className = 'if-pre';
-            output.appendChild(pre);
-            activePreElement = pre;
-            saveTranscript();
-            scrollToBottom();
-        }
-
-        function preEnd() {
-            activePreElement = null;
         }
 
         function appendText(text) {
             if (!text) return;
-            currentTarget().appendChild(document.createTextNode(text));
+            var cls = currentStyleClass();
+            if (cls) {
+                var span = document.createElement('span');
+                span.className = cls;
+                span.appendChild(document.createTextNode(text));
+                currentTarget().appendChild(span);
+            } else {
+                currentTarget().appendChild(document.createTextNode(text));
+            }
             saveTranscript();
             scrollToBottom();
         }
@@ -476,6 +676,7 @@
 
         var elementsMap = {
             output: output,
+            statusBar: statusBar,
             input: input,
             form: formElement,
             choices: choiceContainer,
@@ -507,8 +708,6 @@
                 appendNode: appendNode,
                 pushElement: pushElement,
                 popElement: popElement,
-                preStart: preStart,
-                preEnd: preEnd,
                 scrollToBottom: scrollToBottom,
                 sendInput: function (val) {
                     driver.sendInput(val);
@@ -535,13 +734,18 @@
                 globalTags[name](ctx);
                 return;
             }
+            var styleCmd = parseStyleCommand(content);
+            if (styleCmd) {
+                applyStyleCommand(styleCmd);
+                return;
+            }
             if (Object.prototype.hasOwnProperty.call(builtinTags, name)) {
                 builtinTags[name](ctx);
             }
         }
 
         function appendFormattedChunk(line, addNewline) {
-            var tagRe = /\[\[([^\]]*)\]\]/g;
+            var tagRe = /<#([^>]*?)#>/g;
             var lastIdx = 0;
             var match;
             while ((match = tagRe.exec(line)) !== null) {
@@ -573,9 +777,11 @@
                     input.focus();
                 }
             }
-            try {
-                sessionStorage.removeItem('if_choices');
-            } catch (e) { }
+            if (persistSession) {
+                try {
+                    sessionStorage.removeItem(choicesKey);
+                } catch (e) { }
+            }
         }
 
         function renderChoices(options, save) {
@@ -607,9 +813,9 @@
             }
             removeClass(choiceContainer, 'hidden');
             scrollToBottom();
-            if (save) {
+            if (save && persistSession) {
                 try {
-                    sessionStorage.setItem('if_choices', JSON.stringify(options));
+                    sessionStorage.setItem(choicesKey, JSON.stringify(options));
                 } catch (e) { }
             }
         }
@@ -617,20 +823,22 @@
         window.renderChoices = renderChoices;
         window.clearChoices = clearChoices;
 
-        try {
-            var savedTranscript = sessionStorage.getItem('if_transcript');
-            if (savedTranscript) {
-                output.appendChild(document.createTextNode(savedTranscript));
-                scrollToBottom();
-            }
-            var savedChoices = sessionStorage.getItem('if_choices');
-            if (savedChoices) {
-                var parsedChoices = JSON.parse(savedChoices);
-                if (parsedChoices && parsedChoices.length > 0) {
-                    renderChoices(parsedChoices, false);
+        if (persistSession) {
+            try {
+                var savedTranscript = sessionStorage.getItem(transcriptKey);
+                if (savedTranscript) {
+                    output.appendChild(document.createTextNode(savedTranscript));
+                    scrollToBottom();
                 }
-            }
-        } catch (e) { }
+                var savedChoices = sessionStorage.getItem(choicesKey);
+                if (savedChoices) {
+                    var parsedChoices = JSON.parse(savedChoices);
+                    if (parsedChoices && parsedChoices.length > 0) {
+                        renderChoices(parsedChoices, false);
+                    }
+                }
+            } catch (e) { }
+        }
 
         function handleOutput(text) {
             if (!text) {
@@ -645,7 +853,7 @@
             for (var idx = 0; idx < lines.length; idx++) {
                 var line = lines[idx];
                 var trimmed = trimStr(line);
-                if (/^\[\[[^\]]+\]\]$/.test(trimmed)) {
+                if (/^<#[^>]+#>$/.test(trimmed)) {
                     parseTag(trimmed, false);
                     continue;
                 }
@@ -656,6 +864,45 @@
                 }
             }
             scrollToBottom();
+        }
+
+        function handleStatus(text) {
+            if (!statusBar) {
+                return;
+            }
+            statusBar.innerHTML = '';
+            if (!text) {
+                addClass(statusBar, 'hidden');
+                return;
+            }
+            removeClass(statusBar, 'hidden');
+            var raw = String(text);
+            var tagRe = /<#([^>]*?)#>/g;
+            var lastIdx = 0;
+            var match;
+            function appendStatusText(chunk) {
+                if (!chunk) {
+                    return;
+                }
+                var cls = currentStyleClass();
+                if (cls) {
+                    var span = document.createElement('span');
+                    span.className = cls;
+                    span.appendChild(document.createTextNode(chunk));
+                    statusBar.appendChild(span);
+                } else {
+                    statusBar.appendChild(document.createTextNode(chunk));
+                }
+            }
+            while ((match = tagRe.exec(raw)) !== null) {
+                appendStatusText(raw.slice(lastIdx, match.index));
+                var cmd = parseStyleCommand(trimStr(match[1]));
+                if (cmd) {
+                    applyStyleCommand(cmd);
+                }
+                lastIdx = tagRe.lastIndex;
+            }
+            appendStatusText(raw.slice(lastIdx));
         }
 
         function onReady() {
@@ -777,6 +1024,7 @@
             onOutput: handleOutput,
             onChoices: renderChoices,
             onClearChoices: clearChoices,
+            onStatus: handleStatus,
             onReady: onReady
         });
     }
@@ -788,7 +1036,8 @@
         registerTagParser: registerTagParser,
         createServerDriver: createServerDriver,
         createWasmDriver: createWasmDriver,
-        createJsDriver: createJsDriver
+        createJsDriver: createJsDriver,
+        clearSessionStorage: clearSessionStorage
     };
 
     window.IFShell = IFShell;
@@ -806,13 +1055,33 @@
         }
     }
 
+    function bootServerMode() {
+        function start(id) {
+            if (id) {
+                window.IF_GAME_ID = id;
+            }
+            mount(createServerDriver(), { persistSession: true, gameId: id || window.IF_GAME_ID || '' });
+        }
+        if (typeof fetch === 'function') {
+            fetch('/api/meta').then(function (r) {
+                return r.ok ? r.json() : null;
+            }).then(function (meta) {
+                start(meta && meta.id ? meta.id : '');
+            }).catch(function () {
+                start('');
+            });
+        } else {
+            start('');
+        }
+    }
+
     if (!window.IF_MANUAL_BOOT) {
         if (typeof window.IFGame === 'object' && window.IFGame && typeof window.IFGame.create === 'function') {
-            mount(createJsDriver(window.IFGame));
+            mount(createJsDriver(window.IFGame), { persistSession: false, gameId: (window.IFGame.meta && window.IFGame.meta.id) || '' });
         } else if (typeof window.Go === 'function') {
-            mount(createWasmDriver(window.IF_WASM_URL || 'if-wasm.wasm'));
+            mount(createWasmDriver(window.IF_WASM_URL || 'if-wasm.wasm'), { persistSession: false, gameId: window.IF_GAME_ID || '' });
         } else {
-            mount(createServerDriver());
+            bootServerMode();
         }
     }
 })();

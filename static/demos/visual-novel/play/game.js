@@ -1,5 +1,7 @@
 // Tokyo 2000 Visual Novel - Resilient Fullscreen & Session Controller
 (function () {
+    const IS_DIRECT_JS = !!(window.IFGame && typeof window.IFGame.create === 'function');
+    const IS_WASM = !IS_DIRECT_JS && (typeof Go === 'function' || location.protocol === 'file:' || location.pathname.indexOf('/wasm-dist/') !== -1 || window.IF_WASM_BUILD === true);
     const GAME_ID = window.IF_GAME_ID || 'visual-novel';
     const GAME_PREFIX = 'if:' + GAME_ID + ':';
     const GN_STATE_KEY = GAME_PREFIX + 'session:gn_state';
@@ -178,10 +180,10 @@
         hudDay.textContent = newDay === 'sunset' ? 'Sunset' : newDay;
     }
 
-    // Parse metadata tags like [[SCENE park Monday Airi smile]]
+    // Parse metadata tags like <# scene park Monday Airi smile #> (tags are case-insensitive)
     function parseMetaTags(rawText) {
         let clean = rawText;
-        const sceneMatch = rawText.match(/\[\[SCENE\s+(\w+)\s+(\w+)\s+(\w+)\s+(\w+)\]\]/);
+        const sceneMatch = rawText.match(/<#\s*SCENE\s+(\w+)\s+(\w+)\s+(\w+)\s+(\w+)\s*#>/i);
         if (sceneMatch) {
             state.background = sceneMatch[1];
             state.day = sceneMatch[2];
@@ -224,18 +226,27 @@
     let directGame = null;
 
     function sendPlayerInput(val) {
-        if (directGame) {
-            directGame.sendInput(val);
+        if (IS_DIRECT_JS) {
+            if (directGame) {
+                directGame.sendInput(val);
+            }
+            return;
+        }
+        if (IS_WASM) {
+            if (typeof wasmSendInput === 'function') {
+                wasmSendInput(val);
+            }
+            return;
         }
     }
 
-    let outputBuffer = '';
-    let flushTimer = null;
+    let wasmOutputBuffer = '';
+    let wasmFlushTimer = null;
 
-    function flushOutputBuffer() {
-        flushTimer = null;
-        const raw = outputBuffer;
-        outputBuffer = '';
+    function flushWasmOutput() {
+        wasmFlushTimer = null;
+        const raw = wasmOutputBuffer;
+        wasmOutputBuffer = '';
         if (!raw) return;
         const processed = parseMetaTags(raw);
         if (processed.trim().length > 0) {
@@ -246,9 +257,9 @@
 
     function handleOutputChunk(text) {
         if (!text) return;
-        outputBuffer += text;
-        if (flushTimer) clearTimeout(flushTimer);
-        flushTimer = setTimeout(flushOutputBuffer, 30);
+        wasmOutputBuffer += text;
+        if (wasmFlushTimer) clearTimeout(wasmFlushTimer);
+        wasmFlushTimer = setTimeout(flushWasmOutput, 30);
     }
 
     function handleChoicesUpdate(choices) {
@@ -343,6 +354,13 @@
 
                 try {
                     sendPlayerInput(opt.key || opt.text);
+                    if (!IS_WASM && !IS_DIRECT_JS) {
+                        await fetch('/api/input', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ input: opt.key || opt.text })
+                        });
+                    }
                 } finally {
                     setTimeout(() => { isSubmitting = false; }, 300);
                 }
@@ -352,6 +370,49 @@
         });
 
         choicesOverlay.classList.remove('hidden');
+    }
+
+    let isInitial = true;
+
+    async function poll() {
+        try {
+            const urlOut = isInitial ? '/api/output?initial=1' : '/api/output';
+            const urlChoices = isInitial ? '/api/choices?initial=1' : '/api/choices';
+
+            isInitial = false;
+            const [resOut, resChoices] = await Promise.all([
+                fetch(urlOut),
+                fetch(urlChoices)
+            ]);
+
+            if (resOut.ok) {
+                const data = await resOut.json();
+                if (data && data.length > 0) {
+                    const raw = data.join('');
+                    const processed = parseMetaTags(raw);
+                    if (processed.trim().length > 0) {
+                        setDialogue(processed.trim());
+                    }
+                    updateVisuals(state.background, state.day, state.expression);
+                }
+            }
+
+            if (resChoices.ok) {
+                const choices = await resChoices.json();
+                const choicesStr = JSON.stringify(choices || []);
+                if (choicesStr !== currentChoicesJson) {
+                    currentChoicesJson = choicesStr;
+                    renderChoices(choices);
+                    pendingChoices = choices;
+                    if (!isTyping) {
+                        renderChoices(choices);
+                    }
+                }
+            }
+        } catch (e) {
+            // Silently retry on next tick
+        }
+        setTimeout(poll, 200);
     }
 
     function clearGameStorage(storage) {
@@ -375,11 +436,11 @@
             clearInterval(typewriterTimer);
             typewriterTimer = null;
         }
-        if (flushTimer) {
-            clearTimeout(flushTimer);
-            flushTimer = null;
+        if (wasmFlushTimer) {
+            clearTimeout(wasmFlushTimer);
+            wasmFlushTimer = null;
         }
-        outputBuffer = '';
+        wasmOutputBuffer = '';
         pendingChoices = null;
         currentChoicesJson = '';
         isTyping = false;
@@ -405,14 +466,116 @@
         updateVisuals(state.background, state.day, state.expression);
     }
 
-    // Restart button clears saved state and reloads the game
+    // Restart button clears saved state and restarts the engine
     btnRestart.onclick = async () => {
-        clearSavedState();
-        resetUiState();
-        try { window.location.reload(); } catch (e) { }
+        if (IS_DIRECT_JS) {
+            clearSavedState();
+            resetUiState();
+            try { window.location.reload(); } catch (e) { }
+            return;
+        }
+        if (IS_WASM) {
+            clearSavedState();
+            resetUiState();
+            try {
+                if (typeof wasmInit === 'function') {
+                    wasmInit(handleOutputChunk, handleChoicesUpdate, handleClearChoices);
+                    return;
+                }
+            } catch (e) { }
+            try { window.location.reload(); } catch (e) { }
+            return;
+        }
+        try {
+            clearSavedState();
+            await fetch('/api/restart');
+            window.location.reload();
+        } catch (e) {
+            window.location.reload();
+        }
     };
 
     updateVisuals(state.background, state.day, state.expression);
+
+    function loadScript(src) {
+        return new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = src;
+            s.onload = resolve;
+            s.onerror = () => reject(new Error('Failed to load ' + src));
+            document.head.appendChild(s);
+        });
+    }
+
+    async function ensureGoLoaded() {
+        if (typeof Go === 'function') return;
+        await loadScript('wasm_exec.js');
+        if (typeof Go !== 'function') {
+            throw new Error('wasm_exec.js did not define Go (open wasm-dist/index.html)');
+        }
+    }
+
+    function decodeBase64(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes;
+    }
+
+    async function startWasmFromBase64() {
+        await ensureGoLoaded();
+        await loadScript('if-wasm.b64.js');
+        if (typeof window.IF_WASM_B64 !== 'string') {
+            throw new Error('if-wasm.b64.js did not provide embedded WASM data');
+        }
+        const bytes = decodeBase64(window.IF_WASM_B64);
+        window.IF_WASM_B64 = null;
+        const go = new Go();
+        const result = await WebAssembly.instantiate(bytes, go.importObject);
+        go.run(result.instance);
+        if (typeof wasmInit === 'function') {
+            wasmInit(handleOutputChunk, handleChoicesUpdate, handleClearChoices);
+        }
+    }
+
+    async function startWasm() {
+        if (location.protocol === 'file:') {
+            try {
+                await startWasmFromBase64();
+            } catch (err) {
+                setDialogue('Error loading WebAssembly: ' + err);
+            }
+            return;
+        }
+        try {
+            await ensureGoLoaded();
+            const go = new Go();
+            let result;
+            if (typeof WebAssembly.instantiateStreaming === 'function') {
+                try {
+                    result = await WebAssembly.instantiateStreaming(fetch('if-wasm.wasm'), go.importObject);
+                } catch (streamErr) {
+                    const buf = await (await fetch('if-wasm.wasm')).arrayBuffer();
+                    result = await WebAssembly.instantiate(buf, go.importObject);
+                }
+            } else {
+                const buf = await (await fetch('if-wasm.wasm')).arrayBuffer();
+                result = await WebAssembly.instantiate(buf, go.importObject);
+            }
+            go.run(result.instance);
+            if (typeof wasmInit === 'function') {
+                wasmInit(handleOutputChunk, handleChoicesUpdate, handleClearChoices);
+            }
+        } catch (err) {
+            try {
+                await startWasmFromBase64();
+            } catch (err2) {
+                setDialogue('Error loading WebAssembly: ' + err2);
+            }
+        }
+    }
 
     function startDirectJs() {
         try {
@@ -431,5 +594,11 @@
         }
     }
 
-    startDirectJs();
+    if (IS_DIRECT_JS) {
+        startDirectJs();
+    } else if (IS_WASM) {
+        startWasm();
+    } else {
+        poll();
+    }
 })();

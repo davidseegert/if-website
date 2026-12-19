@@ -1,12 +1,12 @@
 ---
-title: IF Programming Language
+title: if-lang — A Language for Interactive Fiction
 ---
 
 {{< stage image="img/stage-1.png" >}}
 
 # Create Worlds with Words
 
-IF is a scripting language for writing text adventures and interactive fiction.
+**if-lang** is a scripting language for writing text adventures and interactive fiction.
 
 <div class="button-group">
 {{< button-primary url="/download/" >}}
@@ -23,7 +23,7 @@ IF is a scripting language for writing text adventures and interactive fiction.
 
 {{< section >}}
 
-# What IF Looks Like
+# What .if Files Looks Like
 
 ~~~
 ' data/rooms/entrance.if
@@ -41,7 +41,7 @@ You are standing in front of a door.
             The door is locked. You need a key to open it.
 ~~~
 
-IF's syntax is designed to be fast to type and easy to read. Regular text gets printed. Objects are declared with `@` commands are defined with `!`.
+The syntax is designed to be fast to type and easy to read. Regular text gets printed. Objects are declared with `@` and commands are defined with `!`.
 
 {{< button-primary url="/docs/" >}}
     Learn more
@@ -51,9 +51,9 @@ IF's syntax is designed to be fast to type and easy to read. Regular text gets p
 
 {{< section >}}
 
-# Why Choose IF?
+# Why Choose if-lang?
 
-IF is designed to make writing text-based games simple and enjoyable—even if you have never written code before.
+if-lang is designed to make writing text-based games simple and enjoyable—even if you have never written code before.
 
 {{< cards >}}
     {{< card >}}
@@ -65,7 +65,7 @@ IF is designed to make writing text-based games simple and enjoyable—even if y
     {{< card >}}
         **Easy to Learn**
         ![Easy to Learn](/img/icons/learn.svg)
-        IF's line-based syntax is designed to be fast to write and easy to read.
+        if-lang's line-based syntax is designed to be fast to write and easy to read.
         Get started within minutes.
         [Learn more]({{< ref "docs/tutorial/getting-started.md" >}})
     {{< /card >}}

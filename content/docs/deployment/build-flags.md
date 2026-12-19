@@ -56,6 +56,7 @@ In dev builds, pass `--debug` (or `-debug`) at runtime to activate live debug to
 
 ### What `--debug` Enables
 
+* **Disk-backed active state:** Writes the active session state to `save/<game>/_current.if` on disk for inspection. Without `--debug`, the CLI keeps active state in RAM and only explicit `save`/`load` slots persist to disk (unless using `--cmd`, `--session`, or `--reset`).
 * **Live Variable Mutation & Inspection:**
   * **Inspect:** Type `$health`, `$$score`, or `&counter` to print the raw value.
   * **Mutate:** Type `$health 50` or `&counter 10` to alter variable values mid-play.

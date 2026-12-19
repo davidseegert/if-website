@@ -107,6 +107,7 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | `_start_room` | `"#_main"` | Initial room loaded when starting or resetting (`#_login` in MUD mode). |
 | `_language` | `"EN"` | Default i18n message language (`EN`, `DE`, etc.). |
 | `_prompt` | `"> "` | Prompt displayed before player input. |
+| `_status` | unset (`false`) | C89 and Go plain-text targets only: set to `true` to run `^ _status` and print its output as a regular line before each prompt. Unset or any value other than `true` skips the callback entirely. Z-Machine, Glulx, and JS always use their native status destinations when `^ _status` is defined. |
 | `_message_unknown_command` | (unset — silent) | Message printed when no command matches. See [Executable Messages](#executable-messages-_message_) below. |
 | `_message_empty_input` | (unset — silent) | Message printed when the player presses Enter on a blank line. |
 | `_message_inventory_empty` | (unset — silent) | Message printed by `player_inventory_print` when carrying nothing. |

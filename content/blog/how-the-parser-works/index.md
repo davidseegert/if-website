@@ -39,7 +39,7 @@ The raw tokens are not necessarily the words the parser compares. IF supports **
 
 A phrase alias replaces a contiguous sequence of words. For example, a game could map `pick up` to `take`. Phrase aliases are applied longest-first, so a longer phrase wins over a shorter one that overlaps it. Quoted tokens are left alone.
 
-A split alias handles constructions where a phrase is separated by other words, most famously German separable verbs. A rule such as `mach ... auf` can rewrite the relevant first and last words into a single canonical form while leaving the words in between in place.
+A split alias handles constructions where a phrase is separated by other words, most famously German separable verbs. A rule such as `mach _ auf` can rewrite the relevant first and last words into a single canonical form while leaving the words in between in place.
 
 After the phrase pass, individual words are compared through `getAlias`, which maps a word to its canonical form. That means a command written as `! take` and an input word `grab` can meet in the middle if `grab` is an alias for `take`.
 

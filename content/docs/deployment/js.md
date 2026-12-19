@@ -81,6 +81,9 @@ var game = IFGame.create({
     onClearChoices: function () {
         // optional: called after a choice is resolved
     },
+    onStatus: function (text) {
+        // optional: current ^ _status line (no trailing newline); omitted hosts ignore it
+    },
     storage: {
         // optional: synchronous JSON save/load callbacks (defaults to localStorage or in-memory map)
         save: function (slot, jsonData) { return true; },
@@ -108,6 +111,7 @@ game.sendInput('look');
 ## 4. Supported Features & Caveats
 
 * **Full Single-Player `.if` Support:** Rooms, objects (`@obj, opt < parent`), inheritance, `?`/`~` guards, `%`/`%var` loops, `break`/`continue`/`return`, conditional `>` choices + `0` auto-numbering, `float64` + integer arithmetic, `time_ms` (monotonic milliseconds; `host.now` optional override), `<word$x>`/`<number$x>`/`<object$x>`/`<text$x>` placeholders, `words/*.if`, all callbacks, `input_password`, Unicode text, and `<# ... #>` presentation tags (rendered by the browser shell; stripped by plain hosts with `stripProtocol: true` or `--tags=false`).
+* **Status Line (`^ _status`):** If the game defines `^ _status`, the runtime invokes the host `onStatus(text)` callback before each prompt (no config flag needed). The bundled browser shell renders it in a dedicated `#status-bar` element and parses presentation tags there; hosts without `onStatus` simply ignore it, keeping the main transcript unchanged. Output is passed through raw (aside from trimming trailing line breaks).
 * **Single-Player Mode Only:** MUD/multiplayer words (`mud_say`, `mud_whisper`, `mud_login`, etc.) emit compile warnings and a runtime error message.
 
 See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}) for cross-target comparisons.

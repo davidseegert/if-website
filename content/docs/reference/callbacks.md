@@ -33,7 +33,7 @@ Like room lifecycle hooks (`^ _enter` and `^ _exit`), global callbacks are **eng
 
 Each turn follows this exact sequence:
 
-1. **`^ _before_input`** — Runs right before the engine waits for player input.
+1. **`^ _before_input`** — Runs right before the engine waits for player input. Immediately after it, `^ _status` (when enabled/available for the target; C/Go only when `$ _status true`) produces the status line right before the prompt.
 2. *(Player types a command and presses Enter)*
 3. **`^ _after_input`** — Runs immediately after input arrives, before any output or command matching.
 4. **`^ _before_output`** — Runs before the room description is reprinted and before command matching.
@@ -42,6 +42,25 @@ Each turn follows this exact sequence:
 7. *(Matched command executes, or unknown-command message prints)*
 8. **`^ _after_known_command`** / **`^ _after_unknown_command`** — Runs immediately after the command or unknown-command message finishes.
 9. **`^ _after_output`** — Runs at the very end of the turn, right before temporary `&` variables are cleared.
+
+## Status Line Callback (`^ _status`)
+
+* **`^ _status`**: Optional hook that produces the game's status line. It runs before each input prompt (after `^ _before_input`), and after `_load`/restore/reset flows via the next prompt. Its text goes to the target's status destination instead of the main transcript:
+  * **Z-Machine (`.z5`/`.z8`)** — drawn in a 1-line native upper window.
+  * **Glulx (`.ulx`)** — drawn in a 1-row Glk `TextGrid` window above the main window.
+  * **ES5 JavaScript** — delivered to the host `onStatus(text)` callback (the bundled web shell renders it in a separate status bar). No config flag is required.
+  * **C89 and Go runtime (CLI/Web/WASM/MUD)** — plain-text fallback: only when `config.if` sets `$ _status true`, the callback runs and its output is printed as a regular line before the prompt. If unset or set to anything other than `true`, `^ _status` is skipped entirely and not executed.
+
+```text
+' data/config.if
+$ _status true
+
+' data/words/_status.if
+^ _status
+    ROOM: $_room_name .. .  Score: $score
+```
+
+Presentation tags such as `<# bold #>` work in `^ _status` like anywhere else. Keep the callback to a single readable line that fits the screen, and do not prompt for input, present choices, or call `save`/`load`/`reset`/`quit` inside it — output length and multi-line behavior are left to the author and target (the engine does not truncate or reject them).
 
 ## Startup Callback (`^ _load`)
 

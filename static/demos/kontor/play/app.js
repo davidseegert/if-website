@@ -1411,18 +1411,21 @@
         for (var i = 0; i < lines.length; i++) {
             var raw = lines[i];
             var trimmed = raw.trim();
-            if (trimmed.indexOf('[[STATE]]') === 0) {
-                var parsed = parseState(trimmed.slice(9).trim());
-                if (parsed) renderState(parsed);
+            // Machine-data tags carry their payload inside the tag (<# state ... #>).
+            var proto = trimmed.match(/^<#\s*(state|event|port)\s+(.*?)#>\s*$/i);
+            if (proto) {
+                var payload = proto[2].trim();
+                var kind = proto[1].toLowerCase();
+                if (kind === 'state') {
+                    var parsed = parseState(payload);
+                    if (parsed) renderState(parsed);
+                } else if (kind === 'event') {
+                    handleEvent(payload);
+                }
                 continue;
             }
-            if (trimmed.indexOf('[[EVENT]]') === 0) {
-                handleEvent(trimmed.slice(9).trim());
-                continue;
-            }
-            if (trimmed.indexOf('[[PORT]]') === 0) continue;
-            if (trimmed.indexOf('[[') !== -1) {
-                raw = raw.replace(/\[\[[^\]]*\]\]/g, '');
+            if (trimmed.indexOf('<#') !== -1) {
+                raw = raw.replace(/<#.*?#>/g, '');
                 if (!raw.trim()) continue;
             }
             if (trimmed.indexOf('===') === 0) continue;

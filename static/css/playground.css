@@ -304,6 +304,45 @@
     font-size: 0.78rem;
 }
 
+.toolbar-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 0 1 auto;
+    min-width: 0;
+    color: #a6adc8;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.toolbar-demo-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.toolbar-select {
+    appearance: none;
+    min-width: 0;
+    max-width: 11rem;
+    border: 1px solid #45475a;
+    border-radius: 0.35rem;
+    background: #262738;
+    color: #cdd6f4;
+    font-family: inherit;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    padding: 0.42rem 0.55rem;
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+
+.toolbar-select:hover,
+.toolbar-select:focus-visible {
+    background: #313244;
+    border-color: #6c7086;
+    outline: none;
+}
+
 .toolbar-btn {
     appearance: none;
     border: 1px solid #45475a;
@@ -438,6 +477,7 @@
 .highlight-layer .tok-variable { color: #89b4fa; font-weight: 600; }
 .highlight-layer .tok-instruction { color: #74c7ec; font-weight: 600; }
 .highlight-layer .tok-name { color: #f5e0dc; font-weight: 600; }
+.highlight-layer .tok-type { color: #f9e2af; }
 .highlight-layer .tok-word { color: #cba6f7; }
 .highlight-layer .tok-string { color: #a6e3a1; }
 .highlight-layer .tok-number { color: #fab387; }

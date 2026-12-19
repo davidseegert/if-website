@@ -1,6 +1,6 @@
 baseURL = 'https://if-lang.org/'
 languageCode = 'en-us'
-title = 'Interactive Fiction Programming Language'
+title = 'if-lang — A Language for Interactive Fiction'
 
 [params]
   version = '0.1.0'

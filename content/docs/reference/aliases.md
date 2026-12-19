@@ -72,15 +72,15 @@ Splitting aliases into topic files inside `data/aliases/` keeps larger games tid
 Alias groups can also match **multi-word phrases** and **split (separable) verbs** across the input before command matching runs:
 
 * **Contiguous phrases**: list multiple words on a line (for example `look at` under `examine`, or `pick up` under `take`). Longer phrases match before shorter ones.
-* **Split / separable verbs (`first ... last`)**: use `...` between two words to recombine separated verb particles, such as German separable verbs (`mach ... auf` under `oeffne`, or `schau ... an` under `examine`). For example, `mach die tuer auf` rewrites to `oeffne die tuer`, and `mach auf` rewrites to `oeffne`.
+* **Split / separable verbs (`first _ last`)**: use `_` between two words to recombine separated verb particles, such as German separable verbs (`mach _ auf` under `oeffne`, or `schau _ an` under `examine`). For example, `mach die tuer auf` rewrites to `oeffne die tuer`, and `mach auf` rewrites to `oeffne`.
 
 ```text
 examine
 look at
-schau ... an
+schau _ an
 
 oeffne
-mach ... auf
+mach _ auf
 ```
 
 Quoted `"..."` tokens are never rewritten by phrase or split aliases.
