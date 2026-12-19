@@ -43,7 +43,7 @@ Available everywhere in the game:
 
 ! inventory
 ! i
-    : player_inventory
+    : player_inventory_print
 ```
 
 *(You can stack multiple `!` lines above one indented body so all of them share the same action.)*

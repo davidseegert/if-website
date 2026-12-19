@@ -24,7 +24,7 @@ Think of a room as a stage set. Before we add props and puzzles, we need to pain
 
 By default, the engine begins every new game in the file `rooms/_main.if`.
 
-Open `escape-room/rooms/_main.if` in your text editor, replace its starter lines with the following description, and save the file:
+Open `escape-room/rooms/_main.if` in your text editor, replace the two starter lines with the following description, and save the file:
 
 ```text
 You are in a small room. You can see a door to the north. In the corner of the room there is a wooden desk.
@@ -56,7 +56,7 @@ You are in a small room. You can see a door to the north. In the corner of the r
 ```
 
 {{< alert type="note" >}}
-Where did the `look` command come from? When you ran `./if --new`, the engine created `escape-room/commands.if` with `! look` wired to `: look`, plus a shortcut `l` in `escape-room/aliases.if`. Later you can add more global commands there, like `inventory` and `quit`.
+Where did the `look` command come from? We defined it ourselves in `escape-room/commands.if` (`! look` wired to `: look`), and `escape-room/aliases.if` adds the shortcut `l`. Later you can add more global commands there, like `inventory` and `quit`.
 {{< /alert >}}
 
 ## Hot Reloading
@@ -91,18 +91,17 @@ The new description appears immediately!
 Each line in an `.if` file normally prints on its own line. Two simple tokens give you full control over spacing:
 
 * **`..` (joining lines):** Put `..` at the end of a line (or the start of the next line) to keep two lines on the same paragraph without a line break.
-* **`\n` (blank line):** Put `\n` on its own line (or separated by spaces) to print an empty line between paragraphs.
+* **`\n` (extra line break):** Add `\n` to the end of a line to insert a single blank line after it. (Putting `\n` on a line by itself adds *two* blank lines, because that line already gets its own newline in addition to the extra break.)
 
 Try replacing `rooms/_main.if` with this two-paragraph description:
 
 ```text
 You are in a small room. You can see a door to the north. ..
-In the corner of the room there is a wooden desk.
-\n
+In the corner of the room there is a wooden desk. .. \n
 The air is quiet and still.
 ```
 
-When you type `look`, the first two lines join smoothly, followed by a blank line and the final sentence.
+When you type `look`, the first two lines join smoothly, followed by a single blank line and the final sentence. (The `..` before `\n` prevents a stray space from being left after the period.)
 
 ## Try It Yourself
 
@@ -113,6 +112,6 @@ Before moving on, rewrite the room description to match the mood you want:
 
 When you're happy with your starting scene, let's put real objects inside it.
 
-**Key Takeaway:** Plain lines in `rooms/_main.if` print as your starting room. Use `..` to join lines and `\n` for blank lines.
+**Key Takeaway:** Plain lines in `rooms/_main.if` print as your starting room. Use `..` to join lines and `.. \n` at the end of a line to add a blank line.
 
 **Previous:** [Getting Started]({{< ref "docs/tutorial/getting-started.md" >}}) · **Next:** [Adding Objects]({{< ref "docs/tutorial/adding-objects.md" >}})

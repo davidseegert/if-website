@@ -91,7 +91,7 @@ $ _start_room "#intro"
 
 #### `data/objects/` (and `data/objects.if`)
 
-Stores global objects and parent templates that room objects can inherit from (for example, `@ chair < furniture`). See [Objects]({{< ref "docs/reference/objects.md" >}}).
+Stores global objects and parent templates that room objects can inherit from (for example, `@ chair < furniture`). Define `@ _object` in `objects/_object.if` or `objects.if` to give every object an implicit fallback template after its explicit `< parent` chain. See [Objects]({{< ref "docs/reference/objects.md" >}}).
 
 #### `data/commands.if` and `data/commands/`
 
@@ -103,7 +103,7 @@ Defines global commands available in every room—such as `look`, `inventory`, `
 
 ! inventory
 ! i
-    : player_inventory
+    : player_inventory_print
 ```
 
 #### `data/aliases.if` and `data/aliases/`
@@ -142,8 +142,7 @@ $ _prompt "> "
 $ _message_unknown_command "No command recognized."
 $ _message_empty_input ""
 $ _message_inventory_empty "Inventory is empty."
-$ _choice_control_codes false
-$ _pre_control_codes false
+$ _tags true
 ```
 
 #### `data/words.if` and `data/words/`

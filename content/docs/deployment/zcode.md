@@ -45,6 +45,7 @@ Compiled story files run in any standard Z-machine interpreter such as **Frotz**
 | `-game <dir>` | `data` | Path to the `.if` game data directory. |
 | `-out <path>` | `story.z5` / `story.z8` | Output story file path. |
 | `-version <mode>` | `auto` | Target Z-machine version: `auto`, `5`, or `8` (also infers `8` when `-out` ends in `.z8`). |
+| `-tags <true\|false>` | from `$ _tags` (default `true`) | Compile `<# ... #>` presentation tags to native Z-machine style/colour opcodes; `false` strips them at compile time. |
 
 ## 2. Target Versions (`v5` vs `v8`)
 
@@ -67,7 +68,8 @@ In `auto` mode, the compiler builds `.z5` first unless the output extension is `
 
 * **16-Bit Signed Integers Only:** The Z-machine has no floating-point instructions. Float literals truncate to 16-bit signed integers (`-32768..32767`) with a compile warning, `floor` returns integers unchanged, and `input_float` falls back to integer input.
 * **Single-Player CLI Mode Only:** MUD/multiplayer and password words (`mud_say`, `mud_whisper`, `mud_login`, `input_password`, etc.) emit compile warnings and a runtime unsupported message.
-* **Multimedia Protocol Tags Stripped:** Web/audio tags (`[[SHOW_CANVAS]]`, `[[IMAGE ...]]`, `[[PLAY_MUSIC ...]]`, `[[PLAY_SOUND ...]]`) are automatically omitted from Z-machine output.
+* **Style Tags → Native Z-Machine Style/Colour:** `<# red #>`, `<# bg_blue #>`, `<# color_default #>`, `<# bg_default #>`, `<# bold #>`, `<# italic #>`, `<# reverse #>`, `<# fixed #>`, and `<# style_reset #>` compile to `set_colour` / `set_text_style` with a small runtime per-channel restore stack. Colours use the 12-entry Z-machine palette (default = colour `1`); interpreters may ignore background colours on some v5 implementations. `--tags=false` strips all presentation tags.
+* **Web/Media Tags Dropped:** Web/media tags (`<# show_canvas #>`, `<# image ... #>`, `<# play_music ... #>`, `<# play_sound ... #>`) are ignored by the Z-machine target registry and omitted from output.
 * **Interpreter-Native Saves:** `save` and `load` use the Z-machine interpreter's built-in file prompt (any `.if` slot-name argument is ignored).
 * **Character Table Cap:** Up to 97 unique non-ASCII BMP characters can be registered in the Z-machine Unicode Translation Table per story.
 

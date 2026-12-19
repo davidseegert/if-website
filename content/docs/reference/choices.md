@@ -88,9 +88,9 @@ You can hide options dynamically by putting `? <condition>` at the end of the op
 
 * **Variable scoping:** Use `$var` / `$$var` to store persistently or `&var` for a temporary variable.
 * **Optional ranges (`:min..max`):** For `<number>` and `<float>`, bounds are optional (and can be one-sided like `:1..` or `:..100`, or reference `$var`/`&var`). Invalid input keeps waiting until a valid value is entered.
-* **Passwords (`<password>`):** Input is masked in MUD/web clients (`[[PASSWORD_MODE]]`), never written to session logs, and hashed directly with salted SHA-512 before storing.
+* **Passwords (`<password>`):** Input is masked in MUD/web clients (`<# password_mode #>`), never written to session logs, and hashed directly with salted SHA-512 before storing.
 * **Inline prompt:** Any text after `<...>` is printed as the prompt; omit it if you don't need prompt text.
 
 ## Web & Choice Button Integration
 
-In web deployments (Web Server, MUD Web Client, and WASM), the engine automatically exposes active choices over `/api/choices` and wraps choice lines in `[[CHOICE_START]]` / `[[CHOICE_END]]` tags when `_choice_control_codes` is active, so the browser renders **clickable choice buttons** in addition to keyboard input.
+In web deployments (Web Server, MUD Web Client, and WASM), the engine automatically exposes active choices over `/api/choices` and wraps choice lines in `<# choice #>` / `<# /choice #>` engine tags while `_tags` is enabled (`$ _tags true`, the default), so the browser renders **clickable choice buttons** in addition to keyboard input. Set `$ _tags false` (or `--tags=false`) to suppress all output tags.

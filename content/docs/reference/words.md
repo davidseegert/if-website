@@ -167,9 +167,9 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 | `player_use` | Consumes 1 of `@item` from inventory (decrements `$_amount`). | `player_use <@item>` → (void) |
 | `player_has` | Checks if item is in `_inventory` with `$_amount > 0`, or anywhere inside a carried container (transitive). | `player_has <@item>` → `<bool>` |
 | `exists` | True if the reference is defined: a room (`#room`), an object (`@obj`, defined anywhere), a variable (`$var`, `@obj$var`, `#room$var`, resolving by bubble-up), or a word reference (`~word`, `~@obj^word`, `~#room^word`). `&temp` holding a reference is resolved first. | `exists <ref>` → `<bool>` |
-| `player_inventory_print` | Prints all carried items: bare name per item, `name (xN)` when amount > 1. Displayed names use the object's `$ _name` (including inherited `< parent` names) when set, otherwise `_` is rendered as spaces (e.g. `@silver_key` shows as `silver key`). The header and empty-inventory texts come from `_message_inventory_header` / `_message_inventory_empty`; unset means silent (items still print). | (void) → (void) |
+| `player_inventory_print` | Prints all carried items: bare name per item, `name (xN)` when amount > 1. Displayed names use the object's `$ _name` (including inherited `< parent`/`_object` names) when set, otherwise `_` is rendered as spaces (e.g. `@silver_key` shows as `silver key`). The header and empty-inventory texts come from `_message_inventory_header` / `_message_inventory_empty`; unset means silent (items still print). | (void) → (void) |
 | `room_name` | Pushes the display name of a room reference: authored `$ _name` or humanized room id (no leading `#`). | `room_name <#room>` → `<string>` |
-| `object_name` | Pushes the display name of an object reference: authored `$ _name` (including inherited `< parent` names) or humanized canonical id. | `object_name <@obj>` → `<string>` |
+| `object_name` | Pushes the display name of an object reference: authored `$ _name` (including inherited `< parent`/`_object` names) or humanized canonical id. | `object_name <@obj>` → `<string>` |
 | `current_room_name` | Pushes the current room's display name (same as `$_room_name`). | `current_room_name` → `<string>` |
 | `current_object_name` | Pushes the active object's display name (same as `$_object_name`; empty outside object context). | `current_object_name` → `<string>` |
 | `player_inventory` | Pushes refs to all direct inventory items (first on top) for `%var` loops — the default (stack) counterpart of `player_inventory_print`, e.g. `%item player_inventory` with `: player_drop $item` in the body drops everything. | (void) → `<item>...` |
@@ -199,7 +199,7 @@ You guessed &guess .. !
 Define reusable Forth words with `^ name` in:
 * **Global scope:** `data/words.if` and `data/words/*.if` (filenames are purely organizational).
 * **Room scope:** directly inside a `rooms/<room>.if` file (including `^ _enter` and `^ _exit`).
-* **Object scope:** indented inside an `@ object` block (including `objects/*.if` templates, inherited via `< parent` and overridable by child objects).
+* **Object scope:** indented inside an `@ object` block (including `objects/*.if` templates, inherited via `< parent` and the implicit `_object` fallback, and overridable by child objects).
 
 Overriding a built-in word or defining duplicate `^ name` entries in the same scope is an error. Room/object words may shadow global `^` words.
 
@@ -238,7 +238,7 @@ Calling `: print * double 5 3` prints `30` because `double` runs on its own stac
 
 ### Calling Custom Words
 
-* Bare `name` or `^name` resolves **Object → `< parent` → Room → Global**.
+* Bare `name` or `^name` resolves **Object → `< parent` chain → implicit `_object` → Room → Global**.
 * `^^name` explicitly calls a **global** word (bypassing local shadowing).
 * `@obj^name`, `#room^name`, `#room@obj^name`, `@@obj^name` call a scoped word directly (temporarily switching context to that object/room).
 * On top-level/command lines, **`:`** clears the stack before running while **`;`** preserves it. Inside a custom word, `:` clears only the word's own stack frame and `;` accumulates multiple return values.
@@ -248,7 +248,7 @@ Calling `: print * double 5 3` prints `30` because `double` runs on its own stac
 | Word | Description | Usage / Stack Effect |
 | :--- | :--- | :--- |
 | `call` | Pops a word reference (`~word`, `~@obj^word`, `~#room^word`, or a variable holding one) and executes it, preserving remaining stack items as arguments/returns. | `call <~word>` → `(...)` |
-| `word_of` | Resolves `^ name` dynamically on a runtime `@object` (walking `< parent` templates) or `#room`. Pushes the scoped word reference, or `""` if not defined. | `word_of <@obj\|#room> <~name>` → `<~ref\|"">` |
+| `word_of` | Resolves `^ name` dynamically on a runtime `@object` (walking `< parent` templates, then the implicit `_object` fallback) or `#room`. Pushes the scoped word reference, or `""` if not defined. | `word_of <@obj\|#room> <~name>` → `<~ref\|"">` |
 
 Prefixing a word with `~` pushes a **Word reference** onto the stack without executing it (`~heal`, `~^^heal`, `~@wirt^on_ask`, `~#krypta^on_tick`):
 

@@ -24,7 +24,7 @@ In this chapter, you will teach the desk and drawer to respond to commands, and 
 
 ## 1. Adding an `examine` Command
 
-Earlier, typing `desk` showed the desk's description, while typing `examine desk` did nothing. Let's define an `! examine` command on `@ desk`:
+Earlier, typing `desk` showed the desk's description, while typing `examine desk` only produced an error. Let's define an `! examine` command on `@ desk`:
 
 ```text
 @ desk

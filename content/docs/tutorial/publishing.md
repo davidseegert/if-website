@@ -32,7 +32,7 @@ By building the escape room, you learned the core tools of the IF language:
 * **Objects:** Defining props with `@` and adding optional adjectives with `,`.
 * **Commands:** Creating interactions with `!` and stacking aliases.
 * **Variables & state:** Storing persistent values with `$` and modifying them with `: set $var <value>`.
-* **Conditionals & inventory:** Branching with `?` / `~`, and using `player_take`, `player_has`, and `player_inventory`.
+* **Conditionals & inventory:** Branching with `?` / `~`, and using `player_take`, `player_has`, and `player_inventory_print`.
 * **Room transitions:** Moving players between `.if` files with `: goto #room`.
 
 ## Ideas to Expand Your Game
@@ -100,7 +100,7 @@ If something behaves unexpectedly while playtesting:
 
 1. **Check indentation:** Lines inside a block (`@`, `!`, `?`, `~`) must share consistent indentation.
 2. **Check variable names:** `$drawer_open` and `$drawerOpen` are two different variables.
-3. **Use `--debug` mode:** Run `./if --debug -game escape-room`. You can type `$` to list active variables, `$status` to inspect a variable, or `#end` to teleport straight to a room.
+3. **Use `--debug` mode:** Run `./if --debug -game escape-room`. You can type `$` to list active variables in the current scope, type `@drawer$status` to inspect the drawer's variable, or type `#end` to teleport straight to the ending room.
 
 ## Sharing Your Game
 

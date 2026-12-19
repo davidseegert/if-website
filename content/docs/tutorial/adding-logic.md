@@ -101,7 +101,7 @@ Look closely at the indentation under `! examine`:
 
 Once the player picks up the key, they should be able to check what they are carrying.
 
-Open `escape-room/commands.if` and add `! inventory`, `! i`, and `! inv` right below `! look`:
+Open `escape-room/commands.if` and add an `inventory` command:
 
 ```text
 ' Global commands
@@ -109,9 +109,21 @@ Open `escape-room/commands.if` and add `! inventory`, `! i`, and `! inv` right b
     : look
 
 ! inventory
-! i
-! inv
-    : player_inventory
+    : player_inventory_print
+```
+
+`player_inventory_print` prints the player's inventory (using the `Inventory:` heading from `config.if`). *(Use `player_inventory_print` when you want to display items; plain `player_inventory` instead pushes item references onto the stack for `%var` loops.)*
+
+To give players shortcuts, open `escape-room/aliases.if` and add a second alias group after a blank line:
+
+```text
+' Word shortcuts
+look
+l
+
+inventory
+i
+inv
 ```
 
 ## 4. Testing the Puzzle
@@ -123,7 +135,7 @@ Save both files and try playing through what we have so far:
 The drawer is closed.
 
 > take key
-No command recognized.
+You don't see any key here.
 
 > open drawer
 You pull the drawer open with a creak.
@@ -136,7 +148,7 @@ You take the brass key.
 
 > i
 Inventory:
-key: 1
+key
 
 > examine drawer
 The drawer is empty.
@@ -206,6 +218,6 @@ You are in a small room. You can see a door to the north. In the corner of the r
 
 You found the key! Now all we need is a locked door and an exit room to complete the escape.
 
-**Key Takeaway:** Use `?` (if) and `~` (else) to branch logic or reveal objects conditionally, and `: player_take` / `player_has` / `player_inventory` to manage items.
+**Key Takeaway:** Use `?` (if) and `~` (else) to branch logic or reveal objects conditionally, and use `: player_take` / `player_has` / `player_inventory_print` to manage items.
 
 **Previous:** [Adding Commands]({{< ref "docs/tutorial/adding-commands.md" >}}) · **Next:** [Connecting Rooms]({{< ref "docs/tutorial/adding-rooms.md" >}})

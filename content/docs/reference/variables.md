@@ -115,7 +115,7 @@ Rooms and objects may declare an optional player-facing label with `$ _name "...
 $ _name "Der Dorfplatz von Rabental"
 ```
 
-When unset or empty, the humanized canonical identifier is used (`@silver_key` → `silver key`, `#dorfplatz` → `dorfplatz`). Object names inherit through `< parent`. Use `$_name`, `$_room_name`, `$_object_name`, or explicit `@obj$_name` / `#room$_name` in text; display-name metadata is never written to save state and does not affect matching or variable lookup. See [Objects]({{< ref "docs/reference/objects.md" >}}) and [System Variables]({{< ref "docs/reference/system-variables.md" >}}).
+When unset or empty, the humanized canonical identifier is used (`@silver_key` → `silver key`, `#dorfplatz` → `dorfplatz`). Object names inherit through `< parent` (and the implicit `_object` fallback when defined). Use `$_name`, `$_room_name`, `$_object_name`, or explicit `@obj$_name` / `#room$_name` in text; display-name metadata is never written to save state and does not affect matching or variable lookup. See [Objects]({{< ref "docs/reference/objects.md" >}}) and [System Variables]({{< ref "docs/reference/system-variables.md" >}}).
 
 ## Variable Scopes & Resolution
 
@@ -123,18 +123,18 @@ Persistent variables can live in three places: **Object**, **Room**, or **Global
 
 ### 1. Bubble-Up Lookup (`$variable`)
 
-When you read a plain `$variable`, the engine checks from innermost scope outward, walking any `< parent` inheritance chain on an object before falling back to the room or global scope:
+When you read a plain `$variable`, the engine checks from innermost scope outward, walking any `< parent` inheritance chain on an object (ending with the implicit `_object` fallback if `@ _object` is defined) before falling back to the room or global scope:
 
 1. Active command placeholder (`<word$var>`, etc.) or `%var` loop variable (reads only)
-2. Current **local object** (`#room@obj$var`), then its `< parent` template chain (`@Parent$var` → `@GrandParent$var` → ...)
+2. Current **local object** (`#room@obj$var`), then its `< parent` template chain (`@Parent$var` → `@GrandParent$var` → ... → `@_object$var`)
 3. Current **room** (`#room$var`)
-4. Current **global object** (`@obj$var`), then its `< parent` template chain
+4. Current **global object** (`@obj$var`), then its `< parent` template chain (ending with `_object`)
 5. **Global scope** (`data/variables.if` or `data/config.if`)
 
 When updating with `: set $var <value>`:
 
 * If `$var` is already defined on the active object, that object's copy is updated.
-* If `$var` is inherited from a `< parent` template (and not yet overridden on the child), `: set` performs **copy-on-write** onto the child object—never mutating the shared parent template or sibling instances.
+* If `$var` is inherited from a `< parent` template or the implicit `_object` fallback (and not yet overridden on the child), `: set` performs **copy-on-write** onto the child object—never mutating the shared parent template or sibling instances.
 * Otherwise, `: set` bubbles up to update the room or global variable if defined there, or creates a brand-new variable in the innermost active scope (local object → room → global).
 
 ```text
@@ -176,9 +176,9 @@ Kitchen temperature: #kitchen$temperature
 
 ### 4. Explicit Object (`@obj$variable`, `@@obj$variable`, `#room@obj$variable`)
 
-* **`@obj$var`**: Accesses `$var` on an object (checks current room's `obj` and its `< parent` chain first, then `data/objects/` and its `< parent` chain). Writes target the local object if present in the current room, otherwise the global object (copy-on-write for inherited variables).
-* **`@@obj$var`**: Explicitly accesses `$var` on a global object in `data/objects/` (walking its `< parent` chain on reads). Writing to a parent template via `@@parent$var` is immediately visible to unmodified children.
-* **`#room@obj$var`**: Explicitly accesses `$var` on an object in a specific room (walking its `< parent` chain on reads).
+* **`@obj$var`**: Accesses `$var` on an object (checks current room's `obj` and its `< parent` chain first, then `data/objects/` and its `< parent` chain; both end with the implicit `_object` fallback when defined). Writes target the local object if present in the current room, otherwise the global object (copy-on-write for inherited variables).
+* **`@@obj$var`**: Explicitly accesses `$var` on a global object in `data/objects/` (walking its `< parent` chain on reads, ending at `_object`). Writing to a parent template via `@@parent$var` is immediately visible to unmodified children.
+* **`#room@obj$var`**: Explicitly accesses `$var` on an object in a specific room (walking its `< parent` chain on reads, ending at `_object`).
 
 ```text
 ? = @drawer$status "open"

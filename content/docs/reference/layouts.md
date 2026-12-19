@@ -58,4 +58,4 @@ Custom web frontends communicate with the running game using three JSON endpoint
   [{"key": "1", "text": "1 Nothing", "label": "Nothing", "description": "Nothing"}]
   ```
 
-For a working JavaScript polling example and canvas/audio protocol tags, see **[Web Customization]({{< ref "docs/deployment/server-customization.md" >}})** and **[Client Control Codes]({{< ref "docs/deployment/server-control-codes.md" >}})**.
+For a working JavaScript polling example and web/media tags, see **[Web Customization]({{< ref "docs/deployment/server-customization.md" >}})** and **[Tags]({{< ref "docs/deployment/tags.md" >}})**.

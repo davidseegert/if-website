@@ -73,22 +73,20 @@ A small wooden drawer built into the desk.
 
 ## 3. Giving Objects Better Names (Optional Words)
 
-Right now, a player who types `wooden desk` won't match `@ desk` unless `"wooden"` is recognized. You can attach optional descriptive words (like adjectives) after a comma when you want to distinguish two similar objects—for example, `@ key , red` and `@ key , blue` (or `@ red_key` when both words should be required):
+Right now, a player who types `wooden desk` won't match `@ desk` unless `"wooden"` is recognized. You can attach optional descriptive words (like adjectives) after a comma when you want to distinguish two similar objects—for example, `@ key, red` and `@ key, blue` (or `@ red_key` when both words should be required):
 
 ```text
 @ red_key
     A crimson iron key.
 ```
 
-With `@ red_key`:
-* `red key` and `key red` match.
-* `key` alone does **not** match, because both words joined by `_` are required.
+With `@ red_key`, commands such as `examine red key` match both `red key` and `key red`, but `examine key` alone does **not** match because both words joined by `_` are required. (The bare-object shortcut—typing just an object's name with no verb—matches single-word names, so keep tutorial objects like `@ desk` and `@ drawer` to one word.)
 
 For our escape room, simple one-word names (`@ desk`, `@ drawer`) are easiest for players to type. See [Objects]({{< ref "docs/reference/objects.md" >}}) for full details on multi-word names and optional adjectives.
 
 ## Try It Yourself
 
-Try adding another piece of scenery to `rooms/_main.if`—for example, `@ window, dusty` or `@ painting, faded`. Test typing its name in the terminal to verify your indentation is right.
+Try adding another piece of scenery to `rooms/_main.if`—for example, `@ window, dusty` or `@ painting, faded`. Test typing its first name (`window` or `painting`) in the terminal to verify your indentation is right.
 
 In the next chapter, we will bring the drawer to life so players can actually **open** and **close** it!
 

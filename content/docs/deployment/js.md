@@ -53,13 +53,14 @@ Because the generated `game.js` targets strict ES5 with zero external dependenci
 | `-out <path>` | `game.js` | Output ES5 JavaScript file path. |
 | `-html <path>` | `""` | Optional output HTML player path using the unified `pkg/web` shell. |
 | `-bundle` | `false` | Inline `game.js` directly inside the `-html` file as a single-file web build. |
+| `-tags <true\|false>` | from `$ _tags` (default `true`) | Keep all `<# ... #>` output tags (for browser shell) or strip them at compile time (`false`). |
 
 ## 2. Browser Usage (`localStorage` + Multimedia)
 
 When `-html` is specified, `if-js` pairs `game.js` with the same unified `if.js` browser shell used by the [Web Server]({{< ref "docs/deployment/server.md" >}}) and [WebAssembly (WASM)]({{< ref "docs/deployment/wasm.md" >}}) targets:
 
 * **No server required:** Double-click a `-bundle` HTML file (`file://`) or drop it onto any static host.
-* **Minimal UI + Multimedia & Choices:** Uses the clean browser-native `if.js` shell supporting `[[SHOW_CANVAS]]`, `[[IMAGE]]`, `[[PLAY_MUSIC]]`, `[[PLAY_SOUND]]`, `[[PASSWORD_MODE]]`, and clickable choice buttons—plus `IFShell.registerTag` / `window.IF_TAGS` for custom `[[...]]` tags (see [Client Control Codes]({{< ref "docs/deployment/server-control-codes.md" >}}) and [Web Customization]({{< ref "docs/deployment/server-customization.md" >}})).
+* **Minimal UI + Presentation, Multimedia & Choices:** Uses the clean browser-native `if.js` shell supporting styled text (`<# red #>`, `<# bg_blue #>`, `<# bold #>`, `<# italic #>`, `<# reverse #>`, `<# fixed #>`, `<# style_reset #>`), `<# show_canvas #>`, `<# image #>`, `<# play_music #>`, `<# play_sound #>`, `<# password_mode #>`, and clickable choice buttons—plus `IFShell.registerTag` / `window.IF_TAGS` for custom `<# ... #>` tags (see [Tags]({{< ref "docs/deployment/tags.md" >}}) and [Web Customization]({{< ref "docs/deployment/server-customization.md" >}})).
 * **Save persistence:** Automatically saves and loads named slots in browser `localStorage` under `if:<id>:js:<slot>`, where `<id>` is the game's `$ _id` config value (or an 8-character hash fallback when unset).
 
 ## 3. Non-Browser & Embedded Host API
@@ -86,7 +87,7 @@ var game = IFGame.create({
         load: function (slot) { return null; }
     },
     now: function () { return Date.now(); }, // optional: monotonic millisecond clock for time_ms (defaults to performance.now / Date.now)
-    stripProtocol: true // set true for plain-text hosts to strip [[...]] tags
+    stripProtocol: true // set true for plain-text hosts to strip <# ... #> tags
 });
 
 game.start();
@@ -106,7 +107,7 @@ game.sendInput('look');
 
 ## 4. Supported Features & Caveats
 
-* **Full Single-Player `.if` Support:** Rooms, objects (`@obj, opt < parent`), inheritance, `?`/`~` guards, `%`/`%var` loops, `break`/`continue`/`return`, conditional `>` choices + `0` auto-numbering, `float64` + integer arithmetic, `time_ms` (monotonic milliseconds; `host.now` optional override), `<word$x>`/`<number$x>`/`<object$x>`/`<text$x>` placeholders, `words/*.if`, all callbacks, `input_password`, and Unicode text.
+* **Full Single-Player `.if` Support:** Rooms, objects (`@obj, opt < parent`), inheritance, `?`/`~` guards, `%`/`%var` loops, `break`/`continue`/`return`, conditional `>` choices + `0` auto-numbering, `float64` + integer arithmetic, `time_ms` (monotonic milliseconds; `host.now` optional override), `<word$x>`/`<number$x>`/`<object$x>`/`<text$x>` placeholders, `words/*.if`, all callbacks, `input_password`, Unicode text, and `<# ... #>` presentation tags (rendered by the browser shell; stripped by plain hosts with `stripProtocol: true` or `--tags=false`).
 * **Single-Player Mode Only:** MUD/multiplayer words (`mud_say`, `mud_whisper`, `mud_login`, etc.) emit compile warnings and a runtime error message.
 
 See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}) for cross-target comparisons.

@@ -211,6 +211,7 @@ Both single (`-game`) and double (`--game`) dashes work across all flags:
 | `--cmd <text>` | *(interactive)* | Execute a single command turn and exit (auto-resumes session). |
 | `--session <name>` | `_current` | Named save session file (`save/<game>/<name>.if`). |
 | `--reset` | `false` | Delete the session save file before starting. |
+| `--tags[=true\|false]` | from `$ _tags` (`true`) | Enable/disable `<# ... #>` output commands; `false` strips all tags for clean plain output. |
 | `--log [mode]` | *(off)* | Log session to `log/` (`full`, `misses`, `inputs`; dev build only). |
 | `--log-name <name>` | *(none)* | Optional name prefix for session log filename (dev build only). |
 | `--log-dir <dir>` | `log` (next to `data`) | Override directory for session logs (dev build only). |

@@ -53,6 +53,7 @@ Open your browser to `http://localhost:8080` to play.
 | `-port` | `8080` | HTTP port the web server listens on. |
 | `-lang` | `EN` | Language setting for system messages (e.g., `DE`, `EN`). |
 | `-game` | `data` | Directory containing your `.if` game files. |
+| `-tags <true\|false>` | from `$ _tags` (`true`) | Enable/disable `<# ... #>` output commands for this server run (`false` strips all tags for clean plain output). |
 
 **Example (running a German game on port 3000):**
 ```bash
@@ -71,4 +72,4 @@ Under the hood, the server uses an asynchronous `WebIO` bridge so the game loop 
 ## 3. Customizing Look, Graphics & Audio
 
 * **[Customizing the Web Interface]({{< ref "docs/deployment/server-customization.md" >}})**: Replace the built-in HTML, CSS, JavaScript, and media files.
-* **[Client Control Codes]({{< ref "docs/deployment/server-control-codes.md" >}})**: Draw images on the canvas and trigger music or sound effects directly from `.if` scripts.
+* **[Tags]({{< ref "docs/deployment/tags.md" >}})**: Engine output tags for text colors/styles plus web-frontend media tags (canvas images, music, sound effects, custom UI tags).

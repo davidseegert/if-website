@@ -103,7 +103,7 @@ Good for: online multiplayer adventures, shared worlds, roleplay spaces, and gam
 
 The targets share a language, but they do not wear the same clothes.
 
-Terminal, C, Z-code, and Glulx builds strip the web multimedia tags such as `[[IMAGE ...]]` and `[[PLAY_MUSIC ...]]`, so the same story still reads cleanly when there is no canvas or speaker. Saves are local files, browser storage, server files, or interpreter prompts depending on where the game runs. Z-Machine has its 16-bit integers and character table, Glulx has 32-bit numbers and floats, and JavaScript and C have their own sensible limits. The [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}) guide lays out the exact details.
+Terminal, C, Z-code, and Glulx builds strip the web multimedia tags such as `<# image ... #>` and `<# play_music ... #>`, so the same story still reads cleanly when there is no canvas or speaker. Saves are local files, browser storage, server files, or interpreter prompts depending on where the game runs. Z-Machine has its 16-bit integers and character table, Glulx has 32-bit numbers and floats, and JavaScript and C have their own sensible limits. The [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}) guide lays out the exact details.
 
 That variety is a feature. You do not have to choose one target forever. Start the game in the CLI while you are still figuring out the parser and the plot. Build a browser version with music for sharing. Export a `.z8` or `.ulx` file for the retro crowd. Transpile to C when you want a small executable for a machine that deserves one. Or open the MUD server and invite everyone into the same castle at once.
 

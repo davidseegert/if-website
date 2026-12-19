@@ -43,6 +43,7 @@ cc -std=c89 -pedantic -Wall -Wextra -Werror -O2 my_story.c -lm -o my_story
 | :--- | :--- | :--- |
 | `-game <dir>` | `data` | Path to the `.if` game data directory. |
 | `-out <path>` | `story.c` | Output C source file path. |
+| `-tags <true\|false>` | from `$ _tags` (default `true`) | Compile style presentation calls (`rt_style_*`) into generated C. With `false`, presentation tags are stripped at compile time. |
 
 ## 2. Supported Features
 
@@ -55,7 +56,8 @@ cc -std=c89 -pedantic -Wall -Wextra -Werror -O2 my_story.c -lm -o my_story
 ## 3. CLI-Mode Caveats
 
 * **Single-Player CLI Mode Only:** MUD/multiplayer and password words (`mud_say`, `mud_whisper`, `mud_login`, `input_password`, etc.) emit compile warnings and a runtime error message.
-* **Multimedia Protocol Tags Stripped:** Web/audio tags (`[[SHOW_CANVAS]]`, `[[IMAGE ...]]`, `[[PLAY_MUSIC ...]]`, `[[PLAY_SOUND ...]]`) are automatically omitted.
+* **Style Tags → ANSI SGR:** `<# red #>`, `<# bg_blue #>`, `<# bold #>`, `<# italic #>`, `<# reverse #>`, `<# fixed #>`, and `<# style_reset #>` compile to ANSI SGR changes. Output is coloured only when stdout is an interactive TTY and `NO_COLOR` is unset (override for tests with `IF_COLOR=1`); pipes/tests stay plain. `--tags=false` compiles all presentation calls out.
+* **Web/Media Tags Dropped:** Web/media tags (`<# show_canvas #>`, `<# image ... #>`, `<# play_music ... #>`, `<# play_sound ... #>`) are ignored by the C target registry and omitted.
 * **Link Math Library (`-lm`):** On Unix/Linux/GCC toolchains, pass `-lm` when compiling the generated `.c` file.
 
 See [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}) for fixed buffer limits across compiled backends.

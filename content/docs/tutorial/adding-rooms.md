@@ -28,13 +28,12 @@ In this chapter, you will:
 Create a new file called `escape-room/rooms/end.if` and add these lines:
 
 ```text
-You step out into a sunlit hallway. You escaped the locked room!
-\n
+You step out into a sunlit hallway. You escaped the locked room! .. \n
 THE END
 : quit
 ```
 
-* **Room text**: Prints when the player arrives in `#end`.
+* **Room text**: Prints when the player arrives in `#end`. The `.. \n` at the end of the first line adds a blank line before `THE END`.
 * **`: quit`**: Cleanly ends the game loop once the player wins.
 
 ## 2. Adding the Locked Door
@@ -52,8 +51,7 @@ Now open `escape-room/rooms/_main.if` and add `@ door` at the bottom:
     ! open
     ! unlock
         ? player_has @key
-            You slide the brass key into the lock and turn it. The door creaks open!
-            \n
+            You slide the brass key into the lock and turn it. The door creaks open! .. \n
             : goto #end
         ~
             You try the handle, but the door is locked. You need a key.

@@ -62,10 +62,10 @@ If you write your own `index.html`, your JavaScript communicates with the engine
 
 Poll periodically to fetch new output strings:
 
-* **Response:** JSON array of strings, e.g., `["A shiny sword rests on the table.\n", "[[PASSWORD_MODE]]\n"]`.
-* **Action:** Inspect each line for control codes (enclosed in `[[` and `]]`), handle any visual/audio commands, and append story text to your UI.
+* **Response:** JSON array of strings, e.g., `["A shiny sword rests on the table.\n", "<# password_mode #>\n"]`.
+* **Action:** Inspect each line for tags (engine output events enclosed in `<#` and `#>`; write them spaced, e.g. `<# password_mode #>`), handle the presentation/web tags your UI supports, and append story text to your UI.
 
-For all protocol tags, see **[Client Control Codes]({{< ref "docs/deployment/server-control-codes.md" >}})**.
+For the full tag reference, see **[Tags]({{< ref "docs/deployment/tags.md" >}})**.
 
 ### Receiving Choices (`GET /api/choices`)
 
@@ -99,9 +99,9 @@ async function gamePollLoop() {
 
         const lines = await outRes.json();
         lines.forEach(line => {
-            if (line.trim() === "[[PASSWORD_MODE]]") {
+            if (line.trim() === "<# password_mode #>") {
                 document.getElementById('input').type = "password";
-            } else if (line.trim().startsWith("[[") && line.trim().endsWith("]]")) {
+            } else if (line.trim().startsWith("<# ") && line.trim().endsWith(" #>")) {
                 console.log("Control code received:", line.trim());
             } else {
                 appendLineToUI(line);
@@ -163,7 +163,7 @@ The shell scopes all browser storage by the game's `$ _id` config value (`if:<id
     <audio id="sound-player"></audio>
 
     <script>
-        // Optional: register custom [[...]] tags before loading if.js
+        // Optional: register custom <# ... #> tags before loading if.js
         window.IF_TAGS = {
             'B': function (ctx) { ctx.pushElement(document.createElement('strong')); },
             '/B': function (ctx) { ctx.popElement('strong'); }
@@ -174,7 +174,7 @@ The shell scopes all browser storage by the game's `$ _id` config value (`if:<id
 </html>
 ```
 
-See **[Client Control Codes]({{< ref "docs/deployment/server-control-codes.md" >}})** for the full `IFShell.registerTag` and `IFShell.registerTagParser` API.
+See **[Tags]({{< ref "docs/deployment/tags.md" >}})** for the full `IFShell.registerTag` and `IFShell.registerTagParser` API for custom web-frontend tags.
 
 ### Option B: Writing Your Own Frontend from Scratch (Without `if.js`)
 

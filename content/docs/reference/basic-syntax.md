@@ -31,7 +31,7 @@ Game code lives in `.if` files, which are read from top to bottom. Any plain lin
 | :--- | :--- | :--- |
 | `'` | **Comment** (must have a space after `'`; ignored by engine) | `' Opening scene` |
 | `..` | **Line continuation** (join lines or trim space before punctuation) | `Hello ..` |
-| `\n` | **Blank line** (standalone token inside text) | `\n` |
+| `\n` | **Extra line break** (attach to end of a line for a single blank line; on its own line adds two) | `Text .. \n` |
 | `@` | **Object** definition or reference (also a command-pattern object reference, e.g. `! take @lamp`) | `@ lamp` |
 | `!` | **Command** definition | `! open` |
 | `^` | **Custom word** / hook definition or explicit word call (`@obj^word`, `#room^word`) | `^ heal` |
@@ -109,11 +109,10 @@ This is a very long sentence that I want to split across two lines in my editor 
 
 ### Creating Blank Lines (`\n`)
 
-Place `\n` as its own word/line to print a blank line between paragraphs:
+Add `\n` to the end of a line to insert a single blank line after it:
 
 ```text
-First paragraph.
-\n
+First paragraph. .. \n
 Second paragraph.
 ```
 
@@ -124,6 +123,8 @@ First paragraph.
 
 Second paragraph.
 ```
+
+Putting `\n` on a line by itself adds *two* blank lines, because that line already gets its own line ending in addition to the extra break. Use `.. \n` at the end of the preceding line to keep a single blank line with no trailing space.
 
 ### Variable Interpolation & Mid-Line `..`
 
@@ -169,11 +170,30 @@ line). A bare `|` prints an empty line. `$variables` still
 interpolate per token; `..` glue and `\n` escapes are *not* processed
 on preformatted lines.
 
-When `$_pre_control_codes` is `true`, contiguous emitted preformatted
-lines are wrapped in standalone `[[PRE_START]]` / `[[PRE_END]]` client
-protocol lines so web frontends can render them in a `<pre>` block. The
-tags are hidden in terminal and compiled text targets, and the default
-is `false`.
+Preformatted blocks preserve whitespace as written. Use the paired
+`<# fixed #>` / `<# /fixed #>` presentation command when you also want
+fixed-pitch/monospace styling on any target that supports it.
+
+### Presentation Tags (`<# ... #>`)
+
+Single-word presentation commands can be embedded in prose or placed on
+their own line (a standalone style-only line emits no visible newline):
+
+```text
+The door is <# red #>locked<# /red #>.
+<# bg_blue #><# white #>DANGER<# /white #><# /bg_blue #>
+<# bold #>important<# /bold #>
+<# style_reset #>
+```
+
+- **Foreground colours:** `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, `lightgray`, `mediumgray`, `darkgray`, `color_default`.
+- **Background colours:** prefix with `bg_` (`bg_red`, `bg_default`, …).
+- **Styles:** `bold`, `italic`, `reverse`, `fixed`.
+- **Close:** prefix with `/` (`<# /red #>`, `<# /bg_red #>`, `<# /bold #>`). Closing restores the previous value of that channel; style state persists across lines/turns until closed or reset.
+- **Reset:** `<# style_reset #>` (unpaired) restores all channels to host defaults and clears open scopes.
+- **Global switch:** `$ _tags true` (default) / `$ _tags false` in `config.if`, or `--tags=true|false` on CLI/compiler commands. With tags disabled, all `<# ... #>` commands are stripped for clean plain output.
+
+See [Tags]({{< ref "docs/deployment/tags.md" >}}) for target-by-target rendering details.
 
 ## Scripts (`:` vs `;`) and Control Flow
 

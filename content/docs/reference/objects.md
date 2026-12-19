@@ -70,7 +70,7 @@ Add an optional player-facing label to any object:
 
 - Inventory listings, container contents (`object_children_print`), ambiguity messages, and `object_name` / `current_object_name` use the display name.
 - When `$ _name` is unset or empty, the humanized canonical identifier is used (`@silver_key` → `silver key`).
-- Objects inherit `_name` through `< parent` templates unless they override it; the fallback uses the child's canonical identifier.
+- Objects inherit `_name` through `< parent` templates (and the implicit `_object` fallback) unless they override it; the final fallback uses the child's canonical identifier.
 - Display names are metadata only: they are not stored in save files and do not change parsing, aliases, object matching, or state keys.
 - Inside object context, `$_name` and `$_object_name` resolve to the active object's label; `$_room_name` still resolves to the room's label.
 
@@ -124,7 +124,7 @@ Stacked `@` nicknames, by contrast, are scoped to the one object and can carry t
 
 ## Object Inheritance (`<`)
 
-Objects can inherit commands and variables (including multi-level chains like `child < parent < grandparent`) from global template objects using `<`:
+Objects can inherit commands and variables (including multi-level chains like `child < parent < grandparent`) from global template objects using `<`. Every object also falls back to the implicit `_object` template after its explicit chain (see below):
 
 **In `data/objects/furniture.if`:**
 ```text
@@ -145,8 +145,29 @@ Now typing `chair` prints `"A creaky wooden chair."`, while typing `sit chair` r
 
 * **Inherited commands & guards**: Commands and `?` guards inherited from a parent template execute in the **child** object's scope (`#room@chair`), so child overrides of `$` variables take precedence over parent defaults.
 * **Self-referencing in templates (`$_object`)**: Use `$_object` inside a `< parent` template to target the active child instance with inventory and movement words (`player_take $_object`, `player_drop $_object`, `player_has $_object`, `object_hide $_object`, etc.), and bare `$_amount` / `$_location` / `$_taken` to inspect the child's own inventory state.
-* **Inherited variables & copy-on-write**: Reading `$var`, `@obj$var`, `@@obj$var`, or `#room@obj$var` walks the object's `< parent` chain if not set on the child. Writing `: set $var <value>` on a child performs **copy-on-write** onto that child instance without mutating the shared parent template or sibling objects.
+* **Inherited variables & copy-on-write**: Reading `$var`, `@obj$var`, `@@obj$var`, or `#room@obj$var` walks the object's `< parent` chain (ending with the implicit `_object` fallback) if not set on the child. Writing `: set $var <value>` on a child performs **copy-on-write** onto that child instance without mutating the shared parent template or sibling objects.
 * **Inherited `&` temporary variables**: Default `&` variables on parent templates are seeded automatically at the start of each turn (with child definitions overriding parent defaults).
+
+### Implicit `_object` Fallback
+
+Every object implicitly falls back to a global `@ _object` template **after** its explicit `< parent` chain. Define `@ _object` in `data/objects/_object.if` or `data/objects.if` to add default commands, guards, variables, temporary variables, `^` words, or `_name` metadata for all objects without writing `< _object` everywhere:
+
+```text
+' data/objects/_object.if
+@ _object
+    $ portable false
+    ! take
+        ? player_has $_object
+            You already have $_object.
+        ~
+            You can't take $_object.
+```
+
+Now any room or global object inherits those defaults in its own `$_object` context. An object with an explicit parent (`@ chair < furniture`) checks `chair` → `furniture` → `_object`, so specific templates still win. `_object` itself never inherits from itself.
+
+* If `_object` is **not defined**, the fallback is silently ignored and nothing changes.
+* `_object` is a normal global template: its variables use the same copy-on-write rules, and it can be referenced with `@@_object$var` or explicitly inherited with `@ thing < _object`.
+* Do not put `$ _location` on `_object` unless you intentionally want every object to inherit that default location.
 
 ## Nested Objects (Containers)
 
@@ -191,10 +212,10 @@ Objects can hold their own persistent (`$`) or temporary (`&`) variables:
 
 When reading or writing variables from inside an object:
 
-* `$var` — Bubble-up lookup: checks this object (and its `< parent` chain) → current room → global object (and parents) → global `variables.if`. Writes copy-on-write inherited variables onto the child.
+* `$var` — Bubble-up lookup: checks this object (and its `< parent` chain, ending with the implicit `_object` fallback) → current room → global object (and parents) → global `variables.if`. Writes copy-on-write inherited variables onto the child.
 * `$$var` — Explicit global variable in `variables.if` / `config.if`.
-* `@object$var` — Variable on a specific object (checks current room first, then `data/objects/`, walking `< parent` chains).
-* `@@object$var` — Variable explicitly on a global object in `data/objects/` (walking `< parent` chains on read).
+* `@object$var` — Variable on a specific object (checks current room first, then `data/objects/`, walking `< parent` chains and the implicit `_object` fallback).
+* `@@object$var` — Variable explicitly on a global object in `data/objects/` (walking `< parent` chains and the implicit `_object` fallback on read).
 
 ## Referencing Objects in Scripts
 
@@ -213,5 +234,6 @@ In script lines (`:`, `?`, `~`, `%`), reference an object by prefixing its name 
 
 * Keep object descriptions focused and vivid.
 * Use `<` inheritance for shared behaviors like containers, doors, or furniture.
+* Use `@ _object` for truly universal default responses across every object.
 * Use object variables (`$`) for per-object state (`is_lit`, `locked`, `opened`).
 * Stack `@` lines for per-object nicknames; use `data/aliases.if` only when words should be synonyms everywhere in the game.

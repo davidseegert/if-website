@@ -43,7 +43,7 @@ $ torch_lit false
 | :--- | :--- | :--- |
 | `'` | Comment (must have a space after `'`; ignored by engine) | `' Room setup` |
 | `..` | End of line: join next line with a space; start of line: attach to previous line; mid-line: remove space before `..` | `You have $gold .. !` |
-| `\n` | Standalone token that prints a blank line | `\n` |
+| `\n` | Extra line break token (attach to a line end for a single blank line) | `Text .. \n` |
 | `#` | Room reference; `#room@obj` names an object in a specific room | `#kitchen`, `#attic@chest` |
 | `@` | Object definition, reference, or command-pattern object reference | `@key`, `! take @key` |
 | `!` | Command definition | `! open` |
@@ -64,6 +64,8 @@ $ torch_lit false
 | `<object$var>` | Command placeholder capturing an accessible object | `! give <object$item>` |
 | `<text$var>` | Command placeholder capturing remaining words as text | `! sayto <object$npc> <text$msg>` |
 | `#_hidden` | Built-in hidden limbo room (`object_move` / `object_hide`) | `: object_move @key #_hidden` |
+| `<# ... #>` | Presentation/host output command (single word; pairs close with `/`; `style_reset` clears all) | `<# red #>locked<# /red #>`, `<# bg_blue #>`, `<# bold #>`, `<# style_reset #>` |
+| `$ _tags` | Global switch for `<# ... #>` output commands (default `true`; `--tags=false` / `$ _tags false` strips all) | `$ _tags false` |
 
 ## Common Scripting Gotchas
 
@@ -71,6 +73,7 @@ $ torch_lit false
 * **Booleans are strict:** `?` and `%` require `true` or `false` (unquoted). Numbers like `1` or `0` are *not* treated as booleans—write `? = $has_key 1` or `? > $hp 0`.
 * **Prefixes are required in scripts:** Rooms need `#` (`: goto #kitchen`), objects need `@` (`: player_take @key`), and text literals need double quotes (`: set $status "open"`).
 * **Plain text needs no prefix:** Write story text directly without any leading symbol. Only use `..` when joining lines or removing spaces before punctuation (`You found $coins .. coins!`).
+* **Object defaults:** every object implicitly falls back to a global `@ _object` template (in `objects/_object.if` or `objects.if`) after its explicit `< parent` chain. If `_object` is undefined, nothing changes. Use it for shared default responses/variables; `_object` itself never self-inherits.
 * **Timing:** `time_ms` pushes a monotonic millisecond timestamp (zero point unspecified). Take two readings and subtract (`: set &elapsed / - time_ms &t0 1000` for seconds). It is a real clock in Go, C89 and ES5 JS; targets without a clock (Z-machine, Glulx) return `-1` as a sentinel.
 
 ## System Variables (Read-Only)

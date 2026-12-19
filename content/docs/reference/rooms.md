@@ -62,12 +62,11 @@ Plain text at the top level of the file (not indented and without a special pref
 
 ```text
 You are standing in a grand hall.
-The ceiling towers above you.
-\n
+The ceiling towers above you. .. \n
 Portraits line the walls.
 ```
 
-Use `\n` for blank lines and `..` to join wrapped lines together.
+Use `.. \n` at the end of a line for a blank line and `..` to join wrapped lines together.
 
 ## Navigation Commands
 
@@ -128,7 +127,7 @@ Rooms can declare an optional player-facing name as metadata:
 
 ```text
 $ _name "The Old Kitchen"
-[[B]]$_name [[/B]]
+<# b #>$_name <# /b #>
 You are standing in a cozy kitchen.
 ```
 

@@ -29,7 +29,7 @@ These variables are maintained automatically by the engine and persisted in `sav
   ? = $_room #kitchen
       You smell fresh bread baking.
   ```
-* **`$_object`**: The active object reference inside an object's description, command, guard, or inherited template handler (for example, `@key`). Lets `< parent` templates use `player_take $_object`, `player_drop $_object`, `player_has $_object`, `object_hide $_object`, etc. Evaluates to `ERROR` outside an object context.
+* **`$_object`**: The active object reference inside an object's description, command, guard, or inherited template handler (for example, `@key`). Lets `< parent` and `_object` templates use `player_take $_object`, `player_drop $_object`, `player_has $_object`, `object_hide $_object`, etc. Evaluates to `ERROR` outside an object context.
   ```text
   ' In data/objects/takeable.if
   @ takeable
@@ -37,7 +37,7 @@ These variables are maintained automatically by the engine and persisted in `sav
           : player_take $_object
           You pick up $_object .. .
   ```
-* **`$_name`**: Display name of the current script context: the active object's `$ _name` inside an object, otherwise the current room's `$ _name`, falling back to the humanized canonical identifier. Empty outside room/object context. `$ _name "..."` is definition metadata authored in a room or object (not persisted in save state); object names inherit through `< parent`. Explicit scoped reads `@obj$_name`, `#room$_name`, and `#room@obj$_name` work everywhere. Display names never affect parsing, aliases, matching, or save keys.
+* **`$_name`**: Display name of the current script context: the active object's `$ _name` inside an object, otherwise the current room's `$ _name`, falling back to the humanized canonical identifier. Empty outside room/object context. `$ _name "..."` is definition metadata authored in a room or object (not persisted in save state); object names inherit through `< parent` (and the implicit `_object` fallback). Explicit scoped reads `@obj$_name`, `#room$_name`, and `#room@obj$_name` work everywhere. Display names never affect parsing, aliases, matching, or save keys.
 * **`$_room_name`**: Display name of the current room (authored `$ _name` or humanized room identifier), even inside object context.
 * **`$_object_name`**: Display name of the active object context, or empty string outside object context.
 * **`$_focus`**: The last object the player explicitly referenced (for example, `@mara`). When a later command omits the object, the engine tries that object's commands as a late fallback. It is cleared whenever the player changes rooms, and it is stored in the active state file so a reload can continue the same interaction.
@@ -119,8 +119,7 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | `_message_missing_object` | (unset — falls back to `_message_unknown_command`) | Near-miss message when a verb that works on some object is used with no object (`take`). `&_command` = verb. |
 | `_message_ambiguous` | (unset — falls back to `_message_unknown_command`) | Message printed when two or more distinct objects tie for a command. `&_objects` = comma-separated names, `&_command` = matched verb (empty for a bare object name). |
 | `_message_ai_resolved` | (unset — silent) | Optional message printed when AI intent resolution maps player input to a canonical command (`&_command` = resolved `.if` command). |
-| `_choice_control_codes` | `false` | Forces `[[CHOICE_START]]` / `[[CHOICE_END]]` wrapper tags on choice menus when `true`. |
-| `_pre_control_codes` | `false` | Enables `[[PRE_START]]` / `[[PRE_END]]` wrapper tags around contiguous preformatted (`|`) output blocks when `true`. |
+| `_tags` | `true` | Enables `<# ... #>` output commands (colour/style presentation, engine tags such as choices, and web/media annotations). Set `false` (or pass `--tags=false`) for clean plain output. |
 
 ### Executable Messages (`_message_*`)
 

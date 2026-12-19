@@ -39,6 +39,7 @@ Compared to Z-Machine `.z5`/`.z8`, Glulx adds a **32-bit address space**, full U
 | :--- | :--- | :--- |
 | `-game <dir>` | `data` | Path to the `.if` game data directory. |
 | `-out <path>` | `story.ulx` | Output `.ulx` story file path. |
+| `-tags <true\|false>` | from `$ _tags` (default `true`) | Compile `<# ... #>` presentation tags to Glk style hints / `glk_set_style`; `false` strips them at compile time. |
 
 ## 2. Why Glulx vs Z-Machine?
 
@@ -61,5 +62,6 @@ Compared to Z-Machine `.z5`/`.z8`, Glulx adds a **32-bit address space**, full U
 ## 4. CLI-Mode Caveats
 
 * **Single-Player CLI Mode Only:** MUD/multiplayer and password words (`mud_say`, `mud_whisper`, `mud_login`, `input_password`, etc.) emit compile warnings and a runtime unsupported message.
-* **Multimedia Protocol Tags Stripped:** Web/audio tags (`[[SHOW_CANVAS]]`, `[[IMAGE ...]]`, `[[PLAY_MUSIC ...]]`, `[[PLAY_SOUND ...]]`) are omitted cleanly.
+* **Style Tags → Glk Style Hints (best-effort):** `<# red #>`, `<# bg_blue #>`, `<# bold #>`, `<# italic #>`, `<# reverse #>`, `<# fixed #>`, and `<# style_reset #>` map the combined state onto the custom `style_User1` slot via `glk_stylehint_set`/`glk_stylehint_clear` plus `glk_set_style`. Glk treats style hints as suggestions and many interpreters only consult hints when a window is created, so exact colours/attributes depend on the interpreter; plain prose and scoping semantics are identical. `--tags=false` strips presentation tags.
+* **Web/Media Tags Dropped:** Web/media tags (`<# show_canvas #>`, `<# image ... #>`, `<# play_music ... #>`, `<# play_sound ... #>`) are ignored by the Glulx target registry and omitted cleanly.
 * **Interpreter-Native Saves:** `save` and `load` use the Glk interpreter's file prompt rather than `.if` slot names.

@@ -35,7 +35,7 @@ if is still very early in development, and a lot will change over time. There wi
 
 Even so, I am sharing it now in the hope that a few other people might enjoy using it to build their own games. At the end of the day, this project is not about language implementation best practices. It is about writing games and having fun.
 
-If you have feedback, ideas, bug reports, or anything else to share, I would love to hear from you. Right now, the best way to reach out is on GitHub or via email.
+If you have feedback, ideas, bug reports, or anything else to share, I would love to hear from you. Right now, the best way is to [reach out on GitHub](https://github.com/davidseegert/if-lang/issues) or via [email](mailto:david@seegert.org).
 
 Now go and build something awesome!
 

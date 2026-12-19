@@ -47,7 +47,7 @@ When you run `./if --new`, the starter `commands.if` defines `! look`. To give p
 ! inventory
 ! i
 ! inv
-    : player_inventory
+    : player_inventory_print
 
 ! save <word$slot>
     : save $slot

@@ -62,25 +62,61 @@ If you use [VS Code](https://code.visualstudio.com/), you can install the offici
 
 ## Creating Your Game Project
 
-The easiest way to start a clean project is to let the engine generate the starter folders for you:
-
-```bash
-./if --new escape-room
-```
-
-This creates a new `escape-room/` folder with everything wired up:
+Create a new folder called `escape-room`, with a `rooms/` folder inside it, and set up these four files yourself:
 
 ```text
 escape-room/
-├── rooms/                    ' Your game locations
-│   └── _main.if              ' Starting room (#_main)
+├── rooms/
+│   └── _main.if              ' Your starting room (#_main)
 ├── commands.if               ' Commands available everywhere (like "look")
 ├── aliases.if                ' Word shortcuts (like "l" for "look")
-├── variables.if              ' Global variables shared across the game
-└── config.if                 ' Game title, prompt, and system settings
+└── config.if                 ' Game title, prompt, and system messages
 ```
 
-*(If you prefer to use the default folder name `data/`, run `./if --new` without a name. The engine will also automatically create a `save/` folder later to store your progress while playing.)*
+In your text editor, create each file with the following contents and save it.
+
+**`escape-room/rooms/_main.if`** — the opening scene:
+
+```text
+Welcome to your new adventure!
+This is the starting room.
+```
+
+**`escape-room/commands.if`** — the global `look` command:
+
+```text
+' Global commands
+! look
+    : look
+```
+
+**`escape-room/aliases.if`** — makes `l` a shortcut for `look` (separate alias groups with a blank line):
+
+```text
+' Word shortcuts
+look
+l
+```
+
+**`escape-room/config.if`** — the title, prompt, and engine messages:
+
+```text
+$ _title "Escape Room"
+$ _language "EN"
+$ _prompt "> "
+$ _start_room "#_main"
+
+' Messages for common situations
+$ _message_unknown_command "No command recognized."
+$ _message_empty_input ""
+$ _message_inventory_empty "Inventory is empty."
+$ _message_inventory_header "Inventory:"
+$ _message_object_not_found "You don't see any &_object here."
+$ _message_cant_do_that "You can't do that with the &_object .. ."
+$ _message_missing_object "What do you want to &_command .. ?"
+```
+
+By default the engine begins in `rooms/_main.if` (also set explicitly by `_start_room` above). When you play, it will automatically create a `save/` folder next to `escape-room/` to store your progress.
 
 ## Running Your Game
 
@@ -90,7 +126,7 @@ Launch your new project from the terminal:
 ./if -game escape-room
 ```
 
-*(If your project is in `data/`, you can simply run `./if`.)*
+*(The `-game` flag points the engine at your project folder; if your project is in the default folder name `data/`, you can simply run `./if`.)*
 
 You should see the starter greeting and a `>` prompt waiting for your input:
 
