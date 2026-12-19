@@ -85,6 +85,10 @@ The URL slug is the folder name under `content/demos/`. Current demos:
 
 The browser `file://` base64 fallback (`if-wasm.b64.js`) is intentionally not copied — the site serves the build over HTTP(S) and loads `if-wasm.wasm` directly. Neon Rain is the only WASM demo; the other demos ship compiled ES5 JavaScript.
 
+## License
+
+Copyright © 2025-2026 David Seegert. All rights reserved. See [LICENSE](LICENSE).
+
 ## Ecosystem
 
 | Repository | Description |
