@@ -16,8 +16,13 @@
     <script type="module" src="{{ "js/search.js" | relURL }}"></script>
 
     {{ if isset . "css" }}
-    {{ $cssFile := printf "css/%s.css" .css }}
-    <link rel="stylesheet" href="{{ $cssFile | relURL }}">
+    {{ $cssFiles := .css }}
+    {{ if not (reflect.IsSlice $cssFiles) }}
+    {{ $cssFiles = slice $cssFiles }}
+    {{ end }}
+    {{ range $cssFiles }}
+    <link rel="stylesheet" href="{{ printf "css/%s.css" . | relURL }}">
+    {{ end }}
     {{ end }}
 </head>
 

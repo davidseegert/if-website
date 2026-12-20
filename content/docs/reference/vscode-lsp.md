@@ -20,7 +20,7 @@ keywords:
 
 # VS Code Extension & Language Server
 
-Writing a large story is much easier when your editor catches typos before you run the game. The IF ecosystem includes an official **VS Code extension (`if-vscode`)** powered by a zero-dependency **Language Server (`if-lsp`)** and the same **Static Linter (`if --check`)**.
+Writing a large story is much easier when your editor catches typos before you run the game. The if-lang ecosystem includes an official **VS Code extension (`if-vscode`)** powered by a zero-dependency **Language Server (`if-lsp`)** and the same **Static Linter (`if --check`)**.
 
 ## Architecture & Build Separation
 

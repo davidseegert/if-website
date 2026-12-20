@@ -1,0 +1,14 @@
+{{- $demos := where site.RegularPages "Section" "demos" -}}
+{{- $featured := slice -}}
+{{- range slice "rabenstein" "cloak-of-darkness" -}}
+{{- with site.GetPage (printf "/demos/%s" .) -}}
+{{- $featured = $featured | append . -}}
+{{- end -}}
+{{- end -}}
+{{- with $featured -}}
+<div class="demo-grid home-demo-grid">
+{{- range . -}}
+<article class="demo-card"><a class="demo-card-link" href="{{ .RelPermalink }}"><div class="demo-card-cover">{{- partial "demo-cover.html" . | strings.TrimSpace | safeHTML -}}{{ with .Params.target }}<span class="demo-card-target">Compiled to {{ . }}</span>{{ end }}</div><div class="demo-card-body"><h2 class="demo-card-title">{{ .Title }}</h2>{{ with .Description }}<p class="demo-card-desc">{{ . }}</p>{{ end }}<span class="demo-card-more">Play demo <span aria-hidden="true">&rarr;</span></span></div></a></article>
+{{- end -}}
+</div>
+{{- end -}}

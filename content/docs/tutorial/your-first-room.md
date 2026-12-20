@@ -16,7 +16,7 @@ keywords:
 
 # Your First Room
 
-Every IF game starts in a **room**. In interactive fiction, a "room" simply means one distinct place—it can be a locked bedroom, a forest clearing, or the bridge of a starship.
+Every if-lang game starts in a **room**. In interactive fiction, a "room" simply means one distinct place—it can be a locked bedroom, a forest clearing, or the bridge of a starship.
 
 Think of a room as a stage set. Before we add props and puzzles, we need to paint the scenery for the player.
 
@@ -61,7 +61,7 @@ Where did the `look` command come from? We defined it ourselves in `escape-room/
 
 ## Hot Reloading
 
-One of the best things about writing in IF is that you do **not** have to restart the game every time you tweak your writing.
+One of the best things about writing in if-lang is that you do **not** have to restart the game every time you tweak your writing.
 
 Try this experiment:
 

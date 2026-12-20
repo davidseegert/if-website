@@ -31,8 +31,9 @@ section {
 }
 
 h1 {
-    font-size: 3rem;
-    font-family: 'Lusitana', Georgia, serif;
+    font-size: 3.25rem;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-weight: 600;
 }
 
 img {
@@ -63,7 +64,6 @@ img {
 
 }
 
-
 .stage-image-wrapper {
     background-color: #004269;
     border-radius: 0.5rem;
@@ -76,6 +76,33 @@ img {
     object-position: left;
     image-rendering: pixelated;
     mix-blend-mode: exclusion;
+}
+
+/* On narrow screens the wrapped hero card can grow taller than the image,
+   so a -50% shift would push the heading up over/above the image. Keep the
+   card in normal flow below the image and merge both parts into one card
+   (no inner gap or rounded/shadowed seam where image and text meet). */
+@media only screen and (max-width: 768px) {
+    .stage {
+        border-radius: 0.5rem;
+        overflow: hidden;
+        background-color: white;
+        box-shadow: 0 0 2rem rgba(0, 0, 0, 0.2);
+    }
+
+    .stage-image-wrapper {
+        border-radius: 0;
+    }
+
+    .stage-content {
+        transform: none;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
 }
 
 .wrapper {
@@ -164,6 +191,13 @@ section {
 .cards {
     display: flex;
     gap: 2rem;
+}
+
+@media only screen and (max-width: 768px) {
+    .cards {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
 }
 
 .card {
@@ -438,7 +472,7 @@ main .content {
     color: #1a1a1a;
 
     h1 {
-        font-size: 2.4rem;
+        font-size: 2.6rem;
         line-height: 1.15;
         margin: 0 0 1rem;
     }

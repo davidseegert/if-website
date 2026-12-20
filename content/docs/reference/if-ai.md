@@ -16,7 +16,7 @@ keywords:
 
 # `if-ai` Reference Sidecar
 
-`if-ai` is the official, zero-dependency Go sidecar implementing [IF AI Integration]({{< ref "docs/reference/ai-integration.md" >}}) Protocol v1. It connects native `if` hosts (`if-cli`, `if-server`, `if-mud-server`) to local or cloud AI providers using a single `ai.if` configuration file.
+`if-ai` is the official, zero-dependency Go sidecar implementing the [AI Integration]({{< ref "docs/reference/ai-integration.md" >}}) Protocol v1. It connects native `if` hosts (`if-cli`, `if-server`, `if-mud-server`) to local or cloud AI providers using a single `ai.if` configuration file.
 
 ## Building & Checking
 

@@ -40,7 +40,7 @@ save/
 
 ## Enabling Save, Load, and Reset Commands
 
-Because IF lets you choose your own player vocabulary, you wire `save`, `load`, and `reset` in `data/commands.if` using the built-in Forth words (`save`, `load`, `reset`):
+Because if-lang lets you choose your own player vocabulary, you wire `save`, `load`, and `reset` in `data/commands.if` using the built-in Forth words (`save`, `load`, `reset`):
 
 ```text
 ' In data/commands.if

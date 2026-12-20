@@ -19,7 +19,7 @@ keywords:
 
 # Basic Syntax
 
-Every language has rules. English has grammar, music has notation, and IF has **syntax**—the simple set of line prefixes and indentation rules the engine expects when reading your `.if` files.
+Every language has rules. English has grammar, music has notation, and if-lang has **syntax**—the simple set of line prefixes and indentation rules the engine expects when reading your `.if` files.
 
 Think of writing an `.if` script like writing a screenplay. You don't write boilerplate functions or semicolons; instead, a single symbol at the start of a line tells the engine whether a line is story text, an object, a player command, or a line of logic.
 

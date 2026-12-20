@@ -25,7 +25,7 @@ In this final chapter, we will recap what you mastered, share a few common scrip
 
 ## What You Accomplished
 
-By building the escape room, you learned the core tools of the IF language:
+By building the escape room, you learned the core tools of if-lang:
 
 * **Project layout:** Organizing rooms (`rooms/`), global commands (`commands.if`), and aliases (`aliases.if`).
 * **Rooms & formatting:** Writing scene descriptions and controlling line breaks with `..` and `\n`.

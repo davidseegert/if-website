@@ -15,7 +15,7 @@ keywords:
 
 # Tutorial: Build Your First Escape Room
 
-Welcome to the IF tutorial! Across seven short chapters, you will build a complete, playable escape-room adventure from scratch—no prior programming experience required.
+Welcome to the if-lang tutorial! Across seven short chapters, you will build a complete, playable escape-room adventure from scratch—no prior programming experience required.
 
 ## Chapters
 

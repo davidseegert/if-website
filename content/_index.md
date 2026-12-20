@@ -6,7 +6,7 @@ title: if-lang — A Language for Interactive Fiction
 
 # Create Worlds with Words
 
-**if-lang** is a scripting language for writing text adventures and interactive fiction.
+*if-lang* is a programming language for writing text adventures and interactive fiction.
 
 <div class="button-group">
 {{< button-primary url="/download/" >}}
@@ -23,7 +23,9 @@ title: if-lang — A Language for Interactive Fiction
 
 {{< section >}}
 
-# What .if Files Looks Like
+# What *if-lang* Looks Like
+
+The syntax is designed to be fast to type and easy to read. Regular text gets printed. Objects are declared with `@` and commands are defined with `!`.
 
 ~~~
 ' data/rooms/entrance.if
@@ -41,17 +43,20 @@ You are standing in front of a door.
             The door is locked. You need a key to open it.
 ~~~
 
-The syntax is designed to be fast to type and easy to read. Regular text gets printed. Objects are declared with `@` and commands are defined with `!`.
-
-{{< button-primary url="/docs/" >}}
-    Learn more
+<div class="button-group">
+{{< button-primary url="/playground/" >}}
+    Try it in the Playground
 {{< /button-primary >}}
+{{< button-primary url="/docs/" variant="light" >}}
+    Read the documentation
+{{< /button-primary >}}
+</div>
 
 {{< /section >}}
 
 {{< section >}}
 
-# Why Choose if-lang?
+# Why Choose *if-lang?*
 
 if-lang is designed to make writing text-based games simple and enjoyable—even if you have never written code before.
 
@@ -96,6 +101,20 @@ Run your game in any browser, on retro Z-Machine players, or compile down to C t
 
 {{< button-primary url="/blog/" variant="light" >}}
     Read the Blog
+{{< /button-primary >}}
+
+{{< /section >}}
+
+{{< section >}}
+
+# Demos
+
+Play complete interactive fiction games built with if-lang, right in your browser.
+
+{{< featured-demos >}}
+
+{{< button-primary url="/demos/" variant="light" >}}
+    See more demos
 {{< /button-primary >}}
 
 {{< /section >}}

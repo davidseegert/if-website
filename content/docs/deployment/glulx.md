@@ -19,7 +19,7 @@ keywords:
 
 # Glulx Compilation (`.ulx`)
 
-**Glulx** is a modern 32-bit virtual machine for interactive fiction designed to lift the Z-Machine's 64 KB memory and 16-bit integer limits. The IF **Glulx compiler** (`if-glulx` or `if --glulx`) compiles single-player CLI `.if` projects directly into standard **Glulx 3.1.2 (`.ulx`)** story files using only the Go standard library—no external assembler required.
+**Glulx** is a modern 32-bit virtual machine for interactive fiction designed to lift the Z-Machine's 64 KB memory and 16-bit integer limits. The if-lang **Glulx compiler** (`if-glulx` or `if --glulx`) compiles single-player CLI `.if` projects directly into standard **Glulx 3.1.2 (`.ulx`)** story files using only the Go standard library—no external assembler required.
 
 Compared to Z-Machine `.z5`/`.z8`, Glulx adds a **32-bit address space**, full UTF-32 **Glk Unicode I/O**, and native IEEE-754 **floating-point math**. Output files run in interpreters such as **Glulxe**, **Git**, **Gargoyle**, **Spatterlight**, and web interpreters like **Quixe**.
 

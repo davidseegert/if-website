@@ -19,7 +19,7 @@ keywords:
 
 # Installation
 
-Before writing your first story, you need the IF engine on your computer so you can run, validate, and playtest your `.if` files locally.
+Before writing your first story, you need the if-lang engine on your computer so you can run, validate, and playtest your `.if` files locally.
 
 Think of this as setting up your desk before writing: once the `if` executable is ready, creating a new game takes a single command.
 

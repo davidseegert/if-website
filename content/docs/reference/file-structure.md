@@ -21,7 +21,7 @@ keywords:
 
 # File Structure
 
-Just like a well-organized library makes it easy to find books, a clean folder layout lets the IF engine automatically discover your rooms, objects, commands, and saved progress—without needing a central manifest file.
+Just like a well-organized library makes it easy to find books, a clean folder layout lets the if-lang engine automatically discover your rooms, objects, commands, and saved progress—without needing a central manifest file.
 
 ## Minimal vs. Full Projects
 

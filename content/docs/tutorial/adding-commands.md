@@ -100,7 +100,7 @@ Update `@ drawer` in `escape-room/rooms/_main.if`:
 
 ### How Right-to-Left Execution Works
 
-In IF, script lines after `:` are evaluated **from right to left** using a **stack**:
+In if-lang, script lines after `:` are evaluated **from right to left** using a **stack**:
 
 ```text
 : set $status "open"

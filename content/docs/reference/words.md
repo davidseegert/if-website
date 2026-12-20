@@ -20,13 +20,13 @@ keywords:
 
 # Scripting Words
 
-In IF's scripting lines (`:` and `;`), everything is a **Word**—a number like `5`, a variable like `$gold`, a math operator like `+`, or an action like `goto` or `player_take`.
+In if-lang's scripting lines (`:` and `;`), everything is a **Word**—a number like `5`, a variable like `$gold`, a math operator like `+`, or an action like `goto` or `player_take`.
 
 This page explains how script lines execute on the stack and provides a complete dictionary of every built-in word.
 
 ## Execution Model (Right-to-Left Stack)
 
-IF evaluates tokens on a `:` or `;` line **from right to left** using a value stack:
+if-lang evaluates tokens on a `:` or `;` line **from right to left** using a value stack:
 
 1. Data literals and references (`10`, `"open"`, `$gold`, `@key`, `#kitchen`) are pushed onto the stack.
 2. Words (commands and operators) pop the arguments they need from the top of the stack and push any result back onto the stack.

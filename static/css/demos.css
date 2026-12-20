@@ -18,10 +18,10 @@
 }
 
 .demos-overview-header h1 {
-    font-family: 'Lusitana', Georgia, serif;
-    font-size: 2.4rem;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 2.6rem;
     line-height: 1.15;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.015em;
     text-wrap: balance;
     margin: 0 0 1rem;
@@ -100,7 +100,7 @@
     box-sizing: border-box;
     background: linear-gradient(135deg, #1b2430, #0b5ed7);
     color: #fff;
-    font-family: 'Lusitana', Georgia, serif;
+    font-family: 'Crimson Pro', Georgia, serif;
     font-size: 1.5rem;
     line-height: 1.25;
     text-align: center;
@@ -313,7 +313,7 @@
     }
 
     .demos-overview-header h1 {
-        font-size: 2rem;
+        font-size: 2.2rem;
     }
 
     .demos-overview-intro {

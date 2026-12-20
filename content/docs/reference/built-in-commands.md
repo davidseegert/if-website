@@ -19,7 +19,7 @@ keywords:
 
 # Built-in Commands
 
-While most commands in your adventure are ones you define yourself (like `! open`, `! talk`, or `! north`), the IF engine handles a few behaviors out of the box and provides one-line Forth words so you can wire up standard meta-commands (`look`, `inventory`, `save`, `load`, `reset`, `quit`) in seconds.
+While most commands in your adventure are ones you define yourself (like `! open`, `! talk`, or `! north`), the if-lang engine handles a few behaviors out of the box and provides one-line Forth words so you can wire up standard meta-commands (`look`, `inventory`, `save`, `load`, `reset`, `quit`) in seconds.
 
 Think of these as two categories: **hardcoded engine behaviors** that always work, and **standard player commands** that you enable in `data/commands.if`.
 

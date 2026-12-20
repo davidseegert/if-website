@@ -15,7 +15,7 @@ keywords:
 
 # Quick Reference
 
-This page gives you a cheat sheet for the most common syntax, symbols, and rules in IF. If you are learning IF for the first time, start with the [Tutorial]({{< ref "docs/tutorial/getting-started.md" >}}). For full details, see the Reference pages in the sidebar.
+This page gives you a cheat sheet for the most common syntax, symbols, and rules in if-lang. If you are learning if-lang for the first time, start with the [Tutorial]({{< ref "docs/tutorial/getting-started.md" >}}). For full details, see the Reference pages in the sidebar.
 
 ## Syntax Overview
 

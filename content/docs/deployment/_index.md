@@ -26,7 +26,7 @@ Once your `.if` game is ready, you can package or compile it for almost anywhere
 * **Want a single downloadable terminal app with your `.if` scripts encrypted inside?** Pick **[CLI & Encryption]({{< ref "docs/deployment/cli.md" >}})**.
 * **Want custom HTML/CSS, background music, sound effects, or images?** Pick **[Web Server (HTML)]({{< ref "docs/deployment/server.md" >}})** or **[WebAssembly (WASM)]({{< ref "docs/deployment/wasm.md" >}})**.
 * **Want players to explore and chat together online?** Pick **[Multiplayer MUD]({{< ref "docs/deployment/mud.md" >}})**.
-* **Want to play on classic IF interpreters or native desktop/retro hardware?** Pick **[Z-Machine]({{< ref "docs/deployment/zcode.md" >}})**, **[Glulx]({{< ref "docs/deployment/glulx.md" >}})**, or **[ANSI C89]({{< ref "docs/deployment/c.md" >}})**.
+* **Want to play on classic interactive fiction interpreters or native desktop/retro hardware?** Pick **[Z-Machine]({{< ref "docs/deployment/zcode.md" >}})**, **[Glulx]({{< ref "docs/deployment/glulx.md" >}})**, or **[ANSI C89]({{< ref "docs/deployment/c.md" >}})**.
 
 ## All Deployment Guides
 

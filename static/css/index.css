@@ -124,6 +124,12 @@
     color: #111;
 }
 
+/* Featured demo cards on the start page reuse the demos overview card
+   styling from demos.css; stretch the grid to the homepage content width. */
+.home-demo-grid {
+    width: 100%;
+}
+
 @media only screen and (max-width: 640px) {
     .latest-articles {
         grid-template-columns: minmax(0, 1fr);

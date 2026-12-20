@@ -19,7 +19,7 @@ keywords:
 
 # Variables
 
-A good story remembers what happened earlier. Did the player unlock the chest? How many coins are in their pouch? Is the guard asleep or alert? To store and update changing facts like these, IF uses **Variables**.
+A good story remembers what happened earlier. Did the player unlock the chest? How many coins are in their pouch? Is the guard asleep or alert? To store and update changing facts like these, if-lang uses **Variables**.
 
 Think of a variable as a labeled box. You can put a value inside (such as `100` in a box called `gold`), read what is inside, or swap in a new value as the story unfolds.
 
@@ -33,7 +33,7 @@ Variables can store three kinds of values:
 
 ## Persistent Variables (`$`) vs. Temporary Variables (`&`)
 
-IF gives you two kinds of variables:
+if-lang gives you two kinds of variables:
 
 | Prefix | Lifetime | Saved to Disk? | Typical Uses |
 | :--- | :--- | :--- | :--- |

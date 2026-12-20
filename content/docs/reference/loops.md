@@ -20,7 +20,7 @@ keywords:
 
 Sometimes you want to repeat an action several times—counting down a fuse, rolling three dice, or printing a row of items—without copying and pasting the same lines over and over.
 
-IF provides two kinds of loops using the **`%`** prefix: **While Loops** (`% <condition>`) and **Iterator Loops** (`%var <values>`).
+if-lang provides two kinds of loops using the **`%`** prefix: **While Loops** (`% <condition>`) and **Iterator Loops** (`%var <values>`).
 
 ## While Loops (`%`)
 

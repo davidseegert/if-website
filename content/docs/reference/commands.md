@@ -20,7 +20,7 @@ keywords:
 
 # Commands
 
-Imagine you are directing a play and the player is the lead actor. You need to decide which actions the actor can perform in each scene—can they `"open"` a door, `"talk"` to a merchant, or `"buy"` a potion? In IF, those actions are defined as **Commands**.
+Imagine you are directing a play and the player is the lead actor. You need to decide which actions the actor can perform in each scene—can they `"open"` a door, `"talk"` to a merchant, or `"buy"` a potion? In if-lang, those actions are defined as **Commands**.
 
 Commands are defined using the **`!`** prefix. For hardcoded engine commands and standard starter commands, see [Built-in Commands]({{< ref "docs/reference/built-in-commands.md" >}}).
 

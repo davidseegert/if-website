@@ -17,11 +17,11 @@ keywords:
 
 # Getting Started
 
-Welcome to the Interactive Fiction (IF) tutorial! In this guide, you will build your own text-based adventure game from scratch.
+Welcome to the if-lang tutorial! In this guide, you will build your own text-based adventure game from scratch.
 
 Have you ever wanted to write a story where the reader decides what happens next? That is the essence of Interactive Fiction: a blend of creative writing and game design where you build a living world for others to explore.
 
-We will not assume any prior programming experience. Think of learning IF like learning a simple new language—starting with single sentences and slowly adding actions, memory, and puzzles.
+We will not assume any prior programming experience. Think of learning if-lang like learning a simple new language—starting with single sentences and slowly adding actions, memory, and puzzles.
 
 ## What You Will Build
 
@@ -32,7 +32,7 @@ Over the next few chapters, you will create a complete **mini escape-room game**
 * You open the drawer and discover a hidden **key**.
 * You pick up the key and use it to unlock the **door** and escape!
 
-Along the way, you will learn the core building blocks of IF: rooms, objects, commands, variables, inventory, and conditional logic.
+Along the way, you will learn the core building blocks of if-lang: rooms, objects, commands, variables, inventory, and conditional logic.
 
 ## Prerequisites
 
@@ -43,10 +43,10 @@ You do not need any coding background. You only need:
 3. Curiosity!
 
 {{< alert type="tip" >}}
-If you use [VS Code](https://code.visualstudio.com/), you can install the official **IF syntax highlighting and Language Server extension** so the editor highlights syntax and catches mistakes while you type. See [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}}).
+If you use [VS Code](https://code.visualstudio.com/), you can install the official **if-lang syntax highlighting and Language Server extension** so the editor highlights syntax and catches mistakes while you type. See [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}}).
 {{< /alert >}}
 
-## Installing the IF Engine
+## Installing the if-lang Engine
 
 1. Go to the [GitHub Releases Page](https://github.com/davidseegert/interactive-fiction/releases) and download the archive for your operating system.
 2. Unzip it into a new folder on your computer.

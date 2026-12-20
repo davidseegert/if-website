@@ -126,11 +126,11 @@ aside {
 }
 
 .docs-content main h1 {
-    font-family: 'Lusitana', Georgia, serif;
-    font-size: 2.4rem;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 2.6rem;
     line-height: 1.15;
     margin: 0 0 1rem;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .docs-content main h2 {
@@ -285,7 +285,7 @@ aside {
     }
 
     .docs-content main h1 {
-        font-size: 2rem;
+        font-size: 2.2rem;
     }
 
     .docs-content main h2 {

@@ -21,7 +21,7 @@ keywords:
 
 # WebAssembly (WASM) Deployment
 
-The **WebAssembly (WASM)** target compiles both the IF engine and your encrypted `.if` story into a single `.wasm` file that runs **100% inside the player's browser**—no backend server required.
+The **WebAssembly (WASM)** target compiles both the if-lang engine and your encrypted `.if` story into a single `.wasm` file that runs **100% inside the player's browser**—no backend server required.
 
 Player progress and variables are saved locally in the browser's `localStorage` under the game's `$ _id` namespace (`if:<id>:...`), so you can host multiple games on the same origin without collisions and for free on any static site host.
 
