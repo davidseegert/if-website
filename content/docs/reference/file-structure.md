@@ -88,6 +88,8 @@ When a new single-player game starts or resets, the engine begins in **`data/roo
 $ _start_room "#intro"
 ```
 
+If `data/rooms/_main.if` is missing, the engine handles it as an empty file: the game boots into a blank `#_main` room while global commands, callbacks, and script words remain available.
+
 #### `data/objects/` (and `data/objects.if`)
 
 Stores global objects and parent templates that room objects can inherit from (for example, `@ chair < furniture`). Define `@ _object` in `objects/_object.if` or `objects.if` to give every object an implicit fallback template after its explicit `< parent` chain. See [Objects]({{< ref "docs/reference/objects.md" >}}).

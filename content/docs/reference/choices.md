@@ -70,6 +70,7 @@ You can hide options dynamically by putting `? <condition>` at the end of the op
 ```
 
 * If all options in a `>` block evaluate to `false` (zero visible options), the entire choice block is skipped cleanly.
+* Option conditions are evaluated on a fresh stack (like `?` lines), so keep state in `&`/`$` variables.
 * Running `: break`, `: continue`, or `: return` inside a chosen option propagates out to the enclosing loop, command, or custom word.
 
 ## Typed Input Prompts (`> <type$var[:min..max]>`)

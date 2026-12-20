@@ -48,13 +48,13 @@ $ torch_lit false
 | `@` | Object definition, reference, or command-pattern object reference | `@key`, `! take @key` |
 | `!` | Command definition; optional literal words after `,` (`! hang <object$item>, up`) | `! open` |
 | `,` (in `!`) | Starts optional command words (each independently optional; same comma syntax as object optional adjectives) | `! hang <object$item>, up` |
-| `^` | Custom word definition with optional inputs / trailing `...` (`^ name &a <number&b> ...`) or lifecycle hook (`^ _load`, `^ _enter`) | `^ heal &amount`, `^ sum ...` |
+| `^` | Custom word definition with optional inputs / trailing `...` (`^ name &a <number&b> ...`) or lifecycle hook (`^ _load`, `^ _enter`) | `^ heal &amount`, `^ count_args ...` |
 | `:` | Execute script line (clears current stack / word frame first) | `: goto #hallway` |
-| `;` | Execute script line (keeps current stack; useful for multi-value returns) | `; +` |
-| `?` | Conditional `if` block (expects a `true`/`false` boolean) | `? player_has @key` |
-| `~` | Conditional `else` (bare `~`) or `elseif` (`~ <cond>`) | `~ = $hp 0` |
-| `%` | While loop (repeats while condition is `true`) | `% > &tries 0` |
-| `%var` | Iterator loop over values or numeric ranges | `%i 1..3` |
+| `;` | Execute script line (preserves current stack; used for multi-line stack scripting / multi-value returns) | `; +` |
+| `?` | Conditional `if` block (condition evaluated on a fresh stack; expects a `true`/`false` boolean) | `? player_has @key` |
+| `~` | Conditional `else` (bare `~`) or `elseif` (`~ <cond>`, evaluated on a fresh stack) | `~ = $hp 0` |
+| `%` | While loop (condition evaluated on a fresh stack each check) | `% > &tries 0` |
+| `%var` | Iterator loop over values or numeric ranges (values evaluated on a fresh stack) | `%i 1..3` |
 | `>` | Multiple-choice prompt with indented options | `> What do you do?` |
 | `$` | Persistent variable (saved to disk) | `$ gold 10` |
 | `&` | Temporary variable (in-memory only, resets each turn) | `& roll 0` |
@@ -73,6 +73,8 @@ $ torch_lit false
 ## Common Scripting Gotchas
 
 * **Right-to-left evaluation:** Script lines (`:` and `;`) push tokens onto the stack from right to left. Write the variable **first** and the value **second**: `: set $gold 10`, `: set $gold + 5 $gold`, `: set $hp - 1 $hp`.
+* **Conditions start fresh:** `?`, `~ <cond>`, `%`, and `%var` clear the stack before evaluating their condition/value expression. Use `&`/`$` variables to carry state between lines; `;` is the only script line that preserves existing stack values.
+* **Own-stack blocks `( ... )`:** Evaluate a script sub-expression on a fresh frame and splice its leftover results onto the parent stack. Examples: `: print + (+ 1 1) (+ 7 4)` → `13`; `(dup 5)` yields two values; blocks nest and `()` is a no-op. Quoted parens stay literal (`("a(b)")`). Unmatched parentheses are errors; early `return`/`break`/`continue` unwinds open blocks and discards inner values (`: return (+ 1 1)` returns a computed expression).
 * **Booleans are strict:** `?` and `%` require `true` or `false` (unquoted). Numbers like `1` or `0` are *not* treated as booleans—write `? = $has_key 1` or `? > $hp 0`.
 * **Prefixes are required in scripts:** Rooms need `#` (`: goto #kitchen`), objects need `@` (`: player_take @key`), and text literals need double quotes (`: set $status "open"`).
 * **Plain text needs no prefix:** Write story text directly without any leading symbol. Only use `..` when joining lines or removing spaces before punctuation (`You found $coins .. coins!`).

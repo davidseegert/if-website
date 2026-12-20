@@ -36,10 +36,10 @@ Game code lives in `.if` files, which are read from top to bottom. Any plain lin
 | `!` | **Command** definition | `! open` |
 | `^` | **Custom word** / hook definition or explicit word call (`@obj^word`, `#room^word`) | `^ heal` |
 | `:` | **Script line** (clears the stack before running) | `: goto #hallway` |
-| `;` | **Script line** (keeps caller stack; used in `^` words) | `; +` |
-| `?` | **If condition** (expects a `true`/`false` boolean) | `? player_has @key` |
-| `~` | **Else / Elseif** at line start, or **Word reference** (`~word`) in expressions | `~ = $hp 0` / `: call ~heal` |
-| `%` | **While loop** (`% <cond>`) or **Iterator loop** (`%var ...`) | `%i 1..3` |
+| `;` | **Script line** (keeps the current stack instead of clearing it; used in `^` words) | `; +` |
+| `?` | **If condition** (evaluated on a fresh stack; expects a `true`/`false` boolean) | `? player_has @key` |
+| `~` | **Else / Elseif** at line start (condition evaluated on a fresh stack), or **Word reference** (`~word`) in expressions | `~ = $hp 0` / `: call ~heal` |
+| `%` | **While loop** (`% <cond>`, condition evaluated on a fresh stack) or **Iterator loop** (`%var ...`, values evaluated on a fresh stack) | `%i 1..3` |
 | `>` | **Multiple-choice menu** prompt | `> Choose a path:` |
 | `$` | **Persistent variable** (saved to disk) | `$ gold 10` |
 | `&` | **Temporary variable** (in-memory only, resets each turn) | `& roll 0` |
@@ -199,7 +199,9 @@ See [Tags]({{< ref "docs/deployment/tags.md" >}}) for target-by-target rendering
 ## Scripts (`:` vs `;`) and Control Flow
 
 * Use **`:`** for normal script instructions (`: goto #kitchen`, `: set $gold 10`). Each `:` line clears any leftover values on the stack before running.
-* Use **`;`** inside custom reusable words (`data/words/*.if`) when you want to read arguments left on the stack by the caller.
+* **`?`**, **`~ <condition>`**, **`%`**, and **`%var`** also evaluate their condition/value expression on a **fresh stack**: any values left on the stack by earlier lines are cleared first. Use `&`/`$` variables to carry state between lines.
+* Use **`;`** when you explicitly want to preserve the current stack across lines (for example, accumulating multiple return values inside custom `^` words in `data/words/*.if`).
+* Wrap script expressions in **`( ... )`** to evaluate them on their own fresh stack and splice leftover results onto the parent stack: `: print + (+ 1 1) (+ 7 4)` prints `13`; `(dup 5)` leaves two results; blocks nest (`(+ (+ 1 2) (+ 3 4))`) and empty `()` is a no-op. Parentheses inside quoted strings stay literal (`("a(b)")` is one result), and blocks apply only to script expressions (not prose, raw `|` lines, or headers). Unmatched parentheses are errors; early `return`/`break`/`continue` unwinds open blocks and discards unfinished inner values (write `: return (+ 1 1)` to return an expression result).
 * Use **`?`** / **`~`** for conditionals and **`%`** for loops:
   * [Conditional Logic (If / Else / Elseif)]({{< ref "docs/reference/if-else.md" >}})
   * [Loops]({{< ref "docs/reference/loops.md" >}})

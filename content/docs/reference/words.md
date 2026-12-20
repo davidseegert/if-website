@@ -31,6 +31,26 @@ IF evaluates tokens on a `:` or `;` line **from right to left** using a value st
 1. Data literals and references (`10`, `"open"`, `$gold`, `@key`, `#kitchen`) are pushed onto the stack.
 2. Words (commands and operators) pop the arguments they need from the top of the stack and push any result back onto the stack.
 
+Condition and loop expressions (`?`, `~ <condition>`, `%`, `%var`) use the same right-to-left rules, but **clear the stack before evaluating**: each condition/value expression starts fresh, then its boolean or iterator values are popped. Use `&`/`$` variables to carry values between lines; `:` lines also clear the stack, and `;` lines are the only script lines that preserve it.
+
+### Own-Stack Blocks `( ... )`
+
+Parentheses evaluate a sub-expression on its own fresh stack and splice its leftover results onto the parent stack:
+
+```text
+: print + (+ 1 1) (+ 7 4)
+```
+
+The right block runs first (`7 + 4 = 11`), then the left block (`1 + 1 = 2`), then `+` produces `13`.
+
+* Blocks can be nested (`(+ (+ 1 2) (+ 3 4))`); `()` is an empty no-op.
+* Multiple leftover values are all spliced onto the parent stack (`(dup 5)` leaves two copies of `5`).
+* `stack_clear`, `stack_size`, `and_all`, `or_all`, etc. inside a block see only that block’s own frame.
+* Parentheses inside quoted strings are literal: `("a(b)")` leaves the single string `"a(b)"`.
+* Tokens still evaluate right-to-left (in execution order a source `)` opens the frame and source `(` closes it).
+* Blocks are single-line and valid in script/condition expressions (`:`/`;`, `?`/`~`, `%`/`%var`, choice option conditions, `EXPECT`)—not in prose, raw `|` lines, or headers.
+* Unmatched parentheses are reported as errors before the line runs. If `return`/`break`/`continue` exits while frames are open, those unfinished frames unwind and restore the enclosing frame (discarding inner values); compute a return value outside the block, e.g. `: return (+ 1 1)`.
+
 **Example:**
 ```text
 : print + 1 2
@@ -218,21 +238,19 @@ Declare stack inputs directly on the `^` header using `&var` (any value) or `<ty
 ^ double &n
     : * 2 &n
 
-^ sum ...
-    & total 0
-    % < 0 stack_size
-        ; set &total + &total
-    : &total
+^ count_args ...
+    & cnt 0
+    ; set &cnt stack_size
+    : &cnt
 
-^ weighted_sum <number&factor> ...
-    ; sum
-    ; * &factor
+^ boost &x ...
+    ; + &x
 ```
 
 * **Right-to-left binding:** Calling `: sub_pair 10 3` pushes `3`, then `10`; `sub_pair` pops `10` into `&a` and `3` into `&b`, returning `7`.
-* **Variadic `...` (consume remaining frame):** Ending a `^` header with `...` moves all remaining items (0 or more) from the caller's current stack frame onto the word's stack after popping any fixed leading inputs (`^ weighted_sum 10 2 3 4` binds `&factor = 10` and leaves `2`, `3`, `4` on `weighted_sum`'s stack). Variable references in the `...` slice are resolved in the caller's context before binding `&` inputs. Start lines that operate on those items with `;` (not `:`), and write loops as `% < 0 stack_size` rather than `% > stack_size 0` (since RPN evaluates right-to-left and `0` would already be on the stack when `stack_size` runs).
+* **Variadic `...` (consume remaining frame):** Ending a `^` header with `...` moves all remaining items (0 or more) from the caller's current stack frame onto the word's stack after popping any fixed leading inputs (`^ count_args 7 8 9` leaves `7`, `8`, `9` on `count_args`'s stack). Variable references in the `...` slice are resolved in the caller's context before binding `&` inputs. Start lines that operate on those items with `;` (not `:`). Note that `?`, `~`, `%`, and `%var` clear the stack before evaluating their expressions, so they cannot inspect received `...` items; use `;` lines for direct stack operations (such as `; set &cnt stack_size` or `; + &x`) and keep any state you need across lines in `&` variables.
 * **Temp-variable safety:** Declared `&` input variables save and restore any outer `&` variable of the same name across calls (including recursion and early `return`).
-* **Isolated stack:** Fixed-arity custom words start with an empty stack after popping their declared inputs. Inside any word, `:` clears only that word's own stack (never an outer caller's stack), while `;` keeps values across lines inside the word (for multi-value returns or forwarding `...` items). Any values left on the word's stack on exit are returned to the caller's stack.
+* **Isolated stack:** Fixed-arity custom words start with an empty stack after popping their declared inputs. Inside any word, `:` clears only that word's own stack (never an outer caller's stack), while `;` keeps values across lines inside the word (for multi-value returns or forwarding `...` items). `?`, `~`, `%`, and `%var` also clear the current word stack before evaluating their expressions. Any values left on the word's stack on exit are returned to the caller's stack.
 
 Calling `: print * double 5 3` prints `30` because `double` runs on its own stack and leaves `10` on top of the caller's `3`.
 
@@ -241,7 +259,7 @@ Calling `: print * double 5 3` prints `30` because `double` runs on its own stac
 * Bare `name` or `^name` resolves **Object → `< parent` chain → implicit `_object` → Room → Global**.
 * `^^name` explicitly calls a **global** word (bypassing local shadowing).
 * `@obj^name`, `#room^name`, `#room@obj^name`, `@@obj^name` call a scoped word directly (temporarily switching context to that object/room).
-* On top-level/command lines, **`:`** clears the stack before running while **`;`** preserves it. Inside a custom word, `:` clears only the word's own stack frame and `;` accumulates multiple return values.
+* On top-level/command lines, **`:`** clears the stack before running while **`;`** preserves it. Condition and loop lines (`?`, `~`, `%`, `%var`) also clear the stack before evaluating their expression. Inside a custom word, `:` clears only the word's own stack frame and `;` accumulates multiple return values.
 
 ### Word References (`~`), `call`, and `word_of`
 

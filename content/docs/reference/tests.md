@@ -119,10 +119,10 @@ The format and runner make the following deliberate choices:
   transcripts break on prompts/room re-descriptions; containment checks the
   fact the author cares about. The block form checks each indented line in
   order the same way.
-- **`EXPECT` reuses `?` condition syntax** (right-to-left stack expression,
-  must push a boolean) instead of inventing an assertion language. Failures
-  report the condition text plus the current values of `$variables` it
-  mentions.
+- **`EXPECT` reuses `?` condition syntax** (right-to-left stack expression
+  evaluated on a fresh stack, must push a boolean) instead of inventing an
+  assertion language. Failures report the condition text plus the current
+  values of `$variables` it mentions.
 - **Conditionals gate directives:** `?`/`~` at any level conditionally skip
   arrange, `INPUT`, `OUTPUT`, and `EXPECT` lines. A new `?` starts a new
   chain (matching the interpreter's chain semantics); `~` continues the
@@ -145,7 +145,8 @@ The format and runner make the following deliberate choices:
   uses the same inputs/outputs idea to verify compiled targets —
   Z-machine, Glulx, C, and JS — against the Go interpreter.)
 - `EXPECT` conditions use the normal stack words (`player_has`, `=`, `>=`,
-  `str_contains`, …) evaluated right-to-left, like `?` lines.
+  `str_contains`, …) evaluated right-to-left on a fresh stack, like `?` lines,
+  including own-stack `( ... )` expression blocks.
 - Choice prompts (`>`) are answered by the next `INPUT` line, mirroring
   stdin in the CLI (including invalid-answer retries and nested menus).
   Between the `INPUT` that opens a menu and the answering `INPUT`, only

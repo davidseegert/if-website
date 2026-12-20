@@ -36,7 +36,8 @@ As you type or save `.if` files, the language server flags common mistakes direc
 
 * **Missing Rooms (`missing-room`)**: Flags `#room` references when `rooms/<room>.if` does not exist.
 * **Missing Objects & Templates (`missing-object`, `unknown-parent-object`)**: Flags unknown `@object` references or missing `< parent` templates in `objects/`.
-* **Right-to-Left Stack Underflow (`stack-underflow`)**: Simulates Forth stack execution from right to left on `:`, `?`, `~`, and `%` lines and warns when a word pops more values than are on the stack.
+* **Right-to-Left Stack Underflow (`stack-underflow`)**: Simulates Forth stack execution from right to left on script, condition, and loop lines (`:`, `?`, `~`, `%`, `%var`) and warns when a word pops more values than are on the stack. `:` and condition/loop lines start with a fresh stack; `;` inherits the caller stack; `( ... )` blocks simulate their own stack frame.
+* **Unmatched Parentheses (`unmatched-paren`)**: Flags unpaired `(` or `)` in script/condition expressions.
 * **Unknown Forth Words (`unknown-word`)**: Flags unrecognized words on script lines and suggests `#room`, `@object`, or `$variable` fixes when a matching identifier exists.
 * **Read-Only System Variables (`readonly-system-var`)**: Catches attempts to mutate protected `$_` system variables via `set`.
 * **Dangling Conditionals (`dangling-else`)**: Flags `~` (`else` / `elseif`) lines that lack a matching `?` block at the same indentation level.

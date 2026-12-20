@@ -24,7 +24,7 @@ IF provides two kinds of loops using the **`%`** prefix: **While Loops** (`% <co
 
 ## While Loops (`%`)
 
-A `%` loop repeats its indented block as long as `<condition>` evaluates to the boolean `true`.
+A `%` loop repeats its indented block as long as `<condition>` evaluates to the boolean `true`. The condition is evaluated on a **fresh stack** before every check—leftover stack values are cleared—so keep loop state in `&`/`$` variables.
 
 ```text
 & tries 3
@@ -53,7 +53,9 @@ You can also use a boolean variable directly:
 
 ## Iterator Loops (`%variable`)
 
-An iterator loop (`%name`) runs once for each value placed on the stack, binding that value to `$name` inside the loop body.
+An iterator loop (`%name`) evaluates the values after `%name` on a **fresh stack** (clearing any leftover stack values), then runs once for each resulting value, binding that value to `$name` inside the loop body.
+
+Both loop kinds accept normal expressions including own-stack `( ... )` blocks, e.g. `%i (1..3)` or `% < (+ 1 1) 10`.
 
 ```text
 %fruit "apple" "banana" "orange"

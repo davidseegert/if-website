@@ -34,6 +34,8 @@ Rooms are stored as `.if` files in the `data/rooms/` directory. Each file repres
 
 By default, a new game starts in `data/rooms/_main.if` (`#_main`), unless `$ _start_room` is set differently in `data/config.if`.
 
+If the starting room is `#_main` and `data/rooms/_main.if` does not exist, it is treated as an empty room file rather than an error. The game boots into a blank room, and global commands, callbacks, and script words still work.
+
 ## Room Anatomy
 
 A room file can contain four parts:

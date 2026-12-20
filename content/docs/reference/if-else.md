@@ -28,6 +28,10 @@ Think of a condition as a fork in the road: the engine checks a true-or-false fa
 
 The `?` prefix evaluates a script condition. If the condition pushes **`true`**, the indented block beneath `?` runs.
 
+Every condition (`?` and `~ <condition>`) is evaluated on a **fresh stack**: any values left by earlier lines are cleared before evaluation, and the resulting boolean is popped afterward. Use `&`/`$` variables to carry values between lines.
+
+You can group expressions in `( ... )`—for example `? = (+ 1 1) 2` evaluates the block on its own stack and passes its result to `=`. Unmatched parentheses are errors before the line runs.
+
 **Syntax:**
 ```text
 ? <condition>
