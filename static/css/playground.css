@@ -511,37 +511,21 @@
 }
 
 .terminal-header {
-    display: flex;
-    align-items: center;
+    --window-header-bg: #161b22;
+    --window-header-border: #30363d;
+    --window-header-fg: #8b949e;
+    --window-dot-red: #f85149;
+    --window-dot-yellow: #d29922;
+    --window-dot-green: #3fb950;
     gap: 0.6rem;
     padding: 0 0.75rem;
-    box-sizing: border-box;
     height: 2.9rem;
     min-height: 2.9rem;
-    background: #161b22;
-    border-bottom: 1px solid #30363d;
-    color: #8b949e;
     font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: 0.02em;
     white-space: nowrap;
 }
-
-.terminal-dots {
-    display: inline-flex;
-    gap: 0.3rem;
-}
-
-.terminal-dots i {
-    width: 0.65rem;
-    height: 0.65rem;
-    border-radius: 50%;
-    background: #30363d;
-}
-
-.terminal-dots i:nth-child(1) { background: #f85149; }
-.terminal-dots i:nth-child(2) { background: #d29922; }
-.terminal-dots i:nth-child(3) { background: #3fb950; }
 
 #game-container {
     display: flex;

@@ -29,10 +29,7 @@
             <div class="editor-status" id="editor-status">rooms/_main.if</div>
         </div>
         <div class="playground-terminal-pane">
-            <div class="terminal-header">
-                <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>Terminal</span>
-            </div>
+            {{ partial "window-header.html" (dict "title" "Terminal" "class" "terminal-header if-window-header--left") }}
             <div id="game-container">
                 <div id="output" aria-live="polite"></div>
                 <div id="controls">

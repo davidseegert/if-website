@@ -1,0 +1,86 @@
+/* Shared window chrome: title bar with traffic-light dots, used by the
+   homepage AI demo, the homepage code sample, and the playground terminal. */
+
+.if-window-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    box-sizing: border-box;
+    background-color: var(--window-header-bg, #282828);
+    border-bottom: 1px solid var(--window-header-border, #383838);
+    color: var(--window-header-fg, #a9a9a9);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 0.78rem;
+    line-height: 1.3;
+}
+
+.if-window-dots {
+    display: inline-flex;
+    gap: 0.4rem;
+    flex: 0 0 auto;
+}
+
+.if-window-dots span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background-color: #4c4c4c;
+}
+
+.if-window-dots span:nth-child(1) { background-color: var(--window-dot-red, #d95550); }
+.if-window-dots span:nth-child(2) { background-color: var(--window-dot-yellow, #dba948); }
+.if-window-dots span:nth-child(3) { background-color: var(--window-dot-green, #64b964); }
+
+.if-window-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Mirror the dots on the right so the centered title is truly centered
+   within the full header, not just the space after the dots. */
+.if-window-header::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 2.75rem;
+}
+
+.if-window-header--left .if-window-title {
+    text-align: left;
+}
+
+.if-window-header--left::after {
+    display: none;
+}
+
+/* Homepage code sample wrapped in window chrome */
+
+.if-code-window {
+    width: 100%;
+    max-width: 56rem;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #2f2f2f;
+    border-radius: 0.5rem;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.18);
+    text-align: left;
+}
+
+.if-code-window .code {
+    align-self: stretch;
+    text-align: left;
+}
+
+.if-code-window .code pre {
+    margin: 0;
+    padding: 1.15rem 1.25rem;
+    border-radius: 0;
+    background-color: transparent !important;
+    overflow: auto;
+}

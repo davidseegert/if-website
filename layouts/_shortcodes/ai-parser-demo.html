@@ -1,9 +1,6 @@
 <div class="ai-demo" data-ai-demo>
     <div class="ai-demo-window">
-        <div class="ai-demo-titlebar">
-            <span class="ai-demo-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="ai-demo-title">if-cli - The Lantern Merchant</span>
-        </div>
+{{ partial "window-header.html" (dict "title" "if-cli - The Lantern Merchant") }}
         <div class="ai-demo-screen">
             <div class="ai-demo-turn">
                 <span class="ai-demo-prompt" aria-hidden="true">&gt;</span>
@@ -15,11 +12,11 @@
                     <span class="ai-demo-model-tag" data-ai-model>Decision model</span>
                 </div>
                 <div class="ai-demo-catalog is-visible" data-ai-catalog>
-                    <span class="ai-demo-chip has-rating"><span class="ai-demo-option">look</span><span class="ai-demo-pct">4%</span></span>
-                    <span class="ai-demo-chip has-rating"><span class="ai-demo-option">inventory</span><span class="ai-demo-pct">2%</span></span>
+                    <span class="ai-demo-chip has-rating"><span class="ai-demo-option">!look</span><span class="ai-demo-pct">4%</span></span>
+                    <span class="ai-demo-chip has-rating"><span class="ai-demo-option">!inventory</span><span class="ai-demo-pct">2%</span></span>
                     <span class="ai-demo-chip has-rating is-selected"><span class="ai-demo-option">@lamp!take</span><span class="ai-demo-pct">89%</span></span>
                     <span class="ai-demo-chip has-rating is-dimmed"><span class="ai-demo-option">@merchant!talk</span><span class="ai-demo-pct">3%</span></span>
-                    <span class="ai-demo-chip has-rating is-dimmed"><span class="ai-demo-option">north</span><span class="ai-demo-pct">1%</span></span>
+                    <span class="ai-demo-chip has-rating is-dimmed"><span class="ai-demo-option">!north</span><span class="ai-demo-pct">1%</span></span>
                     <span class="ai-demo-chip has-rating is-dimmed"><span class="ai-demo-option">&lt;no match&gt;</span><span class="ai-demo-pct">1%</span></span>
                 </div>
                 <div class="ai-demo-command-line is-visible" data-ai-command-row>

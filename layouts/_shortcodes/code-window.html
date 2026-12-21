@@ -1,0 +1,7 @@
+{{- $title := .Get "title" -}}
+{{- $code := .Inner | strings.TrimSpace -}}
+{{- $highlighted := highlight $code "text" "" -}}
+<div class="if-code-window">
+{{ partial "window-header.html" (dict "title" $title) }}
+<div class="code" data-lang="text">{{ $highlighted }}</div>
+</div>
