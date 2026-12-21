@@ -1,0 +1,292 @@
+/* Animated "AI Native" parser demo on the homepage. Styled as a small
+   terminal window matching the site's dark code blocks (#1e1e1e). */
+
+.ai-demo {
+    width: 100%;
+    max-width: 56rem;
+    margin: 0;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.ai-demo-window {
+    overflow: hidden;
+    border: 1px solid #2f2f2f;
+    border-radius: 0.5rem;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.18);
+}
+
+.ai-demo-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    background-color: #282828;
+    border-bottom: 1px solid #383838;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 0.78rem;
+    color: #a9a9a9;
+}
+
+.ai-demo-dots {
+    display: inline-flex;
+    gap: 0.4rem;
+    flex: 0 0 auto;
+}
+
+.ai-demo-dots span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background-color: #4c4c4c;
+}
+
+.ai-demo-dots span:nth-child(1) { background-color: #c95d5a; }
+.ai-demo-dots span:nth-child(2) { background-color: #c9a55d; }
+.ai-demo-dots span:nth-child(3) { background-color: #6fae6f; }
+
+.ai-demo-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.ai-demo-screen {
+    min-height: 13rem;
+    padding: 1.15rem 1.25rem 1.35rem;
+    box-sizing: border-box;
+    transition: opacity 0.35s ease;
+}
+
+.ai-demo.is-leaving .ai-demo-screen {
+    opacity: 0;
+}
+
+.ai-demo-turn {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-height: 1.6rem;
+    color: #f0f0f0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ai-demo-prompt {
+    color: #6fae6f;
+    user-select: none;
+}
+
+.ai-demo-caret {
+    display: inline-block;
+    width: 0.55ch;
+    height: 1.05em;
+    margin-left: -0.35rem;
+    align-self: center;
+    background-color: #d4d4d4;
+    animation: ai-demo-blink 1s steps(1) infinite;
+}
+
+@keyframes ai-demo-blink {
+    50% { opacity: 0; }
+}
+
+.ai-demo-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 1.15rem;
+}
+
+.ai-demo-model,
+.ai-demo-catalog,
+.ai-demo-command-line,
+.ai-demo-output {
+    opacity: 0;
+    transform: translateY(0.25rem);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ai-demo-model.is-visible,
+.ai-demo-catalog.is-visible,
+.ai-demo-command-line.is-visible,
+.ai-demo-output.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.ai-demo-model {
+    display: flex;
+    align-items: center;
+    min-height: 1.7rem;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.ai-demo-model-tag {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid rgba(122, 167, 255, 0.4);
+    border-radius: 999px;
+    background-color: rgba(122, 167, 255, 0.14);
+    color: #a9c4ff;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+}
+
+.ai-demo-catalog {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.ai-demo-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.14rem 0.5rem;
+    border: 1px solid #3b3b3b;
+    border-radius: 0.3rem;
+    background-color: #262626;
+    color: #9a9a9a;
+    font-size: 0.82rem;
+    transition: opacity 0.4s ease, border-color 0.4s ease, background-color 0.4s ease, color 0.4s ease;
+}
+
+.ai-demo-pct {
+    color: #6d6d6d;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    transition: opacity 0.35s ease, color 0.35s ease;
+}
+
+.ai-demo-chip.has-rating .ai-demo-pct {
+    opacity: 1;
+}
+
+.ai-demo-chip.is-selected {
+    border-color: rgba(78, 201, 176, 0.65);
+    background-color: rgba(78, 201, 176, 0.14);
+    color: #d7fff5;
+}
+
+.ai-demo-chip.is-selected .ai-demo-pct {
+    color: #b7f0e4;
+}
+
+.ai-demo-chip.is-dimmed {
+    opacity: 0.35;
+}
+
+.ai-demo-command-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.65rem;
+    min-height: 1.9rem;
+}
+
+.ai-demo-arrow {
+    color: #6b6b6b;
+    user-select: none;
+}
+
+.ai-demo-command {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid #3b3b3b;
+    border-radius: 0.3rem;
+    background-color: #2a2a2a;
+    color: #e5c07b;
+    font-family: inherit;
+    font-size: 0.88em;
+    overflow-wrap: anywhere;
+}
+
+.ai-demo-output {
+    min-height: 1.5rem;
+    padding-left: 0.75rem;
+    border-left: 2px solid #3b3b3b;
+    color: #d4d4d4;
+    overflow-wrap: anywhere;
+}
+
+.ai-logo-wall {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+    width: 100%;
+}
+
+.main-content.centered .ai-logo-wall-label {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #888;
+}
+
+.ai-logo-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem 2.25rem;
+    width: 100%;
+    max-width: 52rem;
+}
+
+.ai-logo-row img {
+    height: 1.75rem;
+    width: auto;
+    opacity: 0.72;
+}
+
+@media only screen and (max-width: 640px) {
+    .ai-demo {
+        font-size: 0.82rem;
+    }
+
+    .ai-demo-screen {
+        min-height: 15.5rem;
+        padding: 1rem 0.95rem 1.15rem;
+    }
+
+    .ai-demo-title {
+        text-align: left;
+    }
+
+    .ai-logo-row {
+        gap: 0.9rem 1.4rem;
+    }
+
+    .ai-logo-row img {
+        height: 1.45rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-demo-screen,
+    .ai-demo-model,
+    .ai-demo-catalog,
+    .ai-demo-command-line,
+    .ai-demo-output,
+    .ai-demo-chip,
+    .ai-demo-pct {
+        transition: none;
+    }
+
+    .ai-demo-caret {
+        animation: none;
+    }
+}

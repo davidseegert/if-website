@@ -95,6 +95,22 @@ Run your game in any browser, on retro Z-Machine players, or compile down to C t
 
 {{< section >}}
 
+# AI Native
+
+**Never fight with the parser again.** Let an AI agent [playtest and debug your game](/blog/testing-games-with-agents/) turn by turn, or use [AI-assisted parsing](/blog/ai-assisted-parsing-with-if-ai/) to let LLMs and decision models translate natural language into the commands your game already understands. The model only suggests a command from the list available this turn, and the engine verifies and runs it—so your game stays deterministic, private, and fully in your control.
+
+{{< ai-logos >}}
+
+{{< ai-parser-demo >}}
+
+{{< button-primary url="/docs/reference/if-ai/" >}}
+    Read the IF-AI docs
+{{< /button-primary >}}
+
+{{< /section >}}
+
+{{< section >}}
+
 # Latest Articles
 
 {{< latest-articles >}}

@@ -8,6 +8,16 @@
     line-height: 1.5;
 }
 
+.main-content.centered p a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.main-content.centered p a:hover {
+    text-decoration-thickness: 2px;
+}
+
 .main-content.centered h1,
 .main-content.centered h2,
 .main-content.centered h3,
