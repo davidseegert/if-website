@@ -4,25 +4,189 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Interactive Fiction</title>
+    <title>Oregon</title>
     <style>
+        /* EXPERIMENT (uncommitted): Apple II-style CRT terminal shell for Oregon.
+           Only this deployed copy is restyled; the shared generator template in
+           if-lang/pkg/web/static/ is untouched. Rebuild-all would overwrite it. */
         :root {
-            --if-black: #000000; --if-red: #cc3333; --if-green: #2e9a4a; --if-yellow: #c99700;
-            --if-blue: #3366cc; --if-magenta: #b33fc4; --if-cyan: #0e8a9c; --if-white: #ffffff;
-            --if-lightgray: #c0c0c0; --if-mediumgray: #808080; --if-darkgray: #404040;
+            --phos: #36df43;
+            --phos-dim: #2a9e39;
+            --phos-glow: rgba(30, 230, 70, .4);
+            --beige: #d6cbae;
+            --if-black: #20502c; --if-red: #ff7a6e; --if-green: #6dff8a; --if-yellow: #ffe27a;
+            --if-blue: #8fd0ff; --if-magenta: #ff9df0; --if-cyan: #8afff2; --if-white: #eaffea;
+            --if-lightgray: #c8e6c8; --if-mediumgray: #8ab894; --if-darkgray: #4f7a58;
         }
-        body { margin: 0 0 4.5em 0; padding: 1em; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 28px 14px 36px; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(120% 90% at 50% 0%, #2a2c26 0%, #171814 55%, #0c0d0b 100%);
+            font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+        }
+
+        /* ---- the machine: molded beige case, seam line, ground shadow ---- */
+        .machine {
+            position: relative; z-index: 0;
+            width: 100%; max-width: 1040px; margin: 0 auto; padding: 32px 34px 24px;
+            border: 1px solid rgba(120, 105, 75, .45);
+            background:
+                radial-gradient(rgba(96, 82, 54, .04) 1px, transparent 1.4px) 0 0 / 3px 3px,
+                linear-gradient(180deg, #dcd3c1 0%, #d5cab7 40%, #c9bda8 78%, #c2b59f 100%);
+            border-radius: 28px 28px 26px 26px;
+            box-shadow: 0 26px 55px rgba(0,0,0,.55), 0 3px 10px rgba(0,0,0,.45),
+                        inset 0 2px 1px rgba(255,255,255,.7), inset 0 -5px 10px rgba(96,82,54,.25),
+                        inset 14px 0 24px rgba(96,82,54,.09), inset -14px 0 24px rgba(96,82,54,.12);
+        }
+        .machine::after { /* soft shadow pooling on the desk under the case */
+            content: ""; position: absolute; left: 7%; right: 7%; bottom: -20px; height: 30px;
+            z-index: -1; border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,.55) 0%, transparent 68%);
+        }
+        /* bottom strip: power switch lower-left, plain printed wordmark centred */
+        .machine-bottom {
+            display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+            margin-top: 10px; padding: 9px 6px 1px;
+        }
+        .power-wrap { grid-column: 1; justify-self: start; display: flex; align-items: center; gap: 10px; }
+        /* recessed round well holding the spring-loaded power pushbutton */
+        .power-well {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 30px; height: 30px; border-radius: 50%;
+            background: linear-gradient(180deg, #b7aa90, #d0c5ab);
+            box-shadow: inset 0 2px 3px rgba(46, 36, 18, .55), inset 0 -1px 1px rgba(255,255,255,.35),
+                        0 1px 0 rgba(255,255,255,.45);
+        }
+        #power-btn {
+            display: flex; align-items: center; justify-content: center;
+            width: 22px; height: 22px; padding: 0; cursor: pointer; border-radius: 50%;
+            color: #5c4f38; border: 1px solid #857659;
+            background: radial-gradient(circle at 36% 30%, #f6efdd 0%, #dcd0b6 46%, #bbac8e 82%, #a39478 100%);
+            box-shadow: 0 2px 0 #7d6f54, 0 3px 4px rgba(0,0,0,.35),
+                        inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 2px rgba(80,66,40,.35);
+            transition: transform .06s ease, box-shadow .06s ease;
+        }
+        #power-btn svg { display: block; width: 12px; height: 12px; }
+        #power-btn:hover { color: #3e3424; }
+        #power-btn:active, #power-btn[aria-pressed="true"] {
+            transform: translateY(1px); color: #50442f;
+            box-shadow: 0 1px 0 rgba(0,0,0,.28), 0 1px 2px rgba(0,0,0,.22),
+                        inset 0 1px 2px rgba(60,48,26,.34), inset 0 -1px 0 rgba(255,255,255,.35);
+        }
+        #power-btn:focus-visible { outline: 2px solid #7a8f6e; outline-offset: 2px; }
+        /* recessed lens LED with a tiny metal bezel */
+        .led {
+            width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a4573f, #5a2d20 65%);
+            box-shadow: 0 0 0 2px #b3a68c, 0 0 0 3px rgba(96, 82, 54, .45),
+                        inset 0 1px 1px rgba(0,0,0,.55);
+        }
+        .led.on {
+            background: radial-gradient(circle at 35% 30%, #ffb39e, #e85a3c 55%, #a8321c 100%);
+            box-shadow: 0 0 0 2px #b3a68c, 0 0 0 3px rgba(96, 82, 54, .45),
+                        0 0 7px 2px rgba(232,90,60,.75), inset 0 1px 1px rgba(255,255,255,.45);
+        }
+        .brand {
+            grid-column: 2; text-align: center; white-space: nowrap;
+            color: #6a5c3e; font-size: 12px; font-weight: 700; letter-spacing: .38em;
+            padding-left: .38em; text-shadow: 0 1px 0 rgba(255,255,255,.4);
+        }
+
+        /* ---- palette & geometry from the SVG export: bezel #3d362b, case #d1c6b3–#d7cdbc ---- */
+        .bezel {
+            position: relative; padding: 18px; border-radius: 48px;
+            /* flat SVG bezel brown; the rim highlight is drawn by a gradient ring */
+            background: #3d362b;
+            box-shadow: 0 0 0 2px rgba(221, 212, 196, .5), 0 0 0 3px rgba(40, 34, 26, .55),
+                        0 10px 18px rgba(0,0,0,.3);
+        }
+        .tube { /* recessed frame whose 4 bevels are lit purely by overlapping gradients */
+            padding: 16px; border-radius: 30px;
+            background:
+                /* top inner wall: falls into shade */
+                linear-gradient(180deg, rgba(16,13,10,.78) 0, rgba(16,13,10,0) 22px),
+                /* bottom inner wall: catches light (the lit brown ledge) */
+                linear-gradient(0deg, rgba(126,111,91,.62) 0, rgba(126,111,91,0) 22px),
+                /* left inner wall: soft shade */
+                linear-gradient(90deg, rgba(16,13,10,.5) 0, rgba(16,13,10,0) 18px),
+                /* right inner wall: softer lit edge */
+                linear-gradient(270deg, rgba(112,99,82,.42) 0, rgba(112,99,82,0) 18px),
+                /* outer top lip highlight on the frame surface */
+                linear-gradient(180deg, rgba(150,137,116,.38) 0, rgba(61,54,43,0) 9px),
+                #3d362b;
+        }
+        .screen {
+            position: relative; overflow: hidden; border-radius: 14px;
+            /* SVG Image7 + Image8: a white diagonal wash toward the bottom-right and
+               a black diagonal wash toward the bottom-left, kept subtle over the
+               green-grey tube field (sampled ~#3c533e centre, ~#2d3a2e corners). */
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.11) 62%),
+                linear-gradient(45deg, rgba(0,0,0,.16) 0%, rgba(0,0,0,.16) 40%, rgba(0,0,0,.09) 50%, rgba(0,0,0,0) 62%),
+                radial-gradient(82% 78% at 50% 48%,
+                    #3c523e 0%, #3a4f3c 28%, #374b3a 48%, #344538 66%,
+                    #303e33 80%, #2c372e 92%, #27312a 100%);
+            /* inner drop shadow cast onto the glass by the surrounding bezel so the
+               screen sits inside the tube instead of floating above the frame */
+            box-shadow: inset 0 16px 18px -8px rgba(0,0,0,.62), inset 0 0 12px rgba(0,0,0,.36),
+                        inset 0 -8px 14px -8px rgba(0,0,0,.34);
+        }
+        .screen::before { /* faint extra diagonal band + very soft edge falloff */
+            content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+            border-radius: inherit;
+            background:
+                linear-gradient(113deg, transparent 0 28%, rgba(215,235,220,.022) 32% 35%, transparent 39%),
+                radial-gradient(96% 84% at 50% 47%, transparent 66%, rgba(0,0,0,.1) 90%, rgba(0,0,0,.18) 100%);
+        }
+        .crt-effect { /* horizontal CRT scanlines + gentle vignette, fixed while text scrolls beneath */
+            position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
+            background:
+                repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px),
+                radial-gradient(ellipse at center, transparent 64%, rgba(0,0,0,.12) 90%, rgba(0,0,0,.2) 100%);
+            animation: crt-flicker 4s infinite steps(1);
+        }
+        @keyframes crt-flicker {
+            0%, 100% { opacity: 1; } 48% { opacity: .97; } 50% { opacity: .93; } 52% { opacity: 1; }
+        }
+        @keyframes crt-on {
+            0% { transform: scaleY(.006); filter: brightness(4); opacity: .4; }
+            55% { transform: scaleY(1.02); filter: brightness(1.6); opacity: 1; }
+            100% { transform: scaleY(1); filter: brightness(1); }
+        }
+        .screen:not(.off) #terminal { animation: crt-on .5s ease-out; }
+
+        /* ---- terminal text + inline prompt (input lives at the end of the scrollback) ---- */
+        #terminal {
+            height: min(60vh, 540px); overflow-y: auto; overscroll-behavior: contain;
+            padding: 22px 26px 26px; position: relative; z-index: 1;
+            color: var(--phos); font-size: clamp(14px, 1.6vw, 17px); line-height: 1.5;
+            letter-spacing: .015em; text-shadow: 0 0 3px var(--phos-glow), 0 0 11px rgba(20,180,50,.14);
+        }
+        /* Custom scrollbar for WebKit/Blink. Do NOT set scrollbar-color/width on
+           #terminal itself: Chromium then drops the ::-webkit-scrollbar rules. */
+        #terminal::-webkit-scrollbar { width: 12px; }
+        #terminal::-webkit-scrollbar-track { background: transparent; margin: 16px 0; }
+        #terminal::-webkit-scrollbar-thumb {
+            background: rgba(54, 223, 67, .45);
+            border: 3px solid transparent; background-clip: content-box;
+            border-radius: 0;
+        }
+        @supports not selector(::-webkit-scrollbar) {
+            #terminal { scrollbar-width: thin; scrollbar-color: rgba(54, 223, 67, .55) transparent; }
+        }
+        #terminal::-webkit-scrollbar-thumb:hover,
+        #terminal::-webkit-scrollbar-thumb:active { background: rgba(54, 223, 67, .75); background-clip: content-box; }
+        #terminal::-webkit-scrollbar-corner { background: transparent; }
         #canvas-container { margin-bottom: 1em; }
         #canvas-container canvas { display: block; max-width: 100%; height: auto; }
         #status-bar {
-            position: sticky; top: 0; z-index: 2;
+            position: sticky; top: -22px; z-index: 2;
             white-space: pre-wrap; overflow-wrap: anywhere;
-            padding: 0.35em 0.5em; margin-bottom: 0.5em;
-            border-bottom: 1px solid; background: Canvas;
+            padding: 8px 26px; margin: 0 -26px 12px;
+            background: var(--phos); color: #04140a; text-shadow: none;
         }
-        #output {
-            white-space: pre-wrap;
-        }
+        #output { white-space: pre-wrap; }
+        #output img { display: block; max-width: 100%; height: auto; margin: .75em 0; }
         .if-fg-black { color: var(--if-black); } .if-bg-black { background-color: var(--if-black); }
         .if-fg-red { color: var(--if-red); } .if-bg-red { background-color: var(--if-red); }
         .if-fg-green { color: var(--if-green); } .if-bg-green { background-color: var(--if-green); }
@@ -36,29 +200,93 @@
         .if-fg-darkgray { color: var(--if-darkgray); } .if-bg-darkgray { background-color: var(--if-darkgray); }
         .if-bold { font-weight: bold; }
         .if-italic { font-style: italic; }
-        .if-fixed { font-family: monospace; }
+        .if-fixed { font-family: inherit; }
         .if-reverse { filter: invert(1); }
-        #output img { display: block; max-width: 100%; height: auto; margin: 0.75em 0; }
-        #controls { position: fixed; bottom: 0; left: 0; right: 0; padding: 0.5em 1em; background: Canvas; }
-        #controls form { display: flex; gap: 0.5em; }
-        #controls input { flex: 1; }
-        #choices { display: flex; flex-wrap: wrap; gap: 0.5em; margin-bottom: 0.5em; }
+
+        /* prompt line sits right where the output ends — no fixed bottom bar */
+        #controls { margin-top: .1em; }
+        #form { display: flex; align-items: baseline; gap: .45em; }
+        .prompt { flex: none; }
+        #input {
+            flex: 1; min-width: 0; font: inherit; color: inherit;
+            background: transparent; border: 0; outline: none; padding: 0;
+            caret-color: var(--phos); text-shadow: inherit;
+        }
+        #input::placeholder { color: transparent; text-shadow: none; opacity: 0; }
+        #choices { display: flex; flex-direction: column; align-items: flex-start; gap: .15em; margin-bottom: .35em; }
+        #choices .choice-btn {
+            font: inherit; text-align: left; cursor: pointer; padding: 0 .3em;
+            color: inherit; background: transparent; border: 0;
+        }
+        #choices .choice-btn:hover, #choices .choice-btn:focus-visible {
+            background: var(--phos); color: #04140a; text-shadow: none; outline: none;
+        }
         .hidden { display: none !important; }
+
+        /* ---- powered off: glass goes dark but keeps its reflections and scanlines ---- */
+        .screen.off {
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.07) 50%, rgba(255,255,255,.13) 62%),
+                linear-gradient(45deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.2) 40%, rgba(0,0,0,.11) 50%, rgba(0,0,0,0) 62%),
+                radial-gradient(90% 85% at 52% 47%, #121a15 0%, #0c110e 55%, #050806 100%);
+        }
+        .screen.off #terminal { visibility: hidden; animation: none; }
+        .screen.off::before { opacity: .9; }
+        .screen.off .crt-effect { display: none; } /* scanlines only while the tube is on */
+
+        @media (max-width: 640px) {
+            body { padding: 12px 6px 20px; }
+            .machine { padding: 14px 12px 10px; border-radius: 16px 16px 14px 14px; }
+            .bezel { padding: 10px; border-radius: 24px; }
+            .tube { padding: 8px; border-radius: 14px; }
+            .screen { border-radius: 6px; }
+            #terminal { height: 54vh; padding: 16px 16px 20px; }
+            #status-bar { top: -16px; padding: 8px 16px; margin: 0 -16px 12px; }
+            .brand { font-size: 10px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .crt-effect, .screen:not(.off) #terminal { animation: none; }
+        }
     </style>
 </head>
 
 <body>
-    <div id="canvas-container" class="hidden">
-        <canvas id="main-canvas" width="1024" height="1024"></canvas>
-    </div>
-    <div id="status-bar" class="hidden"></div>
-    <div id="output"></div>
-    <div id="controls">
-        <div id="choices" class="hidden"></div>
-        <form id="form">
-            <input type="text" id="input" autofocus autocomplete="off" placeholder="Type a command..." />
-            <button type="submit">Send</button>
-        </form>
+    <div class="machine" id="game-container">
+        <div class="bezel">
+            <div class="tube">
+            <div class="screen" id="screen">
+                <div id="terminal">
+                    <div id="canvas-container" class="hidden">
+                        <canvas id="main-canvas" width="1024" height="1024"></canvas>
+                    </div>
+                    <div id="status-bar" class="hidden"></div>
+                    <div id="output"></div>
+                    <div id="controls">
+                        <div id="choices" class="hidden"></div>
+                        <form id="form">
+                            <span class="prompt" aria-hidden="true">&gt;</span>
+                            <input type="text" id="input" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a command..." aria-label="Command" />
+                        </form>
+                    </div>
+                </div>
+                <div class="crt-effect" aria-hidden="true"></div>
+            </div>
+            </div>
+        </div>
+        <div class="machine-bottom">
+            <div class="power-wrap">
+                <span class="power-well">
+                    <button id="power-btn" type="button" title="Power" aria-label="Power" aria-pressed="false">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                            <path d="M8 2.2v5.4"/>
+                            <path d="M4.7 4.4a5.2 5.2 0 1 0 6.6 0"/>
+                        </svg>
+                    </button>
+                </span>
+                <span id="power-led" class="led on" aria-hidden="true"></span>
+            </div>
+            <div class="brand">OREGON Z-MACHINE</div>
+        </div>
     </div>
     <audio id="music-player" loop></audio>
     <audio id="sound-player"></audio>
@@ -1163,6 +1391,65 @@
     }
 })();
 
+    </script>
+    <script>
+        // EXPERIMENT glue: keep the inner CRT scrolled to the live prompt line,
+        // and wire the bezel power switch. The shared shell's scrollToBottom()
+        // only knows about the window / #output, so do it for #terminal here.
+        (function () {
+            var terminal = document.getElementById('terminal');
+            var input = document.getElementById('input');
+            var screenEl = document.getElementById('screen');
+            var powerBtn = document.getElementById('power-btn');
+            var powerLed = document.getElementById('power-led');
+            if (!terminal || !screenEl) return;
+
+            function scrollToPrompt() {
+                window.requestAnimationFrame(function () {
+                    terminal.scrollTop = terminal.scrollHeight;
+                });
+            }
+            if (typeof MutationObserver === 'function') {
+                var observer = new MutationObserver(scrollToPrompt);
+                observer.observe(terminal, { childList: true, subtree: true, characterData: true });
+            }
+            if (input && typeof input.addEventListener === 'function') {
+                input.addEventListener('focus', scrollToPrompt);
+            }
+            scrollToPrompt();
+
+            // Classic terminal: Return always submits. In the shared shell this
+            // is native form submission, but in sandboxed previews (iframe
+            // without allow-forms) Chromium blocks that; dispatching the submit
+            // event runs the shell's onsubmit handler either way.
+            if (input && typeof input.addEventListener === 'function') {
+                input.addEventListener('keydown', function (e) {
+                    var isEnter = e.key === 'Enter' || e.keyCode === 13;
+                    if (!isEnter || e.defaultPrevented || e.isComposing) return;
+                    var form = document.getElementById('form');
+                    if (!form) return;
+                    e.preventDefault();
+                    form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+                });
+            }
+
+            if (powerBtn) {
+                powerBtn.addEventListener('click', function () {
+                    var off = screenEl.classList.toggle('off');
+                    document.getElementById('power-led').classList.toggle('on', !off);
+                    powerBtn.setAttribute('aria-pressed', off ? 'true' : 'false');
+                    if (input) {
+                        input.disabled = off;
+                        if (off) {
+                            input.blur();
+                        } else {
+                            input.focus();
+                            scrollToPrompt();
+                        }
+                    }
+                });
+            }
+        })();
     </script>
 </body>
 
