@@ -60,7 +60,7 @@ You are standing in front of a door.
 if-lang is designed to make writing text-based games simple and enjoyable—even if you have never written code before.
 
 {{< cards >}}
-    {{< card url="/docs/" >}}
+    {{< card url="/blog/why-if-uses-mpl-2/" >}}
         **Free and Open Source**
         ![Open Source](/img/icons/open-source.svg)
         Released under the Mozilla Public License 2.0 (MPL-2.0). Free for personal and commercial games.
@@ -71,7 +71,7 @@ if-lang is designed to make writing text-based games simple and enjoyable—even
         if-lang's line-based syntax is designed to be fast to write and easy to read.
         Get started within minutes.
     {{< /card >}}
-    {{< card url="/docs/deployment/mud/" >}}
+    {{< card url="/blog/write-once-play-everywhere/" >}}
         **Play Anywhere**
         ![Play Anywhere](/img/icons/cross-platform.svg)
         Run your story in the terminal, in a browser, on retro Z-Machine/Glulx players, or as a multiplayer MUD.
