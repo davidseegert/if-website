@@ -27,8 +27,7 @@ title: if-lang — A Language for Interactive Fiction
 
 The syntax is designed to be fast to type and easy to read. Regular text gets printed. Objects are declared with `@` and commands are defined with `!`.
 
-~~~
-' data/rooms/entrance.if
+{{< code-window title="data/rooms/entrance.if" >}}
 You are standing in front of a door.
 
 @ door
@@ -41,7 +40,7 @@ You are standing in front of a door.
             : goto #hallway
         ~
             The door is locked. You need a key to open it.
-~~~
+{{< /code-window >}}
 
 <div class="button-group">
 {{< button-primary url="/playground/" >}}
@@ -86,7 +85,7 @@ if-lang is designed to make writing text-based games simple and enjoyable—even
 
 Run your game in any browser, on retro Z-Machine players, or compile down to C to build for nearly any device.
 
-![](img/compile.jpg)
+{{< if-targets >}}
 
 {{< /section >}}
 
@@ -100,7 +99,7 @@ Run your game in any browser, on retro Z-Machine players, or compile down to C t
 
 {{< ai-parser-demo >}}
 
-{{< button-primary url="/docs/reference/if-ai/" >}}
+{{< button-primary url="/docs/reference/if-ai/" variant="light" >}}
     Read the IF-AI docs
 {{< /button-primary >}}
 
