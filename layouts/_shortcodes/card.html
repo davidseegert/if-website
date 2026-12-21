@@ -1,3 +1,13 @@
+{{- $url := .Get "url" -}}
+{{- if $url -}}
+<a class="card" href="{{ $url }}">
+{{- else -}}
 <div class="card">
+{{- end -}}
     {{ .Inner | strings.TrimSpace | .Page.RenderString }}
+{{- if $url -}}
+<span class="card-more">Learn more <span aria-hidden="true">&rarr;</span></span>
+</a>
+{{- else -}}
 </div>
+{{- end -}}

@@ -185,6 +185,10 @@ An object's `$_location` is a parent pointer, so any object can sit inside any o
 
 Scope follows the parent chain: the key is reachable only while the chest is open (`$open false` seals its contents) and the chest itself is in scope. Move objects at runtime with `: object_move @silver_key @chest` (or `: player_take @silver_key` to take it out), and inspect the tree with `object_parent`, `object_inside`, `object_count`, `object_children_print`, and `object_children`. Note `< parent` remains inheritance (*is like*), never placement (*is inside*).
 
+`object_moved <@obj>` reports whether an object's current direct parent differs from its authored initial location (its `$ _location` default, else its defining room, else `#_hidden`). Moving a container does not mark its contents as moved. `object_describe <@obj>` prints an object's description using the same full section execution as typing its name alone, with no visibility/filtering logic of its own.
+
+To automatically print room occupants after each room description, set `$ _describe_room_objects true` (all visible direct occupants) and/or `$ _describe_dropped_objects true` (only direct occupants with `object_moved` true) in `config.if`. The scaffold project enables `_describe_dropped_objects`. Auto-descriptions print one blank line before the block (none when nothing is described) and fall back to the object's display name when its description renders nothing.
+
 ## Global Objects
 
 Global objects live in `data/objects/` (or `data/objects.if`) and serve either as reusable templates (`< furniture`) or as shared objects moved between rooms with `: object_move @item #room`:

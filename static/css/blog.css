@@ -257,11 +257,18 @@
 }
 
 .blog-post-card-more {
+    align-self: flex-start;
     margin-top: auto;
     padding-top: 0.5rem;
     font-size: 0.9rem;
     font-weight: 500;
     color: #111;
+    text-decoration: none;
+}
+
+.blog-post-card-more:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .blog-overview-empty {

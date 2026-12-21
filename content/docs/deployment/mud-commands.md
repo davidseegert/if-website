@@ -22,7 +22,7 @@ keywords:
 
 # Multiplayer MUD Commands
 
-When running in multiplayer MUD mode, the engine automatically enables social commands for talking, emoting, whispering, and trading with other online players—plus script words (`mud_*`) you can call inside `.if` files.
+In multiplayer MUD mode, the parser provides built-in shortcuts for `say`, `'`/`do`, and `@user`/`whisper`. Other actions such as `give`, `online`, and account commands need to be exposed by your game as normal `!` commands that call the script words (`mud_*`) below. Item giving has no built-in shareable/bound item flags today; gate it in your command scripts or by simply not exposing a give command.
 
 ## 1. Chat and Roleplay
 
@@ -68,7 +68,7 @@ Bob sees: `Alice whispers: Meet me at the tavern in five minutes.`
 
 ### `give <player> <item> [amount]`
 
-Transfers an item (or a specific stack quantity) from your inventory to another player in the same room:
+`give` is not automatically registered; define a `! give` command in your game that calls `: mud_give ...`. Once exposed, `mud_give` transfers any inventory item/amount to another player in the same room (the game script decides whether particular items or amounts are allowed):
 
 ```text
 > give bob iron_key
@@ -80,7 +80,7 @@ You gave 50 gold_coin to bob.
 
 ## 3. Who Is Online (`online`)
 
-Displays every player currently logged into the MUD server (formerly `users`):
+`online` is not automatically registered; define a `! online` command that calls `: mud_online`. It displays every player currently logged into the MUD server:
 
 ```text
 > online
@@ -102,7 +102,7 @@ While players type `say`, `'`, `whisper`, `give`, and `online`, your `.if` scrip
 | `mud_login` | `: mud_login <user> <password>` — Authenticates and loads the player's room and inventory. |
 | `mud_logout` | `: mud_logout` — Logs out the current user session. |
 | `mud_change_password` | `: mud_change_password <old> <new>` — Updates the current user's password. |
-| `mud_change_username` | `: mud_change_username <new>` — Renames the current account and migrates its save file. |
+| `mud_change_username` | `: mud_change_username <new>` — Renames the current account (files stored lowercase, `_name` keeps requested casing) and migrates its save file. |
 | `mud_delete_user` | `: mud_delete_user <user>` — Deletes a user account and its save state. |
 
 ## 5. Automatic Room Presence & Movement Notices

@@ -73,6 +73,8 @@ In dev builds, `--log [full|misses|inputs]` (with optional `--log-name <name>` a
 
 When you omit `-tags dev`, standalone production binaries (`if-cli`, `if-server`, etc.) register **no developer input commands**, disable `--debug`, and silence debug logs. Players cannot invoke `_save`, `_load`, `_reset`, or inspect variables through user inputs. `if-cli` also omits the static linter (`pkg/lint`) and Language Server (`pkg/lsp`), keeping player executables small.
 
+Even in a dev build that combines `dev` with `embedded`, `--debug` is refused at startup for encrypted games — a soft measure against turning a shipped binary into a cheat engine with one flag. Debug the plain `data/` source with a filesystem dev build instead, and use the `dev` + `embedded` combination (without `--debug`) to test the exact shipped form.
+
 ### Standalone Compiler & Tooling Binaries (`if-lsp`, `if-zcode`, `if-glulx`, `if-c`, `if-js`)
 
 * **Language Server (`if-lsp`)**: For editor integration (`if-vscode`), build a dedicated `if-lsp` binary (`go build -C if-lang -ldflags="-s -w" -o if-lsp ./cmd/if-lsp`) containing only the static indexer and LSP server, and put it on `PATH` (or point `if.languageServer.path` at it). The VS Code extension does not bundle `if-lsp`.

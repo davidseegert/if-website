@@ -151,6 +151,8 @@ In `-tags dev` builds, pass `--debug` to enable live inspection and developer sh
 ./if --mud-server --debug
 ```
 
+`--debug` is refused at startup for encrypted (embedded) games — debug the plain `data/` source instead. This stops a shipped dev-capable binary from being turned into a cheat engine with one flag.
+
 ### Commands Enabled by `--debug`
 
 1. **Inspect or mutate variables:**
@@ -208,7 +210,16 @@ Both single (`-game`) and double (`--game`) dashes work across all flags:
 | :--- | :--- | :--- |
 | `-game=<dir>` | `data` | Directory containing your story `.if` files. |
 | `-lang=<code>` | `EN` | Language for system messages (`EN`, `DE`, etc.). |
-| `-port=<num>` | `8080` | HTTP port for `--server` and `--mud-server`. |
+| `-port=<num>` | `8080` | HTTP port for `--server` and `--mud-server` (`--mud-server` accepts `off` to disable HTTP). |
+| `-tls-port=<num>` | *(none)* | Optional HTTPS port for `--mud-server` (requires `-tls-cert` and `-tls-key`); HTTP and HTTPS can run together. |
+| `-tls-cert=<path>` | *(none)* | PEM TLS certificate for `--mud-server -tls-port`. |
+| `-tls-key=<path>` | *(none)* | PEM TLS private key for `--mud-server -tls-port`. |
+| `-trust-proxy` | `false` | Trust `X-Forwarded-Proto` from a reverse proxy for `Secure` cookies/HSTS in `--mud-server`. |
+| `-session-timeout=<dur>` | `30m` | Idle timeout before `--mud-server` closes, flushes, and removes a session. |
+| `-set-password <user> <pass>` | — | Reset an existing MUD account password and exit (`--mud-server` only; place other flags before this; invalidates live sessions for that user). |
+| `-set-name <user> <new-name>` | — | Rename an existing MUD account/display name and exit (`--mud-server` only; files stay lowercase, `_name` keeps casing; invalidates live sessions for that user). |
+| `-timeout=<dur>` | `10s` | Per-request HTTP timeout for `--mud-client`. |
+| `-insecure` | `false` | Skip TLS certificate verification in `--mud-client` (self-signed development certs only). |
 | `-test-dir=<dir>` | `test` (next to `data`) | Folder scanned for `.iftest` files by `--test`. |
 | `--cmd <text>` | *(interactive)* | Execute a single command turn and exit (auto-resumes session). |
 | `--session <name>` | `_current` | Named save session file (`save/<game>/<name>.if`). |

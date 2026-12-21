@@ -121,6 +121,7 @@ $ visits 0
 * **`^ _enter`** runs on initial game start / `reset` (before the room description) and after `goto` switches into the room (before the room body runs).
 * **`^ _exit`** runs on the old room right before `goto` leaves it for a valid destination room.
 * **`look`** and **`load`** re-run the room body *without* triggering `_enter` or `_exit`.
+* Every room render (start/reset, `goto`, and `look`) also runs the global look pipeline: `^ _before_look` → room body → auto-descriptions (`_describe_room_objects` / `_describe_dropped_objects`) → `^ _after_look`.
 * Room files can also define any other room-scoped `^ helper` words.
 
 ## Display Names (`$ _name`)

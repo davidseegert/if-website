@@ -89,7 +89,7 @@ You can hide options dynamically by putting `? <condition>` at the end of the op
 
 * **Variable scoping:** Use `$var` / `$$var` to store persistently or `&var` for a temporary variable.
 * **Optional ranges (`:min..max`):** For `<number>` and `<float>`, bounds are optional (and can be one-sided like `:1..` or `:..100`, or reference `$var`/`&var`). Invalid input keeps waiting until a valid value is entered.
-* **Passwords (`<password>`):** Input is masked in MUD/web clients (`<# password_mode #>`), never written to session logs, and hashed directly with salted SHA-512 before storing.
+* **Passwords (`<password>`):** Input is masked in MUD/web clients (`<# password_mode #>`), never written to session logs, and pre-hashed with SHA-512. MUD account words then store it using PBKDF2-HMAC-SHA256 with a unique random salt per player (`_salt`/`_hash` in the user's account file).
 * **Inline prompt:** Any text after `<...>` is printed as the prompt; omit it if you don't need prompt text.
 
 ## Web & Choice Button Integration

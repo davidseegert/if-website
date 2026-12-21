@@ -203,6 +203,8 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 | `object_children_print` | Prints `@obj`'s direct children, one per line (like `player_inventory_print` for containers), using display names (`$ _name` or humanized fallback). Prints the `_message_contents_empty` config text when empty; unset means silent. | `object_children_print <@obj>` → (void) |
 | `object_children` | Pushes refs to all direct children (first child on top) for `%var` loops — `%var` pops the whole stack into its snapshot: `%item object_children @chest` with `: player_take $item` in the body takes everything. Pushes nothing when empty. Bare name = stack (default). | `object_children <@obj>` → `<child>...` |
 | `objects_here` | Pushes refs to every direct occupant of the current room (state-placed, authored `$ _location` default, or room-local home), first on top, sorted by display name. Inventory items, hidden objects, and objects inside containers do not match. Pushes nothing when the room is empty. | `objects_here` → `<obj>...` |
+| `object_moved` | Pushes `true` when the object's current direct parent differs from its authored initial location (`$ _location` default, else defining room, else `#_hidden`). Direct-parent only: moving a container does not mark its contents moved. Errors on undefined refs. | `object_moved <@obj>` → `<bool>` |
+| `object_describe` | Prints the object's description using the same full section execution as typing the object's name alone, with no visibility/filtering logic of its own. Errors on undefined refs. | `object_describe <@obj>` → (void) |
 
 ### Interactive Input
 

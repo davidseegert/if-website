@@ -16,6 +16,18 @@ hugo server --disableFastRender
 hugo --minify
 ```
 
+## Deployment (GitHub Pages)
+
+`.github/workflows/hugo.yaml` builds the site with the pinned Hugo version on every push to `main` and deploys it to GitHub Pages. It is safe to commit while this repo is still private: the build job validates the site, and the deploy job is skipped until the repo is public (or a manual *workflow_dispatch* run with `deploy` checked, on a plan that allows publishing private Pages sites).
+
+One-time launch steps when the project goes public:
+
+1. **Settings → Pages**: source is set to *GitHub Actions* automatically by the workflow (`enablement: true`); set the custom domain to `if-lang.org` there. Do not add `static/CNAME` before this — `if-lang.org` still points at the old Kasserver hosting, and a `CNAME` in the artifact would make Pages claim the domain prematurely.
+2. **DNS** (at the registrar/DNS host for `if-lang.org`): remove the Kasserver records, then point the apex at GitHub Pages (`A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and `www` as a `CNAME` to `davidseegert.github.io`.
+3. Push to `main` (or re-run the workflow); the deploy job publishes to `https://if-lang.org/`, and GitHub provisions HTTPS once DNS resolves to it.
+
+Until step 2, the site is previewable at `https://davidseegert.github.io/if-website/` after a manual deploy — the workflow passes that URL as `--baseURL`, overriding `baseURL` in `hugo.toml` (which stays `https://if-lang.org/` for non-Pages builds).
+
 ## Directory Structure
 
 ```text
@@ -80,10 +92,10 @@ The URL slug is the folder name under `content/demos/`. Current demos:
 | `/demos/neon-rain/` | `content/demos/neon-rain/` | `static/demos/neon-rain/play/` (WASM) |
 | `/demos/rabenstein/` | `content/demos/rabenstein/` | `static/demos/rabenstein/play/` (direct JS + illustrated scenes) |
 | `/demos/visual-novel/` | `content/demos/visual-novel/` | `static/demos/visual-novel/play/` (direct JS + custom canvas UI) |
-| `/demos/cloak-of-darkness/` | `content/demos/cloak-of-darkness/` | `static/demos/cloak-of-darkness/play/` (direct JS) |
+| `/demos/cloak-of-darkness/` | `content/demos/cloak-of-darkness/` | `static/demos/cloak-of-darkness/play/` (Z-machine `.z5` + `z-machine.js`) |
 | `/demos/oregon/` | `content/demos/oregon/` | `static/demos/oregon/play/` (direct JS) |
 
-The browser `file://` base64 fallback (`if-wasm.b64.js`) is intentionally not copied — the site serves the build over HTTP(S) and loads `if-wasm.wasm` directly. Neon Rain is the only WASM demo; the other demos ship compiled ES5 JavaScript.
+The browser `file://` base64 fallback (`if-wasm.b64.js`) is intentionally not copied — the site serves the build over HTTP(S) and loads `if-wasm.wasm` directly. Neon Rain is the only WASM demo; Cloak of Darkness runs a compiled Z-machine story (`story.z5`) in the dependency-free `z-machine.js` interpreter, and the other demos ship compiled ES5 JavaScript.
 
 ## License
 

@@ -43,6 +43,27 @@ Each turn follows this exact sequence:
 8. **`^ _after_known_command`** / **`^ _after_unknown_command`** — Runs immediately after the command or unknown-command message finishes.
 9. **`^ _after_output`** — Runs at the very end of the turn, right before temporary `&` variables are cleared.
 
+## Room Look Callbacks (`^ _before_look` / `^ _after_look`)
+
+These global callbacks wrap every room render ("look" pipeline): initial game start/reset, `goto`, and explicit `look`:
+
+1. `^ _before_look`
+2. room body
+3. auto-descriptions (`_describe_room_objects` / `_describe_dropped_objects`)
+4. `^ _after_look`
+
+If a room body triggers `goto`, the old room's auto-descriptions and `^ _after_look` run before leaving, so `_before_look` / `_after_look` stay paired.
+
+Example: list only objects that were moved/dropped into the current room, using the primitive words:
+
+```text
+' data/words/_look.if
+^ _after_look
+    %item objects_here
+        ? object_moved $item
+            : object_describe $item
+```
+
 ## Status Line Callback (`^ _status`)
 
 * **`^ _status`**: Optional hook that produces the game's status line. It runs before each input prompt (after `^ _before_input`), and after `_load`/restore/reset flows via the next prompt. Its text goes to the target's status destination instead of the main transcript:

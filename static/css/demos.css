@@ -108,7 +108,7 @@
 
 .demo-card-target {
     position: absolute;
-    top: 0.8rem;
+    bottom: 0.8rem;
     left: 0.8rem;
     z-index: 1;
     display: inline-block;
@@ -152,17 +152,16 @@
 }
 
 .demo-card-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
+    align-self: flex-start;
     margin-top: auto;
     padding-top: 0.35rem;
     color: #111;
     font-size: 0.95rem;
     font-weight: 600;
+    text-decoration: none;
 }
 
-.demo-card-link:hover .demo-card-more {
+.demo-card-more:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
 }

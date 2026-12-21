@@ -104,7 +104,7 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | :--- | :--- | :--- |
 | `_id` | 8-char hash fallback | Stable game identifier (sanitized). Used as the browser storage namespace (`if:<id>:...`) and available to scripts as `$_id`. Set `$ _id "my-game"` in `config.if` to keep saves/session data isolated on shared origins. |
 | `_title` | `"New Adventure"` | Game title used by web/config metadata. |
-| `_start_room` | `"#_main"` | Initial room loaded when starting or resetting (`#_login` in MUD mode). |
+| `_start_room` | `"#_main"` | Global initial room loaded when starting or resetting. In MUD mode the default is `#_login` only when `_start_room` is unset; if explicitly configured, MUD mode honors the configured room. |
 | `_language` | `"EN"` | Default i18n message language (`EN`, `DE`, etc.). |
 | `_prompt` | `"> "` | Prompt displayed before player input. |
 | `_status` | unset (`false`) | C89 and Go plain-text targets only: set to `true` to run `^ _status` and print its output as a regular line before each prompt. Unset or any value other than `true` skips the callback entirely. Z-Machine, Glulx, and JS always use their native status destinations when `^ _status` is defined. |
@@ -121,6 +121,8 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | `_message_ambiguous` | (unset — falls back to `_message_unknown_command`) | Message printed when two or more distinct objects tie for a command. `&_objects` = comma-separated names, `&_command` = matched verb (empty for a bare object name). |
 | `_message_ai_resolved` | (unset — silent) | Optional message printed when AI intent resolution maps player input to a canonical command (`&_command` = resolved `.if` command). |
 | `_tags` | `true` | Enables `<# ... #>` output commands (colour/style presentation, engine tags such as choices, and web/media annotations). Set `false` (or pass `--tags=false`) for clean plain output. |
+| `_describe_room_objects` | `false` | When `true`, every room render (start/reset, `goto`, `look`) prints one blank line followed by descriptions of all visible direct occupants of the current room (same order as `objects_here`). Empty descriptions fall back to the object display name. |
+| `_describe_dropped_objects` | `false` (scaffold sets `true`) | When `true`, every room render prints one blank line followed by descriptions of direct room occupants whose current parent differs from their authored initial location (`object_moved`). If both describe flags are true, each object prints once. No blank line is printed when nothing is described. |
 
 ### Executable Messages (`_message_*`)
 

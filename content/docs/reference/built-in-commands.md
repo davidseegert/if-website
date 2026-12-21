@@ -32,7 +32,7 @@ These work automatically without adding anything to `data/commands.if`:
 | `<object>` (single word) | Typing the name of an object in the room or inventory prints its top-level description (unless overridden by a command). |
 | `room` | Prints `_message_current_room` from `config.if` (for example `"ROOM: $_room .. ."` → `ROOM: #kitchen.`). Silent when that key is unset. |
 
-*(In multiplayer MUD mode, `say`, `'` / `do`, `whisper` / `@player`, `give`, and `online` are also registered automatically—see [MUD Commands]({{< ref "docs/deployment/mud-commands.md" >}}).)*
+*(In multiplayer MUD mode, the parser automatically handles `say`, `'` / `do`, and `@player` whispers. `give`, `online`, and account commands are script words (`mud_give`, `mud_online`, etc.) that your game exposes as normal `!` commands—see [MUD Commands]({{< ref "docs/deployment/mud-commands.md" >}}).)*
 
 ## 2. Standard Commands (`data/commands.if`)
 

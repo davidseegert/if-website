@@ -59,7 +59,7 @@ project/
 │       └── slot_1.if        # Named save slot created by : save slot_1
 ├── users/                   # User accounts (MUD multiplayer mode only)
 │   └── data/                # Accounts for the 'data' game folder
-│       └── player1          # Salted SHA-512 password hash
+│       └── player1          # Lowercase account record (_name, _salt, _hash, _created, _last_login)
 ├── i18n/                    # System message translations
 │   ├── en.json
 │   └── de.json
@@ -144,12 +144,14 @@ $ _message_unknown_command "No command recognized."
 $ _message_empty_input ""
 $ _message_inventory_empty "Inventory is empty."
 $ _tags true
+$ _describe_room_objects false
+$ _describe_dropped_objects true
 $ _status true
 ```
 
 #### `data/words.if` and `data/words/`
 
-Contains custom reusable scripting words defined with `^ name` (for instance, `^ heal` lets scripts call `: heal`), as well as optional leading-underscore lifecycle hooks (`^ _load`, `^ _status`, `^ _before_input`, `^ _after_input`, `^ _before_output`, `^ _after_output`, and command hooks) that the engine invokes automatically during the game loop. Filenames inside `data/words/` are purely organizational; normal `^` words can also be scoped locally inside rooms and `@ objects`. See [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
+Contains custom reusable scripting words defined with `^ name` (for instance, `^ heal` lets scripts call `: heal`), as well as optional leading-underscore lifecycle hooks (`^ _load`, `^ _status`, `^ _before_input`, `^ _after_input`, `^ _before_output`, `^ _after_output`, `^ _before_look`, `^ _after_look`, and command hooks) that the engine invokes automatically during the game loop. Filenames inside `data/words/` are purely organizational; normal `^` words can also be scoped locally inside rooms and `@ objects`. See [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
 
 #### `data/server/`
 

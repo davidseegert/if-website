@@ -10,18 +10,34 @@
             --if-black: #000000; --if-red: #cc3333; --if-green: #2e9a4a; --if-yellow: #c99700;
             --if-blue: #3366cc; --if-magenta: #b33fc4; --if-cyan: #0e8a9c; --if-white: #ffffff;
             --if-lightgray: #c0c0c0; --if-mediumgray: #808080; --if-darkgray: #404040;
+            --term-bg: #14110c; --term-fg: #d9c89e; --term-dim: #8f8264;
         }
-        body { margin: 0 0 4.5em 0; padding: 1em; }
+        html { min-height: 100%; background: var(--term-bg); color-scheme: dark; }
+        body {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: calc(80ch + 2rem);
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0 auto;
+            padding: 1rem;
+            color: var(--term-fg);
+            background: var(--term-bg);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 15px;
+            line-height: 1.45;
+        }
+        #controls input, #controls button { font-family: inherit; }
         #canvas-container { margin-bottom: 1em; }
         #canvas-container canvas { display: block; max-width: 100%; height: auto; }
         #status-bar {
-            position: sticky; top: 0; z-index: 2;
             white-space: pre-wrap; overflow-wrap: anywhere;
-            padding: 0.35em 0.5em; margin-bottom: 0.5em;
-            border-bottom: 1px solid; background: Canvas;
+            padding: 0.35em 0; margin-bottom: 0.5em;
+            border-bottom: 1px solid var(--term-dim); background: var(--term-bg);
         }
         #output {
             white-space: pre-wrap;
+            overflow-wrap: anywhere;
         }
         .if-fg-black { color: var(--if-black); } .if-bg-black { background-color: var(--if-black); }
         .if-fg-red { color: var(--if-red); } .if-bg-red { background-color: var(--if-red); }
@@ -39,9 +55,34 @@
         .if-fixed { font-family: monospace; }
         .if-reverse { filter: invert(1); }
         #output img { display: block; max-width: 100%; height: auto; margin: 0.75em 0; }
-        #controls { position: fixed; bottom: 0; left: 0; right: 0; padding: 0.5em 1em; background: Canvas; }
-        #controls form { display: flex; gap: 0.5em; }
-        #controls input { flex: 1; }
+        #controls {
+            padding: 0;
+            background: var(--term-bg);
+        }
+        #controls form { display: flex; gap: 0; align-items: baseline; }
+        #controls form::before { content: "> "; white-space: pre; }
+        #controls input {
+            flex: 1; min-width: 0;
+            padding: 0;
+            color: inherit;
+            background: transparent;
+            border: 0;
+            outline: none;
+            font: inherit;
+            line-height: inherit;
+            caret-color: var(--term-fg);
+        }
+        #controls input::placeholder { color: transparent; }
+        #controls input::selection { color: var(--term-bg); background: var(--term-fg); }
+        #controls button { display: none; }
+        #choices button {
+            padding: 0.3em 0.7em;
+            color: inherit;
+            background: transparent;
+            border: 1px solid var(--term-dim);
+            cursor: pointer;
+        }
+        #choices button:hover { border-color: currentColor; }
         #choices { display: flex; flex-wrap: wrap; gap: 0.5em; margin-bottom: 0.5em; }
         .hidden { display: none !important; }
     </style>
@@ -56,8 +97,7 @@
     <div id="controls">
         <div id="choices" class="hidden"></div>
         <form id="form">
-            <input type="text" id="input" autofocus autocomplete="off" placeholder="Type a command..." />
-            <button type="submit">Send</button>
+            <input type="text" id="input" autofocus autocomplete="off" spellcheck="false" autocapitalize="off" />
         </form>
     </div>
     <audio id="music-player" loop></audio>
@@ -73,7 +113,13 @@
         };
     </script>
     <script>window.IF_GAME_ID = "cloak-of-darkness";</script>
-    <script src="game.js"></script>
+    <script src="z-machine.js"></script>
+    <script>
+        window.IFGame = ZMachine.createIFGame({
+            id: "cloak-of-darkness",
+            url: "story.z5"
+        });
+    </script>
     <script>
 (function () {
     'use strict';
@@ -1076,10 +1122,7 @@
             };
         }
 
-        document.addEventListener('click', function (e) {
-            if (!gameContainer || !e || !e.target || !gameContainer.contains(e.target)) {
-                return;
-            }
+        document.addEventListener('click', function () {
             if (typeof input.focus === 'function') {
                 input.focus();
             }
