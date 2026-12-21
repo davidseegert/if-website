@@ -1,0 +1,90 @@
+# if-lang
+
+> if-lang is an open-source (MPL-2.0) programming language and toolchain for writing text adventures and interactive fiction. You write your story once in plain-text `.if` files and run or compile it for the terminal, browsers (WebAssembly / ES5 JS), retro Z-Machine and Glulx interpreters, ANSI C89, or a multiplayer MUD.
+
+if-lang is built around the idea that if you can write a story, you can make a game. Its line-oriented, indentation-sensitive syntax uses short punctuation prefixes (`@` objects, `!` commands, `?`/`~` conditionals, `:` instructions, `$` persistent variables, `&` temporary variables) instead of English-heavy keywords. The engine is written in Go with zero external dependencies.
+
+## Quick Start
+
+- [Introduction](https://if-lang.org/docs/): Overview of the language, its philosophy, and what platforms it targets.
+- [Installation](https://if-lang.org/docs/reference/installation/): Install the `if` binary and set up editor integration.
+- [Download](https://if-lang.org/download/): Prebuilt archives for macOS, Windows, Linux, and BSD, plus VS Code/Zed extensions and the `if-ai` sidecar.
+- [Tutorial](https://if-lang.org/docs/tutorial/): A seven-chapter, beginner-friendly escape-room game tutorial.
+- [Quick Reference](https://if-lang.org/docs/quick-reference/): Cheat sheet of syntax, prefixes, instructions, and built-in commands.
+
+## Language Reference
+
+- [File Structure](https://if-lang.org/docs/reference/file-structure/): Project layout and how `data/`, `rooms/`, `objects/`, and `words.if` fit together.
+- [Basic Syntax](https://if-lang.org/docs/reference/basic-syntax/): Comments, indentation, line prefixes, and text output rules.
+- [Rooms](https://if-lang.org/docs/reference/rooms/): Defining rooms and referencing them with `#room`.
+- [Objects](https://if-lang.org/docs/reference/objects/): Declaring in-game objects with `@object` and attaching commands.
+- [Commands](https://if-lang.org/docs/reference/commands/): Defining player verbs with `! command`.
+- [Built-in Commands](https://if-lang.org/docs/reference/built-in-commands/): Default verbs such as `look`, `take`, and inventory handling.
+- [Aliases](https://if-lang.org/docs/reference/aliases/): Synonyms and shorthand for player commands.
+- [Variables](https://if-lang.org/docs/reference/variables/): Persistent `$`, temporary `&`, and scoped variable resolution.
+- [System Variables](https://if-lang.org/docs/reference/system-variables/): Built-in engine variables and their meanings.
+- [Words](https://if-lang.org/docs/reference/words/): Stack interpreter words used on `:` lines (RPN): `goto`, `cls`, `take`, `has`, `set`, `get`, `add`, `sub`, `not`, `eq`, `+`, `-`, `print`, and more.
+- [Conditional Logic](https://if-lang.org/docs/reference/if-else/): `?` / `~` if/else branches.
+- [Loops](https://if-lang.org/docs/reference/loops/): Repetition with `%` and the `%var` iterator loop.
+- [Multiple Choice Input](https://if-lang.org/docs/reference/choices/): Choice menus and prompts for interactive fiction.
+- [Callbacks](https://if-lang.org/docs/reference/callbacks/): Engine hooks such as `^ _before_input`, `^ _after_input`, `^ _before_output`, `^ _after_output`, and `^ _load`.
+- [Savegames](https://if-lang.org/docs/reference/savegames/): Save/load behaviour and where persistent state is stored.
+- [Layouts](https://if-lang.org/docs/reference/layouts/): Customizing the web interface with custom layouts.
+- [Testing (.iftest)](https://if-lang.org/docs/reference/tests/): Automated test scripts for `.if` games.
+- [CLI](https://if-lang.org/docs/reference/cli/): Command-line flags, runtime options, and debugging features.
+- [AI Integration](https://if-lang.org/docs/reference/ai-integration/): Optional protocol for AI-assisted natural-language command resolution.
+- [IF-AI](https://if-lang.org/docs/reference/if-ai/): Setup and configuration for the `if-ai` sidecar binary.
+- [VS Code Extension & Language Server](https://if-lang.org/docs/reference/vscode-lsp/): Syntax highlighting, diagnostics, and the `if-lsp` language server.
+
+## Tutorial
+
+- [Getting Started](https://if-lang.org/docs/tutorial/getting-started/): Install the engine, create a project folder, and launch the game.
+- [Your First Room](https://if-lang.org/docs/tutorial/your-first-room/): Write the opening scene in `rooms/_main.if` and use live hot reloading.
+- [Adding Objects](https://if-lang.org/docs/tutorial/adding-objects/): Add a desk and inspectable drawer.
+- [Adding Commands](https://if-lang.org/docs/tutorial/adding-commands/): Open and close the drawer and track its state with variables.
+- [Logic and State](https://if-lang.org/docs/tutorial/adding-logic/): Hide a key with conditionals and inventory commands.
+- [Connecting Rooms](https://if-lang.org/docs/tutorial/adding-rooms/): Add a locked door, connect rooms, and complete the escape.
+- [Next Steps](https://if-lang.org/docs/tutorial/publishing/): Patterns, debugging tips, and sharing your game.
+
+## Deployment & Targets
+
+- [Deployment Overview](https://if-lang.org/docs/deployment/): Choosing the right target and an overview of all build outputs.
+- [CLI & Encryption](https://if-lang.org/docs/deployment/cli/): Terminal executables and AES-256-GCM encrypted embedded assets.
+- [Web Server (HTML)](https://if-lang.org/docs/deployment/server/): Hosted single-player games with a multimedia web frontend.
+- [Web Customization](https://if-lang.org/docs/deployment/server-customization/): Replacing HTML, CSS, and media assets to brand your game.
+- [WebAssembly (WASM)](https://if-lang.org/docs/deployment/wasm/): Serverless browser apps that save progress to `localStorage`.
+- [ES5 JavaScript (UMD)](https://if-lang.org/docs/deployment/js/): Standalone zero-dependency ES5 output for browsers, Node.js, and embedded engines.
+- [Z-Machine (.z5 / .z8)](https://if-lang.org/docs/deployment/zcode/): Compile stories to standard Z-code playable in Frotz, Gargoyle, and web interpreters.
+- [Glulx 3.1.2 (.ulx)](https://if-lang.org/docs/deployment/glulx/): 32-bit Glulx binaries with Unicode and floating-point support.
+- [ANSI C89 Native](https://if-lang.org/docs/deployment/c/): Transpile single-player stories to portable C89 source.
+- [Multiplayer MUD](https://if-lang.org/docs/deployment/mud/): Persistent multiplayer server with shared rooms, chat, emotes, and trading.
+- [MUD Commands](https://if-lang.org/docs/deployment/mud-commands/): Communicating and trading with other players in the MUD.
+- [Tags](https://if-lang.org/docs/deployment/tags/): Output tags for colours, styles, layout, multimedia, and web extensions.
+- [Build Flags & Release Modes](https://if-lang.org/docs/deployment/build-flags/): Build tags (`dev`, `embedded`) and production hardening.
+- [Target Compatibility & Limits](https://if-lang.org/docs/deployment/compatibility/): Feature matrix and runtime limits across all targets.
+
+## Blog & Articles
+
+- [Blog](https://if-lang.org/blog/): Articles on the engine, language design, and AI workflows.
+- [Write Once, Play Everywhere!](https://if-lang.org/blog/write-once-play-everywhere/): How one folder of `.if` files becomes a terminal game, browser app, story file, or shared online world.
+- [How the Parser Works](https://if-lang.org/blog/how-the-parser-works/): How player input becomes an object command.
+- [AI-Assisted Parsing with IF-AI](https://if-lang.org/blog/ai-assisted-parsing-with-if-ai/): Optional fail-open AI command resolution via a small sidecar.
+- [Testing Games with AI Agents](https://if-lang.org/blog/testing-games-with-agents/): Using `--session`, `--cmd`, and `--log misses` to let coding agents playtest games.
+- [Why IF Uses MPL-2.0](https://if-lang.org/blog/why-if-uses-mpl-2/): Licensing: your game is yours, the engine stays open.
+- [Hello World](https://if-lang.org/blog/hello-world/): The origin story of the project.
+
+## Demos & Playground
+
+- [Demos](https://if-lang.org/demos/): Complete interactive fiction games built with if-lang and playable in the browser.
+- [Playground](https://if-lang.org/playground/): Try if-lang in the browser without installing anything.
+
+## Optional
+
+- [if-lang repository](https://github.com/davidseegert/if-lang): Engine, compilers, and CLI source code (Go, MPL-2.0).
+- [if-demos repository](https://github.com/davidseegert/if-demos): Source projects for the playable demo games.
+- [if-ai repository](https://github.com/davidseegert/if-ai): Stateless AI intent-resolver sidecar binary.
+- [if-vscode repository](https://github.com/davidseegert/if-vscode): VS Code extension with syntax highlighting and LSP client.
+- [if-zed repository](https://github.com/davidseegert/if-zed): Zed extension with Tree-sitter highlighting and symbol outline.
+- [if-skills repository](https://github.com/davidseegert/if-skills): Agent/LLM skills for authoring with and contributing to if-lang.
+- [if-website repository](https://github.com/davidseegert/if-website): Source for this Hugo website.
+- [Sitemap](https://if-lang.org/sitemap.xml): Full list of indexable pages on this site.
