@@ -1,5 +1,6 @@
 ---
 title: Tutorial
+layout: single
 keywords:
   - tutorial
   - guide

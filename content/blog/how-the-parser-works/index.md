@@ -119,7 +119,7 @@ The parser handles them in two passes. In the first pass it matches ordinary wor
 
 The `<text$...>` placeholder is handled in a second pass, after everything else has been matched. It consumes the remaining tokens and stores them as a quoted string. This is what allows a command like `say hello there` to capture `hello there` as one message instead of trying to interpret each word as part of the command.
 
-Each placeholder stores its captured value in a command variable. The command body can then read it as `&item`, `&target`, `&message`, and so on.
+Each placeholder stores its captured value in a command variable. The command body can then read it as `$item`, `$target`, `$message`, and so on.
 
 Commands with placeholders are treated specially during the final fallback: a global placeholder command is generic and noun-shaped, so the parser gives the player’s current focus a chance before falling through to it.
 
@@ -149,7 +149,7 @@ For our example, `take lamp` never needs the room or global stages. The lamp obj
 
 Once a winner is chosen, the parser does not just call a function. It prepares the same execution context that every other command uses.
 
-`SetScriptContext(roomName, objectName)` records which room and object the command belongs to. That is what makes `@lamp` available inside the command body and what lets the command refer to its own object. `SetCommandVariables` installs the captured placeholder values as `&name` variables. The parser pushes the source file and line onto the diagnostic parse stack, runs the `beforeKnownCommand` callback, interprets the command body, clears any loop signal, runs the `afterKnownCommand` callback, and finally clears the command variables.
+`SetScriptContext(roomName, objectName)` records which room and object the command belongs to. That is what makes `@lamp` available inside the command body and what lets the command refer to its own object. `SetCommandVariables` installs the captured placeholder values as `$name` variables. The parser pushes the source file and line onto the diagnostic parse stack, runs the `_before_known_command` callback, interprets the command body, clears any loop signal, runs the `_after_known_command` callback, and finally clears the command variables.
 
 The command body itself is ordinary IF: text, script lines, conditionals, loops, choices, and variable definitions. The parser’s work ends where the interpreter begins.
 

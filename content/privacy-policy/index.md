@@ -30,10 +30,10 @@ When you visit this website, the web server automatically collects and stores in
 * Website from which access is made (Referrer URL)
 * Browser type, browser version, and operating system
 
-**Legal Basis:** Processing is based on Art. 6(1)(f) GDPR. The legitimate interest lies in the technically error-free presentation, security, and stability of the website. Log files are automatically deleted by the hosting provider after a short retention period (typically 7 to 30 days) and are not merged with other data sources.
+**Legal Basis:** Processing is based on Art. 6(1)(f) GDPR. The legitimate interest lies in the technically error-free presentation, security, and stability of the website. GitHub processes IP addresses and server log data in accordance with its privacy statement and does not merge them with other data sources on our behalf.
 
 **Hosting Provider:**  
-This website is hosted by ALL-INKL.COM – Neue Medien Münnich, Inhaber: René Münnich, Hauptstraße 68, 02742 Friedersdorf, Germany. A Data Processing Agreement (DPA) has been concluded with the provider pursuant to Art. 28 GDPR. Privacy Policy: [https://all-inkl.com/datenschutz/](https://all-inkl.com/datenschutz/)
+This website is hosted via **GitHub Pages**, a service provided by GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA (for the EEA/UK: GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands). When you access this website, your browser connects to GitHub servers and technical access data (including your IP address) may be transferred to the USA. GitHub is certified under the EU–U.S. Data Privacy Framework (DPF). Privacy Statement: [https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 
 ## 4. Contact via Email or Phone
 

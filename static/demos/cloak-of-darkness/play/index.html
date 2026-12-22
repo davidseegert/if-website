@@ -10,34 +10,18 @@
             --if-black: #000000; --if-red: #cc3333; --if-green: #2e9a4a; --if-yellow: #c99700;
             --if-blue: #3366cc; --if-magenta: #b33fc4; --if-cyan: #0e8a9c; --if-white: #ffffff;
             --if-lightgray: #c0c0c0; --if-mediumgray: #808080; --if-darkgray: #404040;
-            --term-bg: #14110c; --term-fg: #d9c89e; --term-dim: #8f8264;
         }
-        html { min-height: 100%; background: var(--term-bg); color-scheme: dark; }
-        body {
-            box-sizing: border-box;
-            width: 100%;
-            max-width: calc(80ch + 2rem);
-            min-height: 100vh;
-            min-height: 100dvh;
-            margin: 0 auto;
-            padding: 1rem;
-            color: var(--term-fg);
-            background: var(--term-bg);
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-            font-size: 15px;
-            line-height: 1.45;
-        }
-        #controls input, #controls button { font-family: inherit; }
+        body { margin: 0 0 4.5em 0; padding: 1em; }
         #canvas-container { margin-bottom: 1em; }
         #canvas-container canvas { display: block; max-width: 100%; height: auto; }
         #status-bar {
+            position: sticky; top: 0; z-index: 2;
             white-space: pre-wrap; overflow-wrap: anywhere;
-            padding: 0.35em 0; margin-bottom: 0.5em;
-            border-bottom: 1px solid var(--term-dim); background: var(--term-bg);
+            padding: 0.35em 0.5em; margin-bottom: 0.5em;
+            border-bottom: 1px solid; background: Canvas;
         }
         #output {
             white-space: pre-wrap;
-            overflow-wrap: anywhere;
         }
         .if-fg-black { color: var(--if-black); } .if-bg-black { background-color: var(--if-black); }
         .if-fg-red { color: var(--if-red); } .if-bg-red { background-color: var(--if-red); }
@@ -55,34 +39,9 @@
         .if-fixed { font-family: monospace; }
         .if-reverse { filter: invert(1); }
         #output img { display: block; max-width: 100%; height: auto; margin: 0.75em 0; }
-        #controls {
-            padding: 0;
-            background: var(--term-bg);
-        }
-        #controls form { display: flex; gap: 0; align-items: baseline; }
-        #controls form::before { content: "> "; white-space: pre; }
-        #controls input {
-            flex: 1; min-width: 0;
-            padding: 0;
-            color: inherit;
-            background: transparent;
-            border: 0;
-            outline: none;
-            font: inherit;
-            line-height: inherit;
-            caret-color: var(--term-fg);
-        }
-        #controls input::placeholder { color: transparent; }
-        #controls input::selection { color: var(--term-bg); background: var(--term-fg); }
-        #controls button { display: none; }
-        #choices button {
-            padding: 0.3em 0.7em;
-            color: inherit;
-            background: transparent;
-            border: 1px solid var(--term-dim);
-            cursor: pointer;
-        }
-        #choices button:hover { border-color: currentColor; }
+        #controls { position: fixed; bottom: 0; left: 0; right: 0; padding: 0.5em 1em; background: Canvas; }
+        #controls form { display: flex; gap: 0.5em; }
+        #controls input { flex: 1; }
         #choices { display: flex; flex-wrap: wrap; gap: 0.5em; margin-bottom: 0.5em; }
         .hidden { display: none !important; }
     </style>
@@ -97,7 +56,8 @@
     <div id="controls">
         <div id="choices" class="hidden"></div>
         <form id="form">
-            <input type="text" id="input" autofocus autocomplete="off" spellcheck="false" autocapitalize="off" />
+            <input type="text" id="input" autofocus autocomplete="off" placeholder="Type a command..." />
+            <button type="submit">Send</button>
         </form>
     </div>
     <audio id="music-player" loop></audio>
@@ -113,13 +73,7 @@
         };
     </script>
     <script>window.IF_GAME_ID = "cloak-of-darkness";</script>
-    <script src="z-machine.js"></script>
-    <script>
-        window.IFGame = ZMachine.createIFGame({
-            id: "cloak-of-darkness",
-            url: "story.z5"
-        });
-    </script>
+    <script src="game.js"></script>
     <script>
 (function () {
     'use strict';
@@ -671,54 +625,73 @@
         // Active presentation state: persistent across lines/turns until closed
         // or <#style_reset#>. Text is rendered as flat spans carrying the state
         // snapshot at append time, so no styled DOM element spans turns.
-        var styleState = { fg: 'default', bg: 'default', bold: false, italic: false, reverse: false, fixed: false };
-        var styleStacks = { fg: [], bg: [], bold: [], italic: [], reverse: [], fixed: [] };
-
-        function resetStyleState() {
-            styleState = { fg: 'default', bg: 'default', bold: false, italic: false, reverse: false, fixed: false };
-            styleStacks = { fg: [], bg: [], bold: [], italic: [], reverse: [], fixed: [] };
+        function createStyleTracker() {
+            return {
+                state: { fg: 'default', bg: 'default', bold: false, italic: false, reverse: false, fixed: false },
+                stacks: { fg: [], bg: [], bold: [], italic: [], reverse: [], fixed: [] }
+            };
         }
 
-        function applyStyleCommand(cmd) {
+        var outputStyle = createStyleTracker();
+
+        function resetStyleTracker(tracker) {
+            tracker.state = { fg: 'default', bg: 'default', bold: false, italic: false, reverse: false, fixed: false };
+            tracker.stacks = { fg: [], bg: [], bold: [], italic: [], reverse: [], fixed: [] };
+        }
+
+        function applyStyleCommandTo(tracker, cmd) {
             if (!cmd) return;
             if (cmd.kind === 'reset') {
-                resetStyleState();
+                resetStyleTracker(tracker);
                 return;
             }
             if (cmd.kind === 'fg' || cmd.kind === 'bg') {
                 var ch = cmd.kind;
                 if (cmd.close) {
-                    if (styleStacks[ch].length > 0) {
-                        styleState[ch] = styleStacks[ch].pop();
+                    if (tracker.stacks[ch].length > 0) {
+                        tracker.state[ch] = tracker.stacks[ch].pop();
                     }
                     return;
                 }
-                styleStacks[ch].push(styleState[ch]);
-                styleState[ch] = cmd.color;
+                tracker.stacks[ch].push(tracker.state[ch]);
+                tracker.state[ch] = cmd.color;
                 return;
             }
             if (cmd.kind === 'attr') {
                 var a = cmd.attr;
                 if (cmd.close) {
-                    if (styleStacks[a].length > 0) {
-                        styleState[a] = styleStacks[a].pop();
+                    if (tracker.stacks[a].length > 0) {
+                        tracker.state[a] = tracker.stacks[a].pop();
                     }
                     return;
                 }
-                styleStacks[a].push(styleState[a]);
-                styleState[a] = true;
+                tracker.stacks[a].push(tracker.state[a]);
+                tracker.state[a] = true;
             }
         }
 
-        function currentStyleClass() {
+        function styleTrackerClass(tracker) {
+            var s = tracker.state;
             var classes = [];
-            if (styleState.fg !== 'default') classes.push('if-fg-' + styleState.fg);
-            if (styleState.bg !== 'default') classes.push('if-bg-' + styleState.bg);
-            if (styleState.bold) classes.push('if-bold');
-            if (styleState.italic) classes.push('if-italic');
-            if (styleState.reverse) classes.push('if-reverse');
-            if (styleState.fixed) classes.push('if-fixed');
+            if (s.fg !== 'default') classes.push('if-fg-' + s.fg);
+            if (s.bg !== 'default') classes.push('if-bg-' + s.bg);
+            if (s.bold) classes.push('if-bold');
+            if (s.italic) classes.push('if-italic');
+            if (s.reverse) classes.push('if-reverse');
+            if (s.fixed) classes.push('if-fixed');
             return classes.join(' ');
+        }
+
+        function resetStyleState() {
+            resetStyleTracker(outputStyle);
+        }
+
+        function applyStyleCommand(cmd) {
+            applyStyleCommandTo(outputStyle, cmd);
+        }
+
+        function currentStyleClass() {
+            return styleTrackerClass(outputStyle);
         }
 
         function scrollToBottom() {
@@ -868,7 +841,7 @@
         }
 
         function appendFormattedChunk(line, addNewline) {
-            var tagRe = /<#([^>]*?)#>/g;
+            var tagRe = /<#([\s\S]*?)#>/g;
             var lastIdx = 0;
             var match;
             while ((match = tagRe.exec(line)) !== null) {
@@ -976,8 +949,11 @@
             for (var idx = 0; idx < lines.length; idx++) {
                 var line = lines[idx];
                 var trimmed = trimStr(line);
-                if (/^<#[^>]+#>$/.test(trimmed)) {
-                    parseTag(trimmed, false);
+                var standaloneTags = trimmed.match(/<#[\s\S]*?#>/g);
+                if (standaloneTags && trimmed.replace(/<#[\s\S]*?#>/g, '') === '') {
+                    for (var ti = 0; ti < standaloneTags.length; ti++) {
+                        parseTag(standaloneTags[ti], false);
+                    }
                     continue;
                 }
                 if (idx < lines.length - 1) {
@@ -1000,14 +976,15 @@
             }
             removeClass(statusBar, 'hidden');
             var raw = String(text);
-            var tagRe = /<#([^>]*?)#>/g;
+            var tagRe = /<#([\s\S]*?)#>/g;
+            var statusStyle = createStyleTracker();
             var lastIdx = 0;
             var match;
             function appendStatusText(chunk) {
                 if (!chunk) {
                     return;
                 }
-                var cls = currentStyleClass();
+                var cls = styleTrackerClass(statusStyle);
                 if (cls) {
                     var span = document.createElement('span');
                     span.className = cls;
@@ -1021,7 +998,7 @@
                 appendStatusText(raw.slice(lastIdx, match.index));
                 var cmd = parseStyleCommand(trimStr(match[1]));
                 if (cmd) {
-                    applyStyleCommand(cmd);
+                    applyStyleCommandTo(statusStyle, cmd);
                 }
                 lastIdx = tagRe.lastIndex;
             }
@@ -1122,7 +1099,10 @@
             };
         }
 
-        document.addEventListener('click', function () {
+        document.addEventListener('click', function (e) {
+            if (!gameContainer || !e || !e.target || !gameContainer.contains(e.target)) {
+                return;
+            }
             if (typeof input.focus === 'function') {
                 input.focus();
             }

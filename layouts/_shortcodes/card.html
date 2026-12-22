@@ -1,5 +1,8 @@
 {{- $url := .Get "url" -}}
 {{- if $url -}}
+{{- if not (or (hasPrefix $url "http://") (hasPrefix $url "https://") (hasPrefix $url "mailto:") (hasPrefix $url "#")) -}}
+{{- $url = (strings.TrimPrefix "/" $url) | relURL -}}
+{{- end -}}
 <a class="card" href="{{ $url }}">
 {{- else -}}
 <div class="card">

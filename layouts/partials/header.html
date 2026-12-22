@@ -1,7 +1,7 @@
 <header id="header" class="page-header{{ if ne .Section "docs" }} no-mobile-search{{ end }}">
     <div class="header-inner">
         <div class="logo">
-            <a href="{{ "/" | relURL }}">
+            <a href="{{ "" | relURL }}">
                 <img src="{{ "img/if-logo.svg" | relURL }}" alt="Interactive Fiction Logic">
             </a>
         </div>
@@ -45,8 +45,8 @@
                 {{ range .Site.Menus.main }}
                 <li>
                     {{ $isActive := false }}
-                    {{ if eq .URL "/" }}
-                    {{ if eq $currentPage.RelPermalink "/" }}{{ $isActive = true }}{{ end }}
+                    {{ if eq .URL site.Home.RelPermalink }}
+                    {{ if eq $currentPage.RelPermalink site.Home.RelPermalink }}{{ $isActive = true }}{{ end }}
                     {{ else }}
                     {{ if strings.HasPrefix $currentPage.RelPermalink .URL }}{{ $isActive = true }}{{ end }}
                     {{ end }}

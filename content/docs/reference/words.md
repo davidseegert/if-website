@@ -174,7 +174,7 @@ Because tokens are pushed right-to-left, binary operations read almost like norm
 To increment or decrement a variable, compose `+` or `-` with `set`:
 ```text
 : set $counter + 1 $counter
-: set $counter - 1 $counter
+: set $counter - $counter 1
 ```
 {{< /alert >}}
 

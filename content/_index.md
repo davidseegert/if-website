@@ -62,18 +62,18 @@ if-lang is designed to make writing text-based games simple and enjoyable—even
 {{< cards >}}
     {{< card url="/blog/why-if-uses-mpl-2/" >}}
         **Free and Open Source**
-        ![Open Source](/img/icons/open-source.svg)
+        ![Open Source](img/icons/open-source.svg)
         Released under the Mozilla Public License 2.0 (MPL-2.0). Free for personal and commercial games.
     {{< /card >}}
     {{< card url="/docs/tutorial/getting-started/" >}}
         **Easy to Learn**
-        ![Easy to Learn](/img/icons/learn.svg)
+        ![Easy to Learn](img/icons/learn.svg)
         if-lang's line-based syntax is designed to be fast to write and easy to read.
         Get started within minutes.
     {{< /card >}}
     {{< card url="/blog/write-once-play-everywhere/" >}}
         **Play Anywhere**
-        ![Play Anywhere](/img/icons/cross-platform.svg)
+        ![Play Anywhere](img/icons/cross-platform.svg)
         Run your story in the terminal, in a browser, on retro Z-Machine/Glulx players, or as a multiplayer MUD.
     {{< /card >}}
 {{< /cards >}}
@@ -93,7 +93,7 @@ Run your game in any browser, on retro Z-Machine players, or compile down to C t
 
 # AI Native
 
-**Never fight with the parser again.** Let an AI agent [playtest and debug your game](/blog/testing-games-with-agents/) turn by turn, or use [AI-assisted parsing](/blog/ai-assisted-parsing-with-if-ai/) to let LLMs and decision models translate natural language into the commands your game already understands. The model only suggests a command from the list available this turn, and the engine verifies and runs it, so your game stays deterministic, private, and fully in your control.
+**Never fight with the parser again.** Let an AI agent [playtest and debug your game](blog/testing-games-with-agents/) turn by turn, or use [AI-assisted parsing](blog/ai-assisted-parsing-with-if-ai/) to let LLMs and decision models translate natural language into the commands your game already understands. The model only suggests a command from the list available this turn, and the engine verifies and runs it, so your game stays deterministic, private, and fully in your control.
 
 {{< ai-logos >}}
 

@@ -105,6 +105,6 @@ Presentation tags such as `<# bold #>` work in `^ _status` like anywhere else. K
 
 ^ _after_output
     ? = $has_poison true
-        : set $health - 1 $health
+        : set $health - $health 1
         You take 1 damage from poison!
 ```

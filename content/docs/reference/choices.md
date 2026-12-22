@@ -63,7 +63,7 @@ You can hide options dynamically by putting `? <condition>` at the end of the op
             0 Ask about the brass key ? player_has @brass_key
                 He squints at the key. "Try the old cellar door."
             0 Bribe him (5 gold) ? >= $gold 5
-                : set $gold - 5 $gold
+                : set $gold - $gold 5
                 He pockets the coins and looks the other way.
             0 Leave
                 You step back quietly.

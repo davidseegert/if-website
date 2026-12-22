@@ -1,3 +1,19 @@
+// Swap the favicon between its black (light mode) and white (dark mode) variants.
+function initFavicon() {
+    const link = document.getElementById('site-favicon');
+    if (!link) {
+        return;
+    }
+    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const applyFavicon = () => {
+        link.href = darkScheme.matches ? link.dataset.dark : link.dataset.light;
+    };
+    applyFavicon();
+    darkScheme.addEventListener('change', applyFavicon);
+}
+
+initFavicon();
+
 // Syntax highlighting for .if code blocks.
 //
 // Shiki is vendored locally (see js/vendor/shiki.bundle.mjs, MIT) so the

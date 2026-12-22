@@ -1,5 +1,6 @@
 ---
 title: "Deployment"
+layout: single
 weight: 35
 description: "Deploying and distributing your Interactive Fiction games."
 keywords:

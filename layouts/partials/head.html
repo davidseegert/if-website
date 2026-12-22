@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ site.Title }}</title>
 
-    <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+    <link id="site-favicon" rel="icon" type="image/svg+xml"
+          href="{{ "img/if-logo-small-black.svg" | relURL }}"
+          data-light="{{ "img/if-logo-small-black.svg" | relURL }}"
+          data-dark="{{ "img/if-logo-small-white.svg" | relURL }}">
     <link rel="stylesheet" href="{{ "css/fonts.css" | relURL }}">
     <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
     <link rel="stylesheet" href="{{ "css/header.css" | relURL }}">

@@ -13,7 +13,7 @@
   : this, function () {
     'use strict';
 
-    var DATA = {"id":"visual-novel","language":"EN","startRoomId":1,"roomCanonId":1,"implicitParentId":-1,"hasEmptyCfg":false,"hasIgnore":false,"cfg":{"prompt":"\u003e "},"msgFns":{},"tempSlotCmd":0,"tempSlotObj":1,"tempSlotObjs":2,"persistCount":12,"persistRoom":[0,0,0,0,0,0,0,0,0,0,0,0],"persistObj":[0,0,0,0,0,0,0,0,0,0,0,0],"persistName":[2,3,4,5,6,7,8,9,10,11,12,13],"persistInit":[{"s":0,"t":3,"v":"visual-novel"},{"s":1,"t":3,"v":"\u003e "},{"s":2,"t":3,"v":"#_main"},{"s":3,"t":3,"v":"EN"},{"s":4,"t":3,"v":"false"},{"s":5,"t":3,"v":"Ren"},{"s":6,"t":1},{"s":7,"t":3,"v":"Monday"},{"s":8,"t":3,"v":"Inokashira Park"},{"s":9,"t":3,"v":"park"},{"s":10,"t":3,"v":"Airi"},{"s":11,"t":3,"v":"smile"}],"objVarRefs":[],"tempCount":3,"varNameCount":14,"words":["","room"],"wordCanon":[0,1],"wordIgnore":[0,0],"wordIsObjCmd":[0,0],"phraseAliases":[],"splitAliases":[],"wordIdList":null,"objStateRoom":[],"objStateName":[],"objStateDisp":[],"objStateLabel":[],"objStateInit":[],"objStateSort":[],"varOpenId":0,"varSysOpenId":1,"roomObjList":null,"patterns":[],"cmds":[],"globalCmdStart":0,"globalCmdCount":0,"objs":[],"rooms":[{"name":"","nameRef":"","label":"","enterFn":-1,"exitFn":-1,"descFn":-1,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"_main","nameRef":"#_main","label":" main","enterFn":-1,"exitFn":-1,"descFn":0,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"akiba_games","nameRef":"#akiba_games","label":"akiba games","enterFn":-1,"exitFn":-1,"descFn":4,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"akiba_minidisc","nameRef":"#akiba_minidisc","label":"akiba minidisc","enterFn":-1,"exitFn":-1,"descFn":7,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"akihabara_radio","nameRef":"#akihabara_radio","label":"akihabara radio","enterFn":-1,"exitFn":-1,"descFn":10,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"arcade_cheer","nameRef":"#arcade_cheer","label":"arcade cheer","enterFn":-1,"exitFn":-1,"descFn":14,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"arcade_dance","nameRef":"#arcade_dance","label":"arcade dance","enterFn":-1,"exitFn":-1,"descFn":17,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"arcade_trick","nameRef":"#arcade_trick","label":"arcade trick","enterFn":-1,"exitFn":-1,"descFn":21,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"arcade_victory","nameRef":"#arcade_victory","label":"arcade victory","enterFn":-1,"exitFn":-1,"descFn":24,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"kissaten_cafe","nameRef":"#kissaten_cafe","label":"kissaten cafe","enterFn":-1,"exitFn":-1,"descFn":28,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"music_store","nameRef":"#music_store","label":"music store","enterFn":-1,"exitFn":-1,"descFn":31,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"park_konbini","nameRef":"#park_konbini","label":"park konbini","enterFn":-1,"exitFn":-1,"descFn":35,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"park_rush","nameRef":"#park_rush","label":"park rush","enterFn":-1,"exitFn":-1,"descFn":39,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"park_sunset","nameRef":"#park_sunset","label":"park sunset","enterFn":-1,"exitFn":-1,"descFn":43,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"park_tease","nameRef":"#park_tease","label":"park tease","enterFn":-1,"exitFn":-1,"descFn":46,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"purikura_booth","nameRef":"#purikura_booth","label":"purikura booth","enterFn":-1,"exitFn":-1,"descFn":50,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"purikura_done","nameRef":"#purikura_done","label":"purikura done","enterFn":-1,"exitFn":-1,"descFn":54,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"shibuya_crossing","nameRef":"#shibuya_crossing","label":"shibuya crossing","enterFn":-1,"exitFn":-1,"descFn":58,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0}],"choices":[{"prompt":"What do you say to Rei?","options":[{"header":"1 \"You always say that, but pigeons never say thank you.\"","key":"1","full":"1 \"you always say that, but pigeons never say thank you.\"","desc":"\"you always say that, but pigeons never say thank you.\"","condFn":-1,"bodyFn":1},{"header":"2 \"Fair enough. Did you buy breadcrumbs from the konbini again?\"","key":"2","full":"2 \"fair enough. did you buy breadcrumbs from the konbini again?\"","desc":"\"fair enough. did you buy breadcrumbs from the konbini again?\"","condFn":-1,"bodyFn":2},{"header":"3 \"We should head over to Shibuya before the arcade gets packed.\"","key":"3","full":"3 \"we should head over to shibuya before the arcade gets packed.\"","desc":"\"we should head over to shibuya before the arcade gets packed.\"","condFn":-1,"bodyFn":3}]},{"prompt":"Your reaction:","options":[{"header":"1 \"Destination decided: The retro Kissaten cafe!\"","key":"1","full":"1 \"destination decided: the retro kissaten cafe!\"","desc":"\"destination decided: the retro kissaten cafe!\"","condFn":-1,"bodyFn":5},{"header":"2 \"Let's sit by the park fountain and watch the twilight settle.\"","key":"2","full":"2 \"let's sit by the park fountain and watch the twilight settle.\"","desc":"\"let's sit by the park fountain and watch the twilight settle.\"","condFn":-1,"bodyFn":6}]},{"prompt":"Next step:","options":[{"header":"1 \"Let's treat ourselves to melon cream sodas at the kissaten!\"","key":"1","full":"1 \"let's treat ourselves to melon cream sodas at the kissaten!\"","desc":"\"let's treat ourselves to melon cream sodas at the kissaten!\"","condFn":-1,"bodyFn":8},{"header":"2 \"Head to the park to catch the Tokyo evening sunset.\"","key":"2","full":"2 \"head to the park to catch the tokyo evening sunset.\"","desc":"\"head to the park to catch the tokyo evening sunset.\"","condFn":-1,"bodyFn":9}]},{"prompt":"What do you want to inspect?","options":[{"header":"1 \"Check out the transparent cyan MiniDisc player and test the sound.\"","key":"1","full":"1 \"check out the transparent cyan minidisc player and test the sound.\"","desc":"\"check out the transparent cyan minidisc player and test the sound.\"","condFn":-1,"bodyFn":11},{"header":"2 \"Dig through the retro game cart bins for obscure import gems.\"","key":"2","full":"2 \"dig through the retro game cart bins for obscure import gems.\"","desc":"\"dig through the retro game cart bins for obscure import gems.\"","condFn":-1,"bodyFn":12},{"header":"3 \"Satisfy our thirst at the vintage Showa kissaten nearby.\"","key":"3","full":"3 \"satisfy our thirst at the vintage showa kissaten nearby.\"","desc":"\"satisfy our thirst at the vintage showa kissaten nearby.\"","condFn":-1,"bodyFn":13}]},{"prompt":"Continue:","options":[{"header":"1 \"Lead the way to the photo booth!\"","key":"1","full":"1 \"lead the way to the photo booth!\"","desc":"\"lead the way to the photo booth!\"","condFn":-1,"bodyFn":15},{"header":"2 \"Let's check out the music store next.\"","key":"2","full":"2 \"let's check out the music store next.\"","desc":"\"let's check out the music store next.\"","condFn":-1,"bodyFn":16}]},{"prompt":"Which routine do you choose?","options":[{"header":"1 \"Match Rei step for step on Hard Mode with full combo focus!\"","key":"1","full":"1 \"match rei step for step on hard mode with full combo focus!\"","desc":"\"match rei step for step on hard mode with full combo focus!\"","condFn":-1,"bodyFn":18},{"header":"2 \"Try a showy freestyle spin trick to impress the crowd!\"","key":"2","full":"2 \"try a showy freestyle spin trick to impress the crowd!\"","desc":"\"try a showy freestyle spin trick to impress the crowd!\"","condFn":-1,"bodyFn":19},{"header":"3 \"Let Rei take the spotlight while cheering from the sidelines.\"","key":"3","full":"3 \"let rei take the spotlight while cheering from the sidelines.\"","desc":"\"let rei take the spotlight while cheering from the sidelines.\"","condFn":-1,"bodyFn":20}]},{"prompt":"Where to next?","options":[{"header":"1 \"Let's capture this ridiculous moment in the Purikura booth!\"","key":"1","full":"1 \"let's capture this ridiculous moment in the purikura booth!\"","desc":"\"let's capture this ridiculous moment in the purikura booth!\"","condFn":-1,"bodyFn":22},{"header":"2 \"I need to recover my dignity over a cold drink at the cafe.\"","key":"2","full":"2 \"i need to recover my dignity over a cold drink at the cafe.\"","desc":"\"i need to recover my dignity over a cold drink at the cafe.\"","condFn":-1,"bodyFn":23}]},{"prompt":"Next move:","options":[{"header":"1 \"Sprint to the Purikura photo booth corner!\"","key":"1","full":"1 \"sprint to the purikura photo booth corner!\"","desc":"\"sprint to the purikura photo booth corner!\"","condFn":-1,"bodyFn":25},{"header":"2 \"Cool down first with melon sodas at the kissaten.\"","key":"2","full":"2 \"cool down first with melon sodas at the kissaten.\"","desc":"\"cool down first with melon sodas at the kissaten.\"","condFn":-1,"bodyFn":26},{"header":"3 \"Take the train to Akihabara to browse vintage tech.\"","key":"3","full":"3 \"take the train to akihabara to browse vintage tech.\"","desc":"\"take the train to akihabara to browse vintage tech.\"","condFn":-1,"bodyFn":27}]},{"prompt":"How do you want to wrap up this unforgettable day?","options":[{"header":"1 \"Cheers to us! Let's take the long scenic route through the sunset park.\"","key":"1","full":"1 \"cheers to us! let's take the long scenic route through the sunset park.\"","desc":"\"cheers to us! let's take the long scenic route through the sunset park.\"","condFn":-1,"bodyFn":29},{"header":"2 \"Finish our drinks and play the day again from the beginning.\"","key":"2","full":"2 \"finish our drinks and play the day again from the beginning.\"","desc":"\"finish our drinks and play the day again from the beginning.\"","condFn":-1,"bodyFn":30}]},{"prompt":"Your reply:","options":[{"header":"1 \"Yeah. Let's make every after-school afternoon count like this.\"","key":"1","full":"1 \"yeah. let's make every after-school afternoon count like this.\"","desc":"\"yeah. let's make every after-school afternoon count like this.\"","condFn":-1,"bodyFn":32},{"header":"2 \"Only if we can hit Akihabara next for cyber-gear!\"","key":"2","full":"2 \"only if we can hit akihabara next for cyber-gear!\"","desc":"\"only if we can hit akihabara next for cyber-gear!\"","condFn":-1,"bodyFn":33},{"header":"3 \"Let's head back to Inokashira Park to watch the sunset.\"","key":"3","full":"3 \"let's head back to inokashira park to watch the sunset.\"","desc":"\"let's head back to inokashira park to watch the sunset.\"","condFn":-1,"bodyFn":34}]},{"prompt":"Choose our next stop:","options":[{"header":"1 \"Shibuya Crossing. The arcade on Center-Gai has the latest DDR machine!\"","key":"1","full":"1 \"shibuya crossing. the arcade on center-gai has the latest ddr machine!\"","desc":"\"shibuya crossing. the arcade on center-gai has the latest ddr machine!\"","condFn":-1,"bodyFn":36},{"header":"2 \"Akihabara Electric Town. I need to find parts for my walkman.\"","key":"2","full":"2 \"akihabara electric town. i need to find parts for my walkman.\"","desc":"\"akihabara electric town. i need to find parts for my walkman.\"","condFn":-1,"bodyFn":37},{"header":"3 \"The old Kissaten. A cold float will hit the spot.\"","key":"3","full":"3 \"the old kissaten. a cold float will hit the spot.\"","desc":"\"the old kissaten. a cold float will hit the spot.\"","condFn":-1,"bodyFn":38}]},{"prompt":"Your reaction:","options":[{"header":"1 \"Deal! Let's sprint to the Yamanote Line platform!\"","key":"1","full":"1 \"deal! let's sprint to the yamanote line platform!\"","desc":"\"deal! let's sprint to the yamanote line platform!\"","condFn":-1,"bodyFn":40},{"header":"2 \"Actually, let's take our time with coffee at the Kissaten first.\"","key":"2","full":"2 \"actually, let's take our time with coffee at the kissaten first.\"","desc":"\"actually, let's take our time with coffee at the kissaten first.\"","condFn":-1,"bodyFn":41},{"header":"3 \"Change of plans—let's explore the neon alleys of Akihabara.\"","key":"3","full":"3 \"change of plans—let's explore the neon alleys of akihabara.\"","desc":"\"change of plans—let's explore the neon alleys of akihabara.\"","condFn":-1,"bodyFn":42}]},{"prompt":"What would you like to do?","options":[{"header":"1 \"Promise her with a high-five and restart our adventure.\"","key":"1","full":"1 \"promise her with a high-five and restart our adventure.\"","desc":"\"promise her with a high-five and restart our adventure.\"","condFn":-1,"bodyFn":44},{"header":"2 \"Head back to the Shibuya arcade for one more round.\"","key":"2","full":"2 \"head back to the shibuya arcade for one more round.\"","desc":"\"head back to the shibuya arcade for one more round.\"","condFn":-1,"bodyFn":45}]},{"prompt":"Where should we head next?","options":[{"header":"1 \"Let's take the Inokashira line to Shibuya 109 and check the CD stores.\"","key":"1","full":"1 \"let's take the inokashira line to shibuya 109 and check the cd stores.\"","desc":"\"let's take the inokashira line to shibuya 109 and check the cd stores.\"","condFn":-1,"bodyFn":47},{"header":"2 \"How about Akihabara Electric Town for new mini-disc tech?\"","key":"2","full":"2 \"how about akihabara electric town for new mini-disc tech?\"","desc":"\"how about akihabara electric town for new mini-disc tech?\"","condFn":-1,"bodyFn":48},{"header":"3 \"Let's grab melon soda at that retro kissaten around the corner first.\"","key":"3","full":"3 \"let's grab melon soda at that retro kissaten around the corner first.\"","desc":"\"let's grab melon soda at that retro kissaten around the corner first.\"","condFn":-1,"bodyFn":49}]},{"prompt":"Strike a pose:","options":[{"header":"1 \"Double peace sign next to Rei with a big grin!\"","key":"1","full":"1 \"double peace sign next to rei with a big grin!\"","desc":"\"double peace sign next to rei with a big grin!\"","condFn":-1,"bodyFn":51},{"header":"2 \"Make a silly cat-paw pose together!\"","key":"2","full":"2 \"make a silly cat-paw pose together!\"","desc":"\"make a silly cat-paw pose together!\"","condFn":-1,"bodyFn":52},{"header":"3 \"Give a cool retro hip-hop pose with shades on!\"","key":"3","full":"3 \"give a cool retro hip-hop pose with shades on!\"","desc":"\"give a cool retro hip-hop pose with shades on!\"","condFn":-1,"bodyFn":53}]},{"prompt":"Choose the finale for the day:","options":[{"header":"1 \"Head to the quiet Kissaten cafe to relax with sweet cream sodas.\"","key":"1","full":"1 \"head to the quiet kissaten cafe to relax with sweet cream sodas.\"","desc":"\"head to the quiet kissaten cafe to relax with sweet cream sodas.\"","condFn":-1,"bodyFn":55},{"header":"2 \"Ride the train to Akihabara Electric Town before nightfall.\"","key":"2","full":"2 \"ride the train to akihabara electric town before nightfall.\"","desc":"\"ride the train to akihabara electric town before nightfall.\"","condFn":-1,"bodyFn":56},{"header":"3 \"Listen to CD tracks at the music store across the street.\"","key":"3","full":"3 \"listen to cd tracks at the music store across the street.\"","desc":"\"listen to cd tracks at the music store across the street.\"","condFn":-1,"bodyFn":57}]},{"prompt":"What's the plan in Shibuya?","options":[{"header":"1 \"Hit the arcade! Let's challenge the dance machine together!\"","key":"1","full":"1 \"hit the arcade! let's challenge the dance machine together!\"","desc":"\"hit the arcade! let's challenge the dance machine together!\"","condFn":-1,"bodyFn":59},{"header":"2 \"Head straight to the Purikura photo booth corner for custom stickers!\"","key":"2","full":"2 \"head straight to the purikura photo booth corner for custom stickers!\"","desc":"\"head straight to the purikura photo booth corner for custom stickers!\"","condFn":-1,"bodyFn":60},{"header":"3 \"Listen to new CD sample tracks at the HMV listening stations.\"","key":"3","full":"3 \"listen to new cd sample tracks at the hmv listening stations.\"","desc":"\"listen to new cd sample tracks at the hmv listening stations.\"","condFn":-1,"bodyFn":61}]}],"callbacks":{},"wordParams":[],"wordDispatches":[[0,0,0,0,0,0,0,0,0]],"funcs":[[[0],[1,"\u003c# scene park Monday Rei surprise #\u003e"],[4,false],[0],[1,"Inokashira Park, Monday afternoon. Rei crouches beside the fountain, scattering crumbs to a flock of impatient pigeons."],[4,false],[0],[1,"[Rei] \"They're hungry, Ren. Do I need any more reason than that?\""],[4,false],[16,0],[18,-1,-1,false]],[[5],[6,4,0,14,"#park_tease"],[9,"goto"]],[[5],[6,4,0,11,"#park_konbini"],[9,"goto"]],[[5],[6,4,0,12,"#park_rush"],[9,"goto"]],[[0],[1,"\u003c# scene akiba Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Found one! A mint condition copy of that vintage space shooter with the foil hologram box!\""],[4,false],[0],[2,1],[4,false],[0],[1,"She proudly waves the boxed game in the air."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"We are so hooking up the console at your place this weekend! Now my feet are officially tired—take me somewhere cozy to sit!\""],[4,false],[16,1],[18,-1,-1,false]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,13,"#park_sunset"],[9,"goto"]],[[0],[1,"\u003c# scene akiba Monday Rei wink #\u003e"],[4,false],[0],[1,"[Rei] \"It's so sleek! Look at the LCD remote inline on the headphone wire—it scrolls the kanji song titles!\""],[4,false],[0],[2,1],[4,false],[0],[1,"The shopkeeper hands you the demo unit. The magnesium shell is cold and light. Rei leans in close to peek at the backlit neon-blue display."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"The millennium is truly here. Technology looks so magical when it's translucent!\""],[4,false],[16,2],[18,-1,-1,false]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,13,"#park_sunset"],[9,"goto"]],[[0],[1,"\u003c# scene akiba Monday Rei surprise #\u003e"],[4,false],[0],[1,"[Rei] \"Whoaaa! Look at all the CRT monitors and component bins spilled onto the sidewalks!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Akihabara Electric Town under the overhead Sobu Line railway bridge. Narrow alleys packed with cathode-ray tubes, soldering irons, custom radio transistors, and translucent candy-colored gadgets."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Is this the legendary radio market? Ren, look at that transparent blue MiniDisc player in the glass case!\""],[4,false],[16,3],[18,-1,-1,false]],[[5],[6,4,0,3,"#akiba_minidisc"],[9,"goto"]],[[5],[6,4,0,2,"#akiba_games"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[0],[1,"\u003c# scene arcade Monday Rei wink #\u003e"],[4,false],[0],[1,"[Rei] \"Look at those arrow combos! AAA Rank! You see that, Ren? That's Queen of Shibuya status!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Rei poses with a double peace sign as the digital fanfare rings out across the arcade floor."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Come on, hype-man! Time to claim our commemorative photo sticker!\""],[4,false],[16,4],[18,-1,-1,false]],[[5],[6,4,0,15,"#purikura_booth"],[9,"goto"]],[[5],[6,4,0,10,"#music_store"],[9,"goto"]],[[0],[1,"\u003c# scene arcade Monday Rei wink #\u003e"],[4,false],[0],[1,"[Rei] \"Prepare to get demolished, Ren! I've been practicing the parapara and step combos all weekend!\""],[4,false],[0],[2,1],[4,false],[0],[1,"The arcade is bathed in neon cyan and magenta lights. Coins clink, synthesized 16-bit sound effects swirl through the smoky air, and the bass kicks hard into the chrome stage bars."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Select 'Butterfly (Upswing Mix)'! Let's show this whole floor what true Y2K rhythm looks like!\""],[4,false],[16,5],[18,-1,-1,false]],[[5],[6,4,0,8,"#arcade_victory"],[9,"goto"]],[[5],[6,4,0,7,"#arcade_trick"],[9,"goto"]],[[5],[6,4,0,5,"#arcade_cheer"],[9,"goto"]],[[0],[1,"\u003c# scene arcade Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Wahhh! You tried the spin move and nearly tripped over my platform cable! Hehehe!\""],[4,false],[0],[2,1],[4,false],[0],[1,"She pulls you back up by the wrist, giggling uncontrollably."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"That was both the dorkiest and coolest move ever. You definitely deserve a sticker for effort!\""],[4,false],[16,6],[18,-1,-1,false]],[[5],[6,4,0,15,"#purikura_booth"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[0],[1,"\u003c# scene arcade Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"PERFECT FULL COMBO!! Oh my gosh, Ren, did you see the crowd cheering?!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Rei catches her breath, wiping a bead of sweat from her forehead with a glittering wristband. Her eyes sparkle with pure thrill under the strobe lights."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"We totally earned that Purikura session now! Follow me before the booths get crowded!\""],[4,false],[16,7],[18,-1,-1,false]],[[5],[6,4,0,15,"#purikura_booth"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[0],[1,"\u003c# scene cafe Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Ahh, the air conditioning here feels heavenly! And look at that green melon soda!\""],[4,false],[0],[2,1],[4,false],[0],[1,"The cozy cafe features warm dark wood paneling, velvet booth seats, and jazz piano gently murmuring from vintage speakers. Two tall glasses arrive with bright emerald melon soda, scoops of creamy vanilla ice cream, and bright red maraschino cherries on top."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Cheers to the best Tokyo summer day, Ren!\""],[4,false],[16,8],[18,-1,-1,false]],[[5],[6,4,0,13,"#park_sunset"],[9,"goto"]],[[5],[6,4,0,1,"#_main"],[9,"goto"]],[[0],[1,"\u003c# scene music Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Put those big foam headphones on! Track 4 is pure gold!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Surrounded by colorful display stands stacked with Maxi-CD jewel cases, you press the oversized yellow preview button on the metal listening pole."],[4,false],[0],[2,1],[4,false],[0],[1,"Smooth late-90s R\u0026B chords and upbeat city-pop synths fill your ears. Rei sways her shoulders to the rhythm, eyes closed with a gentle smile."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Don't you wish days like this could just loop forever?\""],[4,false],[16,9],[18,-1,-1,false]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[5],[6,4,0,13,"#park_sunset"],[9,"goto"]],[[0],[1,"\u003c# scene park Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Hehe, of course! Famima melon pan crusts! The birds around Kichijoji know quality when they taste it.\""],[4,false],[0],[2,1],[4,false],[0],[1,"Rei dusts her hands, brushing crumbs off her navy blue sweater vest and pleated plaid skirt. The early summer breeze sways the lush green willow trees."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Look at the time already! The sky is turning into a dreamy pastel gold.\""],[4,false],[16,10],[18,-1,-1,false]],[[5],[6,4,0,17,"#shibuya_crossing"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[0],[1,"\u003c# scene park Monday Rei serious #\u003e"],[4,false],[0],[1,"[Rei] \"Shibuya already? You're obsessed with beating that high score on Beatmania, aren't you?\""],[4,false],[0],[2,1],[4,false],[0],[1,"She adjusts the ribbon in her bright peach-pink hair and smiles warmly."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Fine, fine! But if we're hitting Shibuya, you have to buy me a purikura sticker photo sheet afterwards!\""],[4,false],[16,11],[18,-1,-1,false]],[[5],[6,4,0,17,"#shibuya_crossing"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[0],[1,"\u003c# scene park sunset Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Look at the sky, Ren... purple, amber, and gold reflecting on the fountain water.\""],[4,false],[0],[2,1],[4,false],[0],[1,"The park lamps flick on one by one in the dusk. The Tokyo city skyline begins its glittering nighttime shimmer against the horizon."],[4,false],[0],[2,1],[4,false],[0],[1,"Rei looks at you softly, the wind gently lifting her peach-colored bangs."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Thank you for spending today with me. Promise me we'll make tomorrow just as special, okay?\""],[4,false],[0],[2,1],[4,false],[0],[1,"~ T O K Y O   2 0 0 0 :   M E M O R I E S   ~"],[4,false],[0],[1,"[END OF CHAPTER 1]"],[4,false],[16,12],[18,-1,-1,false]],[[5],[6,4,0,1,"#_main"],[9,"goto"]],[[5],[6,4,0,17,"#shibuya_crossing"],[9,"goto"]],[[0],[1,"\u003c# scene park Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Hey! They totally say thank you with their happy head-bobs, Ren!\""],[4,false],[0],[2,1],[4,false],[0],[1,"She puffs her cheeks slightly, clutching her mini school bag with its dangling Tamagotchi and flip phone charms."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Besides, look at that fountain. It's too nice an afternoon to just sit in cram school prep.\""],[4,false],[16,13],[18,-1,-1,false]],[[5],[6,4,0,17,"#shibuya_crossing"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[0],[1,"\u003c# scene purikura Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Step inside! Grab the touch stylus! We only have 60 seconds to draw glitter hearts and star stamps!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Inside the bright white curtained photo booth, the flashing ring light illuminates both of your faces. Rei scribbles 'TOKYO 2000 BESTIES' across the frame in neon pink calligraphy with digital sparkles."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Say 'CHEEESE' on three! One, two...\""],[4,false],[16,14],[18,-1,-1,false]],[[5],[6,4,0,16,"#purikura_done"],[9,"goto"]],[[5],[6,4,0,16,"#purikura_done"],[9,"goto"]],[[5],[6,4,0,16,"#purikura_done"],[9,"goto"]],[[0],[1,"\u003c# scene purikura Monday Rei smile #\u003e"],[4,false],[0],[1,"*FLASH!* *WHIRRRR!*"],[4,false],[0],[2,1],[4,false],[0],[1,"The dispenser slot hums and slides out a glossy, warm sheet of peelable mini-stickers bordered by star sparkles and glitter text."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Here, cut it down the middle! Stick your half directly onto the back of your flip phone so you don't lose it!\""],[4,false],[0],[2,1],[4,false],[0],[1,"She carefully affixes hers onto her metallic pink flip phone casing."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"This was such a fun afternoon... what should we do to wrap up the evening?\""],[4,false],[16,15],[18,-1,-1,false]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[5],[6,4,0,10,"#music_store"],[9,"goto"]],[[0],[1,"\u003c# scene shibuya Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Woah... Center-Gai is glowing! Look at all those giant CRT screens and billboard ads!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Towering neon facades, translucent iMac advertisements, and J-Pop eurobeat thumping from every open storefront. High schoolers in loose socks and tinted sunglasses mill around Hachiko exit."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"There's the Club Sega arcade! And right across is HMV with the new Ayumi Hamasaki and Utada Hikaru singles!\""],[4,false],[16,16],[18,-1,-1,false]],[[5],[6,4,0,6,"#arcade_dance"],[9,"goto"]],[[5],[6,4,0,15,"#purikura_booth"],[9,"goto"]],[[5],[6,4,0,10,"#music_store"],[9,"goto"]]]};
+    var DATA = {"id":"visual-novel","language":"EN","startRoomId":1,"roomCanonId":1,"implicitParentId":-1,"hasEmptyCfg":false,"hasIgnore":false,"describeRoomObjects":false,"describeDroppedObjects":false,"cfg":{"prompt":"\u003e "},"msgFns":{},"tempSlotCmd":0,"tempSlotObj":1,"tempSlotObjs":2,"persistCount":12,"persistRoom":[0,0,0,0,0,0,0,0,0,0,0,0],"persistObj":[0,0,0,0,0,0,0,0,0,0,0,0],"persistName":[2,3,4,5,6,7,8,9,10,11,12,13],"persistInit":[{"s":0,"t":3,"v":"false"},{"s":1,"t":3,"v":"visual-novel"},{"s":2,"t":3,"v":"\u003e "},{"s":3,"t":3,"v":"#_main"},{"s":4,"t":3,"v":"EN"},{"s":5,"t":3,"v":"smile"},{"s":6,"t":3,"v":"Ren"},{"s":7,"t":1},{"s":8,"t":3,"v":"Monday"},{"s":9,"t":3,"v":"Inokashira Park"},{"s":10,"t":3,"v":"park"},{"s":11,"t":3,"v":"Airi"}],"objVarRefs":[],"tempCount":3,"varNameCount":14,"words":["","room"],"wordCanon":[0,1],"wordIgnore":[0,0],"wordIsObjCmd":[0,0],"phraseAliases":[],"splitAliases":[],"wordIdList":null,"objStateRoom":[],"objStateName":[],"objStateDisp":[],"objStateLabel":[],"objStateInit":[],"objStateSort":[],"varOpenId":0,"varSysOpenId":1,"roomObjList":null,"patterns":[],"cmds":[],"globalCmdStart":0,"globalCmdCount":0,"objs":[],"rooms":[{"name":"","nameRef":"","label":"","enterFn":-1,"exitFn":-1,"descFn":-1,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"_main","nameRef":"#_main","label":" main","enterFn":-1,"exitFn":-1,"descFn":0,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"akiba_games","nameRef":"#akiba_games","label":"akiba games","enterFn":-1,"exitFn":-1,"descFn":4,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"akiba_minidisc","nameRef":"#akiba_minidisc","label":"akiba minidisc","enterFn":-1,"exitFn":-1,"descFn":7,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"akihabara_radio","nameRef":"#akihabara_radio","label":"akihabara radio","enterFn":-1,"exitFn":-1,"descFn":10,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"arcade_cheer","nameRef":"#arcade_cheer","label":"arcade cheer","enterFn":-1,"exitFn":-1,"descFn":14,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"arcade_dance","nameRef":"#arcade_dance","label":"arcade dance","enterFn":-1,"exitFn":-1,"descFn":17,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"arcade_trick","nameRef":"#arcade_trick","label":"arcade trick","enterFn":-1,"exitFn":-1,"descFn":21,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"arcade_victory","nameRef":"#arcade_victory","label":"arcade victory","enterFn":-1,"exitFn":-1,"descFn":24,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"kissaten_cafe","nameRef":"#kissaten_cafe","label":"kissaten cafe","enterFn":-1,"exitFn":-1,"descFn":28,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"music_store","nameRef":"#music_store","label":"music store","enterFn":-1,"exitFn":-1,"descFn":31,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"park_konbini","nameRef":"#park_konbini","label":"park konbini","enterFn":-1,"exitFn":-1,"descFn":35,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"park_rush","nameRef":"#park_rush","label":"park rush","enterFn":-1,"exitFn":-1,"descFn":39,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"park_sunset","nameRef":"#park_sunset","label":"park sunset","enterFn":-1,"exitFn":-1,"descFn":43,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"park_tease","nameRef":"#park_tease","label":"park tease","enterFn":-1,"exitFn":-1,"descFn":46,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"purikura_booth","nameRef":"#purikura_booth","label":"purikura booth","enterFn":-1,"exitFn":-1,"descFn":50,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"purikura_done","nameRef":"#purikura_done","label":"purikura done","enterFn":-1,"exitFn":-1,"descFn":54,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"shibuya_crossing","nameRef":"#shibuya_crossing","label":"shibuya crossing","enterFn":-1,"exitFn":-1,"descFn":58,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0}],"choices":[{"prompt":"What do you say to Rei?","options":[{"header":"1 \"You always say that, but pigeons never say thank you.\"","key":"1","full":"1 \"you always say that, but pigeons never say thank you.\"","desc":"\"you always say that, but pigeons never say thank you.\"","condFn":-1,"bodyFn":1},{"header":"2 \"Fair enough. Did you buy breadcrumbs from the konbini again?\"","key":"2","full":"2 \"fair enough. did you buy breadcrumbs from the konbini again?\"","desc":"\"fair enough. did you buy breadcrumbs from the konbini again?\"","condFn":-1,"bodyFn":2},{"header":"3 \"We should head over to Shibuya before the arcade gets packed.\"","key":"3","full":"3 \"we should head over to shibuya before the arcade gets packed.\"","desc":"\"we should head over to shibuya before the arcade gets packed.\"","condFn":-1,"bodyFn":3}]},{"prompt":"Your reaction:","options":[{"header":"1 \"Destination decided: The retro Kissaten cafe!\"","key":"1","full":"1 \"destination decided: the retro kissaten cafe!\"","desc":"\"destination decided: the retro kissaten cafe!\"","condFn":-1,"bodyFn":5},{"header":"2 \"Let's sit by the park fountain and watch the twilight settle.\"","key":"2","full":"2 \"let's sit by the park fountain and watch the twilight settle.\"","desc":"\"let's sit by the park fountain and watch the twilight settle.\"","condFn":-1,"bodyFn":6}]},{"prompt":"Next step:","options":[{"header":"1 \"Let's treat ourselves to melon cream sodas at the kissaten!\"","key":"1","full":"1 \"let's treat ourselves to melon cream sodas at the kissaten!\"","desc":"\"let's treat ourselves to melon cream sodas at the kissaten!\"","condFn":-1,"bodyFn":8},{"header":"2 \"Head to the park to catch the Tokyo evening sunset.\"","key":"2","full":"2 \"head to the park to catch the tokyo evening sunset.\"","desc":"\"head to the park to catch the tokyo evening sunset.\"","condFn":-1,"bodyFn":9}]},{"prompt":"What do you want to inspect?","options":[{"header":"1 \"Check out the transparent cyan MiniDisc player and test the sound.\"","key":"1","full":"1 \"check out the transparent cyan minidisc player and test the sound.\"","desc":"\"check out the transparent cyan minidisc player and test the sound.\"","condFn":-1,"bodyFn":11},{"header":"2 \"Dig through the retro game cart bins for obscure import gems.\"","key":"2","full":"2 \"dig through the retro game cart bins for obscure import gems.\"","desc":"\"dig through the retro game cart bins for obscure import gems.\"","condFn":-1,"bodyFn":12},{"header":"3 \"Satisfy our thirst at the vintage Showa kissaten nearby.\"","key":"3","full":"3 \"satisfy our thirst at the vintage showa kissaten nearby.\"","desc":"\"satisfy our thirst at the vintage showa kissaten nearby.\"","condFn":-1,"bodyFn":13}]},{"prompt":"Continue:","options":[{"header":"1 \"Lead the way to the photo booth!\"","key":"1","full":"1 \"lead the way to the photo booth!\"","desc":"\"lead the way to the photo booth!\"","condFn":-1,"bodyFn":15},{"header":"2 \"Let's check out the music store next.\"","key":"2","full":"2 \"let's check out the music store next.\"","desc":"\"let's check out the music store next.\"","condFn":-1,"bodyFn":16}]},{"prompt":"Which routine do you choose?","options":[{"header":"1 \"Match Rei step for step on Hard Mode with full combo focus!\"","key":"1","full":"1 \"match rei step for step on hard mode with full combo focus!\"","desc":"\"match rei step for step on hard mode with full combo focus!\"","condFn":-1,"bodyFn":18},{"header":"2 \"Try a showy freestyle spin trick to impress the crowd!\"","key":"2","full":"2 \"try a showy freestyle spin trick to impress the crowd!\"","desc":"\"try a showy freestyle spin trick to impress the crowd!\"","condFn":-1,"bodyFn":19},{"header":"3 \"Let Rei take the spotlight while cheering from the sidelines.\"","key":"3","full":"3 \"let rei take the spotlight while cheering from the sidelines.\"","desc":"\"let rei take the spotlight while cheering from the sidelines.\"","condFn":-1,"bodyFn":20}]},{"prompt":"Where to next?","options":[{"header":"1 \"Let's capture this ridiculous moment in the Purikura booth!\"","key":"1","full":"1 \"let's capture this ridiculous moment in the purikura booth!\"","desc":"\"let's capture this ridiculous moment in the purikura booth!\"","condFn":-1,"bodyFn":22},{"header":"2 \"I need to recover my dignity over a cold drink at the cafe.\"","key":"2","full":"2 \"i need to recover my dignity over a cold drink at the cafe.\"","desc":"\"i need to recover my dignity over a cold drink at the cafe.\"","condFn":-1,"bodyFn":23}]},{"prompt":"Next move:","options":[{"header":"1 \"Sprint to the Purikura photo booth corner!\"","key":"1","full":"1 \"sprint to the purikura photo booth corner!\"","desc":"\"sprint to the purikura photo booth corner!\"","condFn":-1,"bodyFn":25},{"header":"2 \"Cool down first with melon sodas at the kissaten.\"","key":"2","full":"2 \"cool down first with melon sodas at the kissaten.\"","desc":"\"cool down first with melon sodas at the kissaten.\"","condFn":-1,"bodyFn":26},{"header":"3 \"Take the train to Akihabara to browse vintage tech.\"","key":"3","full":"3 \"take the train to akihabara to browse vintage tech.\"","desc":"\"take the train to akihabara to browse vintage tech.\"","condFn":-1,"bodyFn":27}]},{"prompt":"How do you want to wrap up this unforgettable day?","options":[{"header":"1 \"Cheers to us! Let's take the long scenic route through the sunset park.\"","key":"1","full":"1 \"cheers to us! let's take the long scenic route through the sunset park.\"","desc":"\"cheers to us! let's take the long scenic route through the sunset park.\"","condFn":-1,"bodyFn":29},{"header":"2 \"Finish our drinks and play the day again from the beginning.\"","key":"2","full":"2 \"finish our drinks and play the day again from the beginning.\"","desc":"\"finish our drinks and play the day again from the beginning.\"","condFn":-1,"bodyFn":30}]},{"prompt":"Your reply:","options":[{"header":"1 \"Yeah. Let's make every after-school afternoon count like this.\"","key":"1","full":"1 \"yeah. let's make every after-school afternoon count like this.\"","desc":"\"yeah. let's make every after-school afternoon count like this.\"","condFn":-1,"bodyFn":32},{"header":"2 \"Only if we can hit Akihabara next for cyber-gear!\"","key":"2","full":"2 \"only if we can hit akihabara next for cyber-gear!\"","desc":"\"only if we can hit akihabara next for cyber-gear!\"","condFn":-1,"bodyFn":33},{"header":"3 \"Let's head back to Inokashira Park to watch the sunset.\"","key":"3","full":"3 \"let's head back to inokashira park to watch the sunset.\"","desc":"\"let's head back to inokashira park to watch the sunset.\"","condFn":-1,"bodyFn":34}]},{"prompt":"Choose our next stop:","options":[{"header":"1 \"Shibuya Crossing. The arcade on Center-Gai has the latest DDR machine!\"","key":"1","full":"1 \"shibuya crossing. the arcade on center-gai has the latest ddr machine!\"","desc":"\"shibuya crossing. the arcade on center-gai has the latest ddr machine!\"","condFn":-1,"bodyFn":36},{"header":"2 \"Akihabara Electric Town. I need to find parts for my walkman.\"","key":"2","full":"2 \"akihabara electric town. i need to find parts for my walkman.\"","desc":"\"akihabara electric town. i need to find parts for my walkman.\"","condFn":-1,"bodyFn":37},{"header":"3 \"The old Kissaten. A cold float will hit the spot.\"","key":"3","full":"3 \"the old kissaten. a cold float will hit the spot.\"","desc":"\"the old kissaten. a cold float will hit the spot.\"","condFn":-1,"bodyFn":38}]},{"prompt":"Your reaction:","options":[{"header":"1 \"Deal! Let's sprint to the Yamanote Line platform!\"","key":"1","full":"1 \"deal! let's sprint to the yamanote line platform!\"","desc":"\"deal! let's sprint to the yamanote line platform!\"","condFn":-1,"bodyFn":40},{"header":"2 \"Actually, let's take our time with coffee at the Kissaten first.\"","key":"2","full":"2 \"actually, let's take our time with coffee at the kissaten first.\"","desc":"\"actually, let's take our time with coffee at the kissaten first.\"","condFn":-1,"bodyFn":41},{"header":"3 \"Change of plans—let's explore the neon alleys of Akihabara.\"","key":"3","full":"3 \"change of plans—let's explore the neon alleys of akihabara.\"","desc":"\"change of plans—let's explore the neon alleys of akihabara.\"","condFn":-1,"bodyFn":42}]},{"prompt":"What would you like to do?","options":[{"header":"1 \"Promise her with a high-five and restart our adventure.\"","key":"1","full":"1 \"promise her with a high-five and restart our adventure.\"","desc":"\"promise her with a high-five and restart our adventure.\"","condFn":-1,"bodyFn":44},{"header":"2 \"Head back to the Shibuya arcade for one more round.\"","key":"2","full":"2 \"head back to the shibuya arcade for one more round.\"","desc":"\"head back to the shibuya arcade for one more round.\"","condFn":-1,"bodyFn":45}]},{"prompt":"Where should we head next?","options":[{"header":"1 \"Let's take the Inokashira line to Shibuya 109 and check the CD stores.\"","key":"1","full":"1 \"let's take the inokashira line to shibuya 109 and check the cd stores.\"","desc":"\"let's take the inokashira line to shibuya 109 and check the cd stores.\"","condFn":-1,"bodyFn":47},{"header":"2 \"How about Akihabara Electric Town for new mini-disc tech?\"","key":"2","full":"2 \"how about akihabara electric town for new mini-disc tech?\"","desc":"\"how about akihabara electric town for new mini-disc tech?\"","condFn":-1,"bodyFn":48},{"header":"3 \"Let's grab melon soda at that retro kissaten around the corner first.\"","key":"3","full":"3 \"let's grab melon soda at that retro kissaten around the corner first.\"","desc":"\"let's grab melon soda at that retro kissaten around the corner first.\"","condFn":-1,"bodyFn":49}]},{"prompt":"Strike a pose:","options":[{"header":"1 \"Double peace sign next to Rei with a big grin!\"","key":"1","full":"1 \"double peace sign next to rei with a big grin!\"","desc":"\"double peace sign next to rei with a big grin!\"","condFn":-1,"bodyFn":51},{"header":"2 \"Make a silly cat-paw pose together!\"","key":"2","full":"2 \"make a silly cat-paw pose together!\"","desc":"\"make a silly cat-paw pose together!\"","condFn":-1,"bodyFn":52},{"header":"3 \"Give a cool retro hip-hop pose with shades on!\"","key":"3","full":"3 \"give a cool retro hip-hop pose with shades on!\"","desc":"\"give a cool retro hip-hop pose with shades on!\"","condFn":-1,"bodyFn":53}]},{"prompt":"Choose the finale for the day:","options":[{"header":"1 \"Head to the quiet Kissaten cafe to relax with sweet cream sodas.\"","key":"1","full":"1 \"head to the quiet kissaten cafe to relax with sweet cream sodas.\"","desc":"\"head to the quiet kissaten cafe to relax with sweet cream sodas.\"","condFn":-1,"bodyFn":55},{"header":"2 \"Ride the train to Akihabara Electric Town before nightfall.\"","key":"2","full":"2 \"ride the train to akihabara electric town before nightfall.\"","desc":"\"ride the train to akihabara electric town before nightfall.\"","condFn":-1,"bodyFn":56},{"header":"3 \"Listen to CD tracks at the music store across the street.\"","key":"3","full":"3 \"listen to cd tracks at the music store across the street.\"","desc":"\"listen to cd tracks at the music store across the street.\"","condFn":-1,"bodyFn":57}]},{"prompt":"What's the plan in Shibuya?","options":[{"header":"1 \"Hit the arcade! Let's challenge the dance machine together!\"","key":"1","full":"1 \"hit the arcade! let's challenge the dance machine together!\"","desc":"\"hit the arcade! let's challenge the dance machine together!\"","condFn":-1,"bodyFn":59},{"header":"2 \"Head straight to the Purikura photo booth corner for custom stickers!\"","key":"2","full":"2 \"head straight to the purikura photo booth corner for custom stickers!\"","desc":"\"head straight to the purikura photo booth corner for custom stickers!\"","condFn":-1,"bodyFn":60},{"header":"3 \"Listen to new CD sample tracks at the HMV listening stations.\"","key":"3","full":"3 \"listen to new cd sample tracks at the hmv listening stations.\"","desc":"\"listen to new cd sample tracks at the hmv listening stations.\"","condFn":-1,"bodyFn":61}]}],"callbacks":{},"wordParams":[],"wordDispatches":[[0,0,0,0,0,0,0,0,0]],"funcs":[[[0],[1,"\u003c# scene park Monday Rei surprise #\u003e"],[4,false],[0],[1,"Inokashira Park, Monday afternoon. Rei crouches beside the fountain, scattering crumbs to a flock of impatient pigeons."],[4,false],[0],[1,"[Rei] \"They're hungry, Ren. Do I need any more reason than that?\""],[4,false],[16,0],[18,-1,-1,false]],[[5],[6,4,0,14,"#park_tease"],[9,"goto"]],[[5],[6,4,0,11,"#park_konbini"],[9,"goto"]],[[5],[6,4,0,12,"#park_rush"],[9,"goto"]],[[0],[1,"\u003c# scene akiba Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Found one! A mint condition copy of that vintage space shooter with the foil hologram box!\""],[4,false],[0],[2,1],[4,false],[0],[1,"She proudly waves the boxed game in the air."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"We are so hooking up the console at your place this weekend! Now my feet are officially tired—take me somewhere cozy to sit!\""],[4,false],[16,1],[18,-1,-1,false]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,13,"#park_sunset"],[9,"goto"]],[[0],[1,"\u003c# scene akiba Monday Rei wink #\u003e"],[4,false],[0],[1,"[Rei] \"It's so sleek! Look at the LCD remote inline on the headphone wire—it scrolls the kanji song titles!\""],[4,false],[0],[2,1],[4,false],[0],[1,"The shopkeeper hands you the demo unit. The magnesium shell is cold and light. Rei leans in close to peek at the backlit neon-blue display."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"The millennium is truly here. Technology looks so magical when it's translucent!\""],[4,false],[16,2],[18,-1,-1,false]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,13,"#park_sunset"],[9,"goto"]],[[0],[1,"\u003c# scene akiba Monday Rei surprise #\u003e"],[4,false],[0],[1,"[Rei] \"Whoaaa! Look at all the CRT monitors and component bins spilled onto the sidewalks!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Akihabara Electric Town under the overhead Sobu Line railway bridge. Narrow alleys packed with cathode-ray tubes, soldering irons, custom radio transistors, and translucent candy-colored gadgets."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Is this the legendary radio market? Ren, look at that transparent blue MiniDisc player in the glass case!\""],[4,false],[16,3],[18,-1,-1,false]],[[5],[6,4,0,3,"#akiba_minidisc"],[9,"goto"]],[[5],[6,4,0,2,"#akiba_games"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[0],[1,"\u003c# scene arcade Monday Rei wink #\u003e"],[4,false],[0],[1,"[Rei] \"Look at those arrow combos! AAA Rank! You see that, Ren? That's Queen of Shibuya status!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Rei poses with a double peace sign as the digital fanfare rings out across the arcade floor."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Come on, hype-man! Time to claim our commemorative photo sticker!\""],[4,false],[16,4],[18,-1,-1,false]],[[5],[6,4,0,15,"#purikura_booth"],[9,"goto"]],[[5],[6,4,0,10,"#music_store"],[9,"goto"]],[[0],[1,"\u003c# scene arcade Monday Rei wink #\u003e"],[4,false],[0],[1,"[Rei] \"Prepare to get demolished, Ren! I've been practicing the parapara and step combos all weekend!\""],[4,false],[0],[2,1],[4,false],[0],[1,"The arcade is bathed in neon cyan and magenta lights. Coins clink, synthesized 16-bit sound effects swirl through the smoky air, and the bass kicks hard into the chrome stage bars."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Select 'Butterfly (Upswing Mix)'! Let's show this whole floor what true Y2K rhythm looks like!\""],[4,false],[16,5],[18,-1,-1,false]],[[5],[6,4,0,8,"#arcade_victory"],[9,"goto"]],[[5],[6,4,0,7,"#arcade_trick"],[9,"goto"]],[[5],[6,4,0,5,"#arcade_cheer"],[9,"goto"]],[[0],[1,"\u003c# scene arcade Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Wahhh! You tried the spin move and nearly tripped over my platform cable! Hehehe!\""],[4,false],[0],[2,1],[4,false],[0],[1,"She pulls you back up by the wrist, giggling uncontrollably."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"That was both the dorkiest and coolest move ever. You definitely deserve a sticker for effort!\""],[4,false],[16,6],[18,-1,-1,false]],[[5],[6,4,0,15,"#purikura_booth"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[0],[1,"\u003c# scene arcade Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"PERFECT FULL COMBO!! Oh my gosh, Ren, did you see the crowd cheering?!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Rei catches her breath, wiping a bead of sweat from her forehead with a glittering wristband. Her eyes sparkle with pure thrill under the strobe lights."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"We totally earned that Purikura session now! Follow me before the booths get crowded!\""],[4,false],[16,7],[18,-1,-1,false]],[[5],[6,4,0,15,"#purikura_booth"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[0],[1,"\u003c# scene cafe Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Ahh, the air conditioning here feels heavenly! And look at that green melon soda!\""],[4,false],[0],[2,1],[4,false],[0],[1,"The cozy cafe features warm dark wood paneling, velvet booth seats, and jazz piano gently murmuring from vintage speakers. Two tall glasses arrive with bright emerald melon soda, scoops of creamy vanilla ice cream, and bright red maraschino cherries on top."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Cheers to the best Tokyo summer day, Ren!\""],[4,false],[16,8],[18,-1,-1,false]],[[5],[6,4,0,13,"#park_sunset"],[9,"goto"]],[[5],[6,4,0,1,"#_main"],[9,"goto"]],[[0],[1,"\u003c# scene music Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Put those big foam headphones on! Track 4 is pure gold!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Surrounded by colorful display stands stacked with Maxi-CD jewel cases, you press the oversized yellow preview button on the metal listening pole."],[4,false],[0],[2,1],[4,false],[0],[1,"Smooth late-90s R\u0026B chords and upbeat city-pop synths fill your ears. Rei sways her shoulders to the rhythm, eyes closed with a gentle smile."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Don't you wish days like this could just loop forever?\""],[4,false],[16,9],[18,-1,-1,false]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[5],[6,4,0,13,"#park_sunset"],[9,"goto"]],[[0],[1,"\u003c# scene park Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Hehe, of course! Famima melon pan crusts! The birds around Kichijoji know quality when they taste it.\""],[4,false],[0],[2,1],[4,false],[0],[1,"Rei dusts her hands, brushing crumbs off her navy blue sweater vest and pleated plaid skirt. The early summer breeze sways the lush green willow trees."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Look at the time already! The sky is turning into a dreamy pastel gold.\""],[4,false],[16,10],[18,-1,-1,false]],[[5],[6,4,0,17,"#shibuya_crossing"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[0],[1,"\u003c# scene park Monday Rei serious #\u003e"],[4,false],[0],[1,"[Rei] \"Shibuya already? You're obsessed with beating that high score on Beatmania, aren't you?\""],[4,false],[0],[2,1],[4,false],[0],[1,"She adjusts the ribbon in her bright peach-pink hair and smiles warmly."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Fine, fine! But if we're hitting Shibuya, you have to buy me a purikura sticker photo sheet afterwards!\""],[4,false],[16,11],[18,-1,-1,false]],[[5],[6,4,0,17,"#shibuya_crossing"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[0],[1,"\u003c# scene park sunset Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Look at the sky, Ren... purple, amber, and gold reflecting on the fountain water.\""],[4,false],[0],[2,1],[4,false],[0],[1,"The park lamps flick on one by one in the dusk. The Tokyo city skyline begins its glittering nighttime shimmer against the horizon."],[4,false],[0],[2,1],[4,false],[0],[1,"Rei looks at you softly, the wind gently lifting her peach-colored bangs."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Thank you for spending today with me. Promise me we'll make tomorrow just as special, okay?\""],[4,false],[0],[2,1],[4,false],[0],[1,"~ T O K Y O   2 0 0 0 :   M E M O R I E S   ~"],[4,false],[0],[1,"[END OF CHAPTER 1]"],[4,false],[16,12],[18,-1,-1,false]],[[5],[6,4,0,1,"#_main"],[9,"goto"]],[[5],[6,4,0,17,"#shibuya_crossing"],[9,"goto"]],[[0],[1,"\u003c# scene park Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Hey! They totally say thank you with their happy head-bobs, Ren!\""],[4,false],[0],[2,1],[4,false],[0],[1,"She puffs her cheeks slightly, clutching her mini school bag with its dangling Tamagotchi and flip phone charms."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Besides, look at that fountain. It's too nice an afternoon to just sit in cram school prep.\""],[4,false],[16,13],[18,-1,-1,false]],[[5],[6,4,0,17,"#shibuya_crossing"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[0],[1,"\u003c# scene purikura Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Step inside! Grab the touch stylus! We only have 60 seconds to draw glitter hearts and star stamps!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Inside the bright white curtained photo booth, the flashing ring light illuminates both of your faces. Rei scribbles 'TOKYO 2000 BESTIES' across the frame in neon pink calligraphy with digital sparkles."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Say 'CHEEESE' on three! One, two...\""],[4,false],[16,14],[18,-1,-1,false]],[[5],[6,4,0,16,"#purikura_done"],[9,"goto"]],[[5],[6,4,0,16,"#purikura_done"],[9,"goto"]],[[5],[6,4,0,16,"#purikura_done"],[9,"goto"]],[[0],[1,"\u003c# scene purikura Monday Rei smile #\u003e"],[4,false],[0],[1,"*FLASH!* *WHIRRRR!*"],[4,false],[0],[2,1],[4,false],[0],[1,"The dispenser slot hums and slides out a glossy, warm sheet of peelable mini-stickers bordered by star sparkles and glitter text."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"Here, cut it down the middle! Stick your half directly onto the back of your flip phone so you don't lose it!\""],[4,false],[0],[2,1],[4,false],[0],[1,"She carefully affixes hers onto her metallic pink flip phone casing."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"This was such a fun afternoon... what should we do to wrap up the evening?\""],[4,false],[16,15],[18,-1,-1,false]],[[5],[6,4,0,9,"#kissaten_cafe"],[9,"goto"]],[[5],[6,4,0,4,"#akihabara_radio"],[9,"goto"]],[[5],[6,4,0,10,"#music_store"],[9,"goto"]],[[0],[1,"\u003c# scene shibuya Monday Rei smile #\u003e"],[4,false],[0],[1,"[Rei] \"Woah... Center-Gai is glowing! Look at all those giant CRT screens and billboard ads!\""],[4,false],[0],[2,1],[4,false],[0],[1,"Towering neon facades, translucent iMac advertisements, and J-Pop eurobeat thumping from every open storefront. High schoolers in loose socks and tinted sunglasses mill around Hachiko exit."],[4,false],[0],[2,1],[4,false],[0],[1,"[Rei] \"There's the Club Sega arcade! And right across is HMV with the new Ayumi Hamasaki and Utada Hikaru singles!\""],[4,false],[16,16],[18,-1,-1,false]],[[5],[6,4,0,6,"#arcade_dance"],[9,"goto"]],[[5],[6,4,0,15,"#purikura_booth"],[9,"goto"]],[[5],[6,4,0,10,"#music_store"],[9,"goto"]]]};
 
     var TY_UNSET = 0;
     var TY_NUM = 1;
@@ -73,6 +73,9 @@
     var OP_CALL_DISPATCH = 22;
     var OP_CALL_BUBBLE = 23;
     var OP_PUSH_BUBBLE_REF = 24;
+    var OP_BLOCK_OPEN = 25;
+    var OP_BLOCK_CLOSE = 26;
+    var OP_BLOCK_UNWIND = 27;
 
     function makeVal(ty, num, id, str) {
         return { ty: ty, num: num || 0, id: id || 0, str: str || '' };
@@ -203,6 +206,7 @@
         }
 
         var stack = [];
+        var blockStack = [];
         var curRoom = DATA.startRoomId;
         var ctxRoom = 0;
         var ctxObj = 0;
@@ -232,6 +236,8 @@
         var inStatus = false;
         var statusBuf = '';
         var lastInput = '';
+        var lookFrames = [];
+        var outputSeq = 0;
 
         var inpTokens = [];
         var inpWordId = [];
@@ -252,6 +258,7 @@
             if (!s) {
                 return;
             }
+            outputSeq++;
             if (inLine) {
                 lineBuf += s;
                 return;
@@ -280,6 +287,7 @@
         function initState() {
             var j;
             stack = [];
+            blockStack = [];
             curRoom = DATA.startRoomId;
             ctxRoom = 0;
             ctxObj = 0;
@@ -296,6 +304,8 @@
             statusBuf = '';
             lastInput = '';
             ambigObjs = [];
+            lookFrames = [];
+            outputSeq = 0;
 
             persistVars = new Array(DATA.persistCount);
             for (j = 0; j < DATA.persistCount; j++) {
@@ -341,6 +351,35 @@
 
         function pushBool(b) {
             pushVal(makeVal(TY_BOOL, 0, b ? 1 : 0, ''));
+        }
+
+        function blockOpen() {
+            blockStack.push(stack);
+            stack = [];
+        }
+
+        function blockClose() {
+            var parent, bi;
+            if (blockStack.length === 0) {
+                emitRaw('ERROR: Unmatched block delimiter.\n');
+                return;
+            }
+            parent = blockStack.pop();
+            for (bi = 0; bi < stack.length; bi++) {
+                parent.push(stack[bi]);
+            }
+            stack = parent;
+        }
+
+        function blockUnwind(n) {
+            var target = null;
+            while (n > 0 && blockStack.length > 0) {
+                target = blockStack.pop();
+                n--;
+            }
+            if (target !== null) {
+                stack = target;
+            }
         }
 
         function popRaw() {
@@ -557,6 +596,161 @@
                 return DATA.objStateRoom[sid];
             }
             return LOC_HIDDEN;
+        }
+
+        function authoredParent(sid) {
+            if (sid < 0 || sid >= objLoc.length) {
+                return LOC_HIDDEN;
+            }
+            if (DATA.objStateInit && DATA.objStateInit[sid]) {
+                return DATA.objStateInit[sid];
+            }
+            if (DATA.objStateRoom[sid] > 0) {
+                return DATA.objStateRoom[sid];
+            }
+            return LOC_HIDDEN;
+        }
+
+        function objectMovedSid(sid) {
+            return effectiveParent(sid) !== authoredParent(sid);
+        }
+
+        function objectDescribeItems(sid, restoreRoom, restoreObj, fallbackName) {
+            var items = [];
+            var oid = DATA.objStateName[sid];
+            var entry = findObjByScope(DATA.objStateRoom[sid], oid);
+            if (entry < 0) {
+                return items;
+            }
+            var fnIdx = entry >= 0 ? DATA.objs[entry][3] : -1;
+            var beforeSeq = 0;
+            items.push({
+                cont: function () {
+                    beforeSeq = outputSeq;
+                    ctxRoom = DATA.objStateRoom[sid];
+                    ctxObj = oid;
+                }
+            });
+            if (fnIdx >= 0) {
+                items.push(fnFrame(fnIdx, false));
+                items.push({ cont: function () { flowSig = 0; } });
+            }
+            if (fallbackName !== null && typeof fallbackName !== 'undefined') {
+                items.push({
+                    cont: function () {
+                        if (outputSeq === beforeSeq) {
+                            emitRaw(fallbackName + '\n');
+                        }
+                    }
+                });
+            }
+            items.push({
+                cont: function () {
+                    ctxRoom = restoreRoom;
+                    ctxObj = restoreObj;
+                }
+            });
+            return items;
+        }
+
+        function buildLookFinalizeItems(frame) {
+            var items = [];
+            var j, k, sid;
+            if (DATA.describeRoomObjects || DATA.describeDroppedObjects) {
+                var sortOrder = DATA.objStateSort || [];
+                var cands = [];
+                for (j = 0; j < sortOrder.length; j++) {
+                    sid = sortOrder[j];
+                    if (effectiveParent(sid) !== frame.roomId) {
+                        continue;
+                    }
+                    if (findObjByScope(DATA.objStateRoom[sid], DATA.objStateName[sid]) < 0) {
+                        continue;
+                    }
+                    if (DATA.describeRoomObjects) {
+                        cands.push(sid);
+                    } else if (DATA.describeDroppedObjects && objectMovedSid(sid)) {
+                        cands.push(sid);
+                    }
+                }
+                if (cands.length > 0) {
+                    items.push({ cont: function () { emitRaw('\n'); } });
+                    for (j = 0; j < cands.length; j++) {
+                        var descItems = objectDescribeItems(cands[j], frame.roomId, 0, objDispStr(cands[j]));
+                        for (k = 0; k < descItems.length; k++) {
+                            items.push(descItems[k]);
+                        }
+                    }
+                }
+            }
+            items.push(cbItem('_after_look'));
+            return items;
+        }
+
+        function popLookFrame(frame) {
+            for (var i = lookFrames.length - 1; i >= 0; i--) {
+                if (lookFrames[i] === frame) {
+                    lookFrames.splice(i, 1);
+                    return;
+                }
+            }
+        }
+
+        function finalizeLookFrame(frame) {
+            if (!frame || frame.afterDone) {
+                return;
+            }
+            frame.afterDone = true;
+            var items = buildLookFinalizeItems(frame);
+            if (items.length > 0) {
+                pushSeq(items);
+            }
+        }
+
+        function finalizeActiveLookItems() {
+            for (var i = lookFrames.length - 1; i >= 0; i--) {
+                var frame = lookFrames[i];
+                if (frame && !frame.afterDone) {
+                    frame.afterDone = true;
+                    return buildLookFinalizeItems(frame);
+                }
+            }
+            return [];
+        }
+
+        function lookItemsForRoom(roomId) {
+            var items = [];
+            var frame = { roomId: roomId, afterDone: false, skipBody: false };
+            items.push({
+                cont: function () {
+                    ctxRoom = roomId;
+                    ctxObj = 0;
+                    lookFrames.push(frame);
+                }
+            });
+            items.push(cbItem('_before_look'));
+            items.push({
+                cont: function () {
+                    frame.skipBody = frame.afterDone || curRoom !== roomId;
+                }
+            });
+            items.push({
+                cont: function () {
+                    if (frame.skipBody) {
+                        return;
+                    }
+                    var rm = (roomId >= 1 && roomId < DATA.rooms.length) ? DATA.rooms[roomId] : null;
+                    if (rm && rm.descFn >= 0) {
+                        pushSeq([
+                            fnFrame(rm.descFn, false),
+                            { cont: function () { flowSig = 0; } }
+                        ]);
+                    }
+                }
+            });
+            items.push({ cont: function () { finalizeLookFrame(frame); } });
+            items.push({ cont: function () { popLookFrame(frame); } });
+            return items;
         }
 
         function makeObjValFromSid(sid) {
@@ -1167,7 +1361,9 @@
             }
             var code = DATA.funcs[fnIdx] || [];
             var savedStack = stack;
+            var savedBlockStack = blockStack;
             stack = [];
+            blockStack = [];
             var result = true;
             for (var pc = 0; pc < code.length; pc++) {
                 var ins = code[pc];
@@ -1180,6 +1376,12 @@
                     pushVal(popResolved());
                 } else if (op === OP_CLEAR_STACK) {
                     stack = [];
+                } else if (op === OP_BLOCK_OPEN) {
+                    blockOpen();
+                } else if (op === OP_BLOCK_CLOSE) {
+                    blockClose();
+                } else if (op === OP_BLOCK_UNWIND) {
+                    blockUnwind(ins[1] | 0);
                 } else if (op === OP_WORD) {
                     execSyncWord(ins[1]);
                 } else if (op === OP_GUARD_NOT) {
@@ -1195,6 +1397,7 @@
                 }
             }
             stack = savedStack;
+            blockStack = savedBlockStack;
             return result;
         }
 
@@ -1204,7 +1407,9 @@
             }
             var code = DATA.funcs[fnIdx] || [];
             var savedStack = stack;
+            var savedBlockStack = blockStack;
             stack = [];
+            blockStack = [];
             for (var pc = 0; pc < code.length; pc++) {
                 var ins = code[pc];
                 var op = ins[0];
@@ -1216,12 +1421,19 @@
                     pushVal(popResolved());
                 } else if (op === OP_CLEAR_STACK) {
                     stack = [];
+                } else if (op === OP_BLOCK_OPEN) {
+                    blockOpen();
+                } else if (op === OP_BLOCK_CLOSE) {
+                    blockClose();
+                } else if (op === OP_BLOCK_UNWIND) {
+                    blockUnwind(ins[1] | 0);
                 } else if (op === OP_WORD) {
                     execSyncWord(ins[1]);
                 }
             }
             var res = popBool();
             stack = savedStack;
+            blockStack = savedBlockStack;
             return res;
         }
 
@@ -1839,7 +2051,7 @@
                     emitRaw('ERROR: Expected Room.\n');
                     return;
                 }
-                var seq = [];
+                var seq = finalizeActiveLookItems();
                 if (curRoom >= 1 && curRoom < DATA.rooms.length && DATA.rooms[curRoom].exitFn >= 0) {
                     ctxRoom = curRoom;
                     ctxObj = 0;
@@ -1859,9 +2071,9 @@
                             enterSeq.push(fnFrame(nextRm.enterFn, false));
                             enterSeq.push({ cont: function () { flowSig = 0; } });
                         }
-                        if (nextRm.descFn >= 0) {
-                            enterSeq.push(fnFrame(nextRm.descFn, false));
-                            enterSeq.push({ cont: function () { flowSig = 0; } });
+                        var lookItems = lookItemsForRoom(nextRoom);
+                        for (var li = 0; li < lookItems.length; li++) {
+                            enterSeq.push(lookItems[li]);
                         }
                         pushSeq(enterSeq);
                     }
@@ -1870,14 +2082,13 @@
                 return;
             }
             if (w === 'look') {
-                ctxRoom = curRoom;
-                ctxObj = 0;
-                if (curRoom >= 1 && curRoom < DATA.rooms.length && DATA.rooms[curRoom].descFn >= 0) {
-                    pushSeq([
-                        fnFrame(DATA.rooms[curRoom].descFn, false),
-                        { cont: function () { flowSig = 0; } }
-                    ]);
+                var lookFin = finalizeActiveLookItems();
+                var lookSeq = lookFin.slice(0);
+                var lookItemsCur = lookItemsForRoom(curRoom);
+                for (var lj = 0; lj < lookItemsCur.length; lj++) {
+                    lookSeq.push(lookItemsCur[lj]);
                 }
+                pushSeq(lookSeq);
                 return;
             }
             if (w === 'reset') {
@@ -1892,9 +2103,9 @@
                         rseq.push(fnFrame(rm.enterFn, false));
                         rseq.push({ cont: function () { flowSig = 0; } });
                     }
-                    if (rm.descFn >= 0) {
-                        rseq.push(fnFrame(rm.descFn, false));
-                        rseq.push({ cont: function () { flowSig = 0; } });
+                    var resetLookItems = lookItemsForRoom(curRoom);
+                    for (var rli = 0; rli < resetLookItems.length; rli++) {
+                        rseq.push(resetLookItems[rli]);
                     }
                     rseq.push({ cont: function () { ctxRoom = 0; ctxObj = 0; } });
                     pushSeq(rseq);
@@ -1945,14 +2156,13 @@
                     emitRaw('ERROR: Invalid save file.\n');
                     return;
                 }
-                if (curRoom >= 1 && curRoom < DATA.rooms.length && DATA.rooms[curRoom].descFn >= 0) {
-                    ctxRoom = curRoom;
-                    ctxObj = 0;
-                    pushSeq([
-                        fnFrame(DATA.rooms[curRoom].descFn, false),
-                        { cont: function () { flowSig = 0; } }
-                    ]);
+                var loadFin = finalizeActiveLookItems();
+                var loadSeq = loadFin.slice(0);
+                var loadLookItems = lookItemsForRoom(curRoom);
+                for (var lli = 0; lli < loadLookItems.length; lli++) {
+                    loadSeq.push(loadLookItems[lli]);
                 }
+                pushSeq(loadSeq);
                 return;
             }
             if (w === 'input' || w === 'input_word' || w === 'input_password') {
@@ -1978,6 +2188,35 @@
                 }
                 printPrompt();
                 waitState = { kind: w, isFloat: isFloat, minv: minv, maxv: maxv };
+                return;
+            }
+            if (w === 'object_describe') {
+                var odv = popResolved();
+                if (odv.ty !== TY_OBJ || odv.id <= 0) {
+                    emitRaw('ERROR: Expected Object.\n');
+                    return;
+                }
+                var odSid = pickObjState(odv.id);
+                if (odSid < 0 || findObjByScope(DATA.objStateRoom[odSid], DATA.objStateName[odSid]) < 0) {
+                    emitRaw('ERROR: File for object [' + (odv.str || '') + '] does not exist.\n');
+                    return;
+                }
+                var odItems = objectDescribeItems(odSid, ctxRoom, ctxObj, null);
+                pushSeq(odItems);
+                return;
+            }
+            if (w === 'object_moved') {
+                var omv = popResolved();
+                if (omv.ty !== TY_OBJ || omv.id <= 0) {
+                    emitRaw('ERROR: Expected Object.\n');
+                    return;
+                }
+                var omSid = pickObjState(omv.id);
+                if (omSid < 0 || findObjByScope(DATA.objStateRoom[omSid], DATA.objStateName[omSid]) < 0) {
+                    emitRaw('ERROR: File for object [' + (omv.str || '') + '] does not exist.\n');
+                    return;
+                }
+                pushBool(objectMovedSid(omSid));
                 return;
             }
             if (w === 'object_children_print') {
@@ -3453,6 +3692,15 @@
                     case OP_CLEAR_STACK:
                         stack = [];
                         break;
+                    case OP_BLOCK_OPEN:
+                        blockOpen();
+                        break;
+                    case OP_BLOCK_CLOSE:
+                        blockClose();
+                        break;
+                    case OP_BLOCK_UNWIND:
+                        blockUnwind(ins[1] | 0);
+                        break;
                     case OP_PUSH_LIT:
                         pushVal(makeVal(ins[1], ins[2], ins[3], ins[4]));
                         break;
@@ -3574,9 +3822,9 @@
                     seq.push(fnFrame(rm.enterFn, false));
                     seq.push({ cont: function () { flowSig = 0; } });
                 }
-                if (rm.descFn >= 0) {
-                    seq.push(fnFrame(rm.descFn, false));
-                    seq.push({ cont: function () { flowSig = 0; } });
+                var startLookItems = lookItemsForRoom(curRoom);
+                for (var sli = 0; sli < startLookItems.length; sli++) {
+                    seq.push(startLookItems[sli]);
                 }
             }
             seq.push({ cont: function () { ctxRoom = 0; ctxObj = 0; } });
@@ -3622,6 +3870,7 @@
                                 tempVars[t] = makeVal(TY_UNSET, 0, 0, '');
                             }
                             stack = [];
+                            blockStack = [];
                             if (!quit) {
                                 beginTurn();
                             }

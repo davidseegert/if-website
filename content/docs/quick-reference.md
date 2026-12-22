@@ -72,7 +72,7 @@ $ torch_lit false
 
 ## Common Scripting Gotchas
 
-* **Right-to-left evaluation:** Script lines (`:` and `;`) push tokens onto the stack from right to left. Write the variable **first** and the value **second**: `: set $gold 10`, `: set $gold + 5 $gold`, `: set $hp - 1 $hp`.
+* **Right-to-left evaluation:** Script lines (`:` and `;`) push tokens onto the stack from right to left. Write the variable **first** and the value **second**: `: set $gold 10`, `: set $gold + 5 $gold`, `: set $hp - $hp 1`.
 * **Conditions start fresh:** `?`, `~ <cond>`, `%`, and `%var` clear the stack before evaluating their condition/value expression. Use `&`/`$` variables to carry state between lines; `;` is the only script line that preserves existing stack values.
 * **Own-stack blocks `( ... )`:** Evaluate a script sub-expression on a fresh frame and splice its leftover results onto the parent stack. Examples: `: print + (+ 1 1) (+ 7 4)` → `13`; `(dup 5)` yields two values; blocks nest and `()` is a no-op. Quoted parens stay literal (`("a(b)")`). Unmatched parentheses are errors; early `return`/`break`/`continue` unwinds open blocks and discards inner values (`: return (+ 1 1)` returns a computed expression).
 * **Booleans are strict:** `?` and `%` require `true` or `false` (unquoted). Numbers like `1` or `0` are *not* treated as booleans—write `? = $has_key 1` or `? > $hp 0`.

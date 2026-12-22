@@ -29,7 +29,8 @@ For about a year, I worked on if in my free time and built the core foundation b
 With AI in the mix, I was able to add MUD mode, build additional backends, and put together initial documentation and demos. I will be honest: I took some shortcuts with AI on the docs and demo games, and I want to go back and improve them by hand. Still, because this is a spare-time project, it simply would not be in its current state without that boost.
 
 Even more exciting is what AI opens up for text adventures themselves. Better parsers can derive player intent and match it to valid commands, which gets especially interesting with decision models like jev. Beyond gameplay, AI can also help authors test their games, track down bugs, suggest missing aliases, and polish the overall experience.
-Early Days
+
+## Early Days
 
 if is still very early in development, and a lot will change over time. There will be bugs, questionable design decisions, and breaking changes down the road.
 

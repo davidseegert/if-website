@@ -23,7 +23,7 @@ if-lang is built around the idea that if you can write a story, you can make a g
 - [Aliases](https://if-lang.org/docs/reference/aliases/): Synonyms and shorthand for player commands.
 - [Variables](https://if-lang.org/docs/reference/variables/): Persistent `$`, temporary `&`, and scoped variable resolution.
 - [System Variables](https://if-lang.org/docs/reference/system-variables/): Built-in engine variables and their meanings.
-- [Words](https://if-lang.org/docs/reference/words/): Stack interpreter words used on `:` lines (RPN): `goto`, `cls`, `take`, `has`, `set`, `get`, `add`, `sub`, `not`, `eq`, `+`, `-`, `print`, and more.
+- [Words](https://if-lang.org/docs/reference/words/): Stack interpreter words used on `:` lines (evaluated right-to-left, prefix style): `goto`, `stack_clear`, `player_take`, `player_has`, `set`, `get`, `not`, `=`, `+`, `-`, `print`, and more.
 - [Conditional Logic](https://if-lang.org/docs/reference/if-else/): `?` / `~` if/else branches.
 - [Loops](https://if-lang.org/docs/reference/loops/): Repetition with `%` and the `%var` iterator loop.
 - [Multiple Choice Input](https://if-lang.org/docs/reference/choices/): Choice menus and prompts for interactive fiction.

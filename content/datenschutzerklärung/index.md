@@ -31,10 +31,10 @@ Beim Aufruf dieser Website erfasst und speichert der Webserver automatisch Infor
 * Website, von der aus der Zugriff erfolgt (Referrer-URL)
 * Verwendeter Browser, Browserversion sowie das Betriebssystem
 
-**Rechtsgrundlage:** Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der technisch fehlerfreien Darstellung, Sicherheit und Stabilität der Website. Die Logfiles werden vom Hosting-Anbieter nach kurzer Speicherfrist (in der Regel 7 bis 30 Tage) automatisch gelöscht und nicht mit anderen Datenquellen zusammengeführt.
+**Rechtsgrundlage:** Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der technisch fehlerfreien Darstellung, Sicherheit und Stabilität der Website. GitHub verarbeitet IP-Adresse und Zugriffsdaten gemäß seiner Datenschutzerklärung zur sicheren und stabilen Auslieferung und führt sie in unserem Auftrag nicht mit anderen Datenquellen zusammen.
 
 **Hosting-Anbieter:**  
-Diese Website wird bei ALL-INKL.COM – Neue Medien Münnich, Inhaber: René Münnich, Hauptstraße 68, 02742 Friedersdorf, Deutschland gehostet. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung (AVV) gemäß Art. 28 DSGVO. Datenschutzerklärung: [https://all-inkl.com/datenschutz/](https://all-inkl.com/datenschutz/)
+Diese Website wird über **GitHub Pages** gehostet, einen Dienst der GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA (für den EWR: GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande). Beim Aufruf der Website verbindet sich Ihr Browser mit Servern von GitHub; dabei können technische Zugriffsdaten (einschließlich Ihrer IP-Adresse) in die USA übermittelt werden. GitHub ist nach dem EU-U.S. Data Privacy Framework (DPF) zertifiziert. Datenschutzerklärung: [https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement)
 
 ## 4. Kontaktaufnahme per E-Mail oder Telefon
 

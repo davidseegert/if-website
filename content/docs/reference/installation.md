@@ -25,7 +25,7 @@ Think of this as setting up your desk before writing: once the `if` executable i
 
 ## Option 1: Download a Prebuilt Binary (Fastest)
 
-1. Visit the [GitHub Releases Page](https://github.com/davidseegert/interactive-fiction/releases).
+1. Visit the [GitHub Releases Page](https://github.com/davidseegert/if-lang/releases).
 2. Download the package for your operating system (Windows, macOS, or Linux).
 3. Unzip it into a folder on your computer.
 4. Open a terminal in that folder and verify it runs:
@@ -44,12 +44,12 @@ If you prefer building the latest version directly from source code:
 2. Clone the repository and build the unified developer executable (`if`):
 
 ```bash
-git clone https://github.com/davidseegert/interactive-fiction.git
-cd interactive-fiction
-go build -C if-lang -tags dev -o if ./cmd/if
+git clone https://github.com/davidseegert/if-lang.git
+cd if-lang
+go build -tags dev -o if ./cmd/if
 ```
 
-This creates the `if` executable inside `if-lang/` (or run `./build.sh` from the repository root to run the test suite and build all standalone tools).
+This creates the `if` executable in the repository root.
 
 ## Optional: Editor Support (VS Code)
 

@@ -48,7 +48,7 @@ If you use [VS Code](https://code.visualstudio.com/), you can install the offici
 
 ## Installing the if-lang Engine
 
-1. Go to the [GitHub Releases Page](https://github.com/davidseegert/interactive-fiction/releases) and download the archive for your operating system.
+1. Go to the [GitHub Releases Page](https://github.com/davidseegert/if-lang/releases) and download the archive for your operating system.
 2. Unzip it into a new folder on your computer.
 3. Open a terminal in that folder and check that the `if` executable works:
 
@@ -57,7 +57,7 @@ If you use [VS Code](https://code.visualstudio.com/), you can install the offici
 ```
 
 {{< alert type="note" >}}
-**Want to build from source instead?** If you have Go installed, run `go build -C if-lang -tags dev -o if ./cmd/if` or see [Installation]({{< ref "docs/reference/installation.md" >}}) and the [Deployment Guides]({{< ref "docs/deployment/_index.md" >}}).
+**Want to build from source instead?** If you have Go installed, run `go build -tags dev -o if ./cmd/if` inside `if-lang`, or see [Installation]({{< ref "docs/reference/installation.md" >}}) and the [Deployment Guides]({{< ref "docs/deployment/_index.md" >}}).
 {{< /alert >}}
 
 ## Creating Your Game Project

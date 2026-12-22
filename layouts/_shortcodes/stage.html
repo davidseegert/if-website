@@ -1,7 +1,11 @@
 <div class="stage">
     {{ with .Get "image" }}
+        {{ $src := . }}
+        {{ if not (or (hasPrefix $src "http://") (hasPrefix $src "https://")) }}
+            {{ $src = (strings.TrimPrefix "/" $src) | relURL }}
+        {{ end }}
         <div class="stage-image-wrapper">
-            <img src="{{.}}">
+            <img src="{{ $src }}">
         </div>
     {{ end }}
     <div class="stage-content">

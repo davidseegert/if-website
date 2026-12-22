@@ -6,7 +6,7 @@
 {{- $sourceURL := printf "%s/%s" (strings.TrimSuffix "/" $sourceBase) $sourcePath -}}
 <main class="demo-player-page">
     <div class="demo-player-bar">
-        <a class="demo-player-back" href="{{ "/demos/" | relURL }}"><span aria-hidden="true">&larr;</span> All demos</a>
+        <a class="demo-player-back" href="{{ "demos/" | relURL }}"><span aria-hidden="true">&larr;</span> All demos</a>
         <h1>{{ .Title }}</h1>
         <div class="demo-player-actions">
             <a class="demo-player-source" href="{{ $sourceURL }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .Title }} source code on GitHub">
@@ -20,3 +20,5 @@
         <iframe src="{{ $playURL }}" title="{{ .Title }} — playable demo"></iframe>
     </div>
 </main>
+</body>
+</html>

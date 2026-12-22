@@ -1,6 +1,7 @@
 baseURL = 'https://if-lang.org/'
 languageCode = 'en-us'
 title = 'if-lang — A Language for Interactive Fiction'
+disableKinds = ['taxonomy', 'term']
 
 [params]
   version = '0.1.0'
