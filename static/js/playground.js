@@ -4,8 +4,6 @@
     var STORAGE_KEY = 'if-playground-project-v7';
     var OLD_STORAGE_KEY = 'if-playground-rooms-v1';
 
-    var FIXED_FOLDERS = ['aliases', 'commands', 'config', 'ignore', 'objects', 'rooms', 'words'];
-
     // The escape-room game built step by step in the official tutorial,
     // arranged into the playground's fixed folder layout.
     var OFFICIAL_TUTORIAL_FILES = {
@@ -158,11 +156,43 @@
         ].join('\n')
     };
 
-    // A blank project scaffold with the default commands and an empty room.
-    var EMPTY_PROJECT_FILES = {
-        'config/game.if': [
+    // Empty Project: nothing in it — no files and no folders.
+    var EMPTY_PROJECT_FILES = {};
+
+    // Scaffold Project: the files created by `if --new` (if-lang/pkg/scaffold/template).
+    var SCAFFOLD_PROJECT_FILES = {
+        'aliases.if': [
+            "' Synonyms and shortcuts",
+            'h',
+            'help',
+            '',
+            'l',
+            'look',
+            '',
+            '_inventory',
+            'inventory',
+            'inventar',
+            'i',
+            'inv',
+            '',
+            '_reset',
+            'reset',
+            ''
+        ].join('\n'),
+        'commands.if': [
+            "' Global commands",
+            '! look',
+            '\t: look',
+            '',
+            '! inventory',
+            '\t: player_inventory_print',
+            '',
+            '! reset',
+            '\t: reset',
+            ''
+        ].join('\n'),
+        'config.if': [
             '$ _title "New Adventure"',
-            '$ _id "empty-project"',
             '$ _language "EN"',
             '$ _prompt "> "',
             '',
@@ -183,42 +213,18 @@
             '$ _message_missing_object "What do you want to &_command .. ?"',
             '$ _message_ambiguous "Which do you mean: &_objects .. ?"',
             '$ _tags true',
+            '$ _describe_room_objects false',
+            '$ _describe_dropped_objects true',
             '$ _start_room "#_main"',
-            ''
-        ].join('\n'),
-        'commands/commands.if': [
-            "' Global commands",
-            '! look',
-            '    : look',
-            '',
-            '! inventory',
-            '    : player_inventory_print',
-            '',
-            '! reset',
-            '    : reset',
-            ''
-        ].join('\n'),
-        'aliases/aliases.if': [
-            "' Synonyms and shortcuts",
-            'h',
-            'help',
-            '',
-            'l',
-            'look',
-            '',
-            '_inventory',
-            'inventory',
-            'inventar',
-            'i',
-            'inv',
-            '',
-            '_reset',
-            'reset',
             ''
         ].join('\n'),
         'rooms/_main.if': [
             'Welcome to your new adventure!',
             'This is the starting room.',
+            ''
+        ].join('\n'),
+        'variables.if': [
+            "' Default global variables",
             ''
         ].join('\n')
     };
@@ -567,6 +573,16 @@
     };
 
     var DEMOS = {
+        'empty-project': {
+            label: 'Empty Project',
+            files: EMPTY_PROJECT_FILES,
+            active: null
+        },
+        'scaffold-project': {
+            label: 'Scaffold Project',
+            files: SCAFFOLD_PROJECT_FILES,
+            active: 'rooms/_main.if'
+        },
         'cloak-of-darkness': {
             label: 'Cloak of Darkness',
             files: CLOAK_OF_DARKNESS_FILES,
@@ -576,32 +592,92 @@
             label: 'Official Tutorial',
             files: OFFICIAL_TUTORIAL_FILES,
             active: 'rooms/_main.if'
-        },
-        'empty-project': {
-            label: 'Empty Project',
-            files: EMPTY_PROJECT_FILES,
-            active: 'rooms/_main.if'
         }
     };
 
-    var DEFAULT_DEMO = 'cloak-of-darkness';
+    var DEFAULT_DEMO = 'scaffold-project';
+    var STORAGE_VERSION = 2;
 
-    function defaultFolders() {
+    function hasOwn(obj, key) {
+        return Object.prototype.hasOwnProperty.call(obj, key);
+    }
+
+    function cleanStoredPath(raw) {
+        if (typeof raw !== 'string') {
+            return '';
+        }
+        var value = raw.replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+        if (!value) {
+            return '';
+        }
+        var parts = value.split('/');
+        for (var i = 0; i < parts.length; i++) {
+            if (!parts[i] || parts[i] === '.' || parts[i] === '..') {
+                return '';
+            }
+        }
+        return parts.join('/');
+    }
+
+    function addFolderPath(folders, folderPath, open, forceOpen) {
+        var clean = cleanStoredPath(folderPath);
+        if (!clean) {
+            return;
+        }
+        var parts = clean.split('/');
+        var current = '';
+        for (var i = 0; i < parts.length; i++) {
+            current = current ? current + '/' + parts[i] : parts[i];
+            if (!hasOwn(folders, current)) {
+                folders[current] = open !== false;
+            } else if (forceOpen) {
+                folders[current] = open !== false;
+            }
+        }
+    }
+
+    function addParentFolders(folders, filePath, open, forceOpen) {
+        var parts = filePath.split('/');
+        if (parts.length <= 1) {
+            return;
+        }
+        parts.pop();
+        addFolderPath(folders, parts.join('/'), open, forceOpen);
+    }
+
+    function foldersForFiles(files) {
         var folders = {};
-        FIXED_FOLDERS.forEach(function (name) {
-            folders[name] = true;
+        Object.keys(files).forEach(function (path) {
+            addParentFolders(folders, path, true, false);
         });
         return folders;
     }
 
+    function firstFile(files) {
+        if (hasOwn(files, 'rooms/_main.if')) {
+            return 'rooms/_main.if';
+        }
+        var keys = Object.keys(files).sort(function (a, b) {
+            return a.localeCompare(b, undefined, { sensitivity: 'base' });
+        });
+        return keys.length ? keys[0] : null;
+    }
+
     function cloneDemoProject(demoId) {
-        var id = Object.prototype.hasOwnProperty.call(DEMOS, demoId) ? demoId : DEFAULT_DEMO;
+        var id = hasOwn(DEMOS, demoId) ? demoId : DEFAULT_DEMO;
         var demo = DEMOS[id];
         var files = {};
         Object.keys(demo.files).forEach(function (path) {
             files[path] = demo.files[path];
         });
-        return { files: files, active: demo.active, folders: defaultFolders(), demo: id };
+        var active = demo.active && hasOwn(files, demo.active) ? demo.active : firstFile(files);
+        return {
+            version: STORAGE_VERSION,
+            files: files,
+            active: active,
+            folders: foldersForFiles(files),
+            demo: id
+        };
     }
 
     function normalizeState(parsed) {
@@ -609,31 +685,64 @@
             return null;
         }
         var files = {};
-        Object.keys(parsed.files).forEach(function (path) {
-            if (typeof path !== 'string' || !path || path.charAt(0) === '/' || path.indexOf('..') !== -1) {
+        Object.keys(parsed.files).forEach(function (rawPath) {
+            var path = cleanStoredPath(rawPath);
+            if (!path) {
                 return;
             }
-            files[path] = String(parsed.files[path]);
+            files[path] = String(parsed.files[rawPath]);
         });
-        if (Object.keys(files).length === 0) {
-            return null;
-        }
-        var demo = Object.prototype.hasOwnProperty.call(DEMOS, parsed.demo) ? parsed.demo : DEFAULT_DEMO;
-        if (!Object.prototype.hasOwnProperty.call(files, 'rooms/_main.if')) {
-            files['rooms/_main.if'] = DEMOS[demo].files['rooms/_main.if'];
-        }
-        var active = typeof parsed.active === 'string' && Object.prototype.hasOwnProperty.call(files, parsed.active)
+        var demo = hasOwn(DEMOS, parsed.demo) ? parsed.demo : DEFAULT_DEMO;
+        var active = typeof parsed.active === 'string' && hasOwn(files, parsed.active)
             ? parsed.active
-            : (DEMOS[demo].active || 'rooms/_main.if');
-        var folders = defaultFolders();
-        if (parsed.folders && typeof parsed.folders === 'object') {
-            FIXED_FOLDERS.forEach(function (name) {
-                if (typeof parsed.folders[name] === 'boolean') {
-                    folders[name] = parsed.folders[name];
+            : firstFile(files);
+        var folders = {};
+        var isCurrentVersion = parsed.version === STORAGE_VERSION;
+        if (isCurrentVersion && parsed.folders && typeof parsed.folders === 'object') {
+            Object.keys(parsed.folders).forEach(function (rawFolder) {
+                var folder = cleanStoredPath(rawFolder);
+                if (!folder) {
+                    return;
+                }
+                // Ensure ancestors exist too, keeping their stored state when present.
+                var parts = folder.split('/');
+                var current = '';
+                for (var i = 0; i < parts.length; i++) {
+                    current = current ? current + '/' + parts[i] : parts[i];
+                    if (current === folder) {
+                        folders[current] = parsed.folders[rawFolder] !== false;
+                    } else if (!hasOwn(folders, current)) {
+                        folders[current] = true;
+                    }
                 }
             });
         }
-        return { files: files, active: active, folders: folders, demo: demo };
+        var derived = foldersForFiles(files);
+        Object.keys(derived).forEach(function (folder) {
+            if (!hasOwn(folders, folder)) {
+                folders[folder] = true;
+            }
+        });
+        // Older saved projects listed all fixed folders; only keep ones that are needed.
+        Object.keys(folders).forEach(function (folder) {
+            if (!isCurrentVersion && !hasOwn(derived, folder)) {
+                delete folders[folder];
+            }
+        });
+        if (!isCurrentVersion && parsed.folders && typeof parsed.folders === 'object') {
+            Object.keys(folders).forEach(function (folder) {
+                if (typeof parsed.folders[folder] === 'boolean') {
+                    folders[folder] = parsed.folders[folder];
+                }
+            });
+        }
+        return {
+            version: STORAGE_VERSION,
+            files: files,
+            active: active,
+            folders: folders,
+            demo: demo
+        };
     }
 
     function loadState() {
@@ -653,7 +762,7 @@
             if (legacyRaw) {
                 var legacy = JSON.parse(legacyRaw);
                 if (legacy && legacy.rooms && typeof legacy.rooms === 'object') {
-                    var project = cloneDemoProject('empty-project');
+                    var project = cloneDemoProject('scaffold-project');
                     var files = {};
                     Object.keys(project.files).forEach(function (path) {
                         if (path.indexOf('rooms/') !== 0) {
@@ -665,13 +774,19 @@
                             files['rooms/' + name + '.if'] = String(legacy.rooms[name]);
                         }
                     });
-                    if (!Object.prototype.hasOwnProperty.call(files, 'rooms/_main.if')) {
-                        files['rooms/_main.if'] = cloneDemoProject('empty-project').files['rooms/_main.if'];
+                    if (!hasOwn(files, 'rooms/_main.if')) {
+                        files['rooms/_main.if'] = SCAFFOLD_PROJECT_FILES['rooms/_main.if'];
                     }
-                    var legacyActive = legacy.active && Object.prototype.hasOwnProperty.call(files, 'rooms/' + legacy.active + '.if')
+                    var legacyActive = legacy.active && hasOwn(files, 'rooms/' + legacy.active + '.if')
                         ? 'rooms/' + legacy.active + '.if'
                         : 'rooms/_main.if';
-                    return { files: files, active: legacyActive, folders: defaultFolders(), demo: 'empty-project' };
+                    return normalizeState({
+                        version: STORAGE_VERSION,
+                        files: files,
+                        active: legacyActive,
+                        folders: foldersForFiles(files),
+                        demo: 'scaffold-project'
+                    });
                 }
             }
         } catch (e) { }
@@ -685,10 +800,19 @@
     var ui = null;
     var wasmPromise = null;
 
+    var workspaceEl = document.getElementById('playground-workspace');
     var fileTreeEl = document.getElementById('file-tree');
     var activeFileLabel = document.getElementById('active-file-label');
     var demoSelect = document.getElementById('demo-select');
     var resetBtn = document.getElementById('reset-sample-btn');
+    var newFileBtn = document.getElementById('new-file-btn');
+    var newFolderBtn = document.getElementById('new-folder-btn');
+    var itemMenuEl = document.getElementById('item-menu');
+    var fileSidebarEl = document.querySelector('.file-sidebar');
+    var fullscreenBtn = document.getElementById('fullscreen-btn');
+    var fullscreenLabel = document.getElementById('fullscreen-btn-label');
+    var sidebarSplitter = document.getElementById('sidebar-splitter');
+    var editorSplitter = document.getElementById('editor-splitter');
     var editor = document.getElementById('code-editor');
     var lineNumbers = document.getElementById('line-numbers');
     var highlightLayer = document.getElementById('highlight-layer');
@@ -696,6 +820,7 @@
     var statusEl = document.getElementById('editor-status');
     var outputEl = document.getElementById('output');
     var inputEl = document.getElementById('input');
+    var terminalReloadBtn = document.getElementById('terminal-reload-btn');
 
     if (!fileTreeEl || !activeFileLabel || !editor || !lineNumbers || !highlightLayer || !currentLineEl || !statusEl || !outputEl || !inputEl) {
         return;
@@ -706,7 +831,8 @@
         if (!header) {
             return;
         }
-        document.documentElement.style.setProperty('--if-header-height', header.getBoundingClientRect().height + 'px');
+        var hidden = document.body.classList.contains('playground-is-fullscreen');
+        document.documentElement.style.setProperty('--if-header-height', (hidden ? 0 : header.getBoundingClientRect().height) + 'px');
     }
 
     syncHeaderHeight();
@@ -735,16 +861,29 @@
         statusEl.textContent = text;
     }
 
+    function hasActiveFile() {
+        return typeof state.active === 'string' && hasOwn(state.files, state.active);
+    }
+
     function updateStatus() {
-        setStatus(state.active + ' — live preview updates automatically');
+        if (hasActiveFile()) {
+            setStatus(state.active + ' — live preview updates automatically');
+        } else {
+            setStatus('No file selected — create a file in the Explorer');
+        }
     }
 
     function updateActiveFileLabel() {
-        activeFileLabel.textContent = state.active;
-        activeFileLabel.title = state.active;
+        var label = hasActiveFile() ? state.active : 'No file selected';
+        activeFileLabel.textContent = label;
+        activeFileLabel.title = label;
     }
 
     function updateLineNumbers() {
+        if (!hasActiveFile()) {
+            lineNumbers.textContent = '';
+            return;
+        }
         var lines = editor.value.split('\n').length;
         var out = [];
         for (var i = 1; i <= lines; i++) {
@@ -939,6 +1078,10 @@
     }
 
     function updateCurrentLine() {
+        if (!hasActiveFile()) {
+            currentLineEl.style.display = 'none';
+            return;
+        }
         var pos = editor.selectionStart || 0;
         var lineIndex = editor.value.slice(0, pos).split('\n').length - 1;
         var cs = window.getComputedStyle(editor);
@@ -960,18 +1103,170 @@
         updateCurrentLine();
     }
 
-    function folderFilesSorted(folder) {
-        var prefix = folder + '/';
-        return Object.keys(state.files).filter(function (path) {
-            return path.indexOf(prefix) === 0;
-        }).sort(function (a, b) {
-            var an = a.slice(prefix.length);
-            var bn = b.slice(prefix.length);
-            return an.localeCompare(bn, undefined, { sensitivity: 'base' });
-        });
+    function compareTreeNames(a, b) {
+        return a.localeCompare(b, undefined, { sensitivity: 'base' });
     }
 
-    function createFileRow(path, displayName) {
+    var activeMenuTrigger = null;
+    var activeMenuKind = null;
+    var activeMenuPath = null;
+
+    function createKebabIcon() {
+        return '<svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><circle cx="8" cy="3.25" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="8" cy="12.75" r="1.25"/></svg>';
+    }
+
+    function closeItemMenu(restoreFocus) {
+        if (!itemMenuEl || itemMenuEl.hidden) {
+            return;
+        }
+        itemMenuEl.hidden = true;
+        itemMenuEl.innerHTML = '';
+        if (activeMenuTrigger && activeMenuTrigger.setAttribute) {
+            activeMenuTrigger.setAttribute('aria-expanded', 'false');
+        }
+        var trigger = activeMenuTrigger;
+        activeMenuTrigger = null;
+        activeMenuKind = null;
+        activeMenuPath = null;
+        if (restoreFocus && trigger && typeof trigger.focus === 'function') {
+            try {
+                trigger.focus({ preventScroll: true });
+            } catch (e) {
+                trigger.focus();
+            }
+        }
+    }
+
+    function addContextMenuItem(label, action, danger) {
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'context-menu-item' + (danger ? ' context-menu-item--danger' : '');
+        item.setAttribute('role', 'menuitem');
+        item.textContent = label;
+        item.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeItemMenu(false);
+            action();
+        });
+        itemMenuEl.appendChild(item);
+        return item;
+    }
+
+    function addContextMenuSeparator() {
+        var sep = document.createElement('div');
+        sep.className = 'context-menu-separator';
+        sep.setAttribute('role', 'separator');
+        itemMenuEl.appendChild(sep);
+    }
+
+    function populateItemMenu(kind, path) {
+        itemMenuEl.innerHTML = '';
+        if (kind === 'file') {
+            addContextMenuItem('Open', function () {
+                if (hasOwn(state.files, path)) {
+                    switchFile(path);
+                }
+            });
+            addContextMenuSeparator();
+            addContextMenuItem('Rename / Move…', function () {
+                promptRenameFile(path);
+            });
+            addContextMenuItem('Delete', function () {
+                deleteFile(path);
+            }, true);
+        } else if (kind === 'folder') {
+            addContextMenuItem('New File…', function () {
+                promptNewFile(path);
+            });
+            addContextMenuItem('New Folder…', function () {
+                promptNewFolder(path);
+            });
+            addContextMenuSeparator();
+            addContextMenuItem('Rename / Move…', function () {
+                promptRenameFolder(path);
+            });
+            addContextMenuItem('Delete', function () {
+                deleteFolder(path);
+            }, true);
+        } else {
+            addContextMenuItem('New File…', function () {
+                promptNewFile('');
+            });
+            addContextMenuItem('New Folder…', function () {
+                promptNewFolder('');
+            });
+        }
+    }
+
+    function openItemMenu(kind, path, x, y, options) {
+        if (!itemMenuEl) {
+            return;
+        }
+        options = options || {};
+        closeItemMenu(false);
+        populateItemMenu(kind, path);
+        itemMenuEl.hidden = false;
+        itemMenuEl.style.left = '0px';
+        itemMenuEl.style.top = '0px';
+        var rect = itemMenuEl.getBoundingClientRect();
+        var pad = 8;
+        var left = options.anchorRect ? options.anchorRect.right - rect.width : x;
+        var top = options.anchorRect ? options.anchorRect.bottom + 4 : y;
+        left = Math.max(pad, Math.min(left, window.innerWidth - rect.width - pad));
+        top = Math.max(pad, Math.min(top, window.innerHeight - rect.height - pad));
+        itemMenuEl.style.left = Math.round(left) + 'px';
+        itemMenuEl.style.top = Math.round(top) + 'px';
+        activeMenuTrigger = options.trigger || null;
+        activeMenuKind = kind;
+        activeMenuPath = path;
+        if (activeMenuTrigger && activeMenuTrigger.setAttribute) {
+            activeMenuTrigger.setAttribute('aria-expanded', 'true');
+        }
+        var first = itemMenuEl.querySelector('.context-menu-item');
+        if (first && typeof first.focus === 'function') {
+            try {
+                first.focus({ preventScroll: true });
+            } catch (e) {
+                first.focus();
+            }
+        }
+    }
+
+    function openItemMenuFromContextEvent(kind, path, e, trigger, fallbackEl) {
+        e.preventDefault();
+        e.stopPropagation();
+        var x = e.clientX;
+        var y = e.clientY;
+        if (!x && !y && fallbackEl) {
+            var rect = fallbackEl.getBoundingClientRect();
+            x = rect.left + 8;
+            y = rect.bottom;
+        }
+        openItemMenu(kind, path, x, y, { trigger: trigger || null });
+    }
+
+    function createItemMenuButton(kind, path, displayName) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'item-menu-btn';
+        btn.title = 'Actions for ' + displayName;
+        btn.setAttribute('aria-label', 'Actions for ' + displayName);
+        btn.setAttribute('aria-haspopup', 'menu');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.innerHTML = createKebabIcon();
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (itemMenuEl && !itemMenuEl.hidden && activeMenuTrigger === btn) {
+                closeItemMenu(false);
+                return;
+            }
+            var rect = btn.getBoundingClientRect();
+            openItemMenu(kind, path, rect.right, rect.bottom + 4, { trigger: btn, anchorRect: rect });
+        });
+        return btn;
+    }
+
+    function createFileRow(path, displayName, depth) {
         var row = document.createElement('div');
         row.className = 'file-entry' + (path === state.active ? ' active' : '');
         row.title = path;
@@ -980,9 +1275,10 @@
         var openBtn = document.createElement('button');
         openBtn.type = 'button';
         openBtn.className = 'file-open';
+        openBtn.style.paddingLeft = (0.55 + depth * 0.9) + 'rem';
 
         var icon = document.createElement('span');
-        icon.className = 'file-icon';
+        icon.className = 'tree-icon tree-icon--file';
         icon.setAttribute('aria-hidden', 'true');
         openBtn.appendChild(icon);
 
@@ -996,43 +1292,123 @@
         });
         row.appendChild(openBtn);
 
-        if (path !== 'rooms/_main.if') {
-            var deleteFootprint = document.createElement('button');
-            deleteFootprint.type = 'button';
-            deleteFootprint.className = 'file-delete';
-            deleteFootprint.title = 'Delete ' + path;
-            deleteFootprint.setAttribute('aria-label', 'Delete ' + path);
-            deleteFootprint.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11"/><path d="M6 4.5V3h4v1.5"/><path d="M4 4.5l.6 8.5h6.8l.6-8.5"/><path d="M6.7 7v4M9.3 7v4"/></svg>';
-            deleteFootprint.addEventListener('click', function (e) {
-                e.stopPropagation();
-                deleteFile(path);
-            });
-            row.appendChild(deleteFootprint);
-        }
+        var menuBtn = createItemMenuButton('file', path, path);
+        row.appendChild(menuBtn);
+
+        row.addEventListener('contextmenu', function (e) {
+            openItemMenuFromContextEvent('file', path, e, menuBtn);
+        });
 
         return row;
     }
 
+    function createFolderSection(folderPath, depth, folderPaths) {
+        var isOpen = state.folders[folderPath] !== false;
+        var prefix = folderPath + '/';
+        var childFolders = folderPaths.filter(function (candidate) {
+            return candidate.indexOf(prefix) === 0 && candidate.slice(prefix.length).indexOf('/') === -1;
+        }).sort(compareTreeNames);
+        var childFiles = Object.keys(state.files).filter(function (path) {
+            return path.indexOf(prefix) === 0 && path.slice(prefix.length).indexOf('/') === -1;
+        }).sort(compareTreeNames);
+
+        var section = document.createElement('div');
+        section.className = 'file-folder';
+        section.setAttribute('data-folder', folderPath);
+
+        var header = document.createElement('div');
+        header.className = 'folder-header';
+
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'folder-toggle' + (isOpen ? '' : ' collapsed');
+        toggle.style.paddingLeft = (0.55 + depth * 0.9) + 'rem';
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggle.title = folderPath + '/';
+
+        var caret = document.createElement('span');
+        caret.className = 'folder-caret';
+        caret.setAttribute('aria-hidden', 'true');
+        caret.textContent = '▾';
+        toggle.appendChild(caret);
+
+        var icon = document.createElement('span');
+        icon.className = 'tree-icon tree-icon--folder';
+        icon.setAttribute('aria-hidden', 'true');
+        toggle.appendChild(icon);
+
+        var name = document.createElement('span');
+        name.className = 'folder-name';
+        name.textContent = folderPath.slice(folderPath.lastIndexOf('/') + 1);
+        toggle.appendChild(name);
+
+        toggle.addEventListener('click', function () {
+            state.folders[folderPath] = !isOpen;
+            saveState();
+            renderTree();
+        });
+        header.appendChild(toggle);
+
+        var menuBtn = createItemMenuButton('folder', folderPath, folderPath + '/');
+        header.appendChild(menuBtn);
+        header.addEventListener('contextmenu', function (e) {
+            openItemMenuFromContextEvent('folder', folderPath, e, menuBtn);
+        });
+        section.appendChild(header);
+
+        var list = document.createElement('div');
+        list.className = 'folder-files';
+        if (!isOpen) {
+            list.style.display = 'none';
+        }
+        childFolders.forEach(function (childFolder) {
+            list.appendChild(createFolderSection(childFolder, depth + 1, folderPaths));
+        });
+        childFiles.forEach(function (path) {
+            list.appendChild(createFileRow(path, path.slice(prefix.length), depth + 1));
+        });
+        section.appendChild(list);
+        return section;
+    }
+
     function promptNewFile(folder) {
-        var defaultName = folder === 'rooms' ? 'new_room' : 'new_file';
-        var raw = window.prompt('New file in ' + folder + '/ (without .if):', defaultName);
+        var baseFolder = folder || '';
+        var defaultName = baseFolder === 'rooms' ? 'new_room.if' : 'new_file.if';
+        var message = baseFolder
+            ? 'New file in ' + baseFolder + '/ (e.g. ' + defaultName + ' or subfolder/' + defaultName + '):'
+            : 'New file (e.g. newfolder/test.if):';
+        var raw = window.prompt(message, defaultName);
         if (raw === null) {
             return;
         }
-        var name = normalizeFileName(raw, folder);
-        if (!name) {
-            window.alert('Please enter a valid file name using letters, numbers, or underscores.');
+        var normalized = normalizeFilePath(raw, baseFolder);
+        if (!normalized) {
+            window.alert('Please enter a valid file path using letters, numbers, underscores, hyphens, or folders separated by /.');
             return;
         }
-        var path = folder + '/' + name + '.if';
-        if (Object.prototype.hasOwnProperty.call(state.files, path)) {
+        var path = normalized + '.if';
+        if (hasOwn(state.files, path)) {
             window.alert('A file named "' + path + '" already exists.');
             return;
         }
+        var parts = path.split('/');
+        parts.pop();
+        var parentFolder = parts.join('/');
+        if (parentFolder) {
+            var folderParts = parentFolder.split('/');
+            var current = '';
+            for (var i = 0; i < folderParts.length; i++) {
+                current = current ? current + '/' + folderParts[i] : folderParts[i];
+                if (hasOwn(state.files, current)) {
+                    window.alert('Cannot create folder "' + current + '": a file with that name already exists.');
+                    return;
+                }
+            }
+            addFolderPath(state.folders, parentFolder, true, true);
+        }
         syncEditorToState();
-        state.files[path] = newFileContent(folder, name);
+        state.files[path] = '';
         state.active = path;
-        state.folders[folder] = true;
         loadActiveIntoEditor();
         renderTree();
         saveState();
@@ -1042,8 +1418,200 @@
         scheduleRun();
     }
 
+    function promptNewFolder(folder) {
+        var baseFolder = folder || '';
+        var message = baseFolder ? 'New folder name in ' + baseFolder + '/:' : 'New folder name:';
+        var raw = window.prompt(message, 'new_folder');
+        if (raw === null) {
+            return;
+        }
+        var folderPath = normalizeFolderPath(raw, baseFolder);
+        if (!folderPath) {
+            window.alert('Please enter a valid folder path using letters, numbers, underscores, hyphens, or nested folders separated by /.');
+            return;
+        }
+        if (hasOwn(state.folders, folderPath)) {
+            window.alert('A folder named "' + folderPath + '/" already exists.');
+            return;
+        }
+        var folderParts = folderPath.split('/');
+        var current = '';
+        for (var i = 0; i < folderParts.length; i++) {
+            current = current ? current + '/' + folderParts[i] : folderParts[i];
+            if (hasOwn(state.files, current)) {
+                window.alert('A file named "' + current + '" already exists.');
+                return;
+            }
+        }
+        addFolderPath(state.folders, folderPath, true, true);
+        renderTree();
+        saveState();
+    }
+
+    function promptRenameFile(oldPath) {
+        if (!hasOwn(state.files, oldPath)) {
+            return;
+        }
+        var raw = window.prompt('Rename or move file:', oldPath);
+        if (raw === null) {
+            return;
+        }
+        var normalized = normalizeFilePath(raw, '');
+        if (!normalized) {
+            window.alert('Please enter a valid file path using letters, numbers, underscores, hyphens, or folders separated by /.');
+            return;
+        }
+        var newPath = normalized + '.if';
+        if (newPath === oldPath) {
+            return;
+        }
+        if (hasOwn(state.files, newPath)) {
+            window.alert('A file named "' + newPath + '" already exists.');
+            return;
+        }
+        var parts = newPath.split('/');
+        parts.pop();
+        var parentFolder = parts.join('/');
+        if (parentFolder) {
+            var folderParts = parentFolder.split('/');
+            var current = '';
+            for (var i = 0; i < folderParts.length; i++) {
+                current = current ? current + '/' + folderParts[i] : folderParts[i];
+                if (hasOwn(state.files, current)) {
+                    window.alert('Cannot create folder "' + current + '": a file with that name already exists.');
+                    return;
+                }
+            }
+        }
+        syncEditorToState();
+        state.files[newPath] = state.files[oldPath];
+        delete state.files[oldPath];
+        if (parentFolder) {
+            addFolderPath(state.folders, parentFolder, true, true);
+        }
+        var activeChanged = state.active === oldPath;
+        if (activeChanged) {
+            state.active = newPath;
+            loadActiveIntoEditor();
+        }
+        renderTree();
+        saveState();
+        scheduleRun();
+    }
+
+    function promptRenameFolder(oldFolder) {
+        if (!hasOwn(state.folders, oldFolder)) {
+            return;
+        }
+        var raw = window.prompt('Rename or move folder:', oldFolder);
+        if (raw === null) {
+            return;
+        }
+        var newFolder = normalizeFolderPath(raw, '');
+        if (!newFolder) {
+            window.alert('Please enter a valid folder path using letters, numbers, underscores, hyphens, or nested folders separated by /.');
+            return;
+        }
+        if (newFolder === oldFolder) {
+            return;
+        }
+        var oldPrefix = oldFolder + '/';
+        var newPrefix = newFolder + '/';
+        if (newFolder.indexOf(oldPrefix) === 0) {
+            window.alert('A folder cannot be moved inside itself.');
+            return;
+        }
+        if (hasOwn(state.folders, newFolder)) {
+            window.alert('A folder named "' + newFolder + '/" already exists.');
+            return;
+        }
+        var folderParts = newFolder.split('/');
+        var current = '';
+        for (var i = 0; i < folderParts.length; i++) {
+            current = current ? current + '/' + folderParts[i] : folderParts[i];
+            if (hasOwn(state.files, current)) {
+                window.alert('A file named "' + current + '" already exists.');
+                return;
+            }
+        }
+        var affectedFolders = {};
+        var affectedFiles = {};
+        Object.keys(state.folders).forEach(function (folder) {
+            if (folder === oldFolder || folder.indexOf(oldPrefix) === 0) {
+                affectedFolders[folder] = true;
+            }
+        });
+        Object.keys(state.files).forEach(function (file) {
+            if (file.indexOf(oldPrefix) === 0) {
+                affectedFiles[file] = true;
+            }
+        });
+        var folderCollision = null;
+        Object.keys(affectedFolders).some(function (folder) {
+            var target = folder === oldFolder ? newFolder : newPrefix + folder.slice(oldPrefix.length);
+            if (hasOwn(state.folders, target) && !affectedFolders[target]) {
+                folderCollision = target;
+                return true;
+            }
+            return false;
+        });
+        if (folderCollision) {
+            window.alert('A folder named "' + folderCollision + '/" already exists.');
+            return;
+        }
+        var fileCollision = null;
+        Object.keys(affectedFiles).some(function (file) {
+            var target = newPrefix + file.slice(oldPrefix.length);
+            if (hasOwn(state.files, target) && !affectedFiles[target]) {
+                fileCollision = target;
+                return true;
+            }
+            return false;
+        });
+        if (fileCollision) {
+            window.alert('A file named "' + fileCollision + '" already exists.');
+            return;
+        }
+        syncEditorToState();
+        var newFiles = {};
+        Object.keys(state.files).forEach(function (file) {
+            var target = affectedFiles[file] ? newPrefix + file.slice(oldPrefix.length) : file;
+            newFiles[target] = state.files[file];
+        });
+        var newFolders = {};
+        Object.keys(state.folders).forEach(function (folder) {
+            var target;
+            if (folder === oldFolder) {
+                target = newFolder;
+            } else if (folder.indexOf(oldPrefix) === 0) {
+                target = newPrefix + folder.slice(oldPrefix.length);
+            } else {
+                target = folder;
+            }
+            newFolders[target] = state.folders[folder];
+        });
+        var newFolderParts = newFolder.split('/');
+        newFolderParts.pop();
+        if (newFolderParts.length) {
+            addFolderPath(newFolders, newFolderParts.join('/'), true, true);
+        }
+        if (!hasOwn(newFolders, newFolder)) {
+            newFolders[newFolder] = true;
+        }
+        state.files = newFiles;
+        state.folders = newFolders;
+        var activeChanged = state.active && hasOwn(affectedFiles, state.active);
+        if (activeChanged) {
+            state.active = newPrefix + state.active.slice(oldPrefix.length);
+            loadActiveIntoEditor();
+        }
+        renderTree();
+        saveState();
+        scheduleRun();
+    }
+
     function deleteFile(path) {
-        if (path === 'rooms/_main.if' || !Object.prototype.hasOwnProperty.call(state.files, path)) {
+        if (!hasOwn(state.files, path)) {
             return;
         }
         if (!window.confirm('Delete "' + path + '"?')) {
@@ -1052,9 +1620,43 @@
         syncEditorToState();
         delete state.files[path];
         if (state.active === path) {
-            state.active = Object.prototype.hasOwnProperty.call(state.files, 'rooms/_main.if')
-                ? 'rooms/_main.if'
-                : (Object.keys(state.files)[0] || 'rooms/_main.if');
+            state.active = firstFile(state.files);
+            loadActiveIntoEditor();
+        }
+        renderTree();
+        saveState();
+        if (document.activeElement === editor) {
+            updateCurrentLine();
+        }
+        scheduleRun();
+    }
+
+    function deleteFolder(folderPath) {
+        var prefix = folderPath + '/';
+        var affectedFiles = Object.keys(state.files).filter(function (path) {
+            return path.indexOf(prefix) === 0;
+        });
+        var affectedFolders = Object.keys(state.folders).filter(function (folder) {
+            return folder === folderPath || folder.indexOf(prefix) === 0;
+        });
+        if (!affectedFolders.length && !affectedFiles.length) {
+            return;
+        }
+        var message = affectedFiles.length
+            ? 'Delete folder "' + folderPath + '/" and its ' + affectedFiles.length + ' file(s)?'
+            : 'Delete folder "' + folderPath + '/"?';
+        if (!window.confirm(message)) {
+            return;
+        }
+        syncEditorToState();
+        affectedFiles.forEach(function (path) {
+            delete state.files[path];
+        });
+        affectedFolders.forEach(function (folder) {
+            delete state.folders[folder];
+        });
+        if (state.active && !hasOwn(state.files, state.active)) {
+            state.active = firstFile(state.files);
             loadActiveIntoEditor();
         }
         renderTree();
@@ -1068,89 +1670,56 @@
     function renderTree() {
         fileTreeEl.innerHTML = '';
 
-        FIXED_FOLDERS.slice().sort(function (a, b) {
-            return a.localeCompare(b, undefined, { sensitivity: 'base' });
-        }).forEach(function (folder) {
-            var files = folderFilesSorted(folder);
-            var isOpen = state.folders[folder] !== false;
+        var folderPaths = Object.keys(state.folders).filter(function (folder) {
+            return !!cleanStoredPath(folder);
+        }).sort(compareTreeNames);
+        var rootFolders = folderPaths.filter(function (folder) {
+            return folder.indexOf('/') === -1;
+        });
+        var rootFiles = Object.keys(state.files).filter(function (path) {
+            return path.indexOf('/') === -1;
+        }).sort(compareTreeNames);
 
-            var section = document.createElement('div');
-            section.className = 'file-folder';
-            section.setAttribute('data-folder', folder);
+        if (!rootFolders.length && !rootFiles.length) {
+            var empty = document.createElement('div');
+            empty.className = 'tree-empty';
+            empty.textContent = 'No files yet. Use the buttons above to add a file or folder.';
+            fileTreeEl.appendChild(empty);
+            return;
+        }
 
-            var header = document.createElement('div');
-            header.className = 'folder-header';
-
-            var toggle = document.createElement('button');
-            toggle.type = 'button';
-            toggle.className = 'folder-toggle' + (isOpen ? '' : ' collapsed');
-            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            toggle.title = folder + '/';
-
-            var caret = document.createElement('span');
-            caret.className = 'folder-caret';
-            caret.setAttribute('aria-hidden', 'true');
-            caret.textContent = '▾';
-            toggle.appendChild(caret);
-
-            var name = document.createElement('span');
-            name.className = 'folder-name';
-            name.textContent = folder;
-            toggle.appendChild(name);
-
-            toggle.addEventListener('click', function () {
-                state.folders[folder] = !isOpen;
-                saveState();
-                renderTree();
-            });
-            header.appendChild(toggle);
-
-            var addFootprint = document.createElement('button');
-            addFootprint.type = 'button';
-            addFootprint.className = 'folder-add';
-            addFootprint.title = 'New file in ' + folder + '/';
-            addFootprint.setAttribute('aria-label', 'New file in ' + folder + '/');
-            addFootprint.textContent = '+';
-            addFootprint.addEventListener('click', function (e) {
-                e.stopPropagation();
-                promptNewFile(folder);
-            });
-            header.appendChild(addFootprint);
-            section.appendChild(header);
-
-            var list = document.createElement('div');
-            list.className = 'folder-files';
-            if (!isOpen) {
-                list.style.display = 'none';
-            }
-            var prefix = folder + '/';
-            files.forEach(function (path) {
-                list.appendChild(createFileRow(path, path.slice(prefix.length)));
-            });
-            section.appendChild(list);
-            fileTreeEl.appendChild(section);
+        rootFolders.forEach(function (folder) {
+            fileTreeEl.appendChild(createFolderSection(folder, 0, folderPaths));
+        });
+        rootFiles.forEach(function (path) {
+            fileTreeEl.appendChild(createFileRow(path, path, 0));
         });
     }
 
     function syncEditorToState() {
-        if (Object.prototype.hasOwnProperty.call(state.files, state.active)) {
+        if (hasActiveFile()) {
             state.files[state.active] = editor.value;
         }
     }
 
     function loadActiveIntoEditor() {
-        editor.value = state.files[state.active] || '';
+        var active = hasActiveFile();
+        editor.readOnly = !active;
+        editor.classList.toggle('no-file', !active);
+        editor.placeholder = active ? '' : 'No file selected — create a file in the Explorer.';
+        editor.value = active ? state.files[state.active] : '';
         editor.scrollTop = 0;
         editor.scrollLeft = 0;
         updateLineNumbers();
         renderHighlight();
+        syncEditorScroll();
         updateCurrentLine();
         updateActiveFileLabel();
         updateStatus();
     }
 
     function switchFile(path) {
-        if (path === state.active || !Object.prototype.hasOwnProperty.call(state.files, path)) {
+        if (path === state.active || !hasOwn(state.files, path)) {
             return;
         }
         syncEditorToState();
@@ -1163,47 +1732,46 @@
         updateCurrentLine();
     }
 
-    function normalizeFileName(raw, folder) {
-        var name = String(raw == null ? '' : raw).trim();
-        if (folder && name.toLowerCase().indexOf(folder.toLowerCase() + '/') === 0) {
-            name = name.slice(folder.length + 1);
-        }
-        name = name.replace(/\.if$/i, '').trim();
-        if (!name) {
+    function normalizePathInput(raw, baseFolder, stripExtension) {
+        var value = String(raw == null ? '' : raw).trim().replace(/\\/g, '/');
+        if (!value) {
             return '';
         }
-        name = name.replace(/\s+/g, '_');
-        if (/[\/\\]/.test(name) || name === '.' || name === '..' || name.charAt(0) === '.') {
+        value = value.replace(/^\/+|\/+$/g, '');
+        if (!value) {
             return '';
         }
-        return name;
+        var base = baseFolder ? String(baseFolder).replace(/^\/+|\/+$/g, '') : '';
+        if (base) {
+            if (value.toLowerCase() === base.toLowerCase()) {
+                return '';
+            }
+            if (value.toLowerCase().indexOf(base.toLowerCase() + '/') === 0) {
+                value = value.slice(base.length + 1);
+            }
+            value = base + '/' + value;
+        }
+        if (stripExtension) {
+            value = value.replace(/\.if$/i, '');
+        }
+        var parts = value.split('/');
+        var out = [];
+        for (var i = 0; i < parts.length; i++) {
+            var part = parts[i].trim().replace(/\s+/g, '_');
+            if (!part || part === '.' || part === '..' || part.charAt(0) === '.') {
+                return '';
+            }
+            out.push(part);
+        }
+        return out.join('/');
     }
 
-    function newFileContent(folder, name) {
-        var ident = name.replace(/[^\w\u00C0-\uFFFF]/g, '_') || 'new';
-        var pretty = name.replace(/_/g, ' ');
-        if (folder === 'rooms') {
-            return 'You are in ' + pretty + '.\n';
-        }
-        if (folder === 'objects') {
-            return '@ ' + ident + '\n    A ' + pretty + '.\n';
-        }
-        if (folder === 'commands') {
-            return '! ' + ident + '\n    ' + pretty + ' command works.\n';
-        }
-        if (folder === 'aliases') {
-            return "' Add alias groups here (separated by blank lines).\n";
-        }
-        if (folder === 'config') {
-            return "' Configuration values here override other config files.\n";
-        }
-        if (folder === 'words') {
-            return '^ ' + ident + '\n    ' + pretty + ' word executed.\n';
-        }
-        if (folder === 'ignore') {
-            return "' Filler words to ignore (one per line).\n";
-        }
-        return '';
+    function normalizeFilePath(raw, baseFolder) {
+        return normalizePathInput(raw, baseFolder, true);
+    }
+
+    function normalizeFolderPath(raw, baseFolder) {
+        return normalizePathInput(raw, baseFolder, false);
     }
 
     function clearTerminal() {
@@ -1238,6 +1806,20 @@
         return files;
     }
 
+    var emptyEngineActive = false;
+
+    function showEmptyProjectState() {
+        clearTerminal();
+        if (typeof window.wasmPlaygroundRun === 'function') {
+            var noop = function () { };
+            // Replace any running game session with an inert empty one so a later
+            // file addition starts cleanly.
+            window.wasmPlaygroundRun({}, noop, noop, noop);
+        }
+        emptyEngineActive = true;
+        updateStatus();
+    }
+
     function runGame(focusTerminal) {
         if (!ui || typeof window.wasmPlaygroundRun !== 'function') {
             return;
@@ -1248,7 +1830,12 @@
         }
         var files = collectFiles();
         saveState();
+        if (Object.keys(files).length === 0) {
+            showEmptyProjectState();
+            return;
+        }
         clearTerminal();
+        emptyEngineActive = false;
         window.wasmPlaygroundRun(files, ui.onOutput, ui.onChoices, ui.onClearChoices);
         updateStatus();
         if (focusTerminal) {
@@ -1268,6 +1855,18 @@
         }
         var files = collectFiles();
         saveState();
+        if (Object.keys(files).length === 0) {
+            if (!emptyEngineActive) {
+                showEmptyProjectState();
+            } else {
+                updateStatus();
+            }
+            return;
+        }
+        if (emptyEngineActive) {
+            runGame(false);
+            return;
+        }
         if (typeof window.wasmPlaygroundUpdateFiles === 'function') {
             var applied = window.wasmPlaygroundUpdateFiles(files);
             if (applied) {
@@ -1325,6 +1924,19 @@
             return;
         }
         loadDemo(state.demo);
+    }
+
+    function restartGame() {
+        if (!ui) {
+            return;
+        }
+        runGame(true);
+        if (terminalReloadBtn) {
+            terminalReloadBtn.classList.remove('is-spinning');
+            // Restart the CSS animation even on rapid repeated clicks.
+            void terminalReloadBtn.offsetWidth;
+            terminalReloadBtn.classList.add('is-spinning');
+        }
     }
 
     function switchDemo() {
@@ -1403,8 +2015,313 @@
         }
     };
 
+    // ---- Resizable panels ----
+
+    var LAYOUT_STORAGE_KEY = 'if-playground-layout-v1';
+    var SPLITTER_SIZE = 5;
+    var MIN_SIDEBAR_WIDTH = 140;
+    var MIN_EDITOR_WIDTH = 160;
+    var MIN_TERMINAL_WIDTH = 180;
+    var DEFAULT_SIDEBAR_WIDTH = 210;
+    var layout = loadLayoutState();
+
+    function loadLayoutState() {
+        try {
+            var raw = window.localStorage.getItem(LAYOUT_STORAGE_KEY);
+            if (raw) {
+                var parsed = JSON.parse(raw);
+                if (parsed && typeof parsed.sidebarWidth === 'number' && typeof parsed.editorWidth === 'number') {
+                    return { sidebarWidth: parsed.sidebarWidth, editorWidth: parsed.editorWidth };
+                }
+            }
+        } catch (e) { }
+        return { sidebarWidth: null, editorWidth: null };
+    }
+
+    function saveLayoutState() {
+        if (typeof layout.sidebarWidth !== 'number' || typeof layout.editorWidth !== 'number') {
+            return;
+        }
+        try {
+            window.localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify({
+                sidebarWidth: Math.round(layout.sidebarWidth),
+                editorWidth: Math.round(layout.editorWidth)
+            }));
+        } catch (e) { }
+    }
+
+    function isStackedLayout() {
+        if (typeof window.matchMedia === 'function') {
+            return window.matchMedia('(max-width: 900px)').matches;
+        }
+        return window.innerWidth <= 900;
+    }
+
+    function layoutMinimums(total) {
+        var minSidebar = MIN_SIDEBAR_WIDTH;
+        var minEditor = MIN_EDITOR_WIDTH;
+        var minTerminal = MIN_TERMINAL_WIDTH;
+        var needed = minSidebar + minEditor + minTerminal;
+        if (total > 0 && total < needed) {
+            var scale = total / needed;
+            minSidebar *= scale;
+            minEditor *= scale;
+            minTerminal *= scale;
+        }
+        return { sidebar: minSidebar, editor: minEditor, terminal: minTerminal };
+    }
+
+    function fitLayoutWidths() {
+        if (!workspaceEl) {
+            return;
+        }
+        var total = workspaceEl.clientWidth - SPLITTER_SIZE * 2;
+        if (total <= 0) {
+            return;
+        }
+        var mins = layoutMinimums(total);
+        if (typeof layout.sidebarWidth !== 'number' || isNaN(layout.sidebarWidth) || layout.sidebarWidth <= 0) {
+            layout.sidebarWidth = Math.min(DEFAULT_SIDEBAR_WIDTH, Math.max(mins.sidebar, total / 4));
+        }
+        if (typeof layout.editorWidth !== 'number' || isNaN(layout.editorWidth) || layout.editorWidth <= 0) {
+            layout.editorWidth = Math.max(mins.editor, (total - layout.sidebarWidth) / 2);
+        }
+        layout.sidebarWidth = Math.max(mins.sidebar, Math.min(layout.sidebarWidth, total - mins.editor - mins.terminal));
+        layout.editorWidth = Math.max(mins.editor, Math.min(layout.editorWidth, total - layout.sidebarWidth - mins.terminal));
+        if (layout.sidebarWidth + layout.editorWidth + mins.terminal > total) {
+            layout.editorWidth = Math.max(mins.editor, total - layout.sidebarWidth - mins.terminal);
+        }
+        if (layout.sidebarWidth + layout.editorWidth + mins.terminal > total) {
+            layout.sidebarWidth = Math.max(mins.sidebar, total - layout.editorWidth - mins.terminal);
+        }
+        layout.sidebarWidth = Math.round(layout.sidebarWidth);
+        layout.editorWidth = Math.round(layout.editorWidth);
+    }
+
+    function updateSplitterAria() {
+        if (!workspaceEl) {
+            return;
+        }
+        var total = workspaceEl.clientWidth - SPLITTER_SIZE * 2;
+        if (total <= 0) {
+            return;
+        }
+        var mins = layoutMinimums(total);
+        if (sidebarSplitter) {
+            sidebarSplitter.setAttribute('aria-valuemin', String(Math.round(mins.sidebar)));
+            sidebarSplitter.setAttribute('aria-valuemax', String(Math.round(Math.max(mins.sidebar, total - mins.editor - mins.terminal))));
+            sidebarSplitter.setAttribute('aria-valuenow', String(Math.round(layout.sidebarWidth)));
+        }
+        if (editorSplitter) {
+            editorSplitter.setAttribute('aria-valuemin', String(Math.round(mins.editor)));
+            editorSplitter.setAttribute('aria-valuemax', String(Math.round(Math.max(mins.editor, total - layout.sidebarWidth - mins.terminal))));
+            editorSplitter.setAttribute('aria-valuenow', String(Math.round(layout.editorWidth)));
+        }
+    }
+
+    function applyLayoutWidths() {
+        if (!workspaceEl) {
+            return;
+        }
+        if (!isStackedLayout()) {
+            workspaceEl.style.setProperty('--playground-sidebar-width', layout.sidebarWidth + 'px');
+            workspaceEl.style.setProperty('--playground-editor-width', layout.editorWidth + 'px');
+        }
+        updateSplitterAria();
+    }
+
+    function syncPlaygroundLayout() {
+        fitLayoutWidths();
+        applyLayoutWidths();
+    }
+
+    function resizePanelsFrom(which, startSidebar, startEditor, delta) {
+        if (!workspaceEl || isStackedLayout()) {
+            return;
+        }
+        var total = workspaceEl.clientWidth - SPLITTER_SIZE * 2;
+        if (total <= 0) {
+            return;
+        }
+        var mins = layoutMinimums(total);
+        if (which === 'sidebar') {
+            var terminal = total - startSidebar - startEditor;
+            var maxSidebar = total - terminal - mins.editor;
+            var newSidebar = Math.max(mins.sidebar, Math.min(startSidebar + delta, maxSidebar));
+            var newEditor = startSidebar + startEditor - newSidebar;
+            if (newEditor < mins.editor) {
+                newEditor = mins.editor;
+                newSidebar = Math.max(mins.sidebar, startSidebar + startEditor - newEditor);
+            }
+            layout.sidebarWidth = newSidebar;
+            layout.editorWidth = newEditor;
+        } else {
+            var maxEditor = total - startSidebar - mins.terminal;
+            layout.sidebarWidth = startSidebar;
+            layout.editorWidth = Math.max(mins.editor, Math.min(startEditor + delta, maxEditor));
+        }
+        applyLayoutWidths();
+    }
+
+    function resetLayout() {
+        if (!workspaceEl) {
+            return;
+        }
+        var total = workspaceEl.clientWidth - SPLITTER_SIZE * 2;
+        var mins = layoutMinimums(total);
+        layout.sidebarWidth = Math.min(DEFAULT_SIDEBAR_WIDTH, Math.max(mins.sidebar, total / 4));
+        layout.editorWidth = Math.max(mins.editor, (total - layout.sidebarWidth) / 2);
+        fitLayoutWidths();
+        applyLayoutWidths();
+        saveLayoutState();
+    }
+
+    function setupSplitter(splitter, which) {
+        if (!splitter) {
+            return;
+        }
+        splitter.addEventListener('pointerdown', function (e) {
+            if (isStackedLayout() || (typeof e.button === 'number' && e.button !== 0)) {
+                return;
+            }
+            e.preventDefault();
+            fitLayoutWidths();
+            var startX = e.clientX;
+            var startSidebar = layout.sidebarWidth;
+            var startEditor = layout.editorWidth;
+            var pointerId = e.pointerId;
+            workspaceEl.classList.add('is-resizing');
+            splitter.classList.add('dragging');
+            document.body.classList.add('is-resizing');
+            try {
+                splitter.setPointerCapture(pointerId);
+            } catch (err) { }
+
+            function onMove(ev) {
+                if (ev.pointerId !== pointerId) {
+                    return;
+                }
+                resizePanelsFrom(which, startSidebar, startEditor, ev.clientX - startX);
+            }
+            function onEnd(ev) {
+                if (ev.pointerId !== undefined && ev.pointerId !== pointerId) {
+                    return;
+                }
+                document.removeEventListener('pointermove', onMove);
+                document.removeEventListener('pointerup', onEnd);
+                document.removeEventListener('pointercancel', onEnd);
+                workspaceEl.classList.remove('is-resizing');
+                splitter.classList.remove('dragging');
+                document.body.classList.remove('is-resizing');
+                try {
+                    splitter.releasePointerCapture(pointerId);
+                } catch (err) { }
+                saveLayoutState();
+            }
+            document.addEventListener('pointermove', onMove);
+            document.addEventListener('pointerup', onEnd);
+            document.addEventListener('pointercancel', onEnd);
+        });
+
+        splitter.addEventListener('dblclick', function () {
+            resetLayout();
+        });
+
+        splitter.addEventListener('keydown', function (e) {
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {
+                return;
+            }
+            if (isStackedLayout()) {
+                return;
+            }
+            e.preventDefault();
+            fitLayoutWidths();
+            var step = e.shiftKey ? 48 : 16;
+            var delta = e.key === 'ArrowRight' ? step : -step;
+            resizePanelsFrom(which, layout.sidebarWidth, layout.editorWidth, delta);
+            saveLayoutState();
+        });
+    }
+
+    // ---- Fullscreen mode ----
+
+    function isFullscreenMode() {
+        return document.body.classList.contains('playground-is-fullscreen');
+    }
+
+    function updateFullscreenButton() {
+        var active = isFullscreenMode();
+        if (fullscreenBtn) {
+            fullscreenBtn.classList.toggle('is-active', active);
+            fullscreenBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            fullscreenBtn.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Enter fullscreen');
+            fullscreenBtn.title = active ? 'Exit fullscreen' : 'Fullscreen';
+        }
+        if (fullscreenLabel) {
+            fullscreenLabel.textContent = active ? 'Exit fullscreen' : 'Fullscreen';
+        }
+    }
+
+    function refreshAfterFullscreenChange() {
+        syncHeaderHeight();
+        updateFullscreenButton();
+        if (typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(syncPlaygroundLayout);
+        } else {
+            syncPlaygroundLayout();
+        }
+    }
+
+    function setFullscreenMode(enabled) {
+        if (enabled === isFullscreenMode()) {
+            return;
+        }
+        document.body.classList.toggle('playground-is-fullscreen', enabled);
+        if (enabled) {
+            var root = document.documentElement;
+            if (root.requestFullscreen && !document.fullscreenElement) {
+                try {
+                    var request = root.requestFullscreen();
+                    if (request && typeof request.catch === 'function') {
+                        request.catch(function () { });
+                    }
+                } catch (e) { }
+            }
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+            try {
+                var exit = document.exitFullscreen();
+                if (exit && typeof exit.catch === 'function') {
+                    exit.catch(function () { });
+                }
+            } catch (e) { }
+        }
+        refreshAfterFullscreenChange();
+    }
+
+    if (fullscreenBtn) {
+        fullscreenBtn.addEventListener('click', function () {
+            setFullscreenMode(!isFullscreenMode());
+        });
+    }
+
+    document.addEventListener('fullscreenchange', function () {
+        if (!document.fullscreenElement && isFullscreenMode()) {
+            document.body.classList.remove('playground-is-fullscreen');
+            refreshAfterFullscreenChange();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isFullscreenMode() && !document.fullscreenElement) {
+            setFullscreenMode(false);
+        }
+    });
+
     // Editor events
     editor.addEventListener('input', function () {
+        if (!hasActiveFile()) {
+            return;
+        }
         syncEditorToState();
         updateLineNumbers();
         renderHighlight();
@@ -1425,6 +2342,9 @@
     });
 
     editor.addEventListener('keydown', function (e) {
+        if (!hasActiveFile()) {
+            return;
+        }
         if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
             e.preventDefault();
             var start = editor.selectionStart;
@@ -1443,19 +2363,115 @@
     });
 
     resetBtn.addEventListener('click', resetSample);
+    if (terminalReloadBtn) {
+        terminalReloadBtn.addEventListener('click', restartGame);
+        terminalReloadBtn.addEventListener('animationend', function () {
+            terminalReloadBtn.classList.remove('is-spinning');
+        });
+    }
     if (demoSelect) {
         demoSelect.addEventListener('change', switchDemo);
+    }
+    if (newFileBtn) {
+        newFileBtn.addEventListener('click', function () {
+            promptNewFile('');
+        });
+    }
+    if (newFolderBtn) {
+        newFolderBtn.addEventListener('click', function () {
+            promptNewFolder('');
+        });
+    }
+    if (fileTreeEl) {
+        fileTreeEl.addEventListener('contextmenu', function (e) {
+            if (e.defaultPrevented) {
+                return;
+            }
+            e.preventDefault();
+            var target = e.target;
+            var folderSection = target && target.closest ? target.closest('.file-folder') : null;
+            if (folderSection) {
+                openItemMenu('folder', folderSection.getAttribute('data-folder'), e.clientX, e.clientY, {});
+            } else {
+                openItemMenu('root', null, e.clientX, e.clientY, {});
+            }
+        });
+    }
+    document.addEventListener('pointerdown', function (e) {
+        if (!itemMenuEl || itemMenuEl.hidden) {
+            return;
+        }
+        if (itemMenuEl.contains(e.target)) {
+            return;
+        }
+        if (e.target && e.target.closest && e.target.closest('.item-menu-btn')) {
+            return;
+        }
+        closeItemMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+        if (!itemMenuEl || itemMenuEl.hidden) {
+            return;
+        }
+        var items = Array.prototype.slice.call(itemMenuEl.querySelectorAll('.context-menu-item'));
+        var currentIndex = items.indexOf(document.activeElement);
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            closeItemMenu(true);
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            e.stopPropagation();
+            if (items.length) {
+                var next = currentIndex === -1 ? 0 : (currentIndex + 1) % items.length;
+                items[next].focus();
+            }
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            e.stopPropagation();
+            if (items.length) {
+                var prev = currentIndex === -1 ? items.length - 1 : (currentIndex - 1 + items.length) % items.length;
+                items[prev].focus();
+            }
+        } else if (e.key === 'Home') {
+            e.preventDefault();
+            e.stopPropagation();
+            if (items.length) {
+                items[0].focus();
+            }
+        } else if (e.key === 'End') {
+            e.preventDefault();
+            e.stopPropagation();
+            if (items.length) {
+                items[items.length - 1].focus();
+            }
+        } else if (e.key === 'Tab') {
+            closeItemMenu(false);
+        }
+    }, true);
+    window.addEventListener('scroll', function () {
+        closeItemMenu(false);
+    }, true);
+    window.addEventListener('blur', function () {
+        closeItemMenu(false);
+    });
+    setupSplitter(sidebarSplitter, 'sidebar');
+    setupSplitter(editorSplitter, 'editor');
+    window.addEventListener('resize', syncPlaygroundLayout);
+    if (window.ResizeObserver && workspaceEl) {
+        new ResizeObserver(syncPlaygroundLayout).observe(workspaceEl);
     }
 
     // Initial render
     populateDemoSelect();
-    if (!Object.prototype.hasOwnProperty.call(state.files, state.active)) {
-        state.active = Object.prototype.hasOwnProperty.call(state.files, 'rooms/_main.if')
-            ? 'rooms/_main.if'
-            : (Object.keys(state.files)[0] || 'rooms/_main.if');
+    if (!hasActiveFile()) {
+        state.active = firstFile(state.files);
     }
     loadActiveIntoEditor();
     renderTree();
+    fitLayoutWidths();
+    applyLayoutWidths();
+    updateFullscreenButton();
 
     try {
         window.sessionStorage.removeItem('if_transcript');

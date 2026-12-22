@@ -1,22 +1,44 @@
 {{ partial "head" (dict "context" . "css" "playground") }}
+<style>
+    :root {
+        --if-playground-icon-file: url("{{ "img/icons/file.svg" | relURL }}");
+        --if-playground-icon-folder: url("{{ "img/icons/folder.svg" | relURL }}");
+    }
+</style>
 {{ partial "header" . }}
 <main class="playground-main">
     <div class="playground-intro wrapper">
         {{ .Content }}
     </div>
-    <section class="playground-workspace" aria-label="Interactive fiction playground">
+    <section class="playground-workspace" id="playground-workspace" aria-label="Interactive fiction playground">
         <aside class="file-sidebar" aria-label="Project folders and files">
-            <div class="sidebar-header">Explorer</div>
+            <div class="sidebar-header">
+                <span class="sidebar-title">Explorer</span>
+                <div class="sidebar-actions">
+                    <button type="button" class="sidebar-action" id="new-file-btn" title="New file" aria-label="New file">
+                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5l3 3v9.5H4z"/><path d="M9 1.75v3h3"/><path d="M8 8v3.5M6.25 9.75h3.5"/></svg>
+                    </button>
+                    <button type="button" class="sidebar-action" id="new-folder-btn" title="New folder" aria-label="New folder">
+                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.75 4.25c0-.55.45-1 1-1h3.4c.27 0 .52.11.71.29l1.14 1.14h5c.55 0 1 .45 1 1v6.57c0 .55-.45 1-1 1H2.75c-.55 0-1-.45-1-1z"/><path d="M8 7.25v3.5M6.25 9h3.5"/></svg>
+                    </button>
+                </div>
+            </div>
             <div class="file-tree" id="file-tree"></div>
         </aside>
+        <div class="panel-splitter" id="sidebar-splitter" role="separator" aria-orientation="vertical" aria-label="Resize explorer and editor" tabindex="0"></div>
         <div class="playground-editor-pane">
             <div class="editor-toolbar">
-                <span class="active-file-label" id="active-file-label">rooms/_main.if</span>
+                <span class="active-file-label" id="active-file-label">No file selected</span>
                 <label class="toolbar-demo" for="demo-select">
                     <span class="toolbar-demo-label">Demo</span>
                     <select id="demo-select" class="toolbar-select" aria-label="Choose a playground demo"></select>
                 </label>
                 <button type="button" class="toolbar-btn" id="reset-sample-btn" title="Restore the selected demo">Reset demo</button>
+                <button type="button" class="toolbar-btn toolbar-btn--fullscreen" id="fullscreen-btn" title="Fullscreen" aria-label="Enter fullscreen" aria-pressed="false">
+                    <svg class="fullscreen-icon-enter" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6"/><path d="M10 2.5h3.5V6"/><path d="M13.5 10v3.5H10"/><path d="M6 13.5H2.5V10"/></svg>
+                    <svg class="fullscreen-icon-exit" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5"/><path d="M13.5 6H10V2.5"/><path d="M10 13.5V10h3.5"/><path d="M2.5 10H6v3.5"/></svg>
+                    <span class="toolbar-btn-label" id="fullscreen-btn-label">Fullscreen</span>
+                </button>
             </div>
             <div class="editor-body">
                 <pre class="line-numbers" id="line-numbers" aria-hidden="true">1</pre>
@@ -26,10 +48,11 @@
                     <textarea id="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" aria-label="Code editor"></textarea>
                 </div>
             </div>
-            <div class="editor-status" id="editor-status">rooms/_main.if</div>
+            <div class="editor-status" id="editor-status">No file selected</div>
         </div>
+        <div class="panel-splitter" id="editor-splitter" role="separator" aria-orientation="vertical" aria-label="Resize editor and terminal" tabindex="0"></div>
         <div class="playground-terminal-pane">
-            {{ partial "window-header.html" (dict "title" "Terminal" "class" "terminal-header if-window-header--left") }}
+            {{ partial "window-header.html" (dict "title" "Terminal" "class" "terminal-header if-window-header--left" "actions" `<button type="button" class="terminal-restart-btn" id="terminal-reload-btn" title="Restart the game" aria-label="Restart the game"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.25 8a5.25 5.25 0 1 1-1.54-3.71"/><path d="M13.25 2.75v3.5h-3.5"/></svg><span>Restart</span></button>`) }}
             <div id="game-container">
                 <div id="output" aria-live="polite"></div>
                 <div id="controls">
@@ -44,6 +67,7 @@
         </div>
     </section>
 </main>
+<div class="context-menu" id="item-menu" role="menu" hidden></div>
 <script>
     window.IF_MANUAL_BOOT = true;
     window.IF_PLAYGROUND_WASM_URL = {{ "playground/if-playground.wasm" | relURL }};

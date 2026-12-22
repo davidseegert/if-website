@@ -4,4 +4,4 @@ title: Playground
 
 # Playground
 
-Write a room on the left and play it on the right — changes update the preview automatically. Pick **Cloak of Darkness**, the **Official Tutorial**, or an **Empty Project** from the **Demo** menu, add files with **+** in the Explorer, and connect rooms using `: goto #room_name`. Everything runs locally in your browser — no install needed.
+Write a room on the left and play it on the right — changes update the preview automatically. Start from the **Scaffold Project** (matching `if --new`) or an **Empty Project**, or pick **Cloak of Darkness** or the **Official Tutorial** from the **Demo** menu. Create files and folders in the Explorer with the **+** buttons — typing a path such as `newfolder/test.if` creates the folders for you. Drag the dividers to resize the panes, use the **Fullscreen** button for a distraction-free workspace, and connect rooms using `: goto #room_name`. Everything runs locally in your browser — no install needed.
