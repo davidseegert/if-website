@@ -2402,6 +2402,14 @@
             });
         },
         sendInput: function (val) {
+            // Flush any pending editor update before the turn runs, otherwise a
+            // command submitted during the debounce window would reach the old
+            // file snapshot (e.g. a newly added object would appear missing).
+            if (runTimer) {
+                window.clearTimeout(runTimer);
+                runTimer = null;
+                applyFileUpdates();
+            }
             if (typeof window.wasmSendInput === 'function') {
                 window.wasmSendInput(val);
             }
