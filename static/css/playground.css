@@ -170,6 +170,425 @@ body.playground-is-fullscreen .playground-main {
     line-height: 1.5;
 }
 
+.sidebar-footer {
+    flex: 0 0 auto;
+    padding: 0.45rem;
+    border-top: 1px solid #313244;
+    background: #181825;
+}
+
+.sidebar-state-btn {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid #313244;
+    border-radius: 0.35rem;
+    background: #1e1e2e;
+    color: #a6adc8;
+    font-family: inherit;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.sidebar-state-btn:hover {
+    background: #262738;
+    border-color: #45475a;
+    color: #e6e6f0;
+}
+
+.sidebar-state-btn:focus-visible {
+    outline: 1px solid #89b4fa;
+    outline-offset: -1px;
+}
+
+.sidebar-state-btn svg {
+    flex: 0 0 auto;
+}
+
+.game-state-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(8, 10, 14, 0.72);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.game-state-modal[hidden] {
+    display: none;
+}
+
+.game-state-dialog {
+    display: flex;
+    flex-direction: column;
+    width: min(720px, 100%);
+    max-height: min(82vh, 760px);
+    overflow: hidden;
+    background: #1e1e2e;
+    border: 1px solid #45475a;
+    border-radius: 0.6rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.55);
+    color: #cdd6f4;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 0.8rem;
+}
+
+.game-state-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 0 0 auto;
+    padding: 0.65rem 0.85rem;
+    background: #181825;
+    border-bottom: 1px solid #313244;
+}
+
+.game-state-header h2 {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    color: #e6e6f0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+}
+
+.game-state-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: 0 0 auto;
+}
+
+.game-state-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.32rem 0.55rem;
+    border: 1px solid #45475a;
+    border-radius: 0.3rem;
+    background: #262738;
+    color: #cdd6f4;
+    font-family: inherit;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.game-state-btn:hover {
+    background: #313244;
+    border-color: #6c7086;
+    color: #ffffff;
+}
+
+.game-state-btn:focus-visible {
+    outline: 1px solid #89b4fa;
+    outline-offset: 1px;
+}
+
+.game-state-close {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+}
+
+.game-state-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+    line-height: 1.45;
+}
+
+.game-state-sidebar {
+    flex: 0 0 200px;
+    min-width: 0;
+    overflow-y: auto;
+    background: #181825;
+    border-right: 1px solid #313244;
+    padding: 0.35rem 0 0.6rem;
+    scrollbar-color: #45475a #181825;
+}
+
+.game-state-sidebar-title {
+    padding: 0.45rem 0.8rem 0.3rem;
+    color: #a6adc8;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.game-state-folder-row {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.27rem 0.55rem;
+    color: #a6adc8;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game-state-folder-row .tree-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.game-state-file-btn {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.27rem 0.4rem 0.27rem 1.5rem;
+    border: 0;
+    border-left: 2px solid transparent;
+    background: transparent;
+    color: #a6adc8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.78rem;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+}
+
+.game-state-file-btn .tree-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.game-state-file-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game-state-file-btn:hover {
+    background: #262738;
+    color: #e6e6f0;
+}
+
+.game-state-file-btn.active {
+    background: #313244;
+    border-left-color: #89b4fa;
+    color: #ffffff;
+}
+
+.game-state-file-btn:focus-visible {
+    outline: 1px solid #89b4fa;
+    outline-offset: -1px;
+}
+
+.game-state-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 0.85rem 1rem 1rem;
+    scrollbar-color: #45475a #1e1e2e;
+}
+
+.game-state-sidebar .game-state-empty {
+    padding: 0.25rem 0.8rem;
+}
+
+.game-state-selected-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+}
+
+.game-state-selected-path {
+    color: #e6e6f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.game-state-current-badge {
+    padding: 0.12rem 0.38rem;
+    border-radius: 999px;
+    background: #313244;
+    color: #89b4fa;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.game-state-empty {
+    margin: 0.15rem 0;
+    color: #6c7086;
+    font-size: 0.76rem;
+}
+
+.game-state-table {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.45;
+}
+
+.game-state-table th {
+    padding: 0.3rem 0.45rem;
+    border: 0;
+    border-bottom: 1px solid #313244;
+    background: transparent;
+    color: #6c7086;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.game-state-table td {
+    padding: 0.32rem 0.45rem;
+    border: 0;
+    border-bottom: 1px solid #313244;
+    background: transparent;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.game-state-table tr:nth-child(even) td {
+    background: transparent;
+}
+
+.game-state-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.game-state-table tbody tr:hover td {
+    background: #262738;
+}
+
+.game-state-table .state-key {
+    width: 34%;
+    color: #89b4fa;
+    white-space: pre-wrap;
+}
+
+.game-state-table .state-value {
+    color: #e6edf3;
+    white-space: pre-wrap;
+}
+
+.game-state-table .state-actions {
+    width: 6.2rem;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.state-action-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+
+.game-state-edit-btn,
+.game-state-save-btn,
+.game-state-cancel-btn {
+    appearance: none;
+    padding: 0.18rem 0.4rem;
+    border: 1px solid #45475a;
+    border-radius: 0.25rem;
+    background: #262738;
+    color: #cdd6f4;
+    font-family: inherit;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.game-state-edit-btn:hover,
+.game-state-cancel-btn:hover {
+    background: #313244;
+    border-color: #6c7086;
+    color: #ffffff;
+}
+
+.game-state-save-btn {
+    border-color: #e6edf3;
+    background: #e6edf3;
+    color: #0d1117;
+    font-weight: 600;
+}
+
+.game-state-save-btn:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+.game-state-edit-btn:focus-visible,
+.game-state-save-btn:focus-visible,
+.game-state-cancel-btn:focus-visible {
+    outline: 1px solid #89b4fa;
+    outline-offset: 1px;
+}
+
+.game-state-value-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.22rem 0.32rem;
+    border: 1px solid #89b4fa;
+    border-radius: 0.25rem;
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: inherit;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    outline: none;
+}
+
+.game-state-value-input:focus {
+    box-shadow: 0 0 0 2px rgba(137, 180, 250, 0.2);
+}
+
+body.game-state-open {
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .game-state-body {
+        flex-direction: column;
+    }
+
+    .game-state-sidebar {
+        flex: 0 0 auto;
+        max-height: 32%;
+        border-right: 0;
+        border-bottom: 1px solid #313244;
+    }
+}
+
 .context-menu {
     position: fixed;
     z-index: 1000;
@@ -757,7 +1176,7 @@ body.playground-is-fullscreen .playground-main {
 
 @keyframes terminal-restart-spin {
     from { transform: rotate(0deg); }
-    to { transform: rotate(-360deg); }
+    to { transform: rotate(360deg); }
 }
 
 #game-container {

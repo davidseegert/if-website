@@ -809,6 +809,11 @@
     var newFolderBtn = document.getElementById('new-folder-btn');
     var itemMenuEl = document.getElementById('item-menu');
     var fileSidebarEl = document.querySelector('.file-sidebar');
+    var viewStateBtn = document.getElementById('view-state-btn');
+    var gameStateModal = document.getElementById('game-state-modal');
+    var gameStateBody = document.getElementById('game-state-body');
+    var gameStateCloseBtn = document.getElementById('game-state-close-btn');
+    var gameStateRefreshBtn = document.getElementById('game-state-refresh-btn');
     var fullscreenBtn = document.getElementById('fullscreen-btn');
     var fullscreenLabel = document.getElementById('fullscreen-btn-label');
     var sidebarSplitter = document.getElementById('sidebar-splitter');
@@ -1939,6 +1944,394 @@
         }
     }
 
+    // ---- Game state viewer ----
+
+    var focusBeforeGameState = null;
+    var selectedStateFilePath = null;
+    var editingStateValue = null;
+
+    function stateFileDisplayPath(filePath) {
+        var clean = String(filePath || '').replace(/^\/+/, '');
+        if (clean.indexOf('save/data/') === 0) {
+            clean = 'save/' + clean.slice('save/data/'.length);
+        }
+        return clean || String(filePath || '');
+    }
+
+    function stateFileDisplayParts(filePath) {
+        var display = stateFileDisplayPath(filePath);
+        var slash = display.lastIndexOf('/');
+        if (slash === -1) {
+            return { display: display, folder: '', name: display };
+        }
+        return {
+            display: display,
+            folder: display.slice(0, slash),
+            name: display.slice(slash + 1)
+        };
+    }
+
+    function parseStateVariables(content) {
+        var variables = [];
+        String(content || '').split(/\r?\n/).forEach(function (line) {
+            if (!line || line.charAt(0) === "'") {
+                return;
+            }
+            var match = /^(\S+)[ \t]+(.*)$/.exec(line);
+            if (!match) {
+                return;
+            }
+            variables.push({ key: match[1], value: match[2].trim() });
+        });
+        variables.sort(function (a, b) {
+            return a.key.localeCompare(b.key);
+        });
+        return variables;
+    }
+
+    function focusEditingStateInput() {
+        if (!gameStateBody) {
+            return;
+        }
+        var input = gameStateBody.querySelector('.game-state-value-input');
+        if (input) {
+            try {
+                input.focus({ preventScroll: true });
+            } catch (e) {
+                input.focus();
+            }
+            if (typeof input.select === 'function') {
+                input.select();
+            }
+        }
+    }
+
+    function startStateValueEdit(filePath, key) {
+        editingStateValue = { path: filePath, key: key };
+        renderGameState(true);
+    }
+
+    function cancelStateValueEdit() {
+        editingStateValue = null;
+        renderGameState(false);
+    }
+
+    function commitStateValueEdit(filePath, key, value) {
+        if (typeof window.wasmPlaygroundSetStateValue !== 'function') {
+            window.alert('Editing game state is not available. Reload the page and try again.');
+            return;
+        }
+        var ok = false;
+        try {
+            ok = window.wasmPlaygroundSetStateValue(filePath, key, value) === true;
+        } catch (e) {
+            ok = false;
+        }
+        if (!ok) {
+            window.alert('Could not update this value.');
+            return;
+        }
+        editingStateValue = null;
+        renderGameState(false);
+    }
+
+    function appendStateTable(container, file) {
+        var variables = parseStateVariables(file.content);
+        if (!variables.length) {
+            var empty = document.createElement('p');
+            empty.className = 'game-state-empty';
+            empty.textContent = 'No variables stored.';
+            container.appendChild(empty);
+            return;
+        }
+        var table = document.createElement('table');
+        table.className = 'game-state-table';
+        var thead = document.createElement('thead');
+        var headRow = document.createElement('tr');
+        ['Variable', 'Value', 'Actions'].forEach(function (label, index) {
+            var th = document.createElement('th');
+            th.scope = 'col';
+            th.textContent = label;
+            if (index === 2) {
+                th.className = 'state-actions';
+            }
+            headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+        var tbody = document.createElement('tbody');
+        variables.forEach(function (entry) {
+            var isEditing = editingStateValue &&
+                editingStateValue.path === file.path &&
+                editingStateValue.key === entry.key;
+            var row = document.createElement('tr');
+            var keyCell = document.createElement('td');
+            keyCell.className = 'state-key';
+            keyCell.textContent = entry.key;
+            row.appendChild(keyCell);
+
+            var valueCell = document.createElement('td');
+            valueCell.className = 'state-value';
+            if (isEditing) {
+                var input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'game-state-value-input';
+                input.value = entry.value;
+                input.setAttribute('aria-label', 'Value for ' + entry.key);
+                input.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        commitStateValueEdit(file.path, entry.key, input.value);
+                    } else if (e.key === 'Escape') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        cancelStateValueEdit();
+                    }
+                });
+                valueCell.appendChild(input);
+            } else {
+                valueCell.textContent = entry.value;
+            }
+            row.appendChild(valueCell);
+
+            var actionCell = document.createElement('td');
+            actionCell.className = 'state-actions';
+            var actionGroup = document.createElement('div');
+            actionGroup.className = 'state-action-group';
+            if (isEditing) {
+                var saveBtn = document.createElement('button');
+                saveBtn.type = 'button';
+                saveBtn.className = 'game-state-save-btn';
+                saveBtn.textContent = 'Save';
+                saveBtn.addEventListener('click', function () {
+                    var currentInput = actionGroup.parentNode && row.querySelector('.game-state-value-input');
+                    var value = currentInput ? currentInput.value : entry.value;
+                    commitStateValueEdit(file.path, entry.key, value);
+                });
+                var cancelBtn = document.createElement('button');
+                cancelBtn.type = 'button';
+                cancelBtn.className = 'game-state-cancel-btn';
+                cancelBtn.textContent = 'Cancel';
+                cancelBtn.addEventListener('click', cancelStateValueEdit);
+                actionGroup.appendChild(saveBtn);
+                actionGroup.appendChild(cancelBtn);
+            } else {
+                var editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'game-state-edit-btn';
+                editBtn.textContent = 'Edit';
+                editBtn.title = 'Edit ' + entry.key;
+                editBtn.setAttribute('aria-label', 'Edit value for ' + entry.key);
+                editBtn.addEventListener('click', function () {
+                    startStateValueEdit(file.path, entry.key);
+                });
+                actionGroup.appendChild(editBtn);
+            }
+            actionCell.appendChild(actionGroup);
+            row.appendChild(actionCell);
+            tbody.appendChild(row);
+        });
+        table.appendChild(tbody);
+        container.appendChild(table);
+    }
+
+    function renderGameState(focusEditInput) {
+        if (!gameStateBody) {
+            return;
+        }
+        gameStateBody.innerHTML = '';
+
+        if (typeof window.wasmPlaygroundGetState !== 'function') {
+            var unavailableWrap = document.createElement('div');
+            unavailableWrap.className = 'game-state-content';
+            var unavailable = document.createElement('p');
+            unavailable.className = 'game-state-empty';
+            unavailable.textContent = 'Game state is not available yet. Reload the page and try again.';
+            unavailableWrap.appendChild(unavailable);
+            gameStateBody.appendChild(unavailableWrap);
+            return;
+        }
+        var snapshot = null;
+        try {
+            snapshot = window.wasmPlaygroundGetState();
+        } catch (e) {
+            snapshot = null;
+        }
+        if (!snapshot || typeof snapshot !== 'object') {
+            var failedWrap = document.createElement('div');
+            failedWrap.className = 'game-state-content';
+            var failed = document.createElement('p');
+            failed.className = 'game-state-empty';
+            failed.textContent = 'Could not read the game state.';
+            failedWrap.appendChild(failed);
+            gameStateBody.appendChild(failedWrap);
+            return;
+        }
+
+        var rawFiles = snapshot.files;
+        var files = [];
+        if (rawFiles && typeof rawFiles.length === 'number') {
+            for (var i = 0; i < rawFiles.length; i++) {
+                if (rawFiles[i]) {
+                    files.push(rawFiles[i]);
+                }
+            }
+        }
+        var currentPath = snapshot.currentPath || '';
+        var currentFile = null;
+        files.forEach(function (file) {
+            if (file && (file.isCurrent || (currentPath && file.path === currentPath))) {
+                currentFile = file;
+            }
+        });
+        var selectedFile = null;
+        files.forEach(function (file) {
+            if (file && file.path === selectedStateFilePath) {
+                selectedFile = file;
+            }
+        });
+        if (!selectedFile) {
+            selectedFile = currentFile || files[0] || null;
+            selectedStateFilePath = selectedFile ? selectedFile.path : null;
+        }
+        if (editingStateValue && editingStateValue.path !== selectedStateFilePath) {
+            editingStateValue = null;
+        }
+
+        var sidebar = document.createElement('div');
+        sidebar.className = 'game-state-sidebar';
+        var sidebarTitle = document.createElement('div');
+        sidebarTitle.className = 'game-state-sidebar-title';
+        sidebarTitle.textContent = 'Save files';
+        sidebar.appendChild(sidebarTitle);
+
+        if (!files.length) {
+            var noSidebarFiles = document.createElement('p');
+            noSidebarFiles.className = 'game-state-empty';
+            noSidebarFiles.textContent = 'No state files yet.';
+            sidebar.appendChild(noSidebarFiles);
+        } else {
+            var groups = {};
+            var groupOrder = [];
+            files.forEach(function (file) {
+                var parts = stateFileDisplayParts(file.path);
+                if (!hasOwn(groups, parts.folder)) {
+                    groups[parts.folder] = [];
+                    groupOrder.push(parts.folder);
+                }
+                groups[parts.folder].push({ file: file, name: parts.name });
+            });
+            groupOrder.sort(function (a, b) {
+                return a.localeCompare(b, undefined, { sensitivity: 'base' });
+            });
+            groupOrder.forEach(function (folder) {
+                if (folder) {
+                    var folderRow = document.createElement('div');
+                    folderRow.className = 'game-state-folder-row';
+                    var caret = document.createElement('span');
+                    caret.className = 'folder-caret';
+                    caret.setAttribute('aria-hidden', 'true');
+                    caret.textContent = '▾';
+                    folderRow.appendChild(caret);
+                    var folderIcon = document.createElement('span');
+                    folderIcon.className = 'tree-icon tree-icon--folder';
+                    folderIcon.setAttribute('aria-hidden', 'true');
+                    folderRow.appendChild(folderIcon);
+                    var folderName = document.createElement('span');
+                    folderName.textContent = folder + '/';
+                    folderRow.appendChild(folderName);
+                    sidebar.appendChild(folderRow);
+                }
+                var entries = groups[folder].slice().sort(function (a, b) {
+                    var ac = a.file.isCurrent ? 0 : 1;
+                    var bc = b.file.isCurrent ? 0 : 1;
+                    if (ac !== bc) {
+                        return ac - bc;
+                    }
+                    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+                });
+                entries.forEach(function (entry) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'game-state-file-btn' + (entry.file.path === selectedStateFilePath ? ' active' : '');
+                    btn.setAttribute('role', 'tab');
+                    btn.setAttribute('aria-selected', entry.file.path === selectedStateFilePath ? 'true' : 'false');
+                    btn.title = entry.file.path;
+                    var fileIcon = document.createElement('span');
+                    fileIcon.className = 'tree-icon tree-icon--file';
+                    fileIcon.setAttribute('aria-hidden', 'true');
+                    btn.appendChild(fileIcon);
+                    var fileName = document.createElement('span');
+                    fileName.className = 'game-state-file-name';
+                    fileName.textContent = entry.name;
+                    btn.appendChild(fileName);
+                    btn.addEventListener('click', function () {
+                        selectedStateFilePath = entry.file.path;
+                        editingStateValue = null;
+                        renderGameState(false);
+                    });
+                    sidebar.appendChild(btn);
+                });
+            });
+        }
+        gameStateBody.appendChild(sidebar);
+
+        var content = document.createElement('div');
+        content.className = 'game-state-content';
+        if (!selectedFile) {
+            var noState = document.createElement('p');
+            noState.className = 'game-state-empty';
+            noState.textContent = 'No current game state has been stored yet. Play a turn or save the game.';
+            content.appendChild(noState);
+        } else {
+            var header = document.createElement('div');
+            header.className = 'game-state-selected-header';
+            var pathLabel = document.createElement('span');
+            pathLabel.className = 'game-state-selected-path';
+            pathLabel.textContent = stateFileDisplayPath(selectedFile.path);
+            header.appendChild(pathLabel);
+            if (selectedFile.isCurrent) {
+                var badge = document.createElement('span');
+                badge.className = 'game-state-current-badge';
+                badge.textContent = 'Current';
+                header.appendChild(badge);
+            }
+            content.appendChild(header);
+            appendStateTable(content, selectedFile);
+        }
+        gameStateBody.appendChild(content);
+        if (focusEditInput) {
+            focusEditingStateInput();
+        }
+    }
+
+    function openGameStateModal() {
+        if (!gameStateModal) {
+            return;
+        }
+        closeItemMenu(false);
+        focusBeforeGameState = document.activeElement;
+        selectedStateFilePath = null;
+        editingStateValue = null;
+        renderGameState(false);
+        gameStateModal.hidden = false;
+        document.body.classList.add('game-state-open');
+        focusWithoutScroll(gameStateCloseBtn || gameStateModal);
+    }
+
+    function closeGameStateModal() {
+        if (!gameStateModal || gameStateModal.hidden) {
+            return;
+        }
+        gameStateModal.hidden = true;
+        editingStateValue = null;
+        document.body.classList.remove('game-state-open');
+        var target = focusBeforeGameState || viewStateBtn;
+        focusBeforeGameState = null;
+        focusWithoutScroll(target);
+    }
+
     function switchDemo() {
         if (!demoSelect) {
             return;
@@ -2369,6 +2762,56 @@
             terminalReloadBtn.classList.remove('is-spinning');
         });
     }
+    if (viewStateBtn) {
+        viewStateBtn.addEventListener('click', openGameStateModal);
+    }
+    if (gameStateCloseBtn) {
+        gameStateCloseBtn.addEventListener('click', closeGameStateModal);
+    }
+    if (gameStateRefreshBtn) {
+        gameStateRefreshBtn.addEventListener('click', function () {
+            renderGameState(false);
+        });
+    }
+    if (gameStateModal) {
+        gameStateModal.addEventListener('click', function (e) {
+            if (e.target === gameStateModal) {
+                closeGameStateModal();
+            }
+        });
+    }
+    document.addEventListener('keydown', function (e) {
+        if (!gameStateModal || gameStateModal.hidden) {
+            return;
+        }
+        if (e.key === 'Escape') {
+            if (e.target && e.target.classList && e.target.classList.contains('game-state-value-input')) {
+                return;
+            }
+            e.preventDefault();
+            e.stopPropagation();
+            closeGameStateModal();
+        } else if (e.key === 'Tab') {
+            var focusables = Array.prototype.slice.call(gameStateModal.querySelectorAll('button, summary, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+                return !el.disabled && el.offsetParent !== null;
+            });
+            if (!focusables.length) {
+                return;
+            }
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            var active = document.activeElement;
+            if (e.shiftKey) {
+                if (active === first || !gameStateModal.contains(active)) {
+                    e.preventDefault();
+                    last.focus();
+                }
+            } else if (active === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    }, true);
     if (demoSelect) {
         demoSelect.addEventListener('change', switchDemo);
     }
