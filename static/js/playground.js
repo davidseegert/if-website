@@ -12,6 +12,7 @@
             '$ _title "Tutorial"',
             '$ _language "EN"',
             '$ _prompt "> "',
+            '$ _describe_room_objects true',
             '$ _start_room "#_main"',
             '',
             "' Messages for common situations",
@@ -213,7 +214,7 @@
             '$ _message_missing_object "What do you want to &_command .. ?"',
             '$ _message_ambiguous "Which do you mean: &_objects .. ?"',
             '$ _tags true',
-            '$ _describe_room_objects false',
+            '$ _describe_room_objects true',
             '$ _describe_dropped_objects true',
             '$ _start_room "#_main"',
             ''
@@ -238,6 +239,7 @@
             '$ _start_room "#_main"',
             '$ _language "EN"',
             '$ _prompt "> "',
+            '$ _describe_room_objects false',
             '$ _message_unknown_command ~on_unknown',
             '$ _message_empty_input ""',
             '$ _message_inventory_empty "You are carrying nothing."',
@@ -596,7 +598,7 @@
     };
 
     var DEFAULT_DEMO = 'scaffold-project';
-    var STORAGE_VERSION = 2;
+    var STORAGE_VERSION = 3;
 
     function hasOwn(obj, key) {
         return Object.prototype.hasOwnProperty.call(obj, key);
@@ -680,6 +682,35 @@
         };
     }
 
+    function migratePlaygroundConfig(files, demo) {
+        var configPath = '';
+        if (hasOwn(files, 'config.if')) {
+            configPath = 'config.if';
+        } else if (hasOwn(files, 'config/game.if')) {
+            configPath = 'config/game.if';
+        }
+        if (!configPath) {
+            return;
+        }
+        var content = files[configPath];
+        var isStarter = demo === 'scaffold-project' || demo === 'tutorial' ||
+            content.indexOf('$ _title "New Adventure"') !== -1 ||
+            content.indexOf('$ _id "tutorial"') !== -1;
+        if (!isStarter) {
+            return;
+        }
+        if (/\$ _describe_room_objects\s+false\b/.test(content)) {
+            content = content.replace(/\$ _describe_room_objects\s+false\b/, '$ _describe_room_objects true');
+        } else if (!/\$ _describe_room_objects\b/.test(content)) {
+            if (content.indexOf('$ _start_room') !== -1) {
+                content = content.replace('$ _start_room', '$ _describe_room_objects true\n$ _start_room');
+            } else {
+                content = content.replace(/\s*$/, '\n$ _describe_room_objects true\n');
+            }
+        }
+        files[configPath] = content;
+    }
+
     function normalizeState(parsed) {
         if (!parsed || !parsed.files || typeof parsed.files !== 'object') {
             return null;
@@ -697,8 +728,9 @@
             ? parsed.active
             : firstFile(files);
         var folders = {};
-        var isCurrentVersion = parsed.version === STORAGE_VERSION;
-        if (isCurrentVersion && parsed.folders && typeof parsed.folders === 'object') {
+        // Version 2 introduced per-project folder state; later versions keep it.
+        var hasFolderState = typeof parsed.version === 'number' && parsed.version >= 2;
+        if (hasFolderState && parsed.folders && typeof parsed.folders === 'object') {
             Object.keys(parsed.folders).forEach(function (rawFolder) {
                 var folder = cleanStoredPath(rawFolder);
                 if (!folder) {
@@ -723,18 +755,21 @@
                 folders[folder] = true;
             }
         });
-        // Older saved projects listed all fixed folders; only keep ones that are needed.
+        // Version 1 saved projects listed all fixed folders; only keep ones that are needed.
         Object.keys(folders).forEach(function (folder) {
-            if (!isCurrentVersion && !hasOwn(derived, folder)) {
+            if (!hasFolderState && !hasOwn(derived, folder)) {
                 delete folders[folder];
             }
         });
-        if (!isCurrentVersion && parsed.folders && typeof parsed.folders === 'object') {
+        if (!hasFolderState && parsed.folders && typeof parsed.folders === 'object') {
             Object.keys(folders).forEach(function (folder) {
                 if (typeof parsed.folders[folder] === 'boolean') {
                     folders[folder] = parsed.folders[folder];
                 }
             });
+        }
+        if (typeof parsed.version !== 'number' || parsed.version < STORAGE_VERSION) {
+            migratePlaygroundConfig(files, demo);
         }
         return {
             version: STORAGE_VERSION,
@@ -749,8 +784,14 @@
         try {
             var raw = window.localStorage.getItem(STORAGE_KEY);
             if (raw) {
-                var normalized = normalizeState(JSON.parse(raw));
+                var parsed = JSON.parse(raw);
+                var normalized = normalizeState(parsed);
                 if (normalized) {
+                    if (parsed && parsed.version !== normalized.version) {
+                        try {
+                            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+                        } catch (e) { }
+                    }
                     return normalized;
                 }
             }

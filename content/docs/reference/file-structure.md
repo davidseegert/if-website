@@ -144,7 +144,7 @@ $ _message_unknown_command "No command recognized."
 $ _message_empty_input ""
 $ _message_inventory_empty "Inventory is empty."
 $ _tags true
-$ _describe_room_objects false
+$ _describe_room_objects true
 $ _describe_dropped_objects true
 $ _status true
 ```

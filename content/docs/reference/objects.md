@@ -187,7 +187,7 @@ Scope follows the parent chain: the key is reachable only while the chest is ope
 
 `object_moved <@obj>` reports whether an object's current direct parent differs from its authored initial location (its `$ _location` default, else its defining room, else `#_hidden`). Moving a container does not mark its contents as moved. `object_describe <@obj>` prints an object's description using the same full section execution as typing its name alone, with no visibility/filtering logic of its own.
 
-To automatically print room occupants after each room description, set `$ _describe_room_objects true` (all visible direct occupants) and/or `$ _describe_dropped_objects true` (only direct occupants with `object_moved` true) in `config.if`. The scaffold project enables `_describe_dropped_objects`. Auto-descriptions print one blank line before the block (none when nothing is described) and fall back to the object's display name when its description renders nothing.
+By default (`$ _describe_room_objects true`), every room description is followed by the descriptions of all visible direct occupants. Set `$ _describe_room_objects false` in `config.if` to disable this, and/or set `$ _describe_dropped_objects true` to additionally describe direct room occupants with `object_moved` true (the scaffold project enables both flags). Auto-descriptions print one blank line before the block (none when nothing is described) and fall back to the object's display name when its description renders nothing.
 
 ## Global Objects
 

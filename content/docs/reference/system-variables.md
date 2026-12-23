@@ -121,7 +121,7 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | `_message_ambiguous` | (unset — falls back to `_message_unknown_command`) | Message printed when two or more distinct objects tie for a command. `&_objects` = comma-separated names, `&_command` = matched verb (empty for a bare object name). |
 | `_message_ai_resolved` | (unset — silent) | Optional message printed when AI intent resolution maps player input to a canonical command (`&_command` = resolved `.if` command). |
 | `_tags` | `true` | Enables `<# ... #>` output commands (colour/style presentation, engine tags such as choices, and web/media annotations). Set `false` (or pass `--tags=false`) for clean plain output. |
-| `_describe_room_objects` | `false` | When `true`, every room render (start/reset, `goto`, `look`) prints one blank line followed by descriptions of all visible direct occupants of the current room (same order as `objects_here`). Empty descriptions fall back to the object display name. |
+| `_describe_room_objects` | `true` | When `true` (the default), every room render (start/reset, `goto`, `look`) prints one blank line followed by descriptions of all visible direct occupants of the current room (same order as `objects_here`). Empty descriptions fall back to the object display name. Set to `false` to disable. |
 | `_describe_dropped_objects` | `false` (scaffold sets `true`) | When `true`, every room render prints one blank line followed by descriptions of direct room occupants whose current parent differs from their authored initial location (`object_moved`). If both describe flags are true, each object prints once. No blank line is printed when nothing is described. |
 
 ### Executable Messages (`_message_*`)
