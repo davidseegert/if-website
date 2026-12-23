@@ -18,9 +18,7 @@ keywords:
 
 # Loops
 
-Sometimes you want to repeat an action several times—counting down a fuse, rolling three dice, or printing a row of items—without copying and pasting the same lines over and over.
-
-if-lang provides two kinds of loops using the **`%`** prefix: **While Loops** (`% <condition>`) and **Iterator Loops** (`%var <values>`).
+Sometimes a scene needs to repeat the same steps several times: counting down a fuse, rolling three dice, printing every item in a backpack, or checking a list of clues. **Loops** let you write those steps once instead of copying and pasting lines over and over. Using the **`%`** prefix, if-lang offers two simple kinds: **While Loops** (`% <condition>`) that keep running as long as a condition stays true, and **Iterator Loops** (`%var <values>`) that step through a list of values one item at a time.
 
 ## While Loops (`%`)
 

@@ -16,9 +16,7 @@ keywords:
 
 # Your First Room
 
-Every if-lang game starts in a **room**. In interactive fiction, a "room" simply means one distinct place—it can be a locked bedroom, a forest clearing, or the bridge of a starship.
-
-Think of a room as a stage set. Before we add props and puzzles, we need to paint the scenery for the player.
+Every if-lang game starts in a **room**. In interactive fiction, a room just means one distinct place: a locked bedroom, a forest clearing, a quiet alley, or the bridge of a starship. Think of it as a stage set. Before you add props, characters, and puzzles, you need to describe the place so the player can picture where they are standing. In this chapter, you will write your opening scene in `rooms/_main.if`, run it in the terminal, watch your edits show up right away without restarting, and learn how to control line breaks and blank lines.
 
 ## Editing the Starting Room
 

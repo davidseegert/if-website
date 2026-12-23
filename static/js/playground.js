@@ -925,25 +925,86 @@
         activeFileLabel.title = label;
     }
 
+    function syncLineNumberHeights() {
+        var highlightLines = highlightLayer.children;
+        var numberLines = lineNumbers.children;
+        for (var i = 0; i < numberLines.length; i++) {
+            var lineEl = highlightLines[i];
+            var height = lineEl ? lineEl.getBoundingClientRect().height : 0;
+            numberLines[i].style.height = height + 'px';
+        }
+    }
+
     function updateLineNumbers() {
         if (!hasActiveFile()) {
-            lineNumbers.textContent = '';
+            lineNumbers.innerHTML = '';
             return;
         }
         var lines = editor.value.split('\n').length;
         var out = [];
         for (var i = 1; i <= lines; i++) {
-            out.push(String(i));
+            out.push('<div class="line-number">' + i + '</div>');
         }
-        lineNumbers.textContent = out.join('\n');
+        lineNumbers.innerHTML = out.join('');
+        syncLineNumberHeights();
         lineNumbers.scrollTop = editor.scrollTop;
+    }
+
+    // Reserve the textarea's vertical scrollbar width in the highlight layer
+    // so wrapped lines break at exactly the same point as in the textarea.
+    function syncEditorContentWidth() {
+        var scrollbarWidth = Math.max(0, editor.offsetWidth - editor.clientWidth);
+        highlightLayer.style.paddingRight = 'calc(1rem + ' + scrollbarWidth + 'px)';
     }
 
     function escapeHtml(text) {
         return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    var INLINE_TOKEN_RE = /("(?:[^"\\]|\\.)*"?)|(<#[\s\S]*?#>)|(<(?:text|word|number|float|password|object|integer|int|string|boolean|bool|room)(?:\$\$|\$|&)[\w\u00C0-\uFFFF]+(?::[^\s>]+)?>)|(\$\$?[\w\u00C0-\uFFFF]+|&[\w\u00C0-\uFFFF]+)|(#[A-Za-z0-9_\u00C0-\uFFFF]+)|(@@?[A-Za-z0-9_\u00C0-\uFFFF]+)|(~[A-Za-z0-9_\u00C0-\uFFFF^@#$]+|\^\^?[A-Za-z0-9_\u00C0-\uFFFF]+|![A-Za-z0-9_\u00C0-\uFFFF]+)|(-?\b\d+(?:\.\d+)?\b)|(\.\.\.?|\\n)/gi;
+    var GAME_CONTROL_WORDS = 'goto|look|stack_clear|break|ai|continue|return|call|word_of|reset|save|load|quit';
+    var BUILTIN_WORDS = 'print|stack|stack_size|dup|drop|swap|over|mod|min|max|floor|abs|time_ms|pick|str_concat|str_contains|str_len|str_lower|str_upper|str_trim|str_starts_with|str_ends_with|str_split|to_number|set|get|exists|unset|player_take|player_drop|player_use|player_has|player_inventory_print|player_inventory|ambiguous_objects|object_move|object_parent|object_inside|object_count|object_children_print|object_children|objects_here|object_moved|object_describe|room_name|object_name|current_room_name|current_object_name|object_hide|object_show|not|and|or|and_all|or_all|and_n|or_n|random|mud_say|mud_emote|mud_give|mud_online|mud_whisper|mud_login|mud_create_user|mud_logout|mud_change_password|mud_delete_user|mud_change_username';
+    var GAME_CONTROL_RE = new RegExp('\\b(?:' + GAME_CONTROL_WORDS + ')\\b');
+    var BUILTIN_RE = new RegExp('\\b(?:' + BUILTIN_WORDS + ')\\b');
+
+    function wrapSpan(cls, text) {
+        return '<span class="' + cls + '">' + escapeHtml(text) + '</span>';
+    }
+
+    function compileTokenRules(rules) {
+        var parts = [];
+        for (var i = 0; i < rules.length; i++) {
+            parts.push('(' + rules[i].re.source + ')');
+        }
+        var combined = new RegExp(parts.join('|'), 'g');
+        return function (text) {
+            if (!text) {
+                return '';
+            }
+            var out = '';
+            var lastIndex = 0;
+            var match;
+            combined.lastIndex = 0;
+            while ((match = combined.exec(text)) !== null) {
+                if (match.index > lastIndex) {
+                    out += escapeHtml(text.slice(lastIndex, match.index));
+                }
+                for (var i = 0; i < rules.length; i++) {
+                    if (match[i + 1] !== undefined) {
+                        out += rules[i].render(match[0]);
+                        break;
+                    }
+                }
+                lastIndex = combined.lastIndex;
+                if (match[0].length === 0) {
+                    combined.lastIndex++;
+                }
+            }
+            if (lastIndex < text.length) {
+                out += escapeHtml(text.slice(lastIndex));
+            }
+            return out;
+        };
+    }
 
     function renderTag(text) {
         var match = /^(<#)([\s\S]*?)(#>)$/.exec(text);
@@ -952,7 +1013,7 @@
         }
         var inner = match[2];
         var tokenRe = /(#[0-9a-fA-F]{3,8}\b)|(\$_[A-Za-z0-9_\u00C0-\uFFFF]+|\$\$?[A-Za-z0-9_\u00C0-\uFFFF]+|&[A-Za-z0-9_\u00C0-\uFFFF]+|#_hidden)/g;
-        var out = '<span class="tok-punct">' + escapeHtml(match[1]) + '</span><span class="tok-tag">';
+        var out = wrapSpan('tok-punct', match[1]) + '<span class="tok-tag">';
         var lastIndex = 0;
         var tokenMatch;
         tokenRe.lastIndex = 0;
@@ -961,65 +1022,179 @@
                 out += escapeHtml(inner.slice(lastIndex, tokenMatch.index));
             }
             var cls = tokenMatch[1] !== undefined ? 'tok-number' : 'tok-var-ref';
-            out += '<span class="' + cls + '">' + escapeHtml(tokenMatch[0]) + '</span>';
+            out += wrapSpan(cls, tokenMatch[0]);
             lastIndex = tokenRe.lastIndex;
         }
         if (lastIndex < inner.length) {
             out += escapeHtml(inner.slice(lastIndex));
         }
-        out += '</span><span class="tok-punct">' + escapeHtml(match[3]) + '</span>';
+        out += '</span>' + wrapSpan('tok-punct', match[3]);
         return out;
     }
 
     function renderPlaceholder(text) {
-        var match = /^<([A-Za-z]+)(\$\$|\$|&)([A-Za-z0-9_\u00C0-\uFFFF]+)(:[^\s>]+)?>$/.exec(text);
+        var match = /^<([A-Za-z]+)(?:(\$\$|\$|&)([A-Za-z0-9_\u00C0-\uFFFF]+))?(:[^\s>]+)?>$/.exec(text);
         if (!match) {
             return escapeHtml(text);
         }
-        var out = '<span class="tok-punct">&lt;</span><span class="tok-type">' + escapeHtml(match[1]) + '</span><span class="tok-punct">' + escapeHtml(match[2]) + '</span><span class="tok-var-ref">' + escapeHtml(match[3]) + '</span>';
-        if (match[4]) {
-            out += '<span class="tok-number">' + escapeHtml(match[4]) + '</span>';
+        var out = wrapSpan('tok-punct', '<') + wrapSpan('tok-type', match[1]);
+        if (match[2]) {
+            out += wrapSpan('tok-var-ref', match[2] + match[3]);
         }
-        out += '<span class="tok-punct">&gt;</span>';
+        if (match[4]) {
+            out += wrapSpan('tok-number', match[4]);
+        }
+        out += wrapSpan('tok-punct', '>');
         return out;
     }
 
-    function highlightInline(text) {
-        if (!text) {
-            return '';
+    function renderWordRef(text) {
+        return wrapSpan('tok-word', text);
+    }
+
+    function renderExplicitWordCall(text) {
+        return wrapSpan('tok-word', text);
+    }
+
+    function renderObjectRef(text) {
+        return wrapSpan('tok-object-ref', text);
+    }
+
+    function renderRoomRef(text) {
+        return wrapSpan('tok-room', text);
+    }
+
+    function renderVariableRef(text) {
+        return wrapSpan('tok-var-ref', text);
+    }
+
+    function renderRoomObjectRef(text) {
+        var at = text.indexOf('@');
+        if (at <= 0) {
+            return renderRoomRef(text);
         }
+        return renderRoomRef(text.slice(0, at)) + renderObjectRef(text.slice(at));
+    }
+
+    function renderObjectCommandRef(text) {
+        var match = /^(@@?)([A-Za-z0-9_\u00C0-\uFFFF]+)(!)([A-Za-z0-9_\u00C0-\uFFFF]+)$/.exec(text);
+        if (!match) {
+            return escapeHtml(text);
+        }
+        return wrapSpan('tok-object-ref', match[1] + match[2]) +
+            wrapSpan('tok-word', match[3] + match[4]);
+    }
+
+    function renderCompoundVariableRef(text) {
+        var dollar = text.indexOf('$');
+        if (dollar <= 0) {
+            return renderVariableRef(text);
+        }
+        var prefix = text.slice(0, dollar);
+        var out = '';
+        if (prefix.charAt(0) === '#') {
+            var at = prefix.indexOf('@');
+            if (at > 0) {
+                out += renderRoomRef(prefix.slice(0, at)) + renderObjectRef(prefix.slice(at));
+            } else {
+                out += renderRoomRef(prefix);
+            }
+        } else {
+            out += renderObjectRef(prefix);
+        }
+        return out + renderVariableRef(text.slice(dollar));
+    }
+
+    var TYPED_PLACEHOLDER_RE = /<(?:text|word|number|float|password|object|integer|int|string|boolean|bool|room)(?:\$\$|\$|&)[A-Za-z0-9_\u00C0-\uFFFF]+(?::[^\s>]+)?>/;
+    var ANONYMOUS_PLACEHOLDER_RE = /<(?:text|word|number|float|password|object|integer|int|string|boolean|bool|room)>/;
+
+    var EXPRESSION_RULES = [
+        { re: /"(?:[^"\\]|\\.)*"?/, render: function (t) { return wrapSpan('tok-string', t); } },
+        { re: /<#[\s\S]*?#>/, render: renderTag },
+        { re: TYPED_PLACEHOLDER_RE, render: renderPlaceholder },
+        { re: ANONYMOUS_PLACEHOLDER_RE, render: renderPlaceholder },
+        { re: /~[A-Za-z0-9_@#^$\u00C0-\uFFFF]+/, render: renderWordRef },
+        { re: /\^\^?[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderExplicitWordCall },
+        { re: /@@?[A-Za-z0-9_\u00C0-\uFFFF]+![A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderObjectCommandRef },
+        { re: /@@?[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderObjectRef },
+        { re: /#[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderRoomRef },
+        { re: /(?:\$\$|\$|&)[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderVariableRef },
+        { re: /-?\b\d+(?:\.\d+)?\b/, render: function (t) { return wrapSpan('tok-number', t); } },
+        { re: /\b(?:true|false|ERROR)\b/, render: function (t) { return wrapSpan('tok-constant', t); } },
+        { re: GAME_CONTROL_RE, render: function (t) { return wrapSpan('tok-keyword', t); } },
+        { re: BUILTIN_RE, render: function (t) { return wrapSpan('tok-builtin', t); } },
+        { re: /[!=<>+\-*/]+/, render: function (t) { return wrapSpan('tok-operator', t); } },
+        { re: /\.\.\.?/, render: function (t) { return wrapSpan('tok-punct', t); } },
+        { re: /[,()]/, render: function (t) { return wrapSpan('tok-punct', t); } },
+        { re: /[A-Za-z0-9_\u00C0-\uFFFF]+/, render: function (t) { return wrapSpan('tok-word', t); } }
+    ];
+
+    var PROSE_VAR_RULES = [
+        { re: /<#[\s\S]*?#>/, render: renderTag },
+        { re: /#[A-Za-z0-9_\u00C0-\uFFFF]+@@?[A-Za-z0-9_\u00C0-\uFFFF]+\$[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderCompoundVariableRef },
+        { re: /#[A-Za-z0-9_\u00C0-\uFFFF]+\$[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderCompoundVariableRef },
+        { re: /@@?[A-Za-z0-9_\u00C0-\uFFFF]+\$[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderCompoundVariableRef },
+        { re: /(?:\$\$|\$|&)[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderVariableRef }
+    ];
+
+    var PROSE_RULES = PROSE_VAR_RULES.concat([
+        { re: /\.\.\.|\.\./, render: function (t) { return wrapSpan('tok-punct', t); } },
+        { re: /\\n/, render: function (t) { return wrapSpan('tok-string', t); } }
+    ]);
+
+    var PROMPT_RULES = [
+        { re: TYPED_PLACEHOLDER_RE, render: renderPlaceholder },
+        { re: ANONYMOUS_PLACEHOLDER_RE, render: renderPlaceholder }
+    ].concat(PROSE_RULES);
+
+    var COMMAND_HEADER_RULES = [
+        { re: TYPED_PLACEHOLDER_RE, render: renderPlaceholder },
+        { re: ANONYMOUS_PLACEHOLDER_RE, render: renderPlaceholder },
+        { re: /#[A-Za-z0-9_\u00C0-\uFFFF]+@@?[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderRoomObjectRef },
+        { re: /@@?[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderObjectRef },
+        { re: /#[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderRoomRef },
+        { re: /,/, render: function (t) { return wrapSpan('tok-punct', t); } },
+        {
+            re: /[A-Za-z0-9_\u00C0-\uFFFF]+/,
+            render: function (t) {
+                return wrapSpan(t === '_' ? 'tok-type' : 'tok-name', t);
+            }
+        }
+    ];
+
+    var WORD_HEADER_RULES = [
+        { re: TYPED_PLACEHOLDER_RE, render: renderPlaceholder },
+        { re: /&[A-Za-z0-9_\u00C0-\uFFFF]+/, render: renderVariableRef },
+        { re: /\.\.\./, render: function (t) { return wrapSpan('tok-punct', t); } }
+    ];
+
+    var highlightExpression = compileTokenRules(EXPRESSION_RULES);
+    var highlightProse = compileTokenRules(PROSE_RULES);
+    var highlightPreformatted = compileTokenRules(PROSE_VAR_RULES);
+    var highlightChoicePrompt = compileTokenRules(PROMPT_RULES);
+    var highlightCommandHeader = compileTokenRules(COMMAND_HEADER_RULES);
+    var highlightWordHeaderRest = compileTokenRules(WORD_HEADER_RULES);
+
+    function highlightWordHeader(tail) {
+        var match = /^([ \t]*)([A-Za-z0-9_\u00C0-\uFFFF]+)/.exec(tail);
+        if (!match) {
+            return escapeHtml(tail);
+        }
+        return escapeHtml(match[1]) + wrapSpan('tok-name', match[2]) +
+            highlightWordHeaderRest(tail.slice(match[0].length));
+    }
+
+    function highlightWords(text, cls) {
+        var re = /[A-Za-z0-9_\u00C0-\uFFFF]+/g;
         var out = '';
         var lastIndex = 0;
         var match;
-        INLINE_TOKEN_RE.lastIndex = 0;
-        while ((match = INLINE_TOKEN_RE.exec(text)) !== null) {
+        while ((match = re.exec(text)) !== null) {
             if (match.index > lastIndex) {
                 out += escapeHtml(text.slice(lastIndex, match.index));
             }
-            if (match[1] !== undefined) {
-                out += '<span class="tok-string">' + escapeHtml(match[0]) + '</span>';
-            } else if (match[2] !== undefined) {
-                out += renderTag(match[2]);
-            } else if (match[3] !== undefined) {
-                out += renderPlaceholder(match[3]);
-            } else {
-                var cls = '';
-                if (match[4] !== undefined) {
-                    cls = 'tok-var-ref';
-                } else if (match[5] !== undefined) {
-                    cls = 'tok-room';
-                } else if (match[6] !== undefined) {
-                    cls = 'tok-object-ref';
-                } else if (match[7] !== undefined) {
-                    cls = 'tok-word';
-                } else if (match[8] !== undefined) {
-                    cls = 'tok-number';
-                } else if (match[9] !== undefined) {
-                    cls = match[9] === '\\n' ? 'tok-string' : 'tok-punct';
-                }
-                out += '<span class="' + cls + '">' + escapeHtml(match[0]) + '</span>';
-            }
-            lastIndex = INLINE_TOKEN_RE.lastIndex;
+            out += wrapSpan(cls, match[0]);
+            lastIndex = re.lastIndex;
         }
         if (lastIndex < text.length) {
             out += escapeHtml(text.slice(lastIndex));
@@ -1027,100 +1202,121 @@
         return out;
     }
 
+    function highlightObjectHeader(tail) {
+        var match = /^([ \t]*)([A-Za-z0-9_\u00C0-\uFFFF]+)/.exec(tail);
+        if (!match) {
+            return highlightProse(tail);
+        }
+        var out = escapeHtml(match[1]) + wrapSpan('tok-name', match[2]);
+        var rest = tail.slice(match[0].length);
+        var lt = rest.indexOf('<');
+        var beforeParent = lt >= 0 ? rest.slice(0, lt) : rest;
+        var parentPart = lt >= 0 ? rest.slice(lt) : '';
+        var comma = beforeParent.indexOf(',');
+        if (comma >= 0) {
+            out += escapeHtml(beforeParent.slice(0, comma));
+            out += wrapSpan('tok-punct', ',');
+            out += highlightWords(beforeParent.slice(comma + 1), 'tok-word');
+        } else {
+            out += escapeHtml(beforeParent);
+        }
+        if (parentPart) {
+            var pm = /^([ \t]*)(<)([ \t]*)([A-Za-z0-9_\u00C0-\uFFFF]+)([\s\S]*)$/.exec(parentPart);
+            if (pm) {
+                out += escapeHtml(pm[1]) + wrapSpan('tok-type', pm[2]) + escapeHtml(pm[3]) +
+                    wrapSpan('tok-type', pm[4]) + highlightWords(pm[5], 'tok-word');
+            } else {
+                out += escapeHtml(parentPart);
+            }
+        }
+        return out;
+    }
+
     function highlightLine(line) {
-        var indentMatch = /^(\s*)/.exec(line);
+        var indentMatch = /^([ \t]*)/.exec(line);
         var indent = indentMatch ? indentMatch[1] : '';
         var rest = line.slice(indent.length);
         if (!rest) {
             return escapeHtml(indent);
         }
-        if (rest.charAt(0) === "'") {
-            return '<span class="tok-comment">' + escapeHtml(line) + '</span>';
+        if (/^'[ \t]/.test(rest)) {
+            return wrapSpan('tok-comment', line);
         }
 
         var first = rest.charAt(0);
         var second = rest.charAt(1);
-        if ((first === '~' || first === '^' || first === '!') && second && second !== ' ' && second !== '\t') {
-            return escapeHtml(indent) + highlightInline(rest);
-        }
-        var prefixClass = '';
-        var prefixLength = 1;
-        if (first === '!' || first === '^') {
-            prefixClass = 'tok-directive';
-        } else if (first === '@') {
-            prefixClass = 'tok-object';
-        } else if (first === '?' || first === '~') {
-            prefixClass = 'tok-control';
-        } else if (first === '%') {
-            prefixClass = 'tok-loop';
-        } else if (first === '$' || first === '&') {
-            prefixClass = 'tok-variable';
-            if (first === '$' && second === '$') {
-                prefixLength = 2;
-            }
-        } else if (first === ':' || first === ';') {
-            prefixClass = 'tok-instruction';
-        } else if (first === '>') {
-            prefixClass = 'tok-control';
-        } else if (first === '|') {
-            prefixClass = 'tok-punct';
-        } else if (first === '.') {
-            prefixClass = 'tok-punct';
-            if (second === '.') {
-                prefixLength = 2;
-            }
+        var html = escapeHtml(indent);
+
+        if (first === '|') {
+            return html + wrapSpan('tok-punct', '|') + highlightPreformatted(rest.slice(1));
         }
 
-        if (!prefixClass) {
-            return escapeHtml(indent) + highlightInline(rest);
+        var declMatch = /^(\$|&)([ \t]+)([A-Za-z0-9_\u00C0-\uFFFF]+)(?=[ \t]+\S)/.exec(rest);
+        if (declMatch) {
+            return html + wrapSpan('tok-variable', declMatch[1]) + escapeHtml(declMatch[2]) +
+                wrapSpan('tok-variable', declMatch[3]) +
+                highlightExpression(rest.slice(declMatch[0].length));
         }
 
-        var html = escapeHtml(indent) + '<span class="' + prefixClass + '">' + escapeHtml(rest.slice(0, prefixLength)) + '</span>';
-        var tail = rest.slice(prefixLength);
+        if (first === '$' || first === '&') {
+            return html + highlightProse(rest);
+        }
 
-        if (first === '!' || first === '@' || first === '^') {
-            var nameMatch = /^([ \t]*)([\w\u00C0-\uFFFF]+)/.exec(tail);
-            if (nameMatch) {
-                html += escapeHtml(nameMatch[1]) + '<span class="tok-name">' + escapeHtml(nameMatch[2]) + '</span>';
-                html += highlightInline(tail.slice(nameMatch[0].length));
-            } else {
-                html += highlightInline(tail);
-            }
-        } else if (first === '$' || first === '&') {
-            var varMatch = /^([ \t]*)([\w\u00C0-\uFFFF]+)/.exec(tail);
-            if (varMatch) {
-                html += escapeHtml(varMatch[1]) + '<span class="tok-variable">' + escapeHtml(varMatch[2]) + '</span>';
-                html += highlightInline(tail.slice(varMatch[0].length));
-            } else {
-                html += highlightInline(tail);
-            }
-        } else if (first === '%') {
-            var loopMatch = /^([\w\u00C0-\uFFFF]+)/.exec(tail);
+        if (first === '@' && (second === ' ' || second === '\t')) {
+            return html + wrapSpan('tok-name', '@') + highlightObjectHeader(rest.slice(1));
+        }
+
+        if (first === '!' && (second === ' ' || second === '\t')) {
+            return html + wrapSpan('tok-name', '!') + highlightCommandHeader(rest.slice(1));
+        }
+
+        if (first === '^' && (second === ' ' || second === '\t')) {
+            return html + wrapSpan('tok-name', '^') + highlightWordHeader(rest.slice(1));
+        }
+
+        if (first === ':') {
+            return html + wrapSpan('tok-instruction', ':') + highlightExpression(rest.slice(1));
+        }
+
+        if (first === ';') {
+            return html + wrapSpan('tok-instruction', ';') + highlightExpression(rest.slice(1));
+        }
+
+        if (first === '?') {
+            return html + wrapSpan('tok-control', '?') + highlightExpression(rest.slice(1));
+        }
+
+        if (first === '~') {
+            return html + wrapSpan('tok-control', '~') + highlightExpression(rest.slice(1));
+        }
+
+        if (first === '%') {
+            var loopMatch = /^%([A-Za-z0-9_\u00C0-\uFFFF]+)(?=[ \t]|$)/.exec(rest);
             if (loopMatch) {
-                html += '<span class="tok-variable">' + escapeHtml(loopMatch[1]) + '</span>';
-                html += highlightInline(tail.slice(loopMatch[0].length));
-            } else {
-                html += highlightInline(tail);
+                return html + wrapSpan('tok-loop', '%') + wrapSpan('tok-variable', loopMatch[1]) +
+                    highlightExpression(rest.slice(loopMatch[0].length));
             }
-        } else {
-            html += highlightInline(tail);
+            return html + wrapSpan('tok-loop', '%') + highlightExpression(rest.slice(1));
         }
-        return html;
+
+        if (first === '>') {
+            return html + wrapSpan('tok-control', '>') + highlightChoicePrompt(rest.slice(1));
+        }
+
+        return html + highlightProse(rest);
     }
 
     function renderHighlight() {
         var lines = editor.value.split('\n');
         var html = [];
         for (var i = 0; i < lines.length; i++) {
-            html.push(highlightLine(lines[i]));
+            var highlighted = highlightLine(lines[i]);
+            html.push('<div class="hl-line">' + (highlighted || '\u200b') + '</div>');
         }
-        var rendered = html.join('\n');
-        if (rendered === '' || rendered.slice(-1) === '\n') {
-            rendered += '\u200b';
-        }
-        highlightLayer.innerHTML = rendered;
+        highlightLayer.innerHTML = html.join('');
         highlightLayer.scrollTop = editor.scrollTop;
         highlightLayer.scrollLeft = editor.scrollLeft;
+        syncEditorContentWidth();
     }
 
     function updateCurrentLine() {
@@ -1130,15 +1326,15 @@
         }
         var pos = editor.selectionStart || 0;
         var lineIndex = editor.value.slice(0, pos).split('\n').length - 1;
-        var cs = window.getComputedStyle(editor);
-        var lineHeight = parseFloat(cs.lineHeight);
-        if (isNaN(lineHeight)) {
-            lineHeight = (parseFloat(cs.fontSize) || 14.4) * 1.55;
+        var lineEl = highlightLayer.children[lineIndex];
+        if (!lineEl) {
+            currentLineEl.style.display = 'none';
+            return;
         }
-        var paddingTop = parseFloat(cs.paddingTop) || 0;
-        var top = paddingTop + lineIndex * lineHeight - editor.scrollTop;
-        currentLineEl.style.top = top + 'px';
-        currentLineEl.style.height = lineHeight + 'px';
+        var editorRect = editor.getBoundingClientRect();
+        var lineRect = lineEl.getBoundingClientRect();
+        currentLineEl.style.top = (lineRect.top - editorRect.top) + 'px';
+        currentLineEl.style.height = lineRect.height + 'px';
         currentLineEl.style.display = 'block';
     }
 
@@ -1756,8 +1952,8 @@
         editor.value = active ? state.files[state.active] : '';
         editor.scrollTop = 0;
         editor.scrollLeft = 0;
-        updateLineNumbers();
         renderHighlight();
+        updateLineNumbers();
         syncEditorScroll();
         updateCurrentLine();
         updateActiveFileLabel();
@@ -2765,8 +2961,8 @@
             return;
         }
         syncEditorToState();
-        updateLineNumbers();
         renderHighlight();
+        updateLineNumbers();
         updateCurrentLine();
         updateStatus();
         saveStateDebounced();
@@ -2777,6 +2973,13 @@
     editor.addEventListener('keyup', updateCurrentLine);
     editor.addEventListener('click', updateCurrentLine);
     editor.addEventListener('focus', updateCurrentLine);
+    if (window.ResizeObserver) {
+        new ResizeObserver(function () {
+            syncEditorContentWidth();
+            syncLineNumberHeights();
+            syncEditorScroll();
+        }).observe(editor);
+    }
     document.addEventListener('selectionchange', function () {
         if (document.activeElement === editor) {
             updateCurrentLine();

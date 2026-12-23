@@ -20,9 +20,7 @@ keywords:
 
 # Custom Layouts
 
-When you run your game in a browser, typography, colors, and page layout shape the mood just as much as the prose.
-
-**Custom Layouts** let you replace the built-in web UI of `if-server` and `if-mud-server` with your own HTML, CSS, JavaScript, images, and audio—without touching or recompiling the Go server.
+When a game runs in a browser, the fonts, colors, and layout set the mood alongside the writing. While the built-in web player works out of the box, **Custom Layouts** let you replace it with your own HTML, CSS, JavaScript, images, and audio in `if-server` and `if-mud-server`. Because the server checks your game's `server/` folder before falling back to its built-in files, you can change how the web interface looks and behaves without touching or recompiling any Go code.
 
 ## How Override Resolution Works
 
@@ -53,9 +51,9 @@ Custom web frontends communicate with the running game using three JSON endpoint
 
 * **`GET /api/output`**: Returns an array of buffered output strings since the last poll (e.g., `["You are in a forest.\n"]`).
 * **`POST /api/input`**: Sends a player command as JSON: `{"input": "look"}`.
-* **`GET /api/choices`**: Returns currently active multiple-choice (`>`) options (or `[]` when no choice menu is open):
+* **`GET /api/choices`**: Returns currently active multiple-choice (`>`) options (or `[]` when no choice menu is open; `value` holds the hidden `0.<id>` identifier when authored, or falls back to `key`):
   ```json
-  [{"key": "1", "text": "1 Nothing", "label": "Nothing", "description": "Nothing"}]
+  [{"key": "1", "value": "nothing", "text": "1 Nothing", "label": "1 Nothing", "description": "Nothing"}]
   ```
 
 For a working JavaScript polling example and web/media tags, see **[Web Customization]({{< ref "docs/deployment/server-customization.md" >}})** and **[Tags]({{< ref "docs/deployment/tags.md" >}})**.

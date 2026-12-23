@@ -20,9 +20,7 @@ keywords:
 
 # Scripting Words
 
-In if-lang's scripting lines (`:` and `;`), everything is a **Word**—a number like `5`, a variable like `$gold`, a math operator like `+`, or an action like `goto` or `player_take`.
-
-This page explains how script lines execute on the stack and provides a complete dictionary of every built-in word.
+Whenever a line in an `.if` script needs to do something behind the scenes (move the player to another room, roll a die, add gold, check inventory, or format text), you use a **`:`** scripting line. Every token on that line is a **Word**: a value like `5` or `$gold`, an operator like `+`, or a built-in action like `goto` or `player_take`. If you have never used a stack-based or Forth-like language before, that is fine: you only need a handful of words to write full puzzles, and you can group reusable steps into your own `^` custom words. This page explains how script lines execute and lists every built-in word.
 
 ## Execution Model (Right-to-Left Stack)
 

@@ -18,7 +18,7 @@ keywords:
 
 # System Variables & Configuration
 
-While you create your own variables (`$gold`, `$has_key`) to track story state, the engine also maintains built-in **System Variables** (`$_*`) and **Configuration Keys** (`config.if`) to manage where the player is, what they are carrying, and how the engine behaves.
+While you create your own variables (`$gold`, `$has_key`) to remember plot details, the engine keeps track of its own built-in state as well. **Read-only System Variables** (`$_*`) automatically record facts about the player and current scene (such as which room they are standing in, which object is being acted upon, and how many items they carry), so you can read them in conditions and text without tracking duplicates yourself. Alongside them, **Configuration Keys** in `data/config.if` set basic game details like the title, input prompt, language, and standard engine messages.
 
 ## Read-Only System Variables (`$_*`)
 

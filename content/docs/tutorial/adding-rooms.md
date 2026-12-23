@@ -16,9 +16,7 @@ keywords:
 
 # Connecting Rooms
 
-You have a key, but nowhere to go! To finish your escape room, you need a locked **door** leading out into freedom.
-
-In this chapter, you will:
+You have a key, but nowhere to go! One room works as a practice space, yet interactive fiction gets much more interesting when players can walk from place to place: unlocking a cellar, stepping out onto a street, or leaving a locked study. Moving between separate room files turns a single scene into a map you can explore, and lets you put each doorway behind a puzzle. To finish your escape room, this chapter connects a locked **door** to the exit. In this chapter, you will:
 1. Create a second room (`rooms/end.if`).
 2. Add `@ door` to `rooms/_main.if` and check the player's inventory.
 3. Use `: goto #end` to move the player between rooms.

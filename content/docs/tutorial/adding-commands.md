@@ -18,9 +18,7 @@ keywords:
 
 # Adding Commands
 
-Right now, players can look at your desk and drawer, but they cannot *do* anything with them. **Commands** are the verbs of your game—they let players open, close, examine, take, or push objects.
-
-In this chapter, you will teach the desk and drawer to respond to commands, and give the drawer a **variable** so it remembers whether it is open or closed.
+Right now, players can look at your desk and drawer, but they cannot *do* anything with them. **Commands** are the verbs of your game. They let players open, close, examine, push, or take objects, turning a static description into something you can play with. Pairing a command with a **variable** goes one step further: it gives an object a memory, so the game remembers whether the drawer is open or closed from one turn to the next. In this chapter, you will add actions to both the desk and the drawer.
 
 ## 1. Adding an `examine` Command
 

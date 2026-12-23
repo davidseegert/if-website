@@ -1,6 +1,6 @@
 ---
 title: "AI-Assisted Parsing: Giving Your Game a Forgiving Second Chance"
-date: 2026-12-16T09:30:00+01:00
+date: 2026-12-15T09:30:00+01:00
 draft: false
 description: "How IF adds optional, fail-open AI command resolution through a tiny sidecar app (`if-ai`), keeping your game deterministic, private, and free from vendor lock-in."
 ---

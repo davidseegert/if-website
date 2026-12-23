@@ -16,9 +16,7 @@ keywords:
 
 # Adding Objects
 
-A room description sets the stage, while **objects** are the props inside it—furniture, keys, notes, or doors that players can inspect and interact with.
-
-In this chapter, you will add two objects to your starting room: a **desk** and a **drawer**.
+A room description sets the stage, while **objects** are the props inside it: furniture, keys, notes, levers, and doors that players can actually interact with. Objects let a player stop just reading scenery and start poking around, inspecting details, picking things up, and unlocking secrets. In this chapter, you will add two objects to your starting room: a heavy **wooden desk** and a **drawer** built into it. Along the way, you will see how simple naming rules let players refer to objects naturally while keeping your files easy to read.
 
 ## 1. Defining Your First Object: The Desk
 

@@ -19,9 +19,7 @@ keywords:
 
 # Installation
 
-Before writing your first story, you need the if-lang engine on your computer so you can run, validate, and playtest your `.if` files locally.
-
-Think of this as setting up your desk before writing: once the `if` executable is ready, creating a new game takes a single command.
+Before writing your first story, you need the if-lang engine on your computer so you can run, check, and playtest your `.if` files locally. Setup is light: there is no heavy IDE, package manager, or complicated toolchain to install. Once the single `if` executable is in place, creating a new game project takes one command, and editing takes nothing more than a plain text editor. Below, you can either download a prebuilt binary (the quickest option for most people) or build from source with Go if you want the latest version.
 
 ## Option 1: Download a Prebuilt Binary (Fastest)
 
@@ -51,11 +49,11 @@ go build -tags dev -o if ./cmd/if
 
 This creates the `if` executable in the repository root.
 
-## Optional: Editor Support (VS Code)
+## Optional: Editor Support (VS Code & Zed)
 
-While you can edit `.if` files in any plain-text editor, we recommend [VS Code](https://code.visualstudio.com/) with the official **Interactive Fiction extension**. It adds syntax highlighting and talks to the separately installed `if`/`if-lsp` language server for live error checking, hover docs for stack execution order, and autocomplete for rooms, objects, and variables.
+While you can edit `.if` files in any plain-text editor, the official **VS Code** and **Zed** extensions add syntax highlighting, indentation, and bracket matching for `.if` and `.iftest` files. The VS Code extension can also talk to the separately installed `if`/`if-lsp` language server for live error checking, hover docs for stack execution order, and autocomplete for rooms, objects, and variables.
 
-See [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}}) for setup details.
+See [Syntax Highlighting]({{< ref "docs/reference/syntax-highlighting.md" >}}) for the editor packages and [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}}) for setup details.
 
 ## Next Step
 

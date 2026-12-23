@@ -19,7 +19,7 @@ keywords:
 
 # CLI & Asset Encryption
 
-Distributing your game as a Command Line Interface (CLI) application gives players a classic, distraction-free terminal experience. You can either ship your `.if` folder alongside the player executable, or encrypt and embed your story inside a **single standalone binary** so players cannot read spoilers in the script files.
+Distributing your game as a Command Line Interface (CLI) app gives players a classic, distraction-free terminal experience with a fast native binary and nothing extra to install. You can choose how tightly to package it: keep your readable `.if` scripts in a folder next to the player binary so players can inspect or mod them, or encrypt and embed your whole story inside a **single standalone executable** so nobody reads spoilers by opening the files.
 
 ## 1. Development & Standard CLI
 

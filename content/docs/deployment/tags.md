@@ -23,11 +23,9 @@ keywords:
 
 # Tags
 
-Tags are **engine output events**, written in story text as `<# ... #>` commands. They are part of the `.if` engine, not just a browser annotation: the engine emits them alongside prose, and each backend/target has a registry of the tags it understands and how to render, map, or drop them.
+Plain text goes a long way, yet sometimes you want a warning in red, an inscription in italics, a sound effect for a scene change, or an image above the story. **Tags** (`<# ... #>`) let you put styling, media, and frontend events straight into your `.if` text while keeping the same story files working across targets. Each target renders the tags it supports and drops the rest, so one script can display colors and media in a browser, ANSI colors in modern terminals, native styles on retro VMs, and clean plain text anywhere else.
 
-Presentation tags (`<# red #>`, `<# bold #>`, `<# style_reset #>`, …) are rendered as native colour/style changes by the web shell, ANSI-capable terminals, Z-Machine, and Glulx. In plain modes (`--tags=false`, `$ _tags false`, C89/CLI pipes, or ES5 JavaScript hosts with `stripProtocol: true`) they are **automatically stripped** so the same `.if` story works cleanly everywhere. Host/media annotations (`show_canvas`, `image`, audio) are optional web-frontend features: the web shell renders them, while other targets ignore/drop them.
-
-In other words, a tag is an **event tied to a target's output registry**:
+Technically, tags are **engine output events** tied to each target's output registry. Presentation tags (`<# red #>`, `<# bold #>`, `<# style_reset #>`, and so on) become native colours and styles in the web shell, ANSI-capable terminals, Z-Machine, and Glulx, and are stripped in plain modes (`--tags=false`, `$ _tags false`, C89/CLI pipes, or ES5 JavaScript hosts with `stripProtocol: true`). Host/media tags (`show_canvas`, `image`, audio) are optional web-frontend features that other targets ignore:
 
 | Target | Presentation tags | Web/media tags | Custom web tags |
 | :--- | :--- | :--- | :--- |

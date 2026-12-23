@@ -20,9 +20,7 @@ keywords:
 
 # ANSI C89 Transpiler (`.c`)
 
-The **ANSI C89 transpiler** (`if-c` or `if --c`) converts your entire `.if` story into a single, self-contained **ANSI C89** (ISO C90) `.c` source file that needs only the C standard library and `-lm` to compile.
-
-Because C89 works on almost every desktop, server, retro, and embedded C compiler (GCC, Clang, MSVC, MinGW, TCC, DJGPP, etc.), you can build tiny, fast native executables without shipping a Go runtime or interpreter.
+If you want a fast, small binary that should still compile decades from now, plain C is a solid target. The **ANSI C89 transpiler** (`if-c` or `if --c`) converts your `.if` game into a single self-contained **ANSI C89** (ISO C90) `.c` source file that needs only the C standard library and `-lm`. Because C89 works with almost every desktop, server, retro PC, and embedded compiler (GCC, Clang, MSVC, MinGW, TCC, DJGPP, and others), you get fast native executables without bundling a Go runtime or interpreter.
 
 ## 1. Quick Start
 

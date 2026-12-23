@@ -21,9 +21,7 @@ keywords:
 
 # Build Flags & Release Modes
 
-If you are building the if-lang engine from source with Go, **build tags** (`-tags`) let you choose what gets compiled into the binary—for example, whether developer debugging commands are included or whether your story files are encrypted and baked straight inside the executable.
-
-*(If you downloaded a prebuilt release binary, you don't need Go build tags unless you want to ship a custom standalone binary.)*
+What you need while writing a game is different from what you want when handing it to players. During development, extras like project scaffolding, `--debug` commands for inspecting variables, and session logs make testing much easier. When releasing, you usually want a smaller binary with cheats compiled out and your story files packed inside the executable. If you build the if-lang engine from source with Go, **build tags** (`-tags`) control which version gets compiled. *(If you downloaded a prebuilt release binary, you do not need Go build tags unless you want to ship a custom standalone binary.)*
 
 ## Available Build Tags
 

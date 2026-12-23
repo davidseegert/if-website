@@ -19,9 +19,7 @@ keywords:
 
 # Next Steps
 
-You've done it! You built a room, furnished it with interactive objects, tracked state with variables, hid an item behind conditional logic, and connected rooms into a playable adventure.
-
-In this final chapter, we will recap what you mastered, share a few common scripting patterns, and show you how to check and publish your game.
+You've done it! Starting from an empty folder, you built a room, furnished it with interactive objects, tracked state with variables, hid an item behind conditional logic, and connected rooms into a playable escape-room game. Everything else in if-lang builds directly on those same ideas, so bigger stories are mostly a matter of putting them together in new ways. In this last chapter, we will recap what you learned, share a few common scripting patterns you will use often, show you how to check your story for mistakes, and cover how to share your game with players.
 
 ## What You Accomplished
 

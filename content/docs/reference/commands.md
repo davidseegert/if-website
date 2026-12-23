@@ -20,9 +20,7 @@ keywords:
 
 # Commands
 
-Imagine you are directing a play and the player is the lead actor. You need to decide which actions the actor can perform in each scene—can they `"open"` a door, `"talk"` to a merchant, or `"buy"` a potion? In if-lang, those actions are defined as **Commands**.
-
-Commands are defined using the **`!`** prefix. For hardcoded engine commands and standard starter commands, see [Built-in Commands]({{< ref "docs/reference/built-in-commands.md" >}}).
+Imagine you are directing a play and the player is the lead actor. You need to decide which actions the actor can take in each scene: can they `"open"` a locked door, `"talk"` to a suspicious merchant, or `"put"` a coin into a slot? In if-lang, those actions are **Commands**, defined with the **`!`** prefix. Commands connect what a player types in plain English to the logic you write, matching natural word order, ignoring filler words, and capturing nouns, numbers, or free text as placeholders. They can live on objects, inside a room, or globally. For hardcoded engine behaviors and standard starter verbs, see [Built-in Commands]({{< ref "docs/reference/built-in-commands.md" >}}).
 
 ## Where Commands Live (Priority Order)
 

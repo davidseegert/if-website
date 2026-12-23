@@ -993,7 +993,14 @@ body.game-state-open {
     line-height: 1.55;
     overflow: hidden;
     user-select: none;
-    white-space: pre;
+    white-space: nowrap;
+}
+
+.line-number {
+    height: 1.55em;
+    line-height: 1.55;
+    text-align: right;
+    white-space: nowrap;
 }
 
 .editor-code {
@@ -1035,7 +1042,14 @@ body.game-state-open {
     font-size: 0.9rem;
     line-height: 1.55;
     tab-size: 4;
-    white-space: pre;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.highlight-layer .hl-line {
+    display: block;
+    min-height: 1.55em;
 }
 
 #code-editor {
@@ -1058,8 +1072,11 @@ body.game-state-open {
     font-size: 0.9rem;
     line-height: 1.55;
     tab-size: 4;
-    white-space: pre;
-    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: hidden;
+    overflow-y: auto;
     scrollbar-color: #45475a #181825;
 }
 
@@ -1095,6 +1112,10 @@ body.game-state-open {
 .highlight-layer .tok-var-ref { color: #89b4fa; }
 .highlight-layer .tok-tag { color: #cba6f7; }
 .highlight-layer .tok-punct { color: #6c7086; }
+.highlight-layer .tok-builtin { color: #f9e2af; }
+.highlight-layer .tok-keyword { color: #b4befe; font-weight: 600; }
+.highlight-layer .tok-constant { color: #89b4fa; font-weight: 600; }
+.highlight-layer .tok-operator { color: #89dceb; }
 
 .editor-status {
     padding: 0.35rem 0.75rem;

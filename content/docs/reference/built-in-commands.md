@@ -19,9 +19,7 @@ keywords:
 
 # Built-in Commands
 
-While most commands in your adventure are ones you define yourself (like `! open`, `! talk`, or `! north`), the if-lang engine handles a few behaviors out of the box and provides one-line Forth words so you can wire up standard meta-commands (`look`, `inventory`, `save`, `load`, `reset`, `quit`) in seconds.
-
-Think of these as two categories: **hardcoded engine behaviors** that always work, and **standard player commands** that you enable in `data/commands.if`.
+Players expect certain everyday actions to work in any text adventure: looking around again, checking their inventory, saving progress, resetting, or quitting. Most actions in your story are custom commands you write yourself (like `! open`, `! talk`, or `! north`), and if-lang handles these common meta-commands without locking you into hardcoded English text. A couple of shortcuts work automatically out of the box, while standard verbs like `look`, `inventory`, `save`, `load`, `reset`, and `quit` are one-line script words you add to `data/commands.if` so you control the wording, language, and rules.
 
 ## 1. Hardcoded Player Behaviors
 

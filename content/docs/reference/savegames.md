@@ -19,7 +19,7 @@ keywords:
 
 # Savegames
 
-Players don't always finish an adventure in one sitting, and authors often want to inspect game state while debugging. **Savegames** let players bookmark their progress and resume later, with zero manual serialization code from you.
+Players do not always finish an adventure in one sitting, and as an author you will often want to inspect game state when a puzzle acts up. **Savegames** handle both without any manual serialization code. Once you wire up `save`, `load`, and `reset`, the engine automatically stores persistent data (your `$` variables, the player's current room, where moved objects are, and what is in inventory) as plain, readable `.if` text files. Players can bookmark their progress and pick up later, and you can open a save file in any text editor while debugging.
 
 ## How Persistence Works
 

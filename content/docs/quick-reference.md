@@ -15,7 +15,7 @@ keywords:
 
 # Quick Reference
 
-This page gives you a cheat sheet for the most common syntax, symbols, and rules in if-lang. If you are learning if-lang for the first time, start with the [Tutorial]({{< ref "docs/tutorial/getting-started.md" >}}). For full details, see the Reference pages in the sidebar.
+Once you know the basics of if-lang, you usually just need to look up a single symbol, remember whether a variable starts with `$` or `&`, or check how to join two lines without an extra space. This page keeps the most common line prefixes, placeholders, system variables, and scripting pitfalls in one place so you can find them quickly while writing. If you are new to if-lang, start with the [Tutorial]({{< ref "docs/tutorial/getting-started.md" >}}). For full explanations and examples, check the Reference pages in the sidebar.
 
 ## Syntax Overview
 

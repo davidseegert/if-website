@@ -22,7 +22,7 @@ keywords:
 
 # Multiplayer MUD Commands
 
-In multiplayer MUD mode, the parser provides built-in shortcuts for `say`, `'`/`do`, and `@user`/`whisper`. Other actions such as `give`, `online`, and account commands need to be exposed by your game as normal `!` commands that call the script words (`mud_*`) below. Item giving has no built-in shareable/bound item flags today; gate it in your command scripts or by simply not exposing a give command.
+In a multiplayer game, players spend a lot of time interacting with each other: greeting someone who walks in, emoting across the room, whispering privately, checking who is online, or handing over an item. In if-lang's MUD mode, the parser includes built-in shortcuts for everyday chat (`say`, `'`/`do` emotes, and `@user`/`whisper`) right away. Other social and account actions (such as `give`, `online`, or login commands) are left to your game: you expose them as normal `!` commands calling the `mud_*` script words below, so you choose what players are allowed to do. *(Item giving has no built-in shareable/bound flags today; gate it in your command scripts or omit the command if you want items bound.)*
 
 ## 1. Chat and Roleplay
 

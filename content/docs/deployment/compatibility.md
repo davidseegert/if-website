@@ -19,13 +19,13 @@ keywords:
 
 # Target Compatibility & Limits
 
-While `.if` projects share the same core language across the **Go runtime** (CLI, Web Server, WASM, MUD) and the **ahead-of-time compilers** ([ANSI C89]({{< ref "docs/deployment/c.md" >}}), [ES5 JavaScript]({{< ref "docs/deployment/js.md" >}}), [Z-Machine]({{< ref "docs/deployment/zcode.md" >}}), and [Glulx]({{< ref "docs/deployment/glulx.md" >}})), each platform has its own numeric precision, save behavior, and memory bounds. Use this guide to verify portability when targeting multiple platforms.
+Because if-lang lets one `.if` story run on everything from modern web browsers to 1980s Z-Machine interpreters, it helps to know upfront where those targets differ. Core storytelling features work everywhere, yet each platform has its own rules for numbers, Unicode text, clocks, save files, styling tags, and memory limits. Use this page as a portability checklist before publishing across both the **Go runtime** (CLI, Web Server, WASM, MUD) and the **ahead-of-time compilers** ([ANSI C89]({{< ref "docs/deployment/c.md" >}}), [ES5 JavaScript]({{< ref "docs/deployment/js.md" >}}), [Z-Machine]({{< ref "docs/deployment/zcode.md" >}}), and [Glulx]({{< ref "docs/deployment/glulx.md" >}})) so nothing catches you off guard.
 
 ## 1. Feature Compatibility Matrix
 
 | Feature / Capability | Go CLI / Embedded | Web Server / WASM | ES5 JavaScript (`.js`) | ANSI C89 (`.c`) | Z-Machine (`.z5` / `.z8`) | Glulx 3.1.2 (`.ulx`) | MUD Server |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Core `.if` language** (`rooms/`, `objects/`, `commands/`, `words/`, `aliases.if`, callbacks, `?`/`~`, `%`/`%var`, `break`/`continue`/`return`, `^ _enter`/`^ _exit`, conditional `>` choices + `0` auto-numbering, `<word$x>`/`<number$x>`/`<object$x>`/`<text$x>`, `@obj, opt` scoring) | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| **Core `.if` language** (`rooms/`, `objects/`, `commands/`, `words/`, `aliases.if`, callbacks, `?`/`~`, `%`/`%var`, `break`/`continue`/`return`, `^ _enter`/`^ _exit`, conditional `>` choices + `0` / `0.<id>` auto-numbering, `<word$x>`/`<number$x>`/`<object$x>`/`<text$x>`, `@obj, opt` scoring) | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | **Arithmetic / Numbers** | `float64` & int | `float64` & int | IEEE-754 `Number` (`float64`) & int | `float64` (`double`) & int | **16-bit signed int only** (`-32768..32767`) | 32-bit signed int + IEEE-754 `float32` | `float64` & int |
 | **`input_float` & `floor`** | Full `float64` | Full `float64` | Full `float64` | Full `float64` | `input_float` → integer `input_number`; `floor` → integer no-op; float literals truncate to int (warning) | Native `float32` | Full `float64` |
 | **Clock (`time_ms`)** | Yes (monotonic ms) | Yes (monotonic ms) | Yes (monotonic ms; host `now` hook supported) | Yes (monotonic ms via POSIX/Windows clock; `time()` seconds fallback) | **Sentinel `-1`** (no clock; `time_ms` returns `-1`) | **Sentinel `-1`** (no clock; `time_ms` returns `-1`) | Yes |

@@ -21,9 +21,7 @@ keywords:
 
 # Z-Machine Compilation (`.z5` / `.z8`)
 
-The **Z-Machine** is the classic virtual machine created by Infocom for text adventures like *Zork*. The if-lang **Z-Machine compiler** (`if-zcode` or `if --zcode`) compiles single-player CLI `.if` projects directly into standard **Z-machine v5 (`.z5`)** and **v8 (`.z8`)** story files using only the Go standard library—no Inform 6 or ZILF toolchain required.
-
-Compiled story files run in any standard Z-machine interpreter such as **Frotz**, **`dfrotz`**, **Gargoyle**, **Spatterlight**, or browser-based Z-code players (e.g., Parchment).
+Back in the 1980s, Infocom built a small virtual machine called the **Z-Machine** so classic text adventures like *Zork* could run on almost every home computer of the era. Four decades later, it is still widely supported on modern desktops, phones, web players like Parchment, and vintage hardware. The if-lang **Z-Machine compiler** (`if-zcode` or `if --zcode`) turns your single-player CLI `.if` story directly into standard **`.z5` or `.z8` story files** with no Inform 6 or ZILF setup required, ready to play in interpreters like **Frotz**, **`dfrotz`**, **Gargoyle**, and **Spatterlight**.
 
 ## 1. Quick Start
 

@@ -21,9 +21,7 @@ keywords:
 
 # ES5 JavaScript Compiler (`.js`)
 
-The **ES5 JavaScript compiler** (`if-js` or `if --js`) compiles your entire `.if` story into a single, self-contained **ES5** JavaScript file wrapped in a **UMD** (*Universal Module Definition*) header.
-
-Because the generated `game.js` targets strict ES5 with zero external dependencies and injects I/O and save storage through a tiny host interface, the exact same file runs in:
+Sometimes you want your game to run in a browser or inside another app without setting up a server or shipping a WebAssembly file. The **ES5 JavaScript compiler** (`if-js` or `if --js`) turns your `.if` story into a single, small, dependency-free **ES5** JavaScript file wrapped in a **UMD** (*Universal Module Definition*) header. It works even from local `file://` HTML pages offline, drops easily into an existing website or Node.js script, and connects to embedded runtimes through a minimal host interface for input, output, and saves. That means the same `game.js` runs in:
 
 * **Web browsers** (including older WebViews and `file://` URLs without an HTTP server)
 * **Node.js** (`require('./game.js')`)

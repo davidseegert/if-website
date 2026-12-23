@@ -21,7 +21,7 @@ keywords:
 
 # Objects
 
-A room without **Objects** is just an empty stage. Objects are the props, furniture, keys, doors, and characters that players can examine, pick up, and interact with.
+A room without **Objects** is just an empty stage. Objects are the props, furniture, keys, notes, doors, and characters that players can examine, pick up, carry, and interact with. They can belong to a single room, live globally so they can move around the map, or act as reusable templates shared by similar items. You can give objects natural adjectives and nicknames so players refer to them the way they actually talk, put objects inside containers like chests or drawers, and attach variables and commands that react to every step of a puzzle.
 
 ## Defining Objects
 

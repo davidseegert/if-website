@@ -21,7 +21,7 @@ Welcome to the if-lang tutorial! In this guide, you will build your own text-bas
 
 Have you ever wanted to write a story where the reader decides what happens next? That is the essence of Interactive Fiction: a blend of creative writing and game design where you build a living world for others to explore.
 
-We will not assume any prior programming experience. Think of learning if-lang like learning a simple new language—starting with single sentences and slowly adding actions, memory, and puzzles.
+We will not assume any prior programming experience. Learning if-lang works a lot like picking up a simple new language: you start with single sentences and slowly add actions, memory, and puzzles.
 
 ## What You Will Build
 

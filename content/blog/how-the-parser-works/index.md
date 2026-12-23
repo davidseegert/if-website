@@ -1,6 +1,6 @@
 ---
 title: "How the Parser Works"
-date: 2026-12-13T12:00:00+01:00
+date: 2026-12-09T12:00:00+01:00
 draft: false
 description: "From `take lamp` to `@lamp!take`: a tour of the runtime parser that turns player input into an object command."
 ---

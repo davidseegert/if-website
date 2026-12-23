@@ -20,9 +20,7 @@ keywords:
 
 # Conditional Logic
 
-A story that never reacts to the player isn't interactive. To make your world respond—*"If the player has the key, unlock the door; otherwise, tell them it's locked"*—you use **Conditional Logic**.
-
-Think of a condition as a fork in the road: the engine checks a true-or-false fact and runs only the matching indented branch.
+A story that never reacts to the player is not really interactive. To make your world respond ("If the player has the key, unlock the door; otherwise, tell them it is locked"), you use **Conditional Logic** with `?` and `~`. Each condition checks a true-or-false question and runs only the matching indented block beneath it. You can use conditionals inside commands, room text, loops, and even around `@` object definitions to keep hidden items out of sight until the right moment, which makes them useful for almost any puzzle or branching scene.
 
 ## If (`?`)
 

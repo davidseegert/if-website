@@ -21,7 +21,7 @@ keywords:
 
 # Multiplayer MUD Server
 
-A **MUD** (Multi-User Dungeon) turns your interactive fiction story into a shared online world. Multiple players can log in at the same time, see who else is in the room, talk, emote, trade items, and interact with shared rooms in real time.
+Most interactive fiction is a solo experience, where one player explores one copy of the world. A **MUD** (Multi-User Dungeon) puts multiple players into the same online server so they can meet in rooms, see who is online, talk aloud, act out emotes, whisper privately, and trade items in real time. The built-in MUD server handles player accounts, live room presence, message broadcasting, and per-player save files out of the box, so you can use regular `.if` rooms to build a shared online game.
 
 ## 1. How MUD Architecture Differs from Single-Player
 

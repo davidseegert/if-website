@@ -17,9 +17,7 @@ keywords:
 
 # Logic and State
 
-In the last chapter, we made a drawer that opens and closes. Now let's put something worth finding inside it: a **key**.
-
-In this chapter, you will learn how to make decisions with **conditionals** (`?` and `~`), hide objects until a condition is met, and add items to the player's **inventory**.
+In the last chapter, we made a drawer that opens and closes and remembers its state from turn to turn. Now let's put something worth finding inside it: a **brass key**. Puzzles start working when your world reacts to what happened earlier, hiding clues until someone looks in the right place or changing a message after an item is taken. In this chapter, you will use **conditionals** (`?` and `~`) to keep the key hidden until the drawer is open, vary the drawer's description to match what is inside, and give players an **inventory** to carry what they find.
 
 ## 1. Conditional Objects (`?`)
 

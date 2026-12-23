@@ -1,6 +1,6 @@
 ---
 title: "Why IF Uses the Mozilla Public License 2.0 (MPL-2.0): Your Game Is Yours, the Engine Stays Open"
-date: 2026-12-16T22:01:00+01:00
+date: 2026-12-18T22:01:00+01:00
 draft: false
 description: "Why IF uses MPL-2.0: your game can be sold under your terms, while distributed changes to the engine files stay open source."
 ---

@@ -24,9 +24,7 @@ keywords:
 
 # Rooms
 
-**Rooms** are the fundamental units of space in your game. A "room" does not have to be indoors: it can be a grassy field, a city street, or the bottom of the ocean.
-
-Think of a room as a scene in a movie. It represents one distinct location where the player is standing. When the player walks north, the engine transitions to the next room file.
+**Rooms** are the basic units of space in your game. A room does not have to be indoors: it can be a grassy field, a city street, a moving train car, or the bottom of the ocean. Like a scene in a movie, each room file represents one distinct place where the player is standing right now. It holds the description they read, the objects they can interact with, the exits they can take, and any scripts that run when they arrive or leave. Connecting room files together is how you turn separate scenes into a map players can explore.
 
 ## File Structure
 

@@ -19,7 +19,7 @@ keywords:
 
 # Deploying Your Interactive Fiction Game
 
-Once your `.if` game is ready, you can package or compile it for almost anywhere players play.
+if-lang follows a "write once, play anywhere" model. You write your game in plain `.if` files (rooms, objects, puzzles, and text) without committing to a single platform upfront. Once your story is ready to share, you can package or compile those same files for wherever your players are: a browser link with no server needed, a standalone terminal program, a self-hosted web app with music and art, a classic interactive fiction interpreter, or a multiplayer online world. Use the quick guide below to pick a target.
 
 ### Which Target Should You Pick?
 

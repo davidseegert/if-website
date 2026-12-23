@@ -21,7 +21,7 @@ keywords:
 
 # File Structure
 
-Just like a well-organized library makes it easy to find books, a clean folder layout lets the if-lang engine automatically discover your rooms, objects, commands, and saved progress—without needing a central manifest file.
+Just like a well-organized library makes it easy to find the book you want, a clear folder layout lets the if-lang engine find your rooms, objects, commands, custom words, and saved progress automatically, with no central manifest file or build config to maintain. Every part of your game lives in plain `.if` text files that you can read, search, and edit in any editor. That lets you start small with a single room file, then grow neatly into a larger mystery or adventure by adding extra folders only when you actually need them.
 
 ## Minimal vs. Full Projects
 

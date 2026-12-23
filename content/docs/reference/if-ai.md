@@ -16,7 +16,7 @@ keywords:
 
 # `if-ai` Reference Sidecar
 
-`if-ai` is the official, zero-dependency Go sidecar implementing the [AI Integration]({{< ref "docs/reference/ai-integration.md" >}}) Protocol v1. It connects native `if` hosts (`if-cli`, `if-server`, `if-mud-server`) to local or cloud AI providers using a single `ai.if` configuration file.
+If you want natural-language command matching without writing your own companion program, **`if-ai`** is the ready-to-use sidecar. It is a small, zero-dependency Go binary implementing the [AI Integration]({{< ref "docs/reference/ai-integration.md" >}}) Protocol v1. Placed next to a native `if` host (`if-cli`, `if-server`, `if-mud-server`), it connects to local models or cloud APIs including Ollama, OpenRouter, OpenAI, Anthropic, Replicate, and Jev / Decision endpoints. You configure your provider once in an `ai.if` file outside `data/`, keeping credentials separate from your game files.
 
 ## Building & Checking
 

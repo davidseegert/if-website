@@ -18,9 +18,7 @@ keywords:
 
 # Aliases
 
-Players rarely guess the exact single word an author had in mind. One person types `look`, another types `l`; one types `take phone`, another types `grab cellphone` or `pick smartphone`.
-
-**Aliases** are game-wide synonyms. Whenever the parser sees a synonym, it automatically substitutes the **canonical** (main) word before matching commands or objects.
+Every text adventure writer eventually hits the "guess the verb" problem: you write `! take`, and your player tries `grab`, `pick up`, or `fetch`. One person types `look`, another types `l`; one writes `phone`, another writes `cellphone`. **Aliases** fix that in one place by letting you define game-wide synonyms and shorthand abbreviations. Whenever the parser spots an alias in the player's input, it swaps in the canonical (main) word before matching commands or objects, keeping your scripts short while letting players use their own phrasing.
 
 ## Global Aliases (`data/aliases.if`)
 

@@ -13,11 +13,7 @@ keywords:
 
 # AI Integration
 
-Native Go hosts (`if-cli`, `if-cli-embedded`, `if-server`, `if-mud-server`) support optional, fail-open AI intent resolution through an external **sidecar executable**.
-
-The engine never talks to an LLM API directly and never lets AI mutate game state. Instead, the host passes the player's raw input and a turn-specific catalog of currently reachable `.if` commands to the sidecar, validates the single-line response against that allowlist, and runs the matched command through the normal deterministic engine.
-
-If you want a ready-to-use sidecar supporting Ollama, OpenRouter, OpenAI, Anthropic, Replicate, and Jev / Decision APIs, see [IF-AI]({{< ref "docs/reference/if-ai.md" >}}). This page covers the **host contract and wire protocol** so you can configure any host or build your own sidecar in any language.
+Players often type phrasing you never thought to add as an alias, yet you do not want an AI model inventing plot twists, making up items, or changing game state directly. if-lang offers optional, fail-open **AI intent resolution** through an external sidecar executable in native Go hosts (`if-cli`, `if-cli-embedded`, `if-server`, `if-mud-server`). The engine never calls an LLM API itself: it sends the player's raw input and a list of currently reachable `.if` commands to the sidecar, checks the single-line reply against that allowlist, and runs the matched command through the normal deterministic engine. For a ready-made sidecar supporting Ollama, OpenRouter, OpenAI, Anthropic, Replicate, and Jev / Decision APIs, see [IF-AI]({{< ref "docs/reference/if-ai.md" >}}). This page covers the host settings and wire protocol for building or configuring a sidecar.
 
 ## Folder Layout & Discovery
 

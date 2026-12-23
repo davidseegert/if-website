@@ -19,9 +19,7 @@ keywords:
 
 # Variables
 
-A good story remembers what happened earlier. Did the player unlock the chest? How many coins are in their pouch? Is the guard asleep or alert? To store and update changing facts like these, if-lang uses **Variables**.
-
-Think of a variable as a labeled box. You can put a value inside (such as `100` in a box called `gold`), read what is inside, or swap in a new value as the story unfolds.
+A good story remembers what happened earlier. Did the player unlock the chest? How many coins are left in their pouch? Is the guard asleep or suspicious? To store and update changing facts like these, if-lang uses **Variables**. Think of a variable as a labeled box: you can put a value inside (such as `100` in a box called `gold`), read what is inside whenever you need it, or swap in a new value as the story unfolds. Persistent **`$`** variables travel with the player's savegame, while temporary **`&`** variables work as scratchpads for a single turn. Both can live globally, on a room, or on an individual object.
 
 ## Data Types
 

@@ -22,9 +22,7 @@ keywords:
 
 # Command Line Interface (`if`)
 
-The **Command Line Interface** (`if`) is the Swiss-army knife for writing, checking, running, and compiling your Interactive Fiction games from the terminal.
-
-In development builds, the single unified `if` binary includes every mode: terminal play, web server, multiplayer MUD, story linter, Language Server, and retro/native compilers.
+The **`if` Command Line Interface** is the main terminal tool you use while building a game. It handles everyday jobs like creating a new project folder, playtesting in the terminal or a browser, checking for typos and broken room links, running automated story tests, and powering editor autocomplete. In development builds, that same `if` binary also includes multiplayer MUD mode, asset encryption, and the native and retro compilers. Once you know a few flags, you can take a story from first draft to release with one tool.
 
 ## Synopsis
 

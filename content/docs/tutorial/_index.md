@@ -16,7 +16,7 @@ keywords:
 
 # Tutorial: Build Your First Escape Room
 
-Welcome to the if-lang tutorial! Across seven short chapters, you will build a complete, playable escape-room adventure from scratch—no prior programming experience required.
+Welcome to the if-lang tutorial. Across seven short chapters, you will build a complete, playable escape-room game from scratch, with no prior programming experience needed. Instead of throwing all the language rules at you upfront, each chapter adds one new idea and puts it straight into your game: a single room first, then furniture to inspect, a drawer that remembers if it is open, a hidden key, a locked door, and a way to share what you made. Take your time, change the text to suit your taste, and you will have a working adventure by the end.
 
 ## Chapters
 

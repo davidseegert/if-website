@@ -1,6 +1,6 @@
 ---
 title: "Testing Your Text Adventure with AI Agents"
-date: 2026-12-16T09:00:00+01:00
+date: 2026-12-12T09:00:00+01:00
 draft: false
 description: "How one-shot sessions and playtest logs (`--session`, `--cmd`, `--log misses`) let coding agents like Claude play your game blind and uncover missing verbs, awkward phrasing, and dead ends."
 ---

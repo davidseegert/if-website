@@ -19,9 +19,7 @@ keywords:
 
 # Callbacks
 
-Sometimes you want something to happen *automatically* without the player typing a special command—perhaps poison ticks down every turn, a lantern loses oil, or a global turn counter increments after each move.
-
-**Callbacks** are optional `^` lifecycle hook definitions placed in `data/words.if` and/or `data/words/*.if` that run automatically at fixed moments in the game loop.
+Sometimes time should pass in your game without the player typing a special command. Maybe poison ticks down each turn, a lantern burns through its oil, a patrolling guard moves closer, or a counter tracks how many turns the player has taken. **Callbacks** let you run those automatic events at fixed points in the game loop. They are optional `^` lifecycle hooks placed in `data/words.if` or `data/words/*.if` that run on their own when a game starts, before or after player input, around room descriptions, and when drawing a status line, so you do not have to repeat the same code in every room.
 
 ## How Callbacks Work
 

@@ -21,7 +21,7 @@ keywords:
 
 # Customizing the Web Interface
 
-The built-in web player works right out of the box, but you can replace its HTML, CSS, JavaScript, and media assets with your own custom design—without editing or recompiling the Go server.
+The built-in web player works out of the box and covers most playtesting needs, but you might want your published game to have its own look. Fonts, colors, layout, and artwork all affect how a story reads. This guide explains how to replace the default web UI by putting your own HTML, CSS, JavaScript, and media files inside a `server/` folder in your game directory. When the server finds your files there, it serves them instead of the built-in ones, with no Go edits or recompiling required.
 
 ## 1. Custom Asset Directory (`<GameDir>/server/`)
 

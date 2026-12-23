@@ -21,7 +21,7 @@ keywords:
 
 # Single-Player Web Server
 
-The single-player Web Server turns your `.if` adventure into a browser-playable web app. It wraps the core engine in a lightweight HTTP server and includes a built-in web terminal with support for clickable choice buttons, canvas graphics, background music, and sound effects.
+If you want people to play in a web browser instead of a terminal, the **Single-Player Web Server** starts a browser-playable version of your `.if` game with one command. It wraps the core engine in a lightweight HTTP server and includes a built-in web player with clickable choice buttons, canvas graphics, images, background music, and sound effects. That works well for local playtesting, hosting on your own server, or sharing games that rely on visuals and audio alongside the text.
 
 ## 1. Running the Server
 

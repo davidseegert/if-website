@@ -1,6 +1,6 @@
 ---
 title: "Write Once, Play Everywhere!"
-date: 2026-12-17T13:30:00+01:00
+date: 2026-12-21T13:30:00+01:00
 draft: false
 description: "How one folder of plain-text .if files becomes a terminal game, a browser app, a retro story file, a native executable, or a shared online world."
 ---

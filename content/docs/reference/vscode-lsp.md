@@ -20,7 +20,7 @@ keywords:
 
 # VS Code Extension & Language Server
 
-Writing a large story is much easier when your editor catches typos before you run the game. The if-lang ecosystem includes an official **VS Code extension (`if-vscode`)** powered by a zero-dependency **Language Server (`if-lsp`)** and the same **Static Linter (`if --check`)**.
+As your game grows from one room into dozens of linked scenes, spotting a misspelled `#room` or an unmatched `?` branch by hand gets harder. The official **VS Code extension (`if-vscode`)** pairs syntax highlighting with a zero-dependency **Language Server (`if-lsp`)**. As you type, it catches broken references, stack underflows, and typoed variables, and adds context-aware autocomplete and jump-to-definition across your project. It shares the same rules as the standalone static linter (`if --check`), so you get consistent checks both while editing and before release. For the highlighting grammar and the Zed extension, see [Syntax Highlighting]({{< ref "docs/reference/syntax-highlighting.md" >}}).
 
 ## Architecture & Build Separation
 
@@ -97,7 +97,7 @@ Or manually:
 ```bash
 cd if-vscode
 npx --yes @vscode/vsce package
-code --install-extension interactive-fiction-syntax-0.1.0.vsix
+code --install-extension interactive-fiction-syntax-0.1.1.vsix
 ```
 
 ### Extension Settings
