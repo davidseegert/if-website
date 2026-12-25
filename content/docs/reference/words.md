@@ -196,6 +196,7 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 | `object_hide` | Moves `@obj` to `#_hidden` (inaccessible in all rooms). | `object_hide <@obj>` → (void) |
 | `object_show` | Moves `@obj` into the **current room**. | `object_show <@obj>` → (void) |
 | `object_parent` | Pushes the object's direct parent: `@parent`, `#room`, `_inventory`, or `#_hidden`. State `$_location` wins over the authored `$ _location` default. | `object_parent <@obj>` → `<parent>` |
+| `object_holder` | In MUD mode, pushes the canonical lowercase username (`$_player`) holding a unique shared `@*` object (directly or inside a carried `@*` container), or `""` if unheld or outside MUD mode. | `object_holder <@obj>` → `<string>` |
 | `object_inside` | Pushes `true` if the ancestor (object or room) appears anywhere in the object's parent chain. | `object_inside <@obj> <@ancestor\|#room>` → `<bool>` |
 | `object_count` | Pushes the number of direct children of `@obj`. | `object_count <@obj>` → `<n>` |
 | `object_children_print` | Prints `@obj`'s direct children, one per line (like `player_inventory_print` for containers), using display names (`$ _name` or humanized fallback). Prints the `_message_contents_empty` config text when empty; unset means silent. | `object_children_print <@obj>` → (void) |

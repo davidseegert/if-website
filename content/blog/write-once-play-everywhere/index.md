@@ -19,9 +19,9 @@ The first way is the interpreter. The regular `if` program reads your room files
 
 The second way is compilation. For platforms that should not carry the Go engine around, IF reads the whole project once and turns it into something else. The front end parses all those rooms and objects into a shared intermediate representation, or IR for short. It is a structured picture of your game: rooms, objects, commands, variables, loops, choices, callbacks, and all the little pieces your story is made of. Several backends then walk that same picture and produce a target.
 
-One backend writes ANSI C. Another writes ES5 JavaScript. Two more write classic interactive fiction story files for the Z-Machine and Glulx. The backends are different, but they are looking at the same story. That shared front end is also where a lot of consistency comes from. Compiled targets resolve words and object references at compile time, which lets the compiler warn about typos before a player ever sees them.
+One backend writes ANSI C. Another writes ES5 JavaScript. Another writes a standalone PHP web backend. Two more write classic interactive fiction story files for the Z-Machine and Glulx. The backends are different, but they are looking at the same story. That shared front end is also where a lot of consistency comes from. Compiled targets resolve words and object references at compile time, which lets the compiler warn about typos before a player ever sees them.
 
-There is a conformance suite full of small games and odd edge cases. Every backend runs those same fixtures, so a parser rule that works in the terminal has to behave the same way in C, JavaScript, Z-code, and Glulx. That sounds dry until you remember what it protects: your puzzle should not suddenly change its mind because you exported it to a different machine.
+There is a conformance suite full of small games and odd edge cases. Every backend runs those same fixtures, so a parser rule that works in the terminal has to behave the same way in C, JavaScript, PHP, Z-code, and Glulx. That sounds dry until you remember what it protects: your puzzle should not suddenly change its mind because you exported it to a different machine.
 
 With that out of the way, let us walk through the doors.
 
@@ -59,6 +59,14 @@ Saves go to `localStorage` in the browser or to callbacks provided by the host. 
 
 Good for: single-file browser games, offline HTML, Node.js experiments, and embedding a story inside another JavaScript program.
 
+## PHP: hosting on any regular web space
+
+Most affordable web hosting plans, the same kind used for a WordPress blog or a small personal site, already come with PHP and let you upload files over FTP or a control panel, but do not let you run your own background server program. The PHP backend (`if --php`) is made for those hosts. It turns your story into two plain files: `game.php` and `index.html`. Drop them into a folder on your web space and people can start playing right away.
+
+In single-player mode, each visitor gets their own save folder on the server linked to a small session ID in browser `localStorage`, with no login screen and no cookies. Compile with `--mud` instead and the exact same two files work as a multiplayer MUD, with player accounts, chat, whispers, trading, and shared world state stored as readable `.if` files in `save/_world/`.
+
+Good for: standard web hosting plans, keeping your story files on the server, and hosting a solo game or a multiplayer MUD with a simple file upload.
+
 ## ANSI C89: a story that compiles almost anywhere
 
 The C backend writes one self-contained ANSI C89 source file. It needs only the C standard library and the math library, which means you can hand it to GCC, Clang, MSVC, TCC, or some ancient compiler running under an emulator, and get a small native executable out the other side. No Go runtime, no JavaScript engine, no interpreter to install.
@@ -95,7 +103,7 @@ Every target so far is a single-player experience. The multiplayer MUD server ta
 
 There is a terminal client for playing over HTTP and a web client for browser visitors. Authors can use the `mud_*` script words for chat and account actions, and the regular parser still handles all the room commands. Rooms can also react to who is present, which opens the door to shared puzzles and social spaces.
 
-The compiled C, JavaScript, Z-code, and Glulx targets are single-player only, and the compiler will warn if a story calls MUD words there. That is not a bug so much as a boundary: a single story file sitting on a retro interpreter does not have a room full of other players to whisper to.
+The compiled C, JavaScript, Z-code, and Glulx targets are single-player only, and the compiler will warn if a story calls MUD words there (while PHP supports both single-player and `--mud` builds). That is not a bug so much as a boundary: a single story file sitting on a retro interpreter does not have a room full of other players to whisper to.
 
 Good for: online multiplayer adventures, shared worlds, roleplay spaces, and games where half the fun is talking to other people.
 
@@ -105,6 +113,6 @@ The targets share a language, but they do not wear the same clothes.
 
 Terminal, C, Z-code, and Glulx builds strip the web multimedia tags such as `<# image ... #>` and `<# play_music ... #>`, so the same story still reads cleanly when there is no canvas or speaker. Saves are local files, browser storage, server files, or interpreter prompts depending on where the game runs. Z-Machine has its 16-bit integers and character table, Glulx has 32-bit numbers and floats, and JavaScript and C have their own sensible limits. The [Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}}) guide lays out the exact details.
 
-That variety is a feature. You do not have to choose one target forever. Start the game in the CLI while you are still figuring out the parser and the plot. Build a browser version with music for sharing. Export a `.z8` or `.ulx` file for the retro crowd. Transpile to C when you want a small executable for a machine that deserves one. Or open the MUD server and invite everyone into the same castle at once.
+That variety is a feature. You do not have to choose one target forever. Start the game in the CLI while you are still figuring out the parser and the plot. Build a browser version with music for sharing, or drop a PHP build onto shared hosting. Export a `.z8` or `.ulx` file for the retro crowd. Transpile to C when you want a small executable for a machine that deserves one. Or open the MUD server and invite everyone into the same castle at once.
 
 You wrote the story once. It can still arrive in a dozen different rooms, each with its own door and its own way of saying welcome.

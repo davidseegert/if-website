@@ -92,7 +92,8 @@
     height: 91%;
 }
 
-.if-target-icon--glulx img {
+.if-target-icon--glulx img,
+.if-target-icon--php img {
     width: 108%;
     height: 108%;
 }

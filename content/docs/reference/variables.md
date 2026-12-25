@@ -35,8 +35,26 @@ if-lang gives you two kinds of variables:
 
 | Prefix | Lifetime | Saved to Disk? | Typical Uses |
 | :--- | :--- | :--- | :--- |
-| `$var` | Persistent across turns and save/load | **Yes** (`save/<game>/_current.if`) | Health, gold, quest flags, door open/closed |
+| `$var` | Persistent across turns and save/load (per-player in MUD) | **Yes** (`save/<game>/_current.if` or `<user>.if`) | Health, gold, personal quest flags |
+| `$*` (decl) | Shared across all players in MUD mode (degrades to `$` in single-player) | **Yes** (`save/<game>/_world/...`) | Shared gates, switches, world day, shared stock counts |
 | `&var` | Single interaction cycle (one turn) | **No** (in-memory only) | Temporary calculations, dice rolls, turn scratchpad |
+
+### Shared World Variables (`$*`)
+
+Prefix a declaration with `$*` (at top level of `data/variables.if`, a room, or an object) to make that variable **shared across all players in MUD mode**:
+
+```text
+' In data/rooms/courtyard.if
+$* gate_open false
+$* torch_stock 5
+
+! pull lever
+    : set $gate_open true
+```
+
+* **Reference normally:** Read, write, and interpolate shared variables with plain `$gate_open`, `$$world_day`, `#courtyard$gate_open`, `@chest$gold`, or `<word$winner>` — `$*` is only written at the declaration.
+* **Single-player & compiled targets:** Outside MUD mode (`if-cli`, Web/WASM, C89, ES5 JS, Z-Machine, Glulx), `$*` behaves identically to `$` so one story runs unchanged everywhere.
+* **Rules:** Reserved `$_*` system variables cannot be declared `$*`; `$*` cannot appear inside `!` command bodies; and `: unset $gate_open` removes the shared override for everyone. In MUD mode, unauthenticated sessions may read shared variables but cannot modify them.
 
 ### Defining Variables
 
@@ -79,6 +97,8 @@ Use `: set` with the **variable first** and the **new value second** (because sc
 : set $gold + 10 $gold
 : set &roll random 1 6
 ```
+
+Persistent variables (`$var`) must be declared with `$` (or inherited from a `< parent` / `_object` template) before calling `: set`; attempting to `: set` an undeclared persistent variable produces a runtime error. Temporary variables (`&temp`) may be created directly with `: set &temp <value>`.
 
 ### Printing Variables in Plain Text
 
@@ -133,7 +153,8 @@ When updating with `: set $var <value>`:
 
 * If `$var` is already defined on the active object, that object's copy is updated.
 * If `$var` is inherited from a `< parent` template or the implicit `_object` fallback (and not yet overridden on the child), `: set` performs **copy-on-write** onto the child object—never mutating the shared parent template or sibling instances.
-* Otherwise, `: set` bubbles up to update the room or global variable if defined there, or creates a brand-new variable in the innermost active scope (local object → room → global).
+* Otherwise, `: set` bubbles up to update the room or global variable if defined there.
+* If `$var` is not declared (or inherited) in any enclosing scope, `: set` reports an error and does not create it. (Temporary `&var` variables can still be created on the fly with `: set &var <value>`.)
 
 ```text
 ' data/variables.if

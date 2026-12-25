@@ -32,7 +32,7 @@ Game code lives in `.if` files, which are read from top to bottom. Any plain lin
 | `'` | **Comment** (must have a space after `'`; ignored by engine) | `' Opening scene` |
 | `..` | **Line continuation** (join lines or trim space before punctuation) | `Hello ..` |
 | `\n` | **Extra line break** (attach to end of a line for a single blank line; on its own line adds two) | `Text .. \n` |
-| `@` | **Object** definition or reference (also a command-pattern object reference, e.g. `! take @lamp`) | `@ lamp` |
+| `@` / `@*` | **Object** definition (`@*` = unique shared object in MUD mode) or reference (also a command-pattern object reference, e.g. `! take @lamp`) | `@ lamp` / `@* crown` |
 | `!` | **Command** definition | `! open` |
 | `^` | **Custom word** / hook definition or explicit word call (`@obj^word`, `#room^word`) | `^ heal` |
 | `:` | **Script line** (clears the stack before running) | `: goto #hallway` |
@@ -41,7 +41,7 @@ Game code lives in `.if` files, which are read from top to bottom. Any plain lin
 | `~` | **Else / Elseif** at line start (condition evaluated on a fresh stack), or **Word reference** (`~word`) in expressions | `~ = $hp 0` / `: call ~heal` |
 | `%` | **While loop** (`% <cond>`, condition evaluated on a fresh stack) or **Iterator loop** (`%var ...`, values evaluated on a fresh stack) | `%i 1..3` |
 | `>` | **Multiple-choice menu** prompt | `> Choose a path:` |
-| `$` | **Persistent variable** (saved to disk) | `$ gold 10` |
+| `$` / `$*` | **Persistent variable** (saved to disk; `$*` = shared across all players in MUD mode, referenced normally as `$name`) | `$ gold 10` / `$* gate_open false` |
 | `&` | **Temporary variable** (in-memory only, resets each turn) | `& roll 0` |
 | `#` | **Room reference** | `#kitchen` |
 

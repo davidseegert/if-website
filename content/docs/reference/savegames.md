@@ -81,7 +81,7 @@ You stand before the iron gate...
 ## What Gets Saved
 
 * **Current room** (`$_room`)
-* **Object locations & inventory** (`@obj$_location`, `@obj$_amount`, `@obj$_taken`)
+* **Object locations & inventory** (`@obj$_location`, `@obj$_amount`)
 * **All persistent variables** (`$var`, `$$var`, `#room$var`, `@obj$var`)
 
 ## Debugging with Save Files

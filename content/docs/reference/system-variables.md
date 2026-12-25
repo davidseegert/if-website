@@ -55,14 +55,16 @@ These variables are maintained automatically by the engine and persisted in `sav
   ```text
   You have @coins$_amount gold coins.
   ```
-* **`$_taken`**: Set to `"true"` on an object (`@key$_taken`, or bare `$_taken` inside an object/template) the first time it is picked up with `player_take`, so you can check whether an item was ever collected—even if it was later dropped or used.
-* **`$_mud` / `$_go` / `$_js` / `$_c` / `$_z` / `$_glulx`** — Read-only **target flags** (`"true"` / `"false"`). Exactly one is `"true"`:
+* **`$_mud` / `$_go` / `$_js` / `$_c` / `$_z` / `$_glulx` / `$_php`** — Read-only **target flags** (`"true"` / `"false"`). Exactly one is `"true"`:
   * **`$_go`**: Go interpreter/runtime in single-player mode (CLI, Web Server, WASM, embedded).
   * **`$_js`**: ES5 JavaScript compiled target.
   * **`$_c`**: ANSI C89 compiled target.
   * **`$_z`**: Z-machine / Z-code compiled target.
   * **`$_glulx`**: Glulx compiled target.
-  * **`$_mud`**: multiplayer MUD mode (in MUD mode `$_mud` is true and `$_go` is false).
+  * **`$_php`**: PHP compiled target in single-player mode (in PHP MUD mode `$_mud` is true instead).
+  * **`$_mud`**: multiplayer MUD mode (Go MUD server or PHP `--mud` build; `$_go` and `$_php` are false).
+* **`$_player`**: Canonical lowercase username of the logged-in player in MUD mode (e.g. `"alice"`), or `""` when logged out or outside MUD mode. Matches the username returned by `object_holder`.
+* **`$_player_name`**: Original-cased display name of the logged-in player in MUD mode (e.g. `"Alice"`), or `""` when logged out or outside MUD mode.
   ```text
   ? $_z
       This build has no real-time clock.
@@ -87,7 +89,6 @@ $_room #kitchen
 $_focus @mara
 @key$_location _inventory
 @key$_amount 1
-@key$_taken true
 @coins$_location _inventory
 @coins$_amount 25
 ```
@@ -120,6 +121,7 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | `_message_missing_object` | (unset — falls back to `_message_unknown_command`) | Near-miss message when a verb that works on some object is used with no object (`take`). `&_command` = verb. |
 | `_message_ambiguous` | (unset — falls back to `_message_unknown_command`) | Message printed when two or more distinct objects tie for a command. `&_objects` = comma-separated names, `&_command` = matched verb (empty for a bare object name). |
 | `_message_ai_resolved` | (unset — silent) | Optional message printed when AI intent resolution maps player input to a canonical command (`&_command` = resolved `.if` command). |
+| `_shared_drop_on_logout` | `false` | MUD mode only: when `true`, any unique shared `@*` objects held by a player are returned to their authored defaults on logout or session timeout. |
 | `_tags` | `true` | Enables `<# ... #>` output commands (colour/style presentation, engine tags such as choices, and web/media annotations). Set `false` (or pass `--tags=false`) for clean plain output. |
 | `_describe_room_objects` | `true` | When `true` (the default), every room render (start/reset, `goto`, `look`) prints one blank line followed by descriptions of all visible direct occupants of the current room (same order as `objects_here`). Empty descriptions fall back to the object display name. Set to `false` to disable. |
 | `_describe_dropped_objects` | `false` (scaffold sets `true`) | When `true`, every room render prints one blank line followed by descriptions of direct room occupants whose current parent differs from their authored initial location (`object_moved`). If both describe flags are true, each object prints once. No blank line is printed when nothing is described. |

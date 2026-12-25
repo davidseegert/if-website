@@ -45,7 +45,7 @@ $ torch_lit false
 | `..` | End of line: join next line with a space; start of line: attach to previous line; mid-line: remove space before `..` | `You have $gold .. !` |
 | `\n` | Extra line break token (attach to a line end for a single blank line) | `Text .. \n` |
 | `#` | Room reference; `#room@obj` names an object in a specific room | `#kitchen`, `#attic@chest` |
-| `@` | Object definition, reference, or command-pattern object reference | `@key`, `! take @key` |
+| `@` / `@*` | Object definition (`@*` = unique shared object in MUD mode), reference, or command-pattern object reference | `@key`, `@* crown`, `! take @key` |
 | `!` | Command definition; optional literal words after `,` (`! hang <object$item>, up`) | `! open` |
 | `,` (in `!`) | Starts optional command words (each independently optional; same comma syntax as object optional adjectives) | `! hang <object$item>, up` |
 | `^` | Custom word definition with optional inputs / trailing `...` (`^ name &a <number&b> ...`) or lifecycle hook (`^ _load`, `^ _enter`) | `^ heal &amount`, `^ count_args ...` |
@@ -56,7 +56,7 @@ $ torch_lit false
 | `%` | While loop (condition evaluated on a fresh stack each check) | `% > &tries 0` |
 | `%var` | Iterator loop over values or numeric ranges (values evaluated on a fresh stack) | `%i 1..3` |
 | `>` | Multiple-choice prompt with indented options | `> What do you do?` |
-| `$` | Persistent variable (saved to disk) | `$ gold 10` |
+| `$` / `$*` | Persistent variable (saved to disk; `$*` = shared across players in MUD mode, referenced normally as `$var`) | `$ gold 10`, `$* gate false` |
 | `&` | Temporary variable (in-memory only, resets each turn) | `& roll 0` |
 | `$$` | Explicit global variable (bypasses local shadowing) | `$$score` |
 | `@@` | Explicit global object reference | `@@sword$damage` |
@@ -94,8 +94,9 @@ Target flags (`$_go`, `$_js`, `$_c`, `$_z`, `$_glulx`, `$_mud`) are read-only `"
 | `$_object_name` | Active object display name (empty outside object context). |
 | `$_location` | Location of an object (`_inventory`, `#room`, or `#_hidden`). |
 | `$_amount` | Quantity of an item currently in inventory. |
-| `$_taken` | `"true"` if the item has ever been picked up into inventory. |
 | `$_mud` | Target flag: `"true"` in multiplayer MUD mode, `"false"` otherwise. |
+| `$_player` | Canonical lowercase username of the logged-in player in MUD mode (matches `object_holder`), or `""` otherwise. |
+| `$_player_name` | Original-cased display name of the logged-in player in MUD mode, or `""` otherwise. |
 | `$_go` | Target flag: `"true"` on the Go interpreter/runtime in single-player mode (CLI/Web/WASM/embedded). |
 | `$_js` | Target flag: `"true"` on the ES5 JavaScript compiled target. |
 | `$_c` | Target flag: `"true"` on the ANSI C89 compiled target. |

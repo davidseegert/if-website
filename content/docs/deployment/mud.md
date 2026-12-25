@@ -25,9 +25,9 @@ Most interactive fiction is a solo experience, where one player explores one cop
 
 ## 1. How MUD Architecture Differs from Single-Player
 
-* **Private player state & inventories:** Each player has their own account, current room (`$_room`), personal inventory, and room/object state stored under `save/<game_dir>/<username>.if`. Dynamic state such as opened doors or flipped switches is **per player**, not shared world state; room `.if` definitions themselves are read-only game content.
-* **Shared social layer:** Online presence, room speech, emotes, whispers, and direct item transfers are delivered live between connected sessions. If a game needs shared mutable world state, it needs a custom synchronization layer today.
-* **Live broadcasts:** Session channels deliver arrivals, departures, room speech, emotes, and whispers to connected players in real time.
+* **Private player state & inventories:** Each player has their own account, current room (`$_room`), personal inventory, and personal `$`/`@` state stored under `save/<game_dir>/<username>.if`. Room and object `.if` definitions in `data/` are read-only game content.
+* **Opt-in shared world state (`$*` and `@*`):** Declare shared variables with `$* name value` and unique shared objects with `@* name` (all referenced normally with `$` and `@`). In MUD mode, shared state is stored in memory on the server and persisted in plain-text shards under `save/<game_dir>/_world/` (`variables.if`, `rooms/<room>.if`, `objects/<obj>.if`). Command turns are serialized on the server so multi-step read-modify-write scripts (such as drawing from a shared `$* stock` or grabbing a unique `@*` item) are atomic. Outside MUD mode, `$*` and `@*` automatically fall back to ordinary local state.
+* **Live broadcasts:** Session channels deliver arrivals, departures, room speech, emotes, room-wide narration (`mud_broadcast`), and whispers to connected players in real time.
 
 ## 2. Running the MUD Server & Client
 
@@ -74,6 +74,7 @@ The MUD server and terminal client use only the Go standard library. Plain HTTP 
 * **New login evicts older sessions:** When an account logs in successfully, any older active sessions for that username are closed. Password/name changes made through `--set-password` or `--set-name` also invalidate that user's existing sessions on their next request.
 * **Rate limiting (in memory):** API requests are limited per client IP (30 req/s, burst 60) and globally (1,200 req/s, burst 2,400) with HTTP 429 and `Retry-After`. Counters reset on process restart. With `-trust-proxy`, client IPs are taken from `X-Forwarded-For`; only enable it behind a trusted proxy.
 * **Client timeout:** `if-mud-client` bounds each request with `-timeout` (default `10s`).
+* **Resetting shared world state:** Pass `-reset-world` to `if-mud-server` (or delete `save/<game_dir>/_world/` or an individual shard file while stopped) to reset shared `$*`/`@*` state. Set `$ _shared_drop_on_logout true` in `config.if` if held `@*` objects should return to their authored defaults on logout or timeout.
 
 ## 3. Setting Up the Login Room (`rooms/_login.if`)
 

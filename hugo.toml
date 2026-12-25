@@ -4,7 +4,7 @@ title = 'if-lang — A Language for Interactive Fiction'
 disableKinds = ['taxonomy', 'term']
 
 [params]
-  version = '0.1.1'
+  version = '0.1.2'
   demosSourceBase = 'https://github.com/davidseegert/if-demos/tree/main'
 
 # Rendered in the footer "Repositories" column (layouts/partials/footer.html).

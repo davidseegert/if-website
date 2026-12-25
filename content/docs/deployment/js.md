@@ -103,7 +103,7 @@ game.sendInput('look');
 | `game.sendInput(line)` | Sends a player line (command, `input*` answer, or choice selection) and steps until the next pause or `quit`. |
 | `game.isRunning()` | Returns `true` until the story executes `quit`. |
 | `game.isWaiting()` | Returns `'cmd'`, `'choice'`, `'input'`, `'input_word'`, `'input_number'`, `'input_float'`, `'input_password'`, or `null`. |
-| `game.exportState()` | Serializes the full runtime state (room, variables, overflow vars, inventory/object state) to a JSON string. |
+| `game.exportState()` | Serializes the full runtime state (room, variables, inventory/object state) to a JSON string. |
 | `game.importState(json)` | Restores runtime state from a JSON string exported by `exportState()`; returns `true` on success. |
 
 ## 4. Supported Features & Caveats

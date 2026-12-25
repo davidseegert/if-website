@@ -26,7 +26,7 @@ if-lang follows a "write once, play anywhere" model. You write your game in plai
 * **Want players to open a link in any web browser with zero server setup?** Pick **[WebAssembly (WASM)]({{< ref "docs/deployment/wasm.md" >}})** or **[ES5 JavaScript]({{< ref "docs/deployment/js.md" >}})** (works even from `file://` and embedded JS engines).
 * **Want a single downloadable terminal app with your `.if` scripts encrypted inside?** Pick **[CLI & Encryption]({{< ref "docs/deployment/cli.md" >}})**.
 * **Want custom HTML/CSS, background music, sound effects, or images?** Pick **[Web Server (HTML)]({{< ref "docs/deployment/server.md" >}})** or **[WebAssembly (WASM)]({{< ref "docs/deployment/wasm.md" >}})**.
-* **Want players to explore and chat together online?** Pick **[Multiplayer MUD]({{< ref "docs/deployment/mud.md" >}})**.
+* **Want players to explore and chat together online (or host on shared PHP hosting)?** Pick **[Multiplayer MUD]({{< ref "docs/deployment/mud.md" >}})** or **[PHP Web & MUD Backend]({{< ref "docs/deployment/php.md" >}})**.
 * **Want to play on classic interactive fiction interpreters or native desktop/retro hardware?** Pick **[Z-Machine]({{< ref "docs/deployment/zcode.md" >}})**, **[Glulx]({{< ref "docs/deployment/glulx.md" >}})**, or **[ANSI C89]({{< ref "docs/deployment/c.md" >}})**.
 
 ## All Deployment Guides
@@ -38,9 +38,10 @@ if-lang follows a "write once, play anywhere" model. You write your game in plai
 5. **[Z-Machine (`.z5` / `.z8`)]({{< ref "docs/deployment/zcode.md" >}})**: Compile single-player CLI stories into standard Z-code binaries playable in Frotz, `dfrotz`, Gargoyle, or web interpreters.
 6. **[ANSI C89 Native (`.c`)]({{< ref "docs/deployment/c.md" >}})**: Transpile single-player CLI stories into portable, dependency-free C89 source code you can compile with any C compiler.
 7. **[ES5 JavaScript (`.js` / UMD)]({{< ref "docs/deployment/js.md" >}})**: Compile single-player stories into a standalone ES5 UMD module (or bundled HTML player) for browsers, Node.js, and embedded JS engines.
-8. **[Glulx 3.1.2 (`.ulx`)]({{< ref "docs/deployment/glulx.md" >}})**: Compile single-player CLI stories into 32-bit Glulx binaries with full Glk Unicode I/O and floating-point support.
-9. **[Multiplayer MUD]({{< ref "docs/deployment/mud.md" >}})**: Host a persistent Multi-User Dungeon server where players explore, emote, chat, and trade together.
-10. **[Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}})**: Compare supported features, unsupported words, parser caveats, and runtime limits across all targets.
+8. **[PHP Web & MUD Backend (`.php`)]({{< ref "docs/deployment/php.md" >}})**: Compile single-player or multiplayer MUD stories into a zero-dependency PHP web backend (`game.php` + `index.html`) for standard shared PHP hosting.
+9. **[Glulx 3.1.2 (`.ulx`)]({{< ref "docs/deployment/glulx.md" >}})**: Compile single-player CLI stories into 32-bit Glulx binaries with full Glk Unicode I/O and floating-point support.
+10. **[Multiplayer MUD]({{< ref "docs/deployment/mud.md" >}})**: Host a persistent Multi-User Dungeon server where players explore, emote, chat, and trade together.
+11. **[Target Compatibility & Limits]({{< ref "docs/deployment/compatibility.md" >}})**: Compare supported features, unsupported words, parser caveats, and runtime limits across all targets.
 
 ## Compiler & Runtime Targets Overview
 
@@ -54,4 +55,5 @@ if-lang follows a "write once, play anywhere" model. You write your game in plai
 | **Glulx 3.1.2 (`.ulx`)** | `if-glulx` / `if --glulx` | `.ulx` story file | 32-bit Glk UTF-32 text + floats + best-effort Glk style hints; host/media tags stripped | Glk prompt `@save` / `@restore` | Large stories, decimals, modern Glulx interpreters (Gargoyle, Quixe) |
 | **ANSI C89 (`.c`)** | `if-c` / `if --c` | `.c` source → native binary | ANSI colour/styles on TTY (`NO_COLOR`/pipes plain); host/media tags stripped | Local `IFSAVE1` files | Native executables on nearly any OS / architecture |
 | **ES5 JavaScript (`.js`)** | `if-js` / `if --js` | `.js` (UMD) or bundled `.html` | Canvas, music, SFX, choice buttons (or stripped via host flag) | `localStorage` or host JSON storage | Serverless HTML (`file://`), legacy browsers, Node.js, QuickJS/Rhino |
+| **PHP Web & MUD (`.php`)** | `if-php` / `if --php [--mud]` | `game.php` + `index.html` | Canvas, music, SFX, choice buttons, status bar | Server-side `.if` files (`_world/` shards in `--mud`) | Shared PHP hosting (FTP/cPanel), solo or multiplayer MUD without a Go daemon |
 | **Multiplayer MUD** | `if-mud-server` + `if-mud-client` | REST server + terminal/web clients | Shared rooms, broadcasts, emotes, whispers | Per-user server state + auth | Online multiplayer adventures |

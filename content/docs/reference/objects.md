@@ -144,7 +144,7 @@ Objects can inherit commands and variables (including multi-level chains like `c
 Now typing `chair` prints `"A creaky wooden chair."`, while typing `sit chair` runs the inherited `! sit` command **in `@ chair`'s context**, printing `"You sit down; it feels creaky."`.
 
 * **Inherited commands & guards**: Commands and `?` guards inherited from a parent template execute in the **child** object's scope (`#room@chair`), so child overrides of `$` variables take precedence over parent defaults.
-* **Self-referencing in templates (`$_object`)**: Use `$_object` inside a `< parent` template to target the active child instance with inventory and movement words (`player_take $_object`, `player_drop $_object`, `player_has $_object`, `object_hide $_object`, etc.), and bare `$_amount` / `$_location` / `$_taken` to inspect the child's own inventory state.
+* **Self-referencing in templates (`$_object`)**: Use `$_object` inside a `< parent` template to target the active child instance with inventory and movement words (`player_take $_object`, `player_drop $_object`, `player_has $_object`, `object_hide $_object`, etc.), and bare `$_amount` / `$_location` to inspect the child's own inventory state.
 * **Inherited variables & copy-on-write**: Reading `$var`, `@obj$var`, `@@obj$var`, or `#room@obj$var` walks the object's `< parent` chain (ending with the implicit `_object` fallback) if not set on the child. Writing `: set $var <value>` on a child performs **copy-on-write** onto that child instance without mutating the shared parent template or sibling objects.
 * **Inherited `&` temporary variables**: Default `&` variables on parent templates are seeded automatically at the start of each turn (with child definitions overriding parent defaults).
 
@@ -188,6 +188,25 @@ Scope follows the parent chain: the key is reachable only while the chest is ope
 `object_moved <@obj>` reports whether an object's current direct parent differs from its authored initial location (its `$ _location` default, else its defining room, else `#_hidden`). Moving a container does not mark its contents as moved. `object_describe <@obj>` prints an object's description using the same full section execution as typing its name alone, with no visibility/filtering logic of its own.
 
 By default (`$ _describe_room_objects true`), every room description is followed by the descriptions of all visible direct occupants. Set `$ _describe_room_objects false` in `config.if` to disable this, and/or set `$ _describe_dropped_objects true` to additionally describe direct room occupants with `object_moved` true (the scaffold project enables both flags). Auto-descriptions print one blank line before the block (none when nothing is described) and fall back to the object's display name when its description renders nothing.
+
+## Shared Unique Objects (`@*`)
+
+In multiplayer MUD mode, ordinary `@` objects give each player their own independent copy. Prefix an object header with **`@*`** to make it a **single unique shared object** in the world (for stacked aliases, place `@*` on the first canonical header):
+
+```text
+' data/objects/crown.if
+@* golden_crown
+@ crown, golden
+    $ _location #vault
+    $ polished false
+    A heavy golden crown.
+```
+
+* **One place at a time:** A `@*` object's `$_location`, `$_amount`, its own `$` variables, and any copy-on-write overrides from `< parent` templates live in `save/<game>/_world/`. When a player takes it (`player_take`), its world location becomes `_inventory:<username>` so only that player carries it and it disappears from the room for everyone else.
+* **Querying the holder:** Use `object_holder @golden_crown` to get the canonical lowercase username currently holding a `@*` object (matching `$_player`), or `""` if unheld or in single-player mode.
+* **Containment rule:** A `@*` object may be placed inside a `#room`, `#_hidden`, a player's inventory, or another `@*` container (moving a `@*` container carries its `@*` contents transitively), but cannot be placed inside a personal `@` container.
+* **Templates & single-player:** Reusable templates like `< container` (`$ open false`) work unchanged on both `@ bag < container` (personal) and `@* guild_chest < container` (shared). Outside MUD mode, `@*` degrades to an ordinary `@` object.
+* **Shared fungible stock:** For supplies multiple players draw from concurrently (such as 5 torches), combine a shared counter `$* torch_stock 5` with a personal `@ torch` item.
 
 ## Global Objects
 
