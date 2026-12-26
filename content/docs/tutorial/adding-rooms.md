@@ -55,7 +55,7 @@ Now open `escape-room/rooms/_main.if` and add `@ door` at the bottom:
             You try the handle, but the door is locked. You need a key.
 ```
 
-### Understanding `: goto #end`
+### Understanding Room Transitions
 
 * **Room references start with `#`**: Inside scripts, `#end` always refers to `rooms/end.if`. (For example, `#_main` refers to `rooms/_main.if`, and `#kitchen` refers to `rooms/kitchen.if`.)
 * **`? player_has @key`**:

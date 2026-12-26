@@ -25,7 +25,7 @@ If you want people to play in a web browser instead of a terminal, the **Single-
 
 ## 1. Running the Server
 
-### With the Unified Dev Binary (`if`)
+### With the Unified Dev Binary
 
 During development, launch the web server directly:
 

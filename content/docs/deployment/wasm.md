@@ -53,7 +53,7 @@ GOOS=js GOARCH=wasm go build -C if-lang -tags embedded -o if-wasm.wasm ./cmd/if-
 
 *(On Windows PowerShell, set the environment variables first: `$env:GOOS="js"; $env:GOARCH="wasm"`.)*
 
-### Step 4: Assemble the `wasm-dist/` Folder
+### Step 4: Assemble the Distribution Folder
 
 Create the output folder and copy in the compiled binary, Go's WebAssembly bridge (`wasm_exec.js`), the HTML player, and the unified web shell:
 

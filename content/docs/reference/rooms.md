@@ -30,7 +30,12 @@ keywords:
 
 Rooms are stored as `.if` files in the `data/rooms/` directory. Each file represents one room, referenced in scripts with a leading `#` (for example, `data/rooms/kitchen.if` is `#kitchen`).
 
-By default, a new game starts in `data/rooms/_main.if` (`#_main`), unless `$ _start_room` is set differently in `data/config.if`.
+By default, a new game starts in `data/rooms/_main.if` (`#_main`) — or `#_login` in MUD mode when `data/rooms/_login.if` exists. To start in a different room, set `$ _location` on `@ _player` in `data/objects/_player.if`:
+
+```text
+@ _player
+    $ _location #intro
+```
 
 If the starting room is `#_main` and `data/rooms/_main.if` does not exist, it is treated as an empty room file rather than an error. The game boots into a blank room, and global commands, callbacks, and script words still work.
 
@@ -43,7 +48,7 @@ A room file can contain four parts:
 3. **Room-specific commands (`!`)** — Actions that only work in this room (like directional exits).
 4. **Objects (`@`)** — Items, furniture, or characters placed in this room.
 
-### Basic Example (`data/rooms/kitchen.if`)
+### Basic Room Example
 
 ```text
 You are in a cozy kitchen.
@@ -102,7 +107,7 @@ $ visited false
         The lights click off.
 ```
 
-## Room Lifecycle Hooks (`_enter` and `_exit`)
+## Room Lifecycle Hooks
 
 Define `^ _enter` and `^ _exit` inside a room file to run setup or cleanup scripts automatically when the player enters or leaves:
 
@@ -122,7 +127,7 @@ $ visits 0
 * Every room render (start/reset, `goto`, and `look`) also runs the global look pipeline: `^ _before_look` → room body → auto-descriptions (`_describe_room_objects` / `_describe_dropped_objects`) → `^ _after_look`.
 * Room files can also define any other room-scoped `^ helper` words.
 
-## Display Names (`$ _name`)
+## Display Names
 
 Rooms can declare an optional player-facing name as metadata:
 
@@ -137,7 +142,7 @@ You are standing in a cozy kitchen.
 - `$ _name` is not persisted in save state and never affects navigation or matching.
 - Use `$_room` for the raw room reference (`#old_kitchen`).
 
-## Current Room & `#_hidden` Sentinel
+## Current Room and Hidden Sentinel
 
 * **`$_room`**: Read-only system variable holding the current room reference (e.g., `#kitchen`).
 * **`#_hidden`**: Built-in limbo room for hiding objects via `: object_move @obj #_hidden` or `: object_hide @obj`. Attempting `: goto #_hidden` is rejected with an error.

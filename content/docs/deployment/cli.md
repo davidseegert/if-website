@@ -23,7 +23,7 @@ Distributing your game as a Command Line Interface (CLI) app gives players a cla
 
 ## 1. Development & Standard CLI
 
-### Unified Dev Binary (`if`)
+### Unified Dev Binary
 
 During development, run the unified binary directly:
 

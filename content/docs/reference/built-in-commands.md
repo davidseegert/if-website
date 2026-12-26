@@ -32,7 +32,7 @@ These work automatically without adding anything to `data/commands.if`:
 
 *(In multiplayer MUD mode, the parser automatically handles `say`, `'` / `do`, and `@player` whispers. `give`, `online`, and account commands are script words (`mud_give`, `mud_online`, etc.) that your game exposes as normal `!` commands—see [MUD Commands]({{< ref "docs/deployment/mud-commands.md" >}}).)*
 
-## 2. Standard Commands (`data/commands.if`)
+## 2. Standard Commands
 
 Commands like `look`, `inventory`, `save`, `load`, `reset`, and `quit` are **not** forced onto your game automatically—that way you stay in complete control of the exact wording, language, or whether saving is allowed.
 
@@ -67,7 +67,7 @@ When you run `./if --new`, the starter `commands.if` defines `! look`. To give p
 
 *(Need `examine <object>` to work on every object without writing `! examine` everywhere? You can use `aliases.if` or define `! examine` on your objects or templates in `data/objects/`.)*
 
-## 3. Developer `--debug` Commands
+## 3. Developer Debug Commands
 
 When you compile with `-tags dev` and launch with `--debug` (such as `./if --debug`), the engine also enables private testing commands prefixed with `_`:
 

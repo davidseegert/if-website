@@ -74,13 +74,13 @@ You stand before the iron gate...
 * **`: save` (no argument)** writes a timestamped save slot (`save/<game_dir>/<timestamp>.if`) and reports its path.
 * **`: save $slot`** copies the active state into `save/<game_dir>/<slot>.if`.
 * **`: load $slot`** restores that slot's file as the active state and re-renders the saved room.
-* **`: reset`** clears active state and restarts from the starting room (`rooms/_main.if` or `$_start_room`).
+* **`: reset`** clears active state and restarts from the starting room (`@_player`'s `$ _location` in `objects/_player.if`, defaulting to `#_main`).
 
 *(Note: When compiling for Z-Machine or Glulx, `save` and `load` use the interpreter's native file save dialog and ignore slot name arguments. In WASM builds, saves are stored in browser `localStorage` under `if:<id>:...`, where `<id>` comes from `$ _id` in `config.if`.)*
 
 ## What Gets Saved
 
-* **Current room** (`$_room`)
+* **Current room & active player** (`$_room`, `$_player`)
 * **Object locations & inventory** (`@obj$_location`, `@obj$_amount`)
 * **All persistent variables** (`$var`, `$$var`, `#room$var`, `@obj$var`)
 

@@ -17,7 +17,7 @@ keywords:
   - retro
 ---
 
-# Glulx Compilation (`.ulx`)
+# Glulx Compilation
 
 When you want to use standard interactive fiction interpreters but your game grows past the 1980s limits of the Z-Machine, **Glulx** solves that problem. Designed as a 32-bit successor to Z-code, it lifts the tight 64 KB memory and 16-bit integer limits while adding full UTF-32 **Glk Unicode text** and native **floating-point math**. The if-lang **Glulx compiler** (`if-glulx` or `if --glulx`) turns single-player CLI `.if` projects straight into standard **Glulx 3.1.2 (`.ulx`)** story files with no external assembler, ready to run in **Glulxe**, **Git**, **Gargoyle**, **Spatterlight**, and web interpreters like **Quixe**.
 

@@ -92,11 +92,12 @@ Target flags (`$_go`, `$_js`, `$_c`, `$_z`, `$_glulx`, `$_mud`) are read-only `"
 | `$_name` | Context display name (object `$ _name`, else room `$ _name`, else humanized fallback; empty outside context). |
 | `$_room_name` | Current room display name. |
 | `$_object_name` | Active object display name (empty outside object context). |
-| `$_location` | Location of an object (`_inventory`, `#room`, or `#_hidden`). |
+| `$_location` | Parent location of an object (`#room`, `#_hidden`, or `@parent` such as `@_player` or `@chest`). |
 | `$_amount` | Quantity of an item currently in inventory. |
 | `$_mud` | Target flag: `"true"` in multiplayer MUD mode, `"false"` otherwise. |
-| `$_player` | Canonical lowercase username of the logged-in player in MUD mode (matches `object_holder`), or `""` otherwise. |
-| `$_player_name` | Original-cased display name of the logged-in player in MUD mode, or `""` otherwise. |
+| `$_player` | Active player object reference (defaults to `@_player`; changed via `: player_set @actor`). |
+| `$_player_name` | Active player display name (`$_name` on active player, or MUD display name fallback). |
+| `$_mud_user` | Canonical lowercase username of the logged-in player in MUD mode (matches `object_holder`), or `""` otherwise. |
 | `$_go` | Target flag: `"true"` on the Go interpreter/runtime in single-player mode (CLI/Web/WASM/embedded). |
 | `$_js` | Target flag: `"true"` on the ES5 JavaScript compiled target. |
 | `$_c` | Target flag: `"true"` on the ANSI C89 compiled target. |

@@ -4,7 +4,7 @@ title: Download
 
 # Download & Install
 
-Every link below always points to the **latest release** via GitHub's permanent `/releases/latest/download/` URLs. Each `if-lang` archive includes the unified `if` binary plus all standalone executables (`if-cli`, `if-server`, `if-mud-server`, `if-mud-client`, `if-encrypt`, `if-lsp`, `if-zcode`, `if-glulx`, `if-c`, `if-js`).
+Every link below always points to the **latest release** via GitHub's permanent `/releases/latest/download/` URLs. Each `if-lang` archive includes the unified `if-lang` binary plus all standalone executables (`if-cli`, `if-server`, `if-mud-server`, `if-mud-client`, `if-encrypt`, `if-lsp`, `if-zcode`, `if-glulx`, `if-c`, `if-js`).
 
 ## Most Popular (`if-lang`)
 
@@ -26,8 +26,8 @@ Checksums: [SHA256SUMS.txt](https://github.com/davidseegert/if-lang/releases/lat
 Unzip the archive, open a terminal in that folder, and run:
 
 ```bash
-./if --version
-./if --help
+./if-lang --version
+./if-lang --help
 ```
 
 *(On macOS, if Gatekeeper blocks an unsigned binary, run `xattr -dr com.apple.quarantine .` inside the extracted folder.)*
@@ -36,8 +36,8 @@ Unzip the archive, open a terminal in that folder, and run:
 
 | Tool | Download / Install | What it's for |
 | :--- | :--- | :--- |
-| **VS Code Extension (`if-vscode`)** | [interactive-fiction-syntax.vsix](https://github.com/davidseegert/if-vscode/releases/latest/download/interactive-fiction-syntax.vsix) | `.vsix` — syntax highlighting + LSP client. Requires a separate `if-lang` install (`if` or `if-lsp` on `PATH`); auto-finds it in your workspace or `PATH` |
-| **Zed Extension (`if-zed`)** | [github.com/davidseegert/if-zed](https://github.com/davidseegert/if-zed) | Tree-sitter syntax highlighting & symbol outline (install via `zed: install dev extension`) |
+| **VS Code Extension (`if-vscode`)** | [interactive-fiction-syntax.vsix](https://github.com/davidseegert/if-vscode/releases/latest/download/interactive-fiction-syntax.vsix) | `.vsix` — syntax highlighting, snippets, room graph, and LSP client. Requires a separate `if-lsp` or `if-lang` install on `PATH` |
+| **Zed Extension (`if-zed`)** | [github.com/davidseegert/if-zed](https://github.com/davidseegert/if-zed) | Tree-sitter syntax highlighting, `if-lsp` support, symbol outline, and `.iftest` runnables (install via `zed: install dev extension`) |
 | **Agent / LLM Skills (`if-skills`)** | [github.com/davidseegert/if-skills](https://github.com/davidseegert/if-skills) | Authoring & contributor skills for AI coding assistants |
 
 ### Optional AI Intent Resolver (`if-ai`)
@@ -88,8 +88,8 @@ Requires **Go ≥ 1.23** (standard library only — zero external dependencies):
 ```bash
 git clone https://github.com/davidseegert/if-lang.git
 cd if-lang
-go build -tags dev -o if ./cmd/if
-./if --version
+go build -tags dev -o if-lang ./cmd/if-lang
+./if-lang --version
 ```
 
 ## Next Steps

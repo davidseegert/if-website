@@ -19,7 +19,7 @@ keywords:
 
 In the last chapter, we made a drawer that opens and closes and remembers its state from turn to turn. Now let's put something worth finding inside it: a **brass key**. Puzzles start working when your world reacts to what happened earlier, hiding clues until someone looks in the right place or changing a message after an item is taken. In this chapter, you will use **conditionals** (`?` and `~`) to keep the key hidden until the drawer is open, vary the drawer's description to match what is inside, and give players an **inventory** to carry what they find.
 
-## 1. Conditional Objects (`?`)
+## 1. Conditional Objects
 
 We want the key to exist *only* while the drawer is open. If the drawer is closed, the player should not be able to see or take the key.
 
@@ -51,7 +51,7 @@ Open `escape-room/rooms/_main.if` and add this block at the bottom of the file (
    * If not, `: player_take @key` moves the key into inventory and prints `"You take the brass key."`
    * Otherwise (`~`, meaning **else**), it prints `"You already have the key."`
 
-## 2. Smarter Drawer Descriptions (`?` and `~`)
+## 2. Smarter Drawer Descriptions
 
 Now let's update `@ drawer` so examining it tells a richer story:
 
@@ -95,27 +95,28 @@ Look closely at the indentation under `! examine`:
 * The outer `?` and `~` align at the same indentation (8 spaces).
 * Inside the `~` (else) branch, a nested `? player_has @key` / `~` checks whether the key is still there (indented 12 spaces).
 
-## 3. Adding an `inventory` Command
+## 3. Adding an Inventory Command
 
 Once the player picks up the key, they should be able to check what they are carrying.
 
 Open `escape-room/commands.if` and add an `inventory` command:
 
 ```text
-' Global commands
 ! look
     : look
 
 ! inventory
     : player_inventory_print
+
+! quit
+    : quit
 ```
 
-`player_inventory_print` prints the player's inventory (using the `Inventory:` heading from `config.if`). *(Use `player_inventory_print` when you want to display items; plain `player_inventory` instead pushes item references onto the stack for `%var` loops.)*
+`player_inventory_print` prints the items the player is carrying. *(Use `player_inventory_print` when you want to display items; plain `player_inventory` instead pushes item references onto the stack for `%var` loops. You can also customize headers and fallback messages later in `config.if`; see [System Variables and Configuration]({{< ref "docs/reference/system-variables.md" >}}).)*
 
-To give players shortcuts, open `escape-room/aliases.if` and add a second alias group after a blank line:
+To give players shortcuts, create a new file called `escape-room/aliases.if` and list alias groups separated by blank lines:
 
 ```text
-' Word shortcuts
 look
 l
 
@@ -132,9 +133,6 @@ Save both files and try playing through what we have so far:
 > examine drawer
 The drawer is closed.
 
-> take key
-You don't see any key here.
-
 > open drawer
 You pull the drawer open with a creak.
 
@@ -145,16 +143,15 @@ There is a small brass key inside the drawer.
 You take the brass key.
 
 > i
-Inventory:
 key
 
 > examine drawer
 The drawer is empty.
 ```
 
-Notice how `take key` didn't work while the drawer was closed, appeared as soon as the drawer opened, and updated the drawer's description once taken!
+Notice how the key only becomes available once the drawer is open, and examining the drawer updates right after you take it!
 
-## Full Checkpoint (`rooms/_main.if`)
+## Full Checkpoint
 
 Here is what `escape-room/rooms/_main.if` should look like right now:
 

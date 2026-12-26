@@ -16,7 +16,7 @@ keywords:
   - regression tests
 ---
 
-# Testing Stories (`.iftest`)
+# Testing Stories
 
 Changing a puzzle in chapter four should not accidentally break the locked door in chapter one. Once a game grows beyond a couple of rooms, replaying every branch by hand after each edit gets slow and easy to skip. Automated **`.iftest` story tests** let you script short walkthroughs and edge cases (giving the player an item, typing a command, and checking the output and resulting variables), then run them all in seconds against fresh in-memory saves without touching real player files. That gives you a quick safety net whenever you revise prose or puzzles.
 

@@ -18,7 +18,7 @@ keywords:
   - embedded
 ---
 
-# ANSI C89 Transpiler (`.c`)
+# ANSI C89 Transpiler
 
 If you want a fast, small binary that should still compile decades from now, plain C is a solid target. The **ANSI C89 transpiler** (`if-c` or `if --c`) converts your `.if` game into a single self-contained **ANSI C89** (ISO C90) `.c` source file that needs only the C standard library and `-lm`. Because C89 works with almost every desktop, server, retro PC, and embedded compiler (GCC, Clang, MSVC, MinGW, TCC, DJGPP, and others), you get fast native executables without bundling a Go runtime or interpreter.
 

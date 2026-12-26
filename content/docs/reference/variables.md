@@ -29,7 +29,7 @@ Variables can store three kinds of values:
 * **Strings** (double-quoted text): `"Hello World"`, `"open"`
 * **Booleans** (unquoted `true` or `false`): `true`, `false`
 
-## Persistent Variables (`$`) vs. Temporary Variables (`&`)
+## Persistent Variables vs. Temporary Variables
 
 if-lang gives you two kinds of variables:
 
@@ -39,7 +39,7 @@ if-lang gives you two kinds of variables:
 | `$*` (decl) | Shared across all players in MUD mode (degrades to `$` in single-player) | **Yes** (`save/<game>/_world/...`) | Shared gates, switches, world day, shared stock counts |
 | `&var` | Single interaction cycle (one turn) | **No** (in-memory only) | Temporary calculations, dice rolls, turn scratchpad |
 
-### Shared World Variables (`$*`)
+### Shared World Variables
 
 Prefix a declaration with `$*` (at top level of `data/variables.if`, a room, or an object) to make that variable **shared across all players in MUD mode**:
 
@@ -85,9 +85,9 @@ $ visited false
         You pushed this button $pushed times.
 ```
 
-## Reading and Changing Variables (`set` and `get`)
+## Reading and Changing Variables
 
-### Changing a Variable with `: set`
+### Changing a Variable
 
 Use `: set` with the **variable first** and the **new value second** (because script lines evaluate right to left):
 
@@ -114,7 +114,7 @@ If punctuation immediately follows the variable, put `..` between the variable a
 You pushed the button $pushed .. !
 ```
 
-### Reading Variables onto the Stack (`: get` or direct reference)
+### Reading Variables onto the Stack
 
 On script lines (`:` or `;`), words like `=`, `+`, `print`, and `set` automatically resolve `$var` and `&var`. You can also push a variable's value explicitly with `get`:
 
@@ -125,7 +125,7 @@ On script lines (`:` or `;`), words like `=`, `+`, `print`, and `set` automatica
 
 *(If an undefined variable is looked up, the engine reports a missing variable errorâ€”so always declare variables before reading them.)*
 
-## Display Names (`$ _name`)
+## Display Names
 
 Rooms and objects may declare an optional player-facing label with `$ _name "..."`:
 
@@ -139,7 +139,7 @@ When unset or empty, the humanized canonical identifier is used (`@silver_key` â
 
 Persistent variables can live in three places: **Object**, **Room**, or **Global** (`data/variables.if` / `data/config.if`).
 
-### 1. Bubble-Up Lookup (`$variable`)
+### 1. Bubble-Up Lookup
 
 When you read a plain `$variable`, the engine checks from innermost scope outward, walking any `< parent` inheritance chain on an object (ending with the implicit `_object` fallback if `@ _object` is defined) before falling back to the room or global scope:
 
@@ -173,7 +173,7 @@ Room says: $label
 * Outside `@ box`, `$label` prints `"ROOM"` (room shadows global).
 * Inside `@ box`, `$label` prints `"OBJECT"` (object shadows room).
 
-### 2. Explicit Global (`$$variable`)
+### 2. Explicit Global Scope
 
 When a room or object declares its own local variable with the same name as a global variable, use `$$variable` to bypass the local shadow and read or write the global variable directly:
 
@@ -184,7 +184,7 @@ Show global score: $$score
 : set $$score + 10 $$score
 ```
 
-### 3. Explicit Room (`#room$variable`)
+### 3. Explicit Room Scope
 
 Read or change a variable belonging to a specific room from anywhere in the game:
 
@@ -193,7 +193,7 @@ Kitchen temperature: #kitchen$temperature
 : set #kitchen$temperature "warm"
 ```
 
-### 4. Explicit Object (`@obj$variable`, `@@obj$variable`, `#room@obj$variable`)
+### 4. Explicit Object Scope
 
 * **`@obj$var`**: Accesses `$var` on an object (checks current room's `obj` and its `< parent` chain first, then `data/objects/` and its `< parent` chain; both end with the implicit `_object` fallback when defined). Writes target the local object if present in the current room, otherwise the global object (copy-on-write for inherited variables).
 * **`@@obj$var`**: Explicitly accesses `$var` on a global object in `data/objects/` (walking its `< parent` chain on reads, ending at `_object`). Writing to a parent template via `@@parent$var` is immediately visible to unmodified children.
@@ -204,7 +204,7 @@ Kitchen temperature: #kitchen$temperature
     The drawer is open!
 ```
 
-## Temporary Variables (`&var`) Lifecycle
+## Temporary Variable Lifecycle
 
 Temporary variables reset automatically every turn:
 
@@ -217,7 +217,7 @@ Temporary variables reset automatically every turn:
 Temporary variables defined at **room or object level** reset to their initial value at the start of every turn. Temporary variables defined **inside a command** exist only during that command's execution.
 {{< /alert >}}
 
-## Loop Variables (`%var`)
+## Loop Variables
 
 Iterator loops create a loop variable accessed with `$`:
 

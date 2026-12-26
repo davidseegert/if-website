@@ -23,7 +23,7 @@ keywords:
 
 The built-in web player works out of the box and covers most playtesting needs, but you might want your published game to have its own look. Fonts, colors, layout, and artwork all affect how a story reads. This guide explains how to replace the default web UI by putting your own HTML, CSS, JavaScript, and media files inside a `server/` folder in your game directory. When the server finds your files there, it serves them instead of the built-in ones, with no Go edits or recompiling required.
 
-## 1. Custom Asset Directory (`<GameDir>/server/`)
+## 1. Custom Asset Directory
 
 To override the default frontend, create a folder named `server` inside your game directory (the folder passed to `-game`).
 
@@ -58,7 +58,7 @@ Files inside your `server/` folder are served straight from the root of the web 
 
 If you write your own `index.html`, your JavaScript communicates with the engine using three JSON endpoints:
 
-### Receiving Text (`GET /api/output`)
+### Receiving Text
 
 Poll periodically to fetch new output strings:
 
@@ -67,7 +67,7 @@ Poll periodically to fetch new output strings:
 
 For the full tag reference, see **[Tags]({{< ref "docs/deployment/tags.md" >}})**.
 
-### Receiving Choices (`GET /api/choices`)
+### Receiving Choices
 
 When the game reaches a multiple-choice (`>`) menu, active options are available here:
 
@@ -80,7 +80,7 @@ When the game reaches a multiple-choice (`>`) menu, active options are available
   ```
 * **Action:** Render clickable buttons displaying `opt.label || opt.text`, and send `opt.key` via `POST /api/input` when clicked.
 
-### Sending Commands (`POST /api/input`)
+### Sending Commands
 
 Submit what the player typed or clicked:
 
@@ -132,7 +132,7 @@ gamePollLoop();
 
 You have two ways to customize the browser frontend—either keep `if.js` and style/extend it, or build a 100% custom frontend from scratch.
 
-### Option A: Custom HTML & CSS (Reusing `if.js`)
+### Option A: Custom HTML and CSS (Reusing the Built-In Client)
 
 Create `data/server/index.html` and drop in your own CSS and layout. As long as your page includes `#output`, `#form`, `#input`, `#choices` (or `#choice-container`), and `<script src="if.js"></script>`, the built-in shell handles polling, WASM, compiled ES5 JS, choices, `localStorage` saves, and media tags automatically.
 
@@ -176,7 +176,7 @@ The shell scopes all browser storage by the game's `$ _id` config value (`if:<id
 
 See **[Tags]({{< ref "docs/deployment/tags.md" >}})** for the full `IFShell.registerTag` and `IFShell.registerTagParser` API for custom web-frontend tags.
 
-### Option B: Writing Your Own Frontend from Scratch (Without `if.js`)
+### Option B: Writing Your Own Frontend from Scratch
 
 If you compile with `if --js -game data -out game.js`, your own HTML/CSS/JS can drive the compiled game directly with no server and no `if.js`:
 

@@ -29,29 +29,29 @@ Before writing your first story, you need the if-lang engine on your computer so
 4. Open a terminal in that folder and verify it runs:
 
 ```bash
-./if --help
+./if-lang --help
 ```
 
-*(On Windows PowerShell or Command Prompt, run `if.exe --help`.)*
+*(On Windows PowerShell or Command Prompt, run `if-lang.exe --help`.)*
 
 ## Option 2: Build from Source (Requires Go)
 
 If you prefer building the latest version directly from source code:
 
 1. Install [Go](https://go.dev/) on your system.
-2. Clone the repository and build the unified developer executable (`if`):
+2. Clone the repository and build the unified developer executable (`if-lang`):
 
 ```bash
 git clone https://github.com/davidseegert/if-lang.git
 cd if-lang
-go build -tags dev -o if ./cmd/if
+go build -tags dev -o if-lang ./cmd/if-lang
 ```
 
-This creates the `if` executable in the repository root.
+This creates the `if-lang` executable in the repository root.
 
 ## Optional: Editor Support (VS Code & Zed)
 
-While you can edit `.if` files in any plain-text editor, the official **VS Code** and **Zed** extensions add syntax highlighting, indentation, and bracket matching for `.if` and `.iftest` files. The VS Code extension can also talk to the separately installed `if`/`if-lsp` language server for live error checking, hover docs for stack execution order, and autocomplete for rooms, objects, and variables.
+While you can edit `.if` files in any plain-text editor, the official **VS Code** and **Zed** extensions add syntax highlighting, indentation, bracket matching, and full `if-lsp` language server support (diagnostics, completions, hover docs, quick fixes, references, rename, and `.iftest` runners) when `if-lsp` or `if-lang` is on `PATH`.
 
 See [Syntax Highlighting]({{< ref "docs/reference/syntax-highlighting.md" >}}) for the editor packages and [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}}) for setup details.
 

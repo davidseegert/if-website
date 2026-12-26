@@ -36,7 +36,8 @@ project/
 │   │   ├── _main.if         # Default starting room (#_main)
 │   │   ├── kitchen.if       # Example room (#kitchen)
 │   │   └── _login.if        # Login room used in multiplayer MUD mode (#_login)
-│   ├── objects/             # Global objects and reusable parent templates
+│   ├── objects/             # Global objects, @_player overrides, and parent templates
+│   │   ├── _player.if       # Optional player object customization ($ _location, $ _name)
 │   │   └── furniture.if
 │   ├── words.if             # Global custom ^ words & ^ _... lifecycle hooks
 │   ├── words/               # Optional extra ^ word and lifecycle hook files
@@ -49,7 +50,7 @@ project/
 │   ├── aliases/             # Optional modular alias files
 │   ├── ignore.if            # Optional filler words for strict command matching
 │   ├── ignore/              # Optional modular ignore word files
-│   ├── config.if            # Engine settings (_start_room, _prompt, messages)
+│   ├── config.if            # Engine settings (_prompt, _tags, messages)
 │   ├── config/              # Optional modular config files
 │   ├── variables.if         # Initial global persistent variables
 │   └── server/              # Optional custom web UI (index.html, CSS, images, audio)
@@ -70,7 +71,7 @@ project/
 
 ## Core Files & Directories Explained
 
-### `data/` (Your Game Folder)
+### Your Game Data Folder
 
 By default, the engine reads your game from `data/`. Pass `-game=mygame` to load a different folder.
 
@@ -78,23 +79,24 @@ By default, the engine reads your game from `data/`. Pass `-game=mygame` to load
 In an **Embedded Release Build** (`-tags embedded`), the game folder is encrypted and baked directly into the executable, so you do not need to distribute `data/` separately. See [CLI & Encryption]({{< ref "docs/deployment/cli.md" >}}).
 {{< /alert >}}
 
-#### `data/rooms/` and `data/rooms/_main.if`
+#### Rooms Folder and Starting Room
 
 Every `.if` file in `data/rooms/` defines one location (`#room_name`).
 
-When a new single-player game starts or resets, the engine begins in **`data/rooms/_main.if`** (`#_main`). You can choose a different starting room in `data/config.if`:
+When a new single-player game starts or resets, the engine begins in **`data/rooms/_main.if`** (`#_main`) — or `#_login` in MUD mode when `data/rooms/_login.if` exists. To choose a different starting room, set `$ _location` on `@ _player` in `data/objects/_player.if`:
 
 ```text
-$ _start_room "#intro"
+@ _player
+    $ _location #intro
 ```
 
 If `data/rooms/_main.if` is missing, the engine handles it as an empty file: the game boots into a blank `#_main` room while global commands, callbacks, and script words remain available.
 
-#### `data/objects/` (and `data/objects.if`)
+#### Objects Folder and File
 
 Stores global objects and parent templates that room objects can inherit from (for example, `@ chair < furniture`). Define `@ _object` in `objects/_object.if` or `objects.if` to give every object an implicit fallback template after its explicit `< parent` chain. See [Objects]({{< ref "docs/reference/objects.md" >}}).
 
-#### `data/commands.if` and `data/commands/`
+#### Global Commands
 
 Defines global commands available in every room—such as `look`, `inventory`, `save`, `load`, or `quit`:
 
@@ -107,7 +109,7 @@ Defines global commands available in every room—such as `look`, `inventory`, `
     : player_inventory_print
 ```
 
-#### `data/aliases.if` and `data/aliases/`
+#### Word Aliases
 
 Groups synonymous words into **paragraphs separated by blank lines**, one word per line. The first word in each group is the canonical word:
 
@@ -121,11 +123,11 @@ n
 
 See [Aliases]({{< ref "docs/reference/aliases.md" >}}) for details.
 
-#### `data/ignore.if` and `data/ignore/`
+#### Ignored Filler Words
 
 Optional lists of filler words (articles, prepositions, polite words) separated by whitespace or newlines (`'` comments allowed). When present, commands reject unconsumed words that are not listed here. See [Commands]({{< ref "docs/reference/commands.md" >}}).
 
-#### `data/variables.if`
+#### Global Variables
 
 Declares starting values for global persistent variables:
 
@@ -134,9 +136,9 @@ $ player_health 100
 $ game_started false
 ```
 
-#### `data/config.if` and `data/config/`
+#### Engine Configuration
 
-Configures built-in engine settings (`_start_room`, `_language`, `_prompt`, `_status`, default system messages, etc.):
+Configures built-in engine settings (`_language`, `_prompt`, `_status`, default system messages, etc.):
 
 ```text
 $ _prompt "> "
@@ -149,24 +151,24 @@ $ _describe_dropped_objects true
 $ _status true
 ```
 
-#### `data/words.if` and `data/words/`
+#### Custom Words and Callbacks
 
 Contains custom reusable scripting words defined with `^ name` (for instance, `^ heal` lets scripts call `: heal`), as well as optional leading-underscore lifecycle hooks (`^ _load`, `^ _status`, `^ _before_input`, `^ _after_input`, `^ _before_output`, `^ _after_output`, `^ _before_look`, `^ _after_look`, and command hooks) that the engine invokes automatically during the game loop. Filenames inside `data/words/` are purely organizational; normal `^` words can also be scoped locally inside rooms and `@ objects`. See [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
 
-#### `data/server/`
+#### Custom Web Server Assets
 
 Overrides the built-in web server frontend (`index.html`, `style.css`, images, and audio files). See [Custom Layouts]({{< ref "docs/reference/layouts.md" >}}) and [Web Customization]({{< ref "docs/deployment/server-customization.md" >}}).
 
 This folder is host-facing only. It is not included in the encrypted story archive created by `if-encrypt`; the web server reads it from disk, and WASM/static builds copy it next to the player files for the browser to load by URL.
 
-### `save/`
+### Save Files Folder
 
 Created and managed automatically by the engine—you never need to create it by hand:
 
 * `save/<game_dir>/_current.if` holds the active game state (`$_room`, object locations, inventory counts, and modified variables) when written on disk in dev/debug mode (`--debug`) or persistent session modes (`--cmd`, `--session`, `--reset`). Normal production CLI play keeps active state in RAM instead.
 * `save/<game_dir>/<slot_name>.if` stores named save slots created with `save`; these always persist to disk (or browser `localStorage` in WASM builds).
 
-### `i18n/`
+### Translations Folder
 
 Contains JSON translation files for engine messages (`en.json`, `de.json`, etc.). Select a language at runtime with `-lang`:
 

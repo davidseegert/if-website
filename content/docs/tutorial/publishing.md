@@ -50,7 +50,7 @@ By building the escape room, you learned the core tools of if-lang:
     You don't have the key.
 ```
 
-### Multiple Branches (`elseif`)
+### Multiple Branches
 
 ```text
 ? = $health 100

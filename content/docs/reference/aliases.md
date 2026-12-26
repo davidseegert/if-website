@@ -20,14 +20,14 @@ keywords:
 
 Every text adventure writer eventually hits the "guess the verb" problem: you write `! take`, and your player tries `grab`, `pick up`, or `fetch`. One person types `look`, another types `l`; one writes `phone`, another writes `cellphone`. **Aliases** fix that in one place by letting you define game-wide synonyms and shorthand abbreviations. Whenever the parser spots an alias in the player's input, it swaps in the canonical (main) word before matching commands or objects, keeping your scripts short while letting players use their own phrasing.
 
-## Global Aliases (`data/aliases.if`)
+## Global Aliases
 
 Global aliases are grouped into **paragraphs separated by a blank line**, with **one word per line**:
 
 * The **first line** of each group is the **canonical word** (the word your `.if` scripts actually use).
 * Every **subsequent line** in that group is treated as an alias for that canonical word.
 
-### Example (`data/aliases.if`)
+### Example Aliases File
 
 ```text
 ' Shortcuts for common actions
@@ -83,7 +83,7 @@ mach _ auf
 
 Quoted `"..."` tokens are never rewritten by phrase or split aliases.
 
-## Local Command Aliases (Stacked `!`)
+## Local Command Aliases
 
 Inside a room or object, you do not need `aliases.if` just to share an action between two verbs—simply stack multiple `!` lines directly above the same indented block:
 

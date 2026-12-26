@@ -20,15 +20,18 @@ keywords:
 
 While you create your own variables (`$gold`, `$has_key`) to remember plot details, the engine keeps track of its own built-in state as well. **Read-only System Variables** (`$_*`) automatically record facts about the player and current scene (such as which room they are standing in, which object is being acted upon, and how many items they carry), so you can read them in conditions and text without tracking duplicates yourself. Alongside them, **Configuration Keys** in `data/config.if` set basic game details like the title, input prompt, language, and standard engine messages.
 
-## Read-Only System Variables (`$_*`)
+## Read-Only System Variables
 
 These variables are maintained automatically by the engine and persisted in `save/<game_dir>/_current.if`:
 
-* **`$_room`**: The current room reference (for example, `#kitchen`). Updated automatically by `: goto`.
+* **`$_room`**: The current room reference (for example, `#kitchen`), derived from the active player object's location. Updated automatically by `: goto` and `: player_set`.
   ```text
   ? = $_room #kitchen
       You smell fresh bread baking.
   ```
+* **`$_player`**: The active player object reference (defaults to `@_player`; updated by `: player_set @actor`). Persisted in save state.
+* **`$_player_name`**: Display name of the active player object (`$_name` on the active player; in MUD mode falls back to the logged-in user's display name when `@_player` has no authored `$_name`, or `""` for uncustomized `@_player` in single-player).
+* **`$_mud_user`**: Canonical lowercase username of the logged-in player in MUD mode (e.g. `"alice"`), or `""` when logged out or outside MUD mode. Matches the username returned by `object_holder`.
 * **`$_object`**: The active object reference inside an object's description, command, guard, or inherited template handler (for example, `@key`). Lets `< parent` and `_object` templates use `player_take $_object`, `player_drop $_object`, `player_has $_object`, `object_hide $_object`, etc. Evaluates to `ERROR` outside an object context.
   ```text
   ' In data/objects/takeable.if
@@ -46,12 +49,12 @@ These variables are maintained automatically by the engine and persisted in `sav
   > ask treasure
   ' The second command is tried against Mara first.
   ```
-* **`$_location`**: Parent pointer of a specific object — where it currently resides: `_inventory`, `#roomname`, `#_hidden`, or another object (`@chest`, or fully-qualified `#hall@chest` for a room-local parent). Always check it with an object prefix such as `@key$_location`, or bare `$_location` inside an object or inherited template (resolves dynamically to the active child object). Declare an object's starting parent with `$ _location @chest` in its definition (on the instance, not a `<` template); state written by `object_move`/`player_take`/`player_drop` overrides the authored default. Scope follows the parent chain transitively and stops at closed containers (`$open false`), so closing a chest hides its contents without touching their state:
+* **`$_location`**: Parent pointer of a specific object — where it currently resides: `#roomname`, `#_hidden`, or another object (`@_player` or another active actor for carried items, `@chest`, or fully-qualified `#hall@chest` for a room-local parent). Always check it with an object prefix such as `@key$_location`, or bare `$_location` inside an object or inherited template (resolves dynamically to the active child object). Declare an object's starting parent with `$ _location @chest` (or `$ _location #intro` inside `objects/_player.if` to choose the starting room) in its definition (on the instance, not a `<` template); state written by `object_move`/`player_take`/`player_drop` overrides the authored default. Scope follows the parent chain transitively and stops at closed containers (`$open false` / `$ _open false`) and other MUD players' inventories:
   ```text
   ? = @key$_location #kitchen
       The key is still lying in the kitchen.
   ```
-* **`$_amount`**: How many copies of an object the player carries in inventory (`@coins$_amount`, or bare `$_amount` inside an object/template). Updated automatically by `player_take`, `player_drop`, and `player_use` (and reset to `0` by `object_move`, `object_hide`, and `object_show`).
+* **`$_amount`**: How many copies of an object are stacked in inventory (`@coins$_amount`, or bare `$_amount` inside an object/template). Updated automatically by `player_take`, `player_drop`, and `player_use` (when `player_use` reaches `0`, the object moves to `#_hidden`; `object_move`, `object_hide`, and `object_show` reset `$_amount` to `0`).
   ```text
   You have @coins$_amount gold coins.
   ```
@@ -63,8 +66,6 @@ These variables are maintained automatically by the engine and persisted in `sav
   * **`$_glulx`**: Glulx compiled target.
   * **`$_php`**: PHP compiled target in single-player mode (in PHP MUD mode `$_mud` is true instead).
   * **`$_mud`**: multiplayer MUD mode (Go MUD server or PHP `--mud` build; `$_go` and `$_php` are false).
-* **`$_player`**: Canonical lowercase username of the logged-in player in MUD mode (e.g. `"alice"`), or `""` when logged out or outside MUD mode. Matches the username returned by `object_holder`.
-* **`$_player_name`**: Original-cased display name of the logged-in player in MUD mode (e.g. `"Alice"`), or `""` when logged out or outside MUD mode.
   ```text
   ? $_z
       This build has no real-time clock.
@@ -82,14 +83,15 @@ These variables are maintained automatically by the engine and persisted in `sav
   ```
   *(Note: The Z-Machine `@aread` instruction lowercases ASCII input at the VM level, whereas Go, C89, ES5 JS, and Glulx preserve input casing.)*
 
-### Example State File (`save/data/_current.if`)
+### Example State File
 
 ```text
 $_room #kitchen
+$_player @_player
 $_focus @mara
-@key$_location _inventory
+@key$_location @_player
 @key$_amount 1
-@coins$_location _inventory
+@coins$_location @_player
 @coins$_amount 25
 ```
 
@@ -97,7 +99,7 @@ $_focus @mara
 **Read-Only Protection:** All variables containing `$_` are protected system variables. Trying to overwrite them with `: set` produces `ERROR: System variable [$_...] is read-only.`
 {{< /alert >}}
 
-## Engine Configuration (`data/config.if`)
+## Engine Configuration
 
 You can customize engine defaults by declaring special `$ _...` keys in `data/config.if` (or `data/config/*.if`):
 
@@ -105,7 +107,6 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | :--- | :--- | :--- |
 | `_id` | 8-char hash fallback | Stable game identifier (sanitized). Used as the browser storage namespace (`if:<id>:...`) and available to scripts as `$_id`. Set `$ _id "my-game"` in `config.if` to keep saves/session data isolated on shared origins. |
 | `_title` | `"New Adventure"` | Game title used by web/config metadata. |
-| `_start_room` | `"#_main"` | Global initial room loaded when starting or resetting. In MUD mode the default is `#_login` only when `_start_room` is unset; if explicitly configured, MUD mode honors the configured room. |
 | `_language` | `"EN"` | Default i18n message language (`EN`, `DE`, etc.). |
 | `_prompt` | `"> "` | Prompt displayed before player input. |
 | `_status` | unset (`false`) | C89 and Go plain-text targets only: set to `true` to run `^ _status` and print its output as a regular line before each prompt. Unset or any value other than `true` skips the callback entirely. Z-Machine, Glulx, and JS always use their native status destinations when `^ _status` is defined. |
@@ -121,12 +122,13 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | `_message_missing_object` | (unset — falls back to `_message_unknown_command`) | Near-miss message when a verb that works on some object is used with no object (`take`). `&_command` = verb. |
 | `_message_ambiguous` | (unset — falls back to `_message_unknown_command`) | Message printed when two or more distinct objects tie for a command. `&_objects` = comma-separated names, `&_command` = matched verb (empty for a bare object name). |
 | `_message_ai_resolved` | (unset — silent) | Optional message printed when AI intent resolution maps player input to a canonical command (`&_command` = resolved `.if` command). |
-| `_shared_drop_on_logout` | `false` | MUD mode only: when `true`, any unique shared `@*` objects held by a player are returned to their authored defaults on logout or session timeout. |
+| `_mud_describe_room_players` | `true` | MUD mode only: when `true`, entering a room automatically lists other online players present in that room. Set to `false` to disable automatic listing and render players yourself with `mud_players_here`. |
+| `_mud_shared_drop_on_logout` | `false` | MUD mode only: when `true`, any unique shared `@*` objects held by a player are returned to their authored defaults on logout or session timeout. |
 | `_tags` | `true` | Enables `<# ... #>` output commands (colour/style presentation, engine tags such as choices, and web/media annotations). Set `false` (or pass `--tags=false`) for clean plain output. |
 | `_describe_room_objects` | `true` | When `true` (the default), every room render (start/reset, `goto`, `look`) prints one blank line followed by descriptions of all visible direct occupants of the current room (same order as `objects_here`). Empty descriptions fall back to the object display name. Set to `false` to disable. |
 | `_describe_dropped_objects` | `false` (scaffold sets `true`) | When `true`, every room render prints one blank line followed by descriptions of direct room occupants whose current parent differs from their authored initial location (`object_moved`). If both describe flags are true, each object prints once. No blank line is printed when nothing is described. |
 
-### Executable Messages (`_message_*`)
+### Executable Messages
 
 The engine itself is **silent** whenever a `_message_*` key is unset or empty — there are no built-in English defaults for these messages. Games opt in by declaring the keys they want, for example in the starter `config.if` created by `./if --new`.
 

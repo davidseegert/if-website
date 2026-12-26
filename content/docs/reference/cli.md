@@ -20,7 +20,7 @@ keywords:
   - help
 ---
 
-# Command Line Interface (`if`)
+# Command Line Interface
 
 The **`if` Command Line Interface** is the main terminal tool you use while building a game. It handles everyday jobs like creating a new project folder, playtesting in the terminal or a browser, checking for typos and broken room links, running automated story tests, and powering editor autocomplete. In development builds, that same `if` binary also includes multiplayer MUD mode, asset encryption, and the native and retro compilers. Once you know a few flags, you can take a story from first draft to release with one tool.
 
@@ -61,15 +61,15 @@ The **`if` Command Line Interface** is the main terminal tool you use while buil
 
 ## Building the Unified Dev Binary
 
-To compile `if` from source:
+To compile `if-lang` from source:
 
 ```bash
-go build -C if-lang -tags dev -o if ./cmd/if
+go build -C if-lang -tags dev -o if-lang ./cmd/if-lang
 ```
 
-This creates `if-lang/if` with all engine modes and `--debug` tooling enabled.
+This creates `if-lang/if-lang` with all engine modes and `--debug` tooling enabled.
 
-## Project Scaffolding (`--new`)
+## Project Scaffolding
 
 Create a clean starter project in one command:
 
@@ -83,7 +83,7 @@ Create a clean starter project in one command:
 
 *(If the target directory already exists, `--new` aborts safely without overwriting anything.)*
 
-## Static Story Linter (`--check`)
+## Static Story Linter
 
 Validate your `.if` files for broken `#room` links, missing `@object` references, unknown Forth words, stack underflows, read-only `$_` writes, or invalid placeholders without launching the game:
 
@@ -94,7 +94,7 @@ Validate your `.if` files for broken `#room` links, missing `@object` references
 
 Exits with code `0` if clean, or `1` if errors are detected.
 
-## Story Tests (`--test`)
+## Story Tests
 
 Run automated `.iftest` scenarios against your game (see [Testing]({{< ref "docs/reference/tests.md" >}})):
 
@@ -106,7 +106,7 @@ Run automated `.iftest` scenarios against your game (see [Testing]({{< ref "docs
 
 Each `TEST` block arranges state with normal `:` script lines, feeds player turns with `INPUT` (or `>`), asserts output with `OUTPUT` (or `<`), and asserts game state with `EXPECT <condition>`. Tests run isolated (fresh engine, in-memory save) and the command exits `1` if any test fails.
 
-## Language Server (`--lsp`)
+## Language Server
 
 Starts the Language Server Protocol server over `stdio` for editor integrations (see [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}})):
 
@@ -116,7 +116,7 @@ Starts the Language Server Protocol server over `stdio` for editor integrations 
 ./if-lsp --game=data
 ```
 
-## Story Compilers (`--zcode`, `--glulx`, `--c`, `--js`)
+## Story Compilers
 
 Compile single-player CLI `.if` stories into portable, standalone targets using only the Go standard library:
 
@@ -139,7 +139,7 @@ Compile single-player CLI `.if` stories into portable, standalone targets using 
   ./if --js -game data -html story.html -bundle
   ```
 
-## Developer Debug Mode (`--debug`)
+## Developer Debug Mode
 
 In `-tags dev` builds, pass `--debug` to enable live inspection and developer shortcuts while playing:
 
@@ -151,7 +151,7 @@ In `-tags dev` builds, pass `--debug` to enable live inspection and developer sh
 
 `--debug` is refused at startup for encrypted (embedded) games — debug the plain `data/` source instead. This stops a shipped dev-capable binary from being turned into a cheat engine with one flag.
 
-### Commands Enabled by `--debug`
+### Commands Enabled in Debug Mode
 
 1. **Inspect or mutate variables:**
    * Type `$health`, `$$score`, or `&counter` to print its value.
@@ -161,7 +161,7 @@ In `-tags dev` builds, pass `--debug` to enable live inspection and developer sh
 4. **Inspect the stack:** Type `_stack` to print the current Forth stack.
 5. **Developer shortcuts:** `_save [slot]`, `_load <slot>`, `_reset`, `_inventory`, `_log`, and `_note`.
 
-## Session Logging (`--log`)
+## Session Logging
 
 In `-tags dev` builds, pass `--log` to record playtest sessions to `log/[<name>_]<timestamp>.log` (next to `data/` and `save/`). Session logging works independently of `--debug`, so playtesters can run the regular game without cheats enabled while still capturing logs across CLI, `--server`, and `--mud-server`:
 
@@ -180,7 +180,7 @@ In `-tags dev` builds, pass `--log` to record playtest sessions to `log/[<name>_
 
 Use `--log-name <name>` to add a filename prefix and `--log-dir <dir>` to override the output directory. When `--debug` is enabled, you can also control logging mid-session with `_log [full|misses|inputs|off] [name]` and insert manual comments with `_note <text>`.
 
-## One-Shot Turns & Named Sessions (`--cmd`, `--session`, `--reset`)
+## One-Shot Turns and Named Sessions
 
 For bots, AI playtesters, scripts, or external frontends, you can run one turn per process invocation without keeping an interactive terminal open:
 

@@ -42,7 +42,7 @@ Because if-lang lets one `.if` story run on everything from modern web browsers 
 
 ## 2. Known Parser & Language Differences
 
-### Stacked `@` Object Definitions (`@altname` / `@object`)
+### Stacked Object Definitions
 
 * **`@object, opt1 opt2`** (comma syntax for optional modifiers/adjectives) is **supported across all targets**.
 * **Stacked `@` lines** (e.g., `@phone` followed on the next line by `@smartphone` above one shared body) are **supported across all targets**: consecutive `@` lines at the same indent form one object whose alternatives each carry their own mandatory/optional word sets. The canonical name (always the first stacked line — put `< parent` there) owns all state (`$_location`/`$_amount`, inventory display, `$_object`), and script references by any alternative name resolve to it. See [Objects]({{< ref "docs/reference/objects.md" >}}).
@@ -54,7 +54,7 @@ Because if-lang lets one `.if` story run on everything from modern web browsers 
 * **Compiled targets (C89, ES5 JavaScript, Z-Machine, Glulx)** resolve built-in words and `words/*.if` statically at compile time and emit compile warnings for unknown words.
 * **Go interpreter** resolves words dynamically during execution.
 
-### System Variable `$_input`
+### System Input Variable
 
 * All targets (Go runtime, `cgen`, `jsgen`, `zcode`, `glulx`) support `$_room`, `$_object`, `$_mud`, `$_input`, `$_name`, `$_room_name`, `$_object_name`, `@obj$_name`, `#room$_name`, `room_name`, `object_name`, `current_room_name`, `current_object_name`, `@obj$_amount`, and `@obj$_location` (conformance case `27_display_names`).
 * Target flags `$_go`, `$_js`, `$_c`, `$_z`, `$_glulx`, `$_php`, and `$_mud` are read-only `"true"`/`"false"` values on every target; exactly one is true (Go single-player reports `$_go`, PHP single-player reports `$_php`, Go or PHP MUD reports `$_mud`, other compiled targets report their own flag).

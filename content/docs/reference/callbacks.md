@@ -41,7 +41,7 @@ Each turn follows this exact sequence:
 8. **`^ _after_known_command`** / **`^ _after_unknown_command`** — Runs immediately after the command or unknown-command message finishes.
 9. **`^ _after_output`** — Runs at the very end of the turn, right before temporary `&` variables are cleared.
 
-## Room Look Callbacks (`^ _before_look` / `^ _after_look`)
+## Room Look Callbacks
 
 These global callbacks wrap every room render ("look" pipeline): initial game start/reset, `goto`, and explicit `look`:
 
@@ -62,7 +62,7 @@ Example: list only objects that were moved/dropped into the current room, using 
             : object_describe $item
 ```
 
-## Status Line Callback (`^ _status`)
+## Status Line Callback
 
 * **`^ _status`**: Optional hook that produces the game's status line. It runs before each input prompt (after `^ _before_input`), and after `_load`/restore/reset flows via the next prompt. Its text goes to the target's status destination instead of the main transcript:
   * **Z-Machine (`.z5`/`.z8`)** — drawn in a 1-line native upper window.
@@ -81,7 +81,7 @@ $ _status true
 
 Presentation tags such as `<# bold #>` work in `^ _status` like anywhere else. Keep the callback to a single readable line that fits the screen, and do not prompt for input, present choices, or call `save`/`load`/`reset`/`quit` inside it — output length and multi-line behavior are left to the author and target (the engine does not truncate or reject them).
 
-## Startup Callback (`^ _load`)
+## Startup Callback
 
 * **`^ _load`**: Runs once when a new game starts, after `reset`, or when loading a saved game. Useful for initializing or refreshing global setup logic.
 

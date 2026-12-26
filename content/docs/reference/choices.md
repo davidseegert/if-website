@@ -17,7 +17,7 @@ keywords:
   - range
 ---
 
-# Multiple Choice Input (`>`)
+# Multiple Choice Input
 
 Parser adventures work well when players explore freely, yet typing commands sometimes gets in the way. During a conversation with a suspect, a tough story choice, or a keypad puzzle, giving players a short list of options keeps things moving instead of making them guess exact phrasing. The **`>`** prefix puts numbered menus straight into any `.if` script and waits until the player picks a valid option (or enters a typed value like a number or character name). Menus work both in the terminal and as clickable buttons in the web player.
 
@@ -49,7 +49,7 @@ Players can select an option by typing any of:
 * The full option text (`1 Nothing`)
 * The option label (`Nothing`, `Run`, `Hide`—case-insensitive)
 
-## Conditional Options, Auto-Numbering (`0`), & Stable Values (`0.<id>`)
+## Conditional Options, Auto-Numbering, and Stable Values
 
 You can hide options dynamically by putting `? <condition>` at the end of the option line. Use key **`0`** instead of `1`, `2`, `3` so the engine numbers only the visible options sequentially (`1, 2, ...`).
 
@@ -78,7 +78,7 @@ To attach a hidden, stable identifier alongside dynamic numbering—useful for `
 * Option conditions are evaluated on a fresh stack (like `?` lines), so keep state in `&`/`$` variables.
 * Running `: break`, `: continue`, or `: return` inside a chosen option propagates out to the enclosing loop, command, or custom word.
 
-## Typed Input Prompts (`> <type$var[:min..max]>`)
+## Typed Input Prompts
 
 `>` also handles direct typed input into a variable using the same `<type$var>` / `<type&var>` placeholder syntax as `!` commands — pausing cleanly between turns with plain-text `$_wait` state in the save file:
 

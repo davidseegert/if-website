@@ -45,7 +45,7 @@ Game code lives in `.if` files, which are read from top to bottom. Any plain lin
 | `&` | **Temporary variable** (in-memory only, resets each turn) | `& roll 0` |
 | `#` | **Room reference** | `#kitchen` |
 
-## Comments (`'`)
+## Comments
 
 Lines starting with an apostrophe followed by a space (`' `) are comments for human readers and are completely ignored by the engine:
 
@@ -77,7 +77,7 @@ Every line indented under `@ chest` belongs to the chest. Every line indented un
 
 By default, every plain text line ends with a line break. You can control spacing with `..` and `\n`:
 
-### Joining Lines with Trailing `..`
+### Joining Lines at the End of a Line
 
 Place `..` at the end of a line to continue onto the next line with a single space instead of a line break:
 
@@ -92,7 +92,7 @@ Displays as:
 Hello World!
 ```
 
-### Joining Lines with Leading `..`
+### Joining Lines at the Start of a Line
 
 You can also start the *next* line with `..` to attach it to the previous line:
 
@@ -107,7 +107,7 @@ Displays as:
 This is a very long sentence that I want to split across two lines in my editor but print on one line.
 ```
 
-### Creating Blank Lines (`\n`)
+### Creating Blank Lines
 
 Add `\n` to the end of a line to insert a single blank line after it:
 
@@ -126,7 +126,7 @@ Second paragraph.
 
 Putting `\n` on a line by itself adds *two* blank lines, because that line already gets its own line ending in addition to the extra break. Use `.. \n` at the end of the preceding line to keep a single blank line with no trailing space.
 
-### Variable Interpolation & Mid-Line `..`
+### Variable Interpolation and Mid-Line Glue
 
 When you write `$var`, `$$var`, `&var`, `#room$var`, or `@obj$var` as a space-separated word inside plain text, the engine replaces it with the variable's value:
 
@@ -148,7 +148,7 @@ You found 15!
 
 Variable names consist of letters, digits, and underscores. A standalone punctuation token such as `&` or `$` (for example in `»A. & C.«` or `$ 5`) is not a variable reference and prints literally.
 
-### Preformatted Lines (`|`)
+### Preformatted Lines
 
 Normally, leading whitespace is *structure*: a text line's indented
 following lines belong to its block and are not printed separately.
@@ -174,7 +174,7 @@ Preformatted blocks preserve whitespace as written. Use the paired
 `<# fixed #>` / `<# /fixed #>` presentation command when you also want
 fixed-pitch/monospace styling on any target that supports it.
 
-### Presentation Tags (`<# ... #>`)
+### Presentation Tags
 
 Single-word presentation commands can be embedded in prose or placed on
 their own line (a standalone style-only line emits no visible newline):
@@ -196,7 +196,7 @@ The door is <# red #>locked<# /red #>.
 
 See [Tags]({{< ref "docs/deployment/tags.md" >}}) for target-by-target rendering details.
 
-## Scripts (`:` vs `;`) and Control Flow
+## Scripts and Control Flow
 
 * Use **`:`** for normal script instructions (`: goto #kitchen`, `: set $gold 10`). Each `:` line clears any leftover values on the stack before running.
 * **`?`**, **`~ <condition>`**, **`%`**, and **`%var`** also evaluate their condition/value expression on a **fresh stack**: any values left on the stack by earlier lines are cleared first. Use `&`/`$` variables to carry state between lines.

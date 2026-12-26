@@ -33,7 +33,7 @@ app/
 - **`ai.if` config:** `IF_AI_CONFIG` env → `./ai.if` (next to executable) → `./ai.if` (working dir) → `~/.config/if/ai.if`
 - **Sidecar binary:** `IF_AI_BIN` env → `_bin` in `ai.if` → `./if-ai` (next to executable) → `if-ai` on `$PATH`
 
-## Host Settings (`ai.if` & Environment)
+## Host Settings and Environment
 
 Inside `ai.if`, keys prefixed with **`_`** are owned by the `if` host (standard across all sidecars). Keys **without `_`** belong to the sidecar and are ignored by `if` and invisible to game scripts.
 
@@ -77,7 +77,7 @@ A sidecar is a **stateless one-shot CLI filter** invoked directly via `argv` (ne
 - `--timeout <ms>`: request deadline in milliseconds. The host kills the process after `timeout + 500 ms`.
 - `--config <path>`: resolved path to `ai.if` (omitted if none was found).
 
-### Request Format (`stdin`)
+### Request Format
 
 The host writes a UTF-8 `.if`-style request (max `256` KiB) and closes `stdin` (`EOF`):
 
@@ -104,7 +104,7 @@ prompt:
 - **Optional fields:** `room:`, `reason:`, `context:`, `prompt:`. Unknown fields must be ignored within protocol `1`.
 - **Catalog entries:** `!cmd` (room/global), `@obj!cmd` (object command), `@obj` (inspect object), optional `# @obj (aliases)` hints. Hidden/unreachable objects, meta/debug commands, and `<password...>` commands are never included.
 
-### Response Format (`stdout`, `stderr`, Exit Code)
+### Response Format
 
 | Exit Code | `stdout` | Host behavior |
 | :--- | :--- | :--- |

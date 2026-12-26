@@ -45,7 +45,7 @@ Both packages understand the shape of an `.if` file, not just isolated symbols. 
 
 *(Plain prose is deliberately left alone: words like `and`, numbers, and `@key` only take on script colors where the engine actually treats them as code.)*
 
-## VS Code Extension (`if-vscode`)
+## VS Code Extension
 
 The VS Code package uses a **TextMate grammar** (`syntaxes/if.tmLanguage.json`) for `.if` files and a companion `.iftest` grammar that adds `TEST`, `INPUT`, `OUTPUT`, and `EXPECT` on top of the regular language. It also adds language configuration for auto-indenting blocks and auto-closing quotes, brackets, and placeholders.
 
@@ -68,7 +68,7 @@ cd if-vscode
 
 Open any `.if` or `.iftest` file and the highlighting, bracket matching, and indentation rules activate automatically.
 
-## Zed Extension (`if-zed`)
+## Zed Extension
 
 The Zed package uses a **Tree-sitter grammar** (`tree-sitter-if`) with highlight, bracket, indent, and outline queries. Tree-sitter understands line-oriented constructs structurally, so it handles the language's indentation-shaped blocks cleanly and recognizes non-ASCII identifiers such as German umlauts alongside English names.
 
@@ -109,7 +109,7 @@ Update the `rev` in `extension.toml` when the generated parser changes.
 | **`.iftest` story tests** | Yes (`TEST`, `INPUT`, `OUTPUT`, `EXPECT`) | Yes (`TEST`, `INPUT`, `OUTPUT`, `EXPECT`) |
 | **Document outline** | Objects, commands, variables, choices | Objects, commands, custom words, variables, tests |
 | **Brackets & indentation** | Quotes, brackets, block auto-indent | Quotes, brackets, `<# ... #>` tags, block indentation |
-| **Language server features** | Optional `if-lsp` (separate install) | Not included (highlighting & editor structure only) |
+| **Language server features** | `if-lsp` / `if-lang --lsp` (separate install) | `if-lsp` / `if-lang --lsp` (separate install) |
 
 Both packages are part of the if-lang ecosystem and track the same language syntax. When a new prefix, placeholder, or authoring construct is added to `.if`, both grammars are updated together and the website's code blocks and playground editor use matching highlighting rules.
 
@@ -117,7 +117,7 @@ Both packages are part of the if-lang ecosystem and track the same language synt
 
 * **Highlighting looks plain?** Make sure the file ends in `.if` or `.iftest` and that your editor is using a theme with distinct token colors (most built-in light and dark themes do).
 * **Colors differ between editors?** Each editor maps the semantic scopes onto its own theme colors—so the hue can change with your theme while the meaning stays the same.
-* **Want live error checking?** Syntax highlighting only colors the text; for stack-underflow warnings, missing-room diagnostics, and autocomplete in VS Code, install `if` or `if-lsp` as described in [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}}).
+* **Want live error checking?** Syntax highlighting only colors the text; for stack-underflow warnings, missing-room diagnostics, quick fixes, and autocomplete in VS Code or Zed, install `if-lsp` or `if-lang` as described in [VS Code Extension & Language Server]({{< ref "docs/reference/vscode-lsp.md" >}}).
 * **Building from source?** The VS Code grammar lives in `if-vscode/syntaxes/`, the website mirror in `if-website/static/grammars/`, and the Zed grammar in `if-zed/tree-sitter-if/`.
 
 ## See Also

@@ -14,7 +14,7 @@ keywords:
   - ai.if
 ---
 
-# `if-ai` Reference Sidecar
+# IF-AI Reference Sidecar
 
 If you want natural-language command matching without writing your own companion program, **`if-ai`** is the ready-to-use sidecar. It is a small, zero-dependency Go binary implementing the [AI Integration]({{< ref "docs/reference/ai-integration.md" >}}) Protocol v1. Placed next to a native `if` host (`if-cli`, `if-server`, `if-mud-server`), it connects to local models or cloud APIs including Ollama, OpenRouter, OpenAI, Anthropic, Replicate, and Jev / Decision endpoints. You configure your provider once in an `ai.if` file outside `data/`, keeping credentials separate from your game files.
 
@@ -42,7 +42,7 @@ if-ai --version
 - `--check`: validates config and credentials without sending an LLM request.
 - `--version`: prints `if-ai` version and supported protocol, then exits `0`.
 
-## `ai.if` Sidecar Options
+## Sidecar Configuration Options
 
 Inside `ai.if`, host keys start with `_` (`_mode`, `_timeout`, `_bin`, `_max_concurrent` — see [AI Integration]({{< ref "docs/reference/ai-integration.md" >}})), while `if-ai` keys omit `_`:
 
@@ -64,7 +64,7 @@ Inside `ai.if`, host keys start with `_` (`_mode`, `_timeout`, `_bin`, `_max_con
 
 ## Provider Configurations
 
-### 1. `openai` — Ollama, llama.cpp, OpenRouter, OpenAI, Groq
+### 1. OpenAI-Compatible APIs (Ollama, llama.cpp, OpenRouter, OpenAI, Groq)
 
 Works with any OpenAI-compatible `/v1/chat/completions` endpoint.
 
@@ -91,7 +91,7 @@ $ reasoning_effort "low"
 $ max_tokens 1024
 ```
 
-### 2. `anthropic` — Claude Messages API
+### 2. Anthropic Claude Messages API
 
 ```text
 $ _mode "fallback"
@@ -103,7 +103,7 @@ $ model "claude-haiku-4-5-20251001"
 $ api_key_env "ANTHROPIC_API_KEY"
 ```
 
-### 3. `replicate` — Replicate Predictions API
+### 3. Replicate Predictions API
 
 Uses `Prefer: wait` with automatic polling fallback within `--timeout`:
 
@@ -116,7 +116,7 @@ $ url "https://api.replicate.com/v1/models/meta/meta-llama-3-8b-instruct/predict
 $ api_key_env "REPLICATE_API_TOKEN"
 ```
 
-### 4. `decisions` — Jev & OpenRouter Decisions API
+### 4. Decisions API (Jev and OpenRouter)
 
 Uses discriminative decision models (`typesafe/jev-1.13`, `google/gemini-decision`, `liquid/d1.2`, etc.) via OpenRouter (`/api/alpha/decisions`) or TypeSafe's official Jev endpoint:
 
@@ -134,7 +134,7 @@ $ min_confidence 0.70
 - **Pass 1 (`choice`, auto-chunked):** splits catalogs larger than 254 entries into batched `choice` questions in a single HTTP request (enriched with `# @obj (aliases)` hints) plus `NONE`, rejecting answers below `min_confidence`. Parameterless commands (`!look`, `@lamp!take`) finish in **1 call**.
 - **Pass 2 (only if placeholders exist):** resolves `<number>`, `<float>`, `<word>`, and `<object>` placeholders via batched `choice` questions over candidate tokens / reachable `@objects` and fills the `.if` template.
 
-## Customizing the System Prompt (`system_prompt`)
+## Customizing the System Prompt
 
 `ai.if` supports multi-line `$ key` blocks—including `|` verbatim lines—so you can tune the system prompt for a specific model right inside `ai.if`:
 

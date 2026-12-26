@@ -19,7 +19,7 @@ keywords:
   - portable
 ---
 
-# Z-Machine Compilation (`.z5` / `.z8`)
+# Z-Machine Compilation
 
 Back in the 1980s, Infocom built a small virtual machine called the **Z-Machine** so classic text adventures like *Zork* could run on almost every home computer of the era. Four decades later, it is still widely supported on modern desktops, phones, web players like Parchment, and vintage hardware. The if-lang **Z-Machine compiler** (`if-zcode` or `if --zcode`) turns your single-player CLI `.if` story directly into standard **`.z5` or `.z8` story files** with no Inform 6 or ZILF setup required, ready to play in interpreters like **Frotz**, **`dfrotz`**, **Gargoyle**, and **Spatterlight**.
 
@@ -45,7 +45,7 @@ Back in the 1980s, Infocom built a small virtual machine called the **Z-Machine*
 | `-version <mode>` | `auto` | Target Z-machine version: `auto`, `5`, or `8` (also infers `8` when `-out` ends in `.z8`). |
 | `-tags <true\|false>` | from `$ _tags` (default `true`) | Compile `<# ... #>` presentation tags to native Z-machine style/colour opcodes; `false` strips them at compile time. |
 
-## 2. Target Versions (`v5` vs `v8`)
+## 2. Target Versions (v5 vs v8)
 
 | Version | Max Story Size | Max Dynamic + Static RAM | When to Use |
 | :--- | :--- | :--- | :--- |

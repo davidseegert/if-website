@@ -30,29 +30,29 @@ What you need while writing a game is different from what you want when handing 
 | `dev` | Enables developer builds containing `--debug` mode (developer input commands, variable inspection) and `--log` session logging. | **Disabled** (Production mode: all debug tools, `--debug`, and `--log` flags are stripped from the binary). |
 | `embedded` | Compiles your encrypted `assets.blob` archive directly into the binary via `go:embed`. | **Disabled** (Filesystem mode: the engine reads `.if` files from disk). |
 
-## 1. Dev Build (`-tags dev`) & `--debug` Flag
+## 1. Dev Build and Debug Flag
 
 When developing your game or writing tests, compile with the `dev` tag.
 
-### Unified `if` Dev Binary
+### Unified Dev Binary
 
-You can build the unified `if` binary containing all engine modes:
+You can build the unified `if-lang` binary containing all engine modes:
 
 ```bash
-go build -C if-lang -tags dev -o if ./cmd/if
+go build -C if-lang -tags dev -o if-lang ./cmd/if-lang
 ```
 
-### Running with `--debug`
+### Running in Debug Mode
 
 In dev builds, pass `--debug` (or `-debug`) at runtime to activate live debug tools:
 
 ```bash
-./if-lang/if --debug
-./if-lang/if --server --debug
-./if-lang/if --mud-server --debug
+./if-lang/if-lang --debug
+./if-lang/if-lang --server --debug
+./if-lang/if-lang --mud-server --debug
 ```
 
-### What `--debug` Enables
+### What Debug Mode Enables
 
 * **Disk-backed active state:** Writes the active session state to `save/<game>/_current.if` on disk for inspection. Without `--debug`, the CLI keeps active state in RAM and only explicit `save`/`load` slots persist to disk (unless using `--cmd`, `--session`, or `--reset`).
 * **Live Variable Mutation & Inspection:**
@@ -63,7 +63,7 @@ In dev builds, pass `--debug` (or `-debug`) at runtime to activate live debug to
 * **Interactive Stack Inspection:** Type `_stack` to view the current Forth stack contents (`STACK: [item1 item2].`).
 * **Developer Input Commands:** Registers `_save [slot]`, `_load <slot>`, `_reset`, `_inventory`, `_stack`, `_log`, and `_note`.
 
-### Session Logging (`--log`)
+### Session Logging
 
 In dev builds, `--log [full|misses|inputs]` (with optional `--log-name <name>` and `--log-dir <dir>`) writes per-session playtest logs to `log/[<name>_]<timestamp>.log`. It works independently of `--debug`, so you can log regular playtests without enabling cheat commands.
 
@@ -73,29 +73,29 @@ When you omit `-tags dev`, standalone production binaries (`if-cli`, `if-server`
 
 Even in a dev build that combines `dev` with `embedded`, `--debug` is refused at startup for encrypted games — a soft measure against turning a shipped binary into a cheat engine with one flag. Debug the plain `data/` source with a filesystem dev build instead, and use the `dev` + `embedded` combination (without `--debug`) to test the exact shipped form.
 
-### Standalone Compiler & Tooling Binaries (`if-lsp`, `if-zcode`, `if-glulx`, `if-c`, `if-js`)
+### Standalone Compiler and Tooling Binaries
 
-* **Language Server (`if-lsp`)**: For editor integration (`if-vscode`), build a dedicated `if-lsp` binary (`go build -C if-lang -ldflags="-s -w" -o if-lsp ./cmd/if-lsp`) containing only the static indexer and LSP server, and put it on `PATH` (or point `if.languageServer.path` at it). The VS Code extension does not bundle `if-lsp`.
+* **Language Server (`if-lsp`)**: For editor integration (`if-vscode` and `if-zed`), build a dedicated `if-lsp` binary (`go build -C if-lang -ldflags="-s -w" -o if-lsp ./cmd/if-lsp`) containing only the static indexer and LSP server, and put it on `PATH`. Neither extension bundles `if-lsp`.
 * **Z-Machine Compiler (`if-zcode`)**: `go build -C if-lang -o if-zcode ./cmd/if-zcode`
 * **Glulx Compiler (`if-glulx`)**: `go build -C if-lang -o if-glulx ./cmd/if-glulx`
 * **ANSI C89 Transpiler (`if-c`)**: `go build -C if-lang -o if-c ./cmd/if-c`
 * **ES5 JavaScript Compiler (`if-js`)**: `go build -C if-lang -o if-js ./cmd/if-js`
 
-## 2. Project Scaffolding (`--new`)
+## 2. Project Scaffolding
 
-The unified `if` binary includes a built-in project generator:
+The unified `if-lang` binary includes a built-in project generator:
 
 ```bash
 # Scaffold a new game project in 'myadventure'
-./if-lang/if --new myadventure
+./if-lang/if-lang --new myadventure
 
 # Scaffold into the default 'data' folder
-./if-lang/if --new
+./if-lang/if-lang --new
 ```
 
 If the destination folder already exists, the engine safely aborts with an error.
 
-## 3. Embedded Mode (`-tags embedded`)
+## 3. Embedded Mode
 
 For distribution, bundle your game into a single standalone executable using asset encryption:
 
@@ -118,7 +118,7 @@ Combine multiple build tags with spaces inside `-tags`:
 ### Development with Embedded Assets
 
 ```bash
-go build -C if-lang -tags "embedded dev" -o if ./cmd/if
+go build -C if-lang -tags "embedded dev" -o if-lang ./cmd/if-lang
 ```
 
 ### Clean Production Release

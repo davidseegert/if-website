@@ -15,7 +15,7 @@ keywords:
   - flock
 ---
 
-# PHP Web & MUD Backend (`.php`)
+# PHP Web and MUD Backend
 
 To host a story or a multiplayer **MUD** on regular web space (the same kind of PHP web hosting used for WordPress or personal sites, where you upload files via FTP or a control panel), use the **PHP compiler** (`if-php` or `if --php`). It builds a self-contained `game.php` and a matching `index.html`. Upload both files, make sure PHP can write to `save/`, and the game is live.
 

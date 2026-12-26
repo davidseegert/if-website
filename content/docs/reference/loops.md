@@ -20,7 +20,7 @@ keywords:
 
 Sometimes a scene needs to repeat the same steps several times: counting down a fuse, rolling three dice, printing every item in a backpack, or checking a list of clues. **Loops** let you write those steps once instead of copying and pasting lines over and over. Using the **`%`** prefix, if-lang offers two simple kinds: **While Loops** (`% <condition>`) that keep running as long as a condition stays true, and **Iterator Loops** (`%var <values>`) that step through a list of values one item at a time.
 
-## While Loops (`%`)
+## While Loops
 
 A `%` loop repeats its indented block as long as `<condition>` evaluates to the boolean `true`. The condition is evaluated on a **fresh stack** before every check—leftover stack values are cleared—so keep loop state in `&`/`$` variables.
 
@@ -49,7 +49,7 @@ You can also use a boolean variable directly:
 
 *(Just like `?`, `%` requires a `true` or `false` boolean—never a bare number—and make sure your loop body updates the condition so it doesn't loop forever!)*
 
-## Iterator Loops (`%variable`)
+## Iterator Loops
 
 An iterator loop (`%name`) evaluates the values after `%name` on a **fresh stack** (clearing any leftover stack values), then runs once for each resulting value, binding that value to `$name` inside the loop body.
 
@@ -71,7 +71,7 @@ I like orange
 Inside the loop, `$fruit` shadows any outer variable named `$fruit`. Once the loop ends, the outer variable is untouched.
 {{< /alert >}}
 
-### Numeric Ranges (`..`)
+### Numeric Ranges
 
 Use `start..end` to generate an integer sequence automatically (counting either up or down):
 
@@ -112,7 +112,7 @@ Loops can be nested inside other loops or `?` conditionals by increasing indenta
 2 - B
 ```
 
-## Early Loop & Script Control (`break`, `continue`, `return`)
+## Early Loop and Script Control
 
 * **`: break`**: Immediately exits the innermost loop (`%` or `%var`).
 * **`: continue`**: Skips the rest of the current iteration and jumps to the next check/item.

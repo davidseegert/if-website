@@ -19,7 +19,7 @@ keywords:
   - web player
 ---
 
-# ES5 JavaScript Compiler (`.js`)
+# ES5 JavaScript Compiler
 
 Sometimes you want your game to run in a browser or inside another app without setting up a server or shipping a WebAssembly file. The **ES5 JavaScript compiler** (`if-js` or `if --js`) turns your `.if` story into a single, small, dependency-free **ES5** JavaScript file wrapped in a **UMD** (*Universal Module Definition*) header. It works even from local `file://` HTML pages offline, drops easily into an existing website or Node.js script, and connects to embedded runtimes through a minimal host interface for input, output, and saves. That means the same `game.js` runs in:
 
@@ -53,7 +53,7 @@ Sometimes you want your game to run in a browser or inside another app without s
 | `-bundle` | `false` | Inline `game.js` directly inside the `-html` file as a single-file web build. |
 | `-tags <true\|false>` | from `$ _tags` (default `true`) | Keep all `<# ... #>` output tags (for browser shell) or strip them at compile time (`false`). |
 
-## 2. Browser Usage (`localStorage` + Multimedia)
+## 2. Browser Usage and Multimedia
 
 When `-html` is specified, `if-js` pairs `game.js` with the same unified `if.js` browser shell used by the [Web Server]({{< ref "docs/deployment/server.md" >}}) and [WebAssembly (WASM)]({{< ref "docs/deployment/wasm.md" >}}) targets:
 

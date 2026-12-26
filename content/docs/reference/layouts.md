@@ -31,7 +31,7 @@ When the web server receives a request (such as `/`, `/style.css`, or `/logo.svg
 
 If a matching file exists inside `<GameDir>/server/`, the server serves your custom file instead of the built-in default.
 
-## Example: Custom `index.html`
+## Example Custom Web Page
 
 1. Inside your game folder (e.g., `data/`), create a `server/` folder: `data/server/`.
 2. Add your own `index.html` (plus any CSS, images, or audio files) inside `data/server/`.

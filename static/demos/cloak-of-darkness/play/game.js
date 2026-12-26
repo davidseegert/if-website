@@ -13,7 +13,7 @@
   : this, function () {
     'use strict';
 
-    var DATA = {"id":"cloak-of-darkness","language":"EN","startRoomId":1,"roomCanonId":44,"implicitParentId":-1,"hasEmptyCfg":true,"hasIgnore":false,"describeRoomObjects":false,"describeDroppedObjects":false,"cfg":{"prompt":"\u003e "},"msgFns":{"_message_contents_empty":8,"_message_current_room":9,"_message_inventory_empty":7,"_message_inventory_header":11,"_message_unknown_command":10},"tempSlotCmd":0,"tempSlotObj":1,"tempSlotObjs":2,"persistCount":21,"persistRoom":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,3,3,4,0,0],"persistObj":[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,0,3,0,0,0],"persistName":[2,3,4,5,6,7,8,9,10,11,12,13,14,15,15,15,15,15,15,16,17],"persistInit":[{"s":0,"t":3,"v":"cloak-of-darkness"},{"s":1,"t":3,"v":"EN"},{"s":2,"t":3,"v":"~on_unknown"},{"s":3,"t":3,"v":"You are carrying:"},{"s":4,"t":3,"v":"Cloak of Darkness"},{"s":5,"t":3,"v":"#_main"},{"s":6,"t":3,"v":"\u003e "},{"s":7,"t":3},{"s":8,"t":3,"v":"You are carrying nothing."},{"s":9,"t":3,"v":"Nothing else inside."},{"s":10,"t":3,"v":"ROOM: $_room_name .. ."},{"s":11,"t":1},{"s":12,"t":1},{"s":13,"t":3,"v":"black velvet cloak"},{"s":14,"t":3,"v":"Foyer Bar"},{"s":15,"t":3,"v":"scrawled message"},{"s":16,"t":3,"v":"Cloakroom"},{"s":17,"t":3,"v":"small brass hook"},{"s":18,"t":3,"v":"Foyer of the Opera House"}],"objVarRefs":[],"tempCount":5,"varNameCount":20,"words":["","cloak","hook","message","look","l","examine","x","ex","inspect","read","take","get","grab","drop","discard","release","inventory","i","inv","wear","don","remove","doff","hang","put","north","n","south","s","east","e","west","w","quit","q","black","velvet","small","brass","scrawled","at","pick","up","room","down","on","peg","help","save","load","reset","sawdust","floor"],"wordCanon":[0,1,2,3,4,4,6,6,6,6,6,11,11,11,14,14,14,17,17,17,20,20,22,22,24,24,26,26,28,28,30,30,32,32,34,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53],"wordIgnore":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"wordIsObjCmd":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"phraseAliases":[{"pat":[36,37,1],"canon":[1]},{"pat":[38,39,2],"canon":[2]},{"pat":[37,1],"canon":[1]},{"pat":[36,1],"canon":[1]},{"pat":[39,2],"canon":[2]},{"pat":[40,3],"canon":[3]},{"pat":[4,41],"canon":[6]},{"pat":[42,43],"canon":[11]}],"splitAliases":[],"wordIdList":[1,3,52,53,2,47],"objStateRoom":[0,2,3],"objStateName":[1,2,3],"objStateDisp":["cloak","message","hook"],"objStateLabel":["black velvet cloak","scrawled message","small brass hook"],"objStateInit":[0,0,0],"objStateSort":[0,1,2],"varOpenId":0,"varSysOpenId":1,"roomObjList":[1,2,3,4,5],"patterns":[[0,26],[0,28],[0,30],[0,32],[0,43],[0,45],[0,30],[0,24],[0,1],[0,46],[0,2],[0,24],[0,1],[0,46],[0,47],[0,24],[0,1],[0,46],[0,2],[0,43],[0,24],[0,1],[0,46],[0,47],[0,43],[0,24],[0,1],[0,24],[0,1],[0,43],[0,24],[0,1],[0,46],[4,18],[0,24],[0,1],[0,46],[4,18],[0,43],[0,24],[3,19],[0,46],[4,18],[0,24],[3,19],[0,46],[4,18],[0,43],[0,24],[3,19],[0,24],[3,19],[0,43],[0,26],[0,28],[0,32],[0,4],[0,17],[0,6],[3,16],[0,11],[3,16],[0,14],[3,16],[0,20],[3,16],[0,22],[3,16],[0,48],[0,49],[1,17],[0,49],[0,50],[1,17],[0,51],[0,34]],"cmds":[[0,1,-1,16,2,0],[1,1,-1,17,2,0],[2,1,-1,17,2,0],[3,1,-1,17,2,0],[4,1,-1,17,2,0],[5,1,-1,17,2,0],[15,5,-1,21,3,0],[20,5,-1,21,3,0],[34,5,-1,22,3,0],[43,5,-1,23,3,0],[7,4,-1,21,3,0],[11,4,-1,21,3,0],[30,4,-1,22,3,0],[39,4,-1,23,3,0],[27,3,-1,21,3,0],[50,3,-1,24,3,0],[25,2,-1,21,3,0],[48,2,-1,24,3,0],[6,1,-1,20,3,0],[53,1,-1,26,4,0],[54,1,-1,27,4,0],[55,1,-1,28,4,0],[58,2,-1,31,0,0],[60,2,-1,32,0,0],[62,2,-1,33,0,0],[64,2,-1,34,0,0],[66,2,-1,35,0,0],[69,2,-1,37,0,0],[72,2,-1,39,0,0],[56,1,-1,29,0,0],[57,1,-1,30,0,0],[68,1,-1,36,0,0],[71,1,-1,38,0,0],[74,1,-1,40,0,0],[75,1,-1,41,0,0]],"globalCmdStart":22,"globalCmdCount":13,"objs":[[1,1,0,12,-1,-1,0,1,1,0,0,0,0],[2,3,1,15,-1,-1,1,1,2,0,0,0,2],[2,3,1,15,-1,-1,2,1,3,0,0,0,2],[2,3,1,15,-1,-1,3,1,4,0,0,0,2],[3,2,2,19,-1,-1,4,1,5,0,6,0,3],[3,2,2,19,-1,-1,5,1,6,0,6,0,3]],"rooms":[{"name":"","nameRef":"","label":"","enterFn":-1,"exitFn":-1,"descFn":-1,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"_main","nameRef":"#_main","label":" main","enterFn":-1,"exitFn":-1,"descFn":13,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"bar","nameRef":"#bar","label":"Foyer Bar","enterFn":-1,"exitFn":-1,"descFn":14,"objStart":0,"objCount":3,"cmdStart":0,"cmdCount":6},{"name":"cloakroom","nameRef":"#cloakroom","label":"Cloakroom","enterFn":-1,"exitFn":-1,"descFn":18,"objStart":3,"objCount":2,"cmdStart":6,"cmdCount":13},{"name":"foyer","nameRef":"#foyer","label":"Foyer of the Opera House","enterFn":-1,"exitFn":-1,"descFn":25,"objStart":5,"objCount":0,"cmdStart":19,"cmdCount":3}],"choices":[],"callbacks":{"_load":6},"wordParams":[],"wordDispatches":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0],[1,0,0,0,2,0,0,0,0],[2,0,0,0,3,0,0,0,0],[3,0,0,0,4,0,0,0,0],[4,0,0,0,5,0,0,0,0],[5,0,0,0,6,0,0,0,0]],"funcs":[[[6,5,0,1,"@cloak"],[9,"player_has"],[6,3,0,0,"#bar"],[7,9,65536],[9,"="],[9,"and"]],[[5],[6,1,1,0,""],[7,8,13],[9,"+"],[7,8,13],[9,"set"],[0],[1,"In the dark? You could easily disturb something!"],[4,false]],[[5],[22,1],[11,6],[5],[22,2],[10,9],[0],[1,"You can't do that here."],[4,false]],[[0],[1,"A handsome cloak, of velvet trimmed with satin, and slightly "],[4,true],[0],[1,"splattered with raindrops. Its blackness is so deep that it "],[4,true],[0],[1,"almost seems to suck light from the room."],[4,false]],[[5],[6,5,0,3,"@hook"],[6,5,0,1,"@cloak"],[9,"object_inside"],[11,9],[0],[1,"It's just a small brass hook, with a cloak hanging on it."],[4,false],[10,12],[0],[1,"It's just a small brass hook, screwed to the wall."],[4,false]],[[5],[6,1,2,0,""],[7,8,13],[9,"\u003c"],[11,12],[0],[1,"The message, neatly marked in the sawdust, reads..."],[4,false],[0],[1,"You have won"],[4,false],[10,21],[0],[1,"The message has been carelessly trampled, making it difficult to read."],[4,false],[0],[1,"You can just distinguish the words..."],[4,false],[0],[1,"You have lost"],[4,false],[5],[9,"quit"]],[[5],[6,1,0,0,""],[7,8,14],[9,"="],[11,12],[5],[6,5,0,1,"@cloak"],[9,"player_take"],[5],[6,1,1,0,""],[7,8,14],[9,"set"]],[[0],[1,"You are carrying nothing."],[4,false]],[[0],[1,"Nothing else inside."],[4,false]],[[0],[1,"ROOM: "],[7,9,589824],[3],[1,"."],[4,false]],[[5],[22,1],[11,6],[5],[22,2],[10,9],[0],[1,"You can't do that here."],[4,false]],[[0],[1,"You are carrying:"],[4,false]],[[5],[22,4]],[[0],[1,"Hurrying through the rainswept November night, you're glad to see "],[4,true],[0],[1,"the bright lights of the Opera House. It's surprising that there "],[4,true],[0],[1,"aren't more people about but, hey, what do you expect in a cheap "],[4,true],[0],[1,"demo game...?"],[4,false],[0],[2,1],[4,false],[5],[6,4,0,4,"#foyer"],[9,"goto"]],[[5],[6,5,0,1,"@cloak"],[9,"player_has"],[11,8],[0],[1,"It is pitch dark, and you can't see a thing."],[4,false],[10,17],[0],[1,"The bar, much rougher than you'd have guessed after the opulence "],[4,true],[0],[1,"of the foyer to the north, is completely empty. There seems to be "],[4,true],[0],[1,"some sort of message scrawled in the sawdust on the floor."],[4,false]],[[5],[22,6]],[[5],[6,4,0,4,"#foyer"],[9,"goto"]],[[5],[6,5,0,1,"@cloak"],[9,"player_has"],[11,14],[5],[6,1,2,0,""],[7,8,13],[9,"+"],[7,8,13],[9,"set"],[0],[1,"Blundering around in the dark isn't a good idea!"],[4,false],[10,17],[0],[1,"You can't go that way."],[4,false]],[[0],[1,"The walls of this small room were clearly once lined with hooks, "],[4,true],[0],[1,"though now only one remains. The exit is a door to the east."],[4,false]],[[5],[22,5]],[[5],[6,4,0,4,"#foyer"],[9,"goto"]],[[5],[6,5,0,1,"@cloak"],[9,"player_has"],[9,"not"],[11,9],[0],[1,"The cloak is not in your hands."],[4,false],[10,16],[5],[6,5,0,3,"@hook"],[6,5,0,1,"@cloak"],[9,"object_move"],[0],[1,"You hang the black velvet cloak on the small brass hook."],[4,false]],[[0],[1,"You can only hang the cloak on the small brass hook."],[4,false]],[[0],[1,"You can only hang the velvet cloak on the hook."],[4,false]],[[0],[1,"You can only hang the velvet cloak on the hook."],[4,false]],[[0],[1,"You are standing in a spacious hall, splendidly decorated in red and gold, "],[4,true],[0],[1,"with glittering chandeliers overhead. The entrance from the street is to "],[4,true],[0],[1,"the north, and there are doorways south and west."],[4,false]],[[0],[1,"You've only just arrived, and besides, the weather outside seems "],[4,true],[0],[1,"to be getting worse."],[4,false]],[[5],[6,4,0,2,"#bar"],[9,"goto"]],[[5],[6,4,0,3,"#cloakroom"],[9,"goto"]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[9,"look"]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,1,"@cloak"],[9,"player_has"],[11,15],[0],[1,"You are wearing a black velvet cloak."],[4,false],[10,18],[0],[1,"You are carrying nothing."],[4,false]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,1,"@cloak"],[7,8,16],[9,"="],[11,15],[5],[22,4],[10,34],[5],[6,5,0,3,"@hook"],[7,8,16],[9,"="],[11,23],[5],[22,5],[10,34],[5],[6,5,0,2,"@message"],[7,8,16],[9,"="],[11,31],[5],[22,6],[10,34],[0],[1,"You see nothing special about that."],[4,false]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,1,"@cloak"],[7,8,16],[9,"="],[11,27],[5],[6,5,0,1,"@cloak"],[9,"player_has"],[11,20],[0],[1,"You are already wearing the black velvet cloak."],[4,false],[10,26],[5],[6,5,0,1,"@cloak"],[9,"player_take"],[0],[1,"You take the black velvet cloak."],[4,false],[10,48],[5],[6,5,0,3,"@hook"],[7,8,16],[9,"="],[11,36],[0],[1,"The small brass hook is fixed to the wall."],[4,false],[10,48],[5],[6,5,0,2,"@message"],[7,8,16],[9,"="],[11,45],[0],[1,"The message is scratched into the sawdust; you can't carry it."],[4,false],[10,48],[0],[1,"You can't take that."],[4,false]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,1,"@cloak"],[7,8,16],[9,"="],[11,37],[5],[6,5,0,1,"@cloak"],[9,"player_has"],[9,"not"],[11,21],[0],[1,"You are not carrying the cloak."],[4,false],[10,36],[5],[6,3,0,0,"#cloakroom"],[7,9,65536],[9,"="],[11,33],[5],[6,5,0,1,"@cloak"],[9,"player_drop"],[0],[1,"You drop the black velvet cloak on the cloakroom floor."],[4,false],[10,36],[0],[1,"This isn't the best place to leave a smart cloak lying around."],[4,false],[10,40],[0],[1,"You can't drop that."],[4,false]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,1,"@cloak"],[7,8,16],[9,"="],[11,24],[5],[6,5,0,1,"@cloak"],[9,"player_has"],[11,20],[0],[1,"You are already wearing the black velvet cloak."],[4,false],[10,23],[0],[1,"You are not carrying the cloak."],[4,false],[10,27],[0],[1,"You can't wear that."],[4,false]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,1,"@cloak"],[7,8,16],[9,"="],[11,37],[5],[6,5,0,1,"@cloak"],[9,"player_has"],[9,"not"],[11,21],[0],[1,"You are not wearing the cloak."],[4,false],[10,36],[5],[6,3,0,0,"#cloakroom"],[7,9,65536],[9,"="],[11,33],[5],[6,5,0,1,"@cloak"],[9,"player_drop"],[0],[1,"You take off the black velvet cloak and lay it on the cloakroom floor."],[4,false],[10,36],[0],[1,"This isn't the best place to leave a smart cloak lying around."],[4,false],[10,40],[0],[1,"You can't remove that."],[4,false]],[[0],[1,"Cloak of Darkness - Roger Firth's canonical Interactive Fiction demo."],[4,false],[0],[2,1],[4,false],[0],[1,"Try LOOK, EXAMINE \u003cthing\u003e, INVENTORY, TAKE, DROP, HANG CLOAK ON HOOK,"],[4,false],[0],[1,"PUT CLOAK ON HOOK, WEAR, REMOVE, NORTH, SOUTH, EAST, WEST, SAVE,"],[4,false],[0],[1,"LOAD \u003cslot\u003e, RESET, QUIT."],[4,false],[0],[2,1],[4,false],[0],[1,"Objective: hang up your cloak, then find what the bar is hiding."],[4,false]],[[5],[7,8,17],[9,"save"],[0],[1,"Game saved to slot: "],[7,8,17],[3],[4,false]],[[5],[9,"save"],[0],[1,"Game saved."],[4,false]],[[5],[7,8,17],[9,"load"]],[[5],[9,"reset"]],[[5],[9,"quit"]]]};
+    var DATA = {"id":"cloak-of-darkness","language":"EN","startRoomId":1,"playerStateId":0,"roomCanonId":44,"implicitParentId":-1,"hasEmptyCfg":true,"hasIgnore":false,"describeRoomObjects":true,"describeDroppedObjects":false,"cfg":{"prompt":"\u003e "},"msgFns":{"_message_contents_empty":9,"_message_current_room":7,"_message_inventory_empty":11,"_message_inventory_header":8,"_message_unknown_command":10},"tempSlotCmd":0,"tempSlotObj":1,"tempSlotObjs":2,"persistCount":31,"persistRoom":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,3,3,4],"persistObj":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,3,0,4,0],"persistName":[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,27,27,27,27,27],"persistInit":[{"s":0,"t":3,"v":"EN"},{"s":1,"t":3,"v":"\u003e "},{"s":2,"t":3,"v":"true"},{"s":3,"t":3,"v":"false"},{"s":4,"t":3,"v":"true"},{"s":5,"t":3,"v":"false"},{"s":6,"t":3,"v":"true"},{"s":7,"t":3,"v":"false"},{"s":8,"t":3,"v":"off"},{"s":9,"t":3,"v":"~on_unknown"},{"s":10,"t":3},{"s":11,"t":3,"v":"You are carrying nothing."},{"s":12,"t":3,"v":"You are carrying:"},{"s":13,"t":3,"v":"Nothing else inside."},{"s":14,"t":3,"v":"ROOM: $_room_name .. ."},{"s":15,"t":3},{"s":16,"t":3},{"s":17,"t":3},{"s":18,"t":3},{"s":19,"t":3},{"s":20,"t":3},{"s":21,"t":1},{"s":22,"t":1},{"s":23,"t":3,"v":"cloak-of-darkness"},{"s":24,"t":3,"v":"Cloak of Darkness"},{"s":25,"t":3,"v":"black velvet cloak"},{"s":26,"t":3,"v":"Foyer Bar"},{"s":27,"t":3,"v":"scrawled message"},{"s":28,"t":3,"v":"Cloakroom"},{"s":29,"t":3,"v":"small brass hook"},{"s":30,"t":3,"v":"Foyer of the Opera House"}],"objVarRefs":[],"tempCount":5,"varNameCount":32,"words":["","cloak","hook","message","look","l","examine","x","ex","inspect","read","take","get","grab","drop","discard","release","inventory","i","inv","wear","don","remove","doff","hang","put","north","n","south","s","east","e","west","w","quit","q","black","velvet","small","brass","scrawled","at","pick","up","room","_player","player","down","on","peg","help","save","load","reset","sawdust","floor"],"wordCanon":[0,1,2,3,4,4,6,6,6,6,6,11,11,11,14,14,14,17,17,17,20,20,22,22,24,24,26,26,28,28,30,30,32,32,34,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55],"wordIgnore":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"wordIsObjCmd":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"phraseAliases":[{"pat":[36,37,1],"canon":[1]},{"pat":[38,39,2],"canon":[2]},{"pat":[37,1],"canon":[1]},{"pat":[36,1],"canon":[1]},{"pat":[39,2],"canon":[2]},{"pat":[40,3],"canon":[3]},{"pat":[4,41],"canon":[6]},{"pat":[42,43],"canon":[11]}],"splitAliases":[],"wordIdList":[1,3,54,55,2,49],"objStateRoom":[0,0,2,3],"objStateName":[1,2,3,4],"objStateDisp":["_player","cloak","message","hook"],"objStateLabel":["","black velvet cloak","scrawled message","small brass hook"],"objStateInit":[1,0,0,0],"objStateSort":[0,1,2,3],"varOpenId":0,"varSysOpenId":1,"roomObjList":[2,3,4,5,6],"patterns":[[0,26],[0,28],[0,30],[0,32],[0,43],[0,47],[0,30],[0,24],[0,1],[0,48],[0,2],[0,24],[0,1],[0,48],[0,49],[0,24],[0,1],[0,48],[0,2],[0,43],[0,24],[0,1],[0,48],[0,49],[0,43],[0,24],[0,1],[0,24],[0,1],[0,43],[0,24],[0,1],[0,48],[4,30],[0,24],[0,1],[0,48],[4,30],[0,43],[0,24],[3,31],[0,48],[4,30],[0,24],[3,31],[0,48],[4,30],[0,43],[0,24],[3,31],[0,24],[3,31],[0,43],[0,26],[0,28],[0,32],[0,4],[0,17],[0,6],[3,28],[0,11],[3,28],[0,14],[3,28],[0,20],[3,28],[0,22],[3,28],[0,50],[0,51],[1,29],[0,51],[0,52],[1,29],[0,53],[0,34]],"cmds":[[0,1,-1,16,2,0],[1,1,-1,17,2,0],[2,1,-1,17,2,0],[3,1,-1,17,2,0],[4,1,-1,17,2,0],[5,1,-1,17,2,0],[15,5,-1,21,3,0],[20,5,-1,21,3,0],[34,5,-1,22,3,0],[43,5,-1,23,3,0],[7,4,-1,21,3,0],[11,4,-1,21,3,0],[30,4,-1,22,3,0],[39,4,-1,23,3,0],[27,3,-1,21,3,0],[50,3,-1,24,3,0],[25,2,-1,21,3,0],[48,2,-1,24,3,0],[6,1,-1,20,3,0],[53,1,-1,26,4,0],[54,1,-1,27,4,0],[55,1,-1,28,4,0],[58,2,-1,31,0,0],[60,2,-1,32,0,0],[62,2,-1,33,0,0],[64,2,-1,34,0,0],[66,2,-1,35,0,0],[69,2,-1,37,0,0],[72,2,-1,39,0,0],[56,1,-1,29,0,0],[57,1,-1,30,0,0],[68,1,-1,36,0,0],[71,1,-1,38,0,0],[74,1,-1,40,0,0],[75,1,-1,41,0,0]],"globalCmdStart":22,"globalCmdCount":13,"objs":[[1,0,0,-1,-1,-1,0,0,0,0,0,0,0],[2,1,1,12,-1,-1,0,1,1,0,0,0,0],[3,3,2,15,-1,-1,1,1,2,0,0,0,2],[3,3,2,15,-1,-1,2,1,3,0,0,0,2],[3,3,2,15,-1,-1,3,1,4,0,0,0,2],[4,2,3,19,-1,-1,4,1,5,0,6,0,3],[4,2,3,19,-1,-1,5,1,6,0,6,0,3]],"rooms":[{"name":"","nameRef":"","label":"","enterFn":-1,"exitFn":-1,"descFn":-1,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"_main","nameRef":"#_main","label":" main","enterFn":-1,"exitFn":-1,"descFn":13,"objStart":0,"objCount":0,"cmdStart":0,"cmdCount":0},{"name":"bar","nameRef":"#bar","label":"Foyer Bar","enterFn":-1,"exitFn":-1,"descFn":14,"objStart":0,"objCount":3,"cmdStart":0,"cmdCount":6},{"name":"cloakroom","nameRef":"#cloakroom","label":"Cloakroom","enterFn":-1,"exitFn":-1,"descFn":18,"objStart":3,"objCount":2,"cmdStart":6,"cmdCount":13},{"name":"foyer","nameRef":"#foyer","label":"Foyer of the Opera House","enterFn":-1,"exitFn":-1,"descFn":25,"objStart":5,"objCount":0,"cmdStart":19,"cmdCount":3}],"choices":[],"callbacks":{"_load":6},"wordParams":[],"wordDispatches":[[0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0],[1,0,0,0,2,0,0,0,0],[2,0,0,0,3,0,0,0,0],[3,0,0,0,4,0,0,0,0],[4,0,0,0,5,0,0,0,0],[5,0,0,0,6,0,0,0,0]],"funcs":[[[6,5,0,2,"@cloak"],[9,"player_has"],[6,3,0,0,"#bar"],[7,9,65536],[9,"="],[9,"and"]],[[5],[6,1,1,0,""],[7,8,23],[9,"+"],[7,8,23],[9,"set"],[0],[1,"In the dark? You could easily disturb something!"],[4,false]],[[5],[22,1],[11,6],[5],[22,2],[10,9],[0],[1,"You can't do that here."],[4,false]],[[0],[1,"A handsome cloak, of velvet trimmed with satin, and slightly "],[4,true],[0],[1,"splattered with raindrops. Its blackness is so deep that it "],[4,true],[0],[1,"almost seems to suck light from the room."],[4,false]],[[5],[6,5,0,4,"@hook"],[6,5,0,2,"@cloak"],[9,"object_inside"],[11,9],[0],[1,"It's just a small brass hook, with a cloak hanging on it."],[4,false],[10,12],[0],[1,"It's just a small brass hook, screwed to the wall."],[4,false]],[[5],[6,1,2,0,""],[7,8,23],[9,"\u003c"],[11,12],[0],[1,"The message, neatly marked in the sawdust, reads..."],[4,false],[0],[1,"You have won"],[4,false],[10,21],[0],[1,"The message has been carelessly trampled, making it difficult to read."],[4,false],[0],[1,"You can just distinguish the words..."],[4,false],[0],[1,"You have lost"],[4,false],[5],[9,"quit"]],[[5],[6,1,0,0,""],[7,8,24],[9,"="],[11,12],[5],[6,5,0,2,"@cloak"],[9,"player_take"],[5],[6,1,1,0,""],[7,8,24],[9,"set"]],[[0],[1,"ROOM: "],[7,9,524288],[3],[1,"."],[4,false]],[[0],[1,"You are carrying:"],[4,false]],[[0],[1,"Nothing else inside."],[4,false]],[[5],[22,1],[11,6],[5],[22,2],[10,9],[0],[1,"You can't do that here."],[4,false]],[[0],[1,"You are carrying nothing."],[4,false]],[[5],[22,4]],[[0],[1,"Hurrying through the rainswept November night, you're glad to see "],[4,true],[0],[1,"the bright lights of the Opera House. It's surprising that there "],[4,true],[0],[1,"aren't more people about but, hey, what do you expect in a cheap "],[4,true],[0],[1,"demo game...?"],[4,false],[0],[2,1],[4,false],[5],[6,4,0,4,"#foyer"],[9,"goto"]],[[5],[6,5,0,2,"@cloak"],[9,"player_has"],[11,8],[0],[1,"It is pitch dark, and you can't see a thing."],[4,false],[10,17],[0],[1,"The bar, much rougher than you'd have guessed after the opulence "],[4,true],[0],[1,"of the foyer to the north, is completely empty. There seems to be "],[4,true],[0],[1,"some sort of message scrawled in the sawdust on the floor."],[4,false]],[[5],[22,6]],[[5],[6,4,0,4,"#foyer"],[9,"goto"]],[[5],[6,5,0,2,"@cloak"],[9,"player_has"],[11,14],[5],[6,1,2,0,""],[7,8,23],[9,"+"],[7,8,23],[9,"set"],[0],[1,"Blundering around in the dark isn't a good idea!"],[4,false],[10,17],[0],[1,"You can't go that way."],[4,false]],[[0],[1,"The walls of this small room were clearly once lined with hooks, "],[4,true],[0],[1,"though now only one remains. The exit is a door to the east."],[4,false]],[[5],[22,5]],[[5],[6,4,0,4,"#foyer"],[9,"goto"]],[[5],[6,5,0,2,"@cloak"],[9,"player_has"],[9,"not"],[11,9],[0],[1,"The cloak is not in your hands."],[4,false],[10,16],[5],[6,5,0,4,"@hook"],[6,5,0,2,"@cloak"],[9,"object_move"],[0],[1,"You hang the black velvet cloak on the small brass hook."],[4,false]],[[0],[1,"You can only hang the cloak on the small brass hook."],[4,false]],[[0],[1,"You can only hang the velvet cloak on the hook."],[4,false]],[[0],[1,"You can only hang the velvet cloak on the hook."],[4,false]],[[0],[1,"You are standing in a spacious hall, splendidly decorated in red and gold, "],[4,true],[0],[1,"with glittering chandeliers overhead. The entrance from the street is to "],[4,true],[0],[1,"the north, and there are doorways south and west."],[4,false]],[[0],[1,"You've only just arrived, and besides, the weather outside seems "],[4,true],[0],[1,"to be getting worse."],[4,false]],[[5],[6,4,0,2,"#bar"],[9,"goto"]],[[5],[6,4,0,3,"#cloakroom"],[9,"goto"]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[9,"look"]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,2,"@cloak"],[9,"player_has"],[11,15],[0],[1,"You are wearing a black velvet cloak."],[4,false],[10,18],[0],[1,"You are carrying nothing."],[4,false]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,2,"@cloak"],[7,8,28],[9,"="],[11,15],[5],[22,4],[10,34],[5],[6,5,0,4,"@hook"],[7,8,28],[9,"="],[11,23],[5],[22,5],[10,34],[5],[6,5,0,3,"@message"],[7,8,28],[9,"="],[11,31],[5],[22,6],[10,34],[0],[1,"You see nothing special about that."],[4,false]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,2,"@cloak"],[7,8,28],[9,"="],[11,27],[5],[6,5,0,2,"@cloak"],[9,"player_has"],[11,20],[0],[1,"You are already wearing the black velvet cloak."],[4,false],[10,26],[5],[6,5,0,2,"@cloak"],[9,"player_take"],[0],[1,"You take the black velvet cloak."],[4,false],[10,48],[5],[6,5,0,4,"@hook"],[7,8,28],[9,"="],[11,36],[0],[1,"The small brass hook is fixed to the wall."],[4,false],[10,48],[5],[6,5,0,3,"@message"],[7,8,28],[9,"="],[11,45],[0],[1,"The message is scratched into the sawdust; you can't carry it."],[4,false],[10,48],[0],[1,"You can't take that."],[4,false]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,2,"@cloak"],[7,8,28],[9,"="],[11,37],[5],[6,5,0,2,"@cloak"],[9,"player_has"],[9,"not"],[11,21],[0],[1,"You are not carrying the cloak."],[4,false],[10,36],[5],[6,3,0,0,"#cloakroom"],[7,9,65536],[9,"="],[11,33],[5],[6,5,0,2,"@cloak"],[9,"player_drop"],[0],[1,"You drop the black velvet cloak on the cloakroom floor."],[4,false],[10,36],[0],[1,"This isn't the best place to leave a smart cloak lying around."],[4,false],[10,40],[0],[1,"You can't drop that."],[4,false]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,2,"@cloak"],[7,8,28],[9,"="],[11,24],[5],[6,5,0,2,"@cloak"],[9,"player_has"],[11,20],[0],[1,"You are already wearing the black velvet cloak."],[4,false],[10,23],[0],[1,"You are not carrying the cloak."],[4,false],[10,27],[0],[1,"You can't wear that."],[4,false]],[[5],[22,1],[11,7],[5],[22,2],[5],[17,3],[5],[6,5,0,2,"@cloak"],[7,8,28],[9,"="],[11,37],[5],[6,5,0,2,"@cloak"],[9,"player_has"],[9,"not"],[11,21],[0],[1,"You are not wearing the cloak."],[4,false],[10,36],[5],[6,3,0,0,"#cloakroom"],[7,9,65536],[9,"="],[11,33],[5],[6,5,0,2,"@cloak"],[9,"player_drop"],[0],[1,"You take off the black velvet cloak and lay it on the cloakroom floor."],[4,false],[10,36],[0],[1,"This isn't the best place to leave a smart cloak lying around."],[4,false],[10,40],[0],[1,"You can't remove that."],[4,false]],[[0],[1,"Cloak of Darkness - Roger Firth's canonical Interactive Fiction demo."],[4,false],[0],[2,1],[4,false],[0],[1,"Try LOOK, EXAMINE \u003cthing\u003e, INVENTORY, TAKE, DROP, HANG CLOAK ON HOOK,"],[4,false],[0],[1,"PUT CLOAK ON HOOK, WEAR, REMOVE, NORTH, SOUTH, EAST, WEST, SAVE,"],[4,false],[0],[1,"LOAD \u003cslot\u003e, RESET, QUIT."],[4,false],[0],[2,1],[4,false],[0],[1,"Objective: hang up your cloak, then find what the bar is hiding."],[4,false]],[[5],[7,8,29],[9,"save"],[0],[1,"Game saved to slot: "],[7,8,29],[3],[4,false]],[[5],[9,"save"],[0],[1,"Game saved."],[4,false]],[[5],[7,8,29],[9,"load"]],[[5],[9,"reset"]],[[5],[9,"quit"]]]};
 
     var TY_UNSET = 0;
     var TY_NUM = 1;
@@ -33,18 +33,21 @@
     var SYS_ROOM = 1;
     var SYS_AMOUNT = 2;
     var SYS_LOCATION = 3;
-    var SYS_TAKEN = 4;
-    var SYS_INPUT = 5;
-    var SYS_OBJECT = 6;
-    var SYS_FOCUS = 7;
-    var SYS_NAME = 8;
-    var SYS_ROOM_NAME = 9;
-    var SYS_OBJECT_NAME = 10;
-    var SYS_GO = 11;
-    var SYS_JS = 12;
-    var SYS_C = 13;
-    var SYS_Z = 14;
-    var SYS_GLULX = 15;
+    var SYS_INPUT = 4;
+    var SYS_OBJECT = 5;
+    var SYS_FOCUS = 6;
+    var SYS_NAME = 7;
+    var SYS_ROOM_NAME = 8;
+    var SYS_OBJECT_NAME = 9;
+    var SYS_GO = 10;
+    var SYS_JS = 11;
+    var SYS_C = 12;
+    var SYS_Z = 13;
+    var SYS_GLULX = 14;
+    var SYS_PLAYER = 15;
+    var SYS_PLAYER_NAME = 16;
+    var SYS_PHP = 17;
+    var SYS_MUD_USER = 18;
     var SYS_DYN_STATE = 0xFFFF;
     var LOC_HIDDEN = -2;
 
@@ -208,6 +211,7 @@
         var stack = [];
         var blockStack = [];
         var curRoom = DATA.startRoomId;
+        var curPlayer = DATA.playerStateId;
         var ctxRoom = 0;
         var ctxObj = 0;
         var focusObj = -1;
@@ -223,9 +227,6 @@
 
         var objAmount = [];
         var objLoc = [];
-        var objTaken = [];
-        var ovfVars = [];
-        var ovfMap = {};
 
         var callStack = [];
         var waitState = null;
@@ -289,6 +290,7 @@
             stack = [];
             blockStack = [];
             curRoom = DATA.startRoomId;
+            curPlayer = DATA.playerStateId;
             ctxRoom = 0;
             ctxObj = 0;
             focusObj = -1;
@@ -296,8 +298,6 @@
             resetReq = false;
             flowSig = 0;
             loopStack = [];
-            ovfVars = [];
-            ovfMap = {};
             inLine = false;
             lineBuf = '';
             inStatus = false;
@@ -333,11 +333,9 @@
             var nos = DATA.objStateRoom.length;
             objAmount = new Array(nos);
             objLoc = new Array(nos);
-            objTaken = new Array(nos);
             for (j = 0; j < nos; j++) {
                 objAmount[j] = 0;
                 objLoc[j] = DATA.objStateInit ? (DATA.objStateInit[j] || 0) : 0;
-                objTaken[j] = 0;
             }
         }
 
@@ -395,19 +393,10 @@
             return Object.prototype.hasOwnProperty.call(persistScopeMap, k) ? persistScopeMap[k] : -1;
         }
 
-        function findOvf(roomId, objNameId, varNameId) {
-            var k = roomId + ':' + objNameId + ':' + varNameId;
-            return Object.prototype.hasOwnProperty.call(ovfMap, k) ? ovfMap[k] : -1;
-        }
-
         function readScoped(roomId, objNameId, varNameId) {
             var slot = lookupPersist(roomId, objNameId, varNameId);
             if (slot >= 0 && persistVars[slot].ty !== TY_UNSET) {
                 return persistVars[slot];
-            }
-            slot = findOvf(roomId, objNameId, varNameId);
-            if (slot >= 0 && ovfVars[slot].val.ty !== TY_UNSET) {
-                return ovfVars[slot].val;
             }
             return null;
         }
@@ -661,6 +650,9 @@
                 var cands = [];
                 for (j = 0; j < sortOrder.length; j++) {
                     sid = sortOrder[j];
+                    if (sid === curPlayer) {
+                        continue;
+                    }
                     if (effectiveParent(sid) !== frame.roomId) {
                         continue;
                     }
@@ -760,10 +752,35 @@
             return makeVal(TY_OBJ, 0, DATA.objStateName[sid], '@' + DATA.objStateDisp[sid]);
         }
 
-        function parentCodeToVal(p) {
-            if (p === -1) {
-                return makeVal(TY_STR, 0, 0, '_inventory');
+        function playerParentCode() {
+            return -3 - curPlayer;
+        }
+
+        function sidEnclosingRoom(sid) {
+            if (sid < 0 || sid >= objLoc.length) {
+                return 0;
             }
+            var cur = sid;
+            for (var depth = 0; depth < 32; depth++) {
+                var p = effectiveParent(cur);
+                if (p === LOC_HIDDEN) {
+                    return 0;
+                }
+                if (p >= 1 && p < DATA.rooms.length) {
+                    return p;
+                }
+                if (p > -3) {
+                    return 0;
+                }
+                cur = -3 - p;
+                if (cur < 0 || cur >= objLoc.length) {
+                    return 0;
+                }
+            }
+            return 0;
+        }
+
+        function parentCodeToVal(p) {
             if (p === LOC_HIDDEN) {
                 return makeVal(TY_ROOM, 0, LOC_HIDDEN, '#_hidden');
             }
@@ -813,9 +830,6 @@
                     p = DATA.objStateRoom[cur] > 0 ? DATA.objStateRoom[cur] : imp;
                 }
                 imp = LOC_HIDDEN;
-                if (p === -1) {
-                    return (target1 === -1 || target2 === -1) && objAmount[cur] > 0;
-                }
                 if (p === target1 || (target2 !== 0 && p === target2)) {
                     return true;
                 }
@@ -835,11 +849,11 @@
         }
 
         function sidInScope(sid, implicitLoc) {
-            return sidChainReaches(sid, curRoom, -1, true, implicitLoc);
+            return sidChainReaches(sid, curRoom, playerParentCode(), true, implicitLoc);
         }
 
         function sidInInventory(sid, respectClosed) {
-            return sidChainReaches(sid, -1, 0, respectClosed, LOC_HIDDEN);
+            return sidChainReaches(sid, playerParentCode(), 0, respectClosed, LOC_HIDDEN);
         }
 
         function sidIsInside(childSid, ancestorLoc) {
@@ -900,8 +914,17 @@
                 if (kind === SYS_JS) {
                     return makeVal(TY_BOOL, 0, 1, '');
                 }
-                if (kind === SYS_GO || kind === SYS_C || kind === SYS_Z || kind === SYS_GLULX) {
+                if (kind === SYS_GO || kind === SYS_C || kind === SYS_Z || kind === SYS_GLULX || kind === SYS_PHP) {
                     return makeVal(TY_BOOL, 0, 0, '');
+                }
+                if (kind === SYS_PLAYER) {
+                    return makeObjValFromSid(curPlayer);
+                }
+                if (kind === SYS_PLAYER_NAME) {
+                    return makeVal(TY_STR, 0, 0, (curPlayer >= 0 && DATA.objStateLabel) ? (DATA.objStateLabel[curPlayer] || '') : '');
+                }
+                if (kind === SYS_MUD_USER) {
+                    return makeVal(TY_STR, 0, 0, '');
                 }
                 if (kind === SYS_ROOM) {
                     return makeVal(TY_ROOM, 0, curRoom, DATA.rooms[curRoom] ? DATA.rooms[curRoom].nameRef : '');
@@ -936,7 +959,7 @@
                     var osid = ctxObjStateId();
                     return makeVal(TY_STR, 0, 0, (osid >= 0 && DATA.objStateLabel) ? DATA.objStateLabel[osid] : '');
                 }
-                if (kind === SYS_AMOUNT || kind === SYS_LOCATION || kind === SYS_TAKEN) {
+                if (kind === SYS_AMOUNT || kind === SYS_LOCATION) {
                     if (sid === SYS_DYN_STATE) {
                         sid = ctxObjStateId();
                         if (sid < 0 || sid >= objLoc.length) {
@@ -949,9 +972,6 @@
                 }
                 if (kind === SYS_LOCATION) {
                     return parentCodeToVal(effectiveParent(sid));
-                }
-                if (kind === SYS_TAKEN) {
-                    return makeVal(TY_BOOL, 0, objTaken[sid] ? 1 : 0, '');
                 }
                 if (kind === SYS_INPUT) {
                     return makeVal(TY_STR, 0, 0, lastInput);
@@ -1058,51 +1078,45 @@
                 persistVars[slot] = val;
                 return true;
             }
-            slot = findOvf(roomId, objNameId, varNameId);
-            if (slot >= 0 && ovfVars[slot].val.ty !== TY_UNSET) {
-                ovfVars[slot].val = val;
-                return true;
-            }
             return false;
-        }
-
-        function writeScoped(roomId, objNameId, varNameId, val) {
-            var slot = lookupPersist(roomId, objNameId, varNameId);
-            if (slot >= 0) {
-                persistVars[slot] = val;
-                return;
-            }
-            slot = findOvf(roomId, objNameId, varNameId);
-            if (slot >= 0) {
-                ovfVars[slot].val = val;
-                return;
-            }
-            var k = roomId + ':' + objNameId + ':' + varNameId;
-            ovfMap[k] = ovfVars.length;
-            ovfVars.push({ r: roomId, o: objNameId, n: varNameId, val: val });
         }
 
         function writeObjVar(refId, val) {
             if (!DATA.objVarRefs || refId < 0 || refId >= DATA.objVarRefs.length) {
+                emitRaw('ERROR: Variable does not exist.\n');
                 return;
             }
             var spec = DATA.objVarRefs[refId];
+            var slot;
             if (ctxRoom !== 0 && findObjByScope(ctxRoom, spec[0]) >= 0) {
-                writeScoped(ctxRoom, spec[0], spec[1], val);
+                slot = lookupPersist(ctxRoom, spec[0], spec[1]);
+                if (slot >= 0) {
+                    persistVars[slot] = val;
+                    return;
+                }
+                emitRaw('ERROR: Variable does not exist.\n');
                 return;
             }
-            writeScoped(0, spec[0], spec[1], val);
+            slot = lookupPersist(0, spec[0], spec[1]);
+            if (slot >= 0) {
+                persistVars[slot] = val;
+                return;
+            }
+            emitRaw('ERROR: Variable does not exist.\n');
         }
 
         function writeDynVar(varNameId, val) {
-            var targetObj = ctxRoom ? ctxObj : 0;
+            var slot;
             if (ctxObj !== 0 && ctxRoom !== 0) {
                 if (updateExistingScoped(ctxRoom, ctxObj, varNameId, val)) {
                     return;
                 }
                 if (hasInheritedVar(ctxRoom, ctxObj, varNameId)) {
-                    writeScoped(ctxRoom, ctxObj, varNameId, val);
-                    return;
+                    slot = lookupPersist(ctxRoom, ctxObj, varNameId);
+                    if (slot >= 0) {
+                        persistVars[slot] = val;
+                        return;
+                    }
                 }
             }
             if (ctxRoom !== 0 && updateExistingScoped(ctxRoom, 0, varNameId, val)) {
@@ -1113,14 +1127,17 @@
                     return;
                 }
                 if (hasInheritedVar(0, ctxObj, varNameId)) {
-                    writeScoped(0, ctxObj, varNameId, val);
-                    return;
+                    slot = lookupPersist(0, ctxObj, varNameId);
+                    if (slot >= 0) {
+                        persistVars[slot] = val;
+                        return;
+                    }
                 }
             }
             if (updateExistingScoped(0, 0, varNameId, val)) {
                 return;
             }
-            writeScoped(ctxRoom, targetObj, varNameId, val);
+            emitRaw('ERROR: Variable does not exist.\n');
         }
 
         function persistInitVal(slot) {
@@ -1140,10 +1157,6 @@
             if (slot >= 0 && persistVars[slot].ty !== TY_UNSET) {
                 return true;
             }
-            slot = findOvf(roomId, objNameId, varNameId);
-            if (slot >= 0 && ovfVars[slot].val.ty !== TY_UNSET) {
-                return true;
-            }
             return false;
         }
 
@@ -1151,10 +1164,6 @@
             var slot = lookupPersist(roomId, objNameId, varNameId);
             if (slot >= 0) {
                 persistVars[slot] = persistInitVal(slot);
-            }
-            slot = findOvf(roomId, objNameId, varNameId);
-            if (slot >= 0) {
-                ovfVars[slot].val = makeVal(TY_UNSET, 0, 0, '');
             }
         }
 
@@ -1235,14 +1244,16 @@
             if (sid < 0) {
                 return -1;
             }
+            if (delta < 0 && objAmount[sid] === 0 && effectiveParent(sid) === playerParentCode()) {
+                objAmount[sid] = 1;
+            }
             var amt = objAmount[sid] + delta;
             if (amt < 0) {
                 amt = 0;
             }
             objAmount[sid] = amt;
-            objTaken[sid] = 1;
             if (delta > 0) {
-                objLoc[sid] = -1;
+                objLoc[sid] = playerParentCode();
             }
             return sid;
         }
@@ -1284,22 +1295,17 @@
                 var pv = persistVars[j];
                 pOut[j] = [pv.ty, pv.num, pv.id, pv.str];
             }
-            var oOut = new Array(ovfVars.length);
-            for (j = 0; j < ovfVars.length; j++) {
-                var ov = ovfVars[j];
-                oOut[j] = [ov.r, ov.o, ov.n, ov.val.ty, ov.val.num, ov.val.id, ov.val.str];
-            }
             var sOut = new Array(objAmount.length);
             for (j = 0; j < objAmount.length; j++) {
-                sOut[j] = [objAmount[j], objLoc[j], objTaken[j]];
+                sOut[j] = [objAmount[j], objLoc[j]];
             }
             return JSON.stringify({
                 v: 1,
                 id: DATA.id,
                 room: curRoom,
+                player: curPlayer,
                 focus: focusObj,
                 p: pOut,
-                o: oOut,
                 s: sOut
             });
         }
@@ -1319,6 +1325,9 @@
             }
             initState();
             curRoom = parsed.room;
+            if (typeof parsed.player === 'number' && parsed.player >= 0 && parsed.player < objLoc.length) {
+                curPlayer = parsed.player;
+            }
             if (typeof parsed.focus === 'number') {
                 focusObj = parsed.focus;
             }
@@ -1330,26 +1339,12 @@
                     persistVars[j] = makeVal(pe[0], pe[1], pe[2], pe[3]);
                 }
             }
-            if (parsed.o && parsed.o.length) {
-                for (j = 0; j < parsed.o.length; j++) {
-                    var oe = parsed.o[j];
-                    var k = oe[0] + ':' + oe[1] + ':' + oe[2];
-                    ovfMap[k] = ovfVars.length;
-                    ovfVars.push({
-                        r: oe[0],
-                        o: oe[1],
-                        n: oe[2],
-                        val: makeVal(oe[3], oe[4], oe[5], oe[6])
-                    });
-                }
-            }
             if (parsed.s && parsed.s.length) {
                 var ns = Math.min(parsed.s.length, objAmount.length);
                 for (j = 0; j < ns; j++) {
                     var se = parsed.s[j];
                     objAmount[j] = se[0];
                     objLoc[j] = se[1];
-                    objTaken[j] = se[2];
                 }
             }
             return true;
@@ -1719,8 +1714,12 @@
                 case 'set':
                     key = popRaw();
                     val = popResolved();
-                    if (key.ty === TY_VARREF && key.id >= 0 && key.id < persistVars.length) {
-                        persistVars[key.id] = val;
+                    if (key.ty === TY_VARREF) {
+                        if (key.id >= 0 && key.id < persistVars.length) {
+                            persistVars[key.id] = val;
+                        } else {
+                            emitRaw('ERROR: Variable does not exist.\n');
+                        }
                     } else if (key.ty === TY_TEMP_VARREF && key.id >= 0 && key.id < tempVars.length) {
                         tempVars[key.id] = val;
                     } else if (key.ty === TY_DYN_VARREF) {
@@ -1738,8 +1737,10 @@
                     break;
                 case 'unset':
                     key = popRaw();
-                    if (key.ty === TY_VARREF && key.id >= 0 && key.id < persistVars.length) {
-                        persistVars[key.id] = persistInitVal(key.id);
+                    if (key.ty === TY_VARREF) {
+                        if (key.id >= 0 && key.id < persistVars.length) {
+                            persistVars[key.id] = persistInitVal(key.id);
+                        }
                     } else if (key.ty === TY_TEMP_VARREF && key.id >= 0 && key.id < tempVars.length) {
                         tempVars[key.id] = makeVal(TY_UNSET, 0, 0, '');
                     } else if (key.ty === TY_DYN_VARREF) {
@@ -1817,21 +1818,39 @@
                 case 'player_take':
                     oid = popObjId();
                     if (oid > 0) {
-                        updateInv(oid, 1);
+                        sid = pickObjState(oid);
+                        if (sid === curPlayer) {
+                            emitRaw('ERROR: Cannot take the active player object.\n');
+                        } else {
+                            updateInv(oid, 1);
+                        }
                     }
                     break;
                 case 'player_use':
                     oid = popObjId();
                     if (oid > 0) {
-                        updateInv(oid, -1);
+                        sid = pickObjState(oid);
+                        if (sid === curPlayer) {
+                            emitRaw('ERROR: Cannot consume the active player object.\n');
+                        } else {
+                            sid = updateInv(oid, -1);
+                            if (sid >= 0 && objAmount[sid] <= 0) {
+                                objLoc[sid] = LOC_HIDDEN;
+                            }
+                        }
                     }
                     break;
                 case 'player_drop':
                     oid = popObjId();
                     if (oid > 0) {
-                        sid = updateInv(oid, -1);
-                        if (sid >= 0) {
-                            objLoc[sid] = curRoom;
+                        sid = pickObjState(oid);
+                        if (sid === curPlayer) {
+                            emitRaw('ERROR: Cannot drop the active player object.\n');
+                        } else {
+                            sid = updateInv(oid, -1);
+                            if (sid >= 0) {
+                                objLoc[sid] = curRoom;
+                            }
                         }
                     }
                     break;
@@ -1848,39 +1867,13 @@
                     }
                     pushBool(any);
                     break;
-                case 'object_move':
-                    oid = popObjId();
-                    target = popResolved();
-                    if (oid > 0) {
-                        if (target.ty === TY_STR && String(target.str).toLowerCase() === '_inventory') {
-                            updateInv(oid, 1);
-                        } else if (target.ty === TY_ROOM && (target.id === LOC_HIDDEN || (target.id >= 1 && target.id < DATA.rooms.length))) {
-                            sid = pickObjState(oid);
-                            if (sid >= 0) {
-                                objLoc[sid] = target.id;
-                                objAmount[sid] = 0;
-                            }
-                        } else if (target.ty === TY_OBJ && target.id > 0) {
-                            var psid = pickObjState(target.id);
-                            sid = pickObjState(oid);
-                            if (sid >= 0 && psid >= 0) {
-                                if (sid === psid || sidIsInside(psid, -3 - sid)) {
-                                    emitRaw('ERROR: Cannot move object into its own descendant.\n');
-                                } else {
-                                    objLoc[sid] = -3 - psid;
-                                    objAmount[sid] = 0;
-                                }
-                            }
-                        } else {
-                            emitRaw('ERROR: Expected Room or Object.\n');
-                        }
-                    }
-                    break;
                 case 'object_hide':
                     oid = popObjId();
                     if (oid > 0) {
                         sid = pickObjState(oid);
-                        if (sid >= 0) {
+                        if (sid === curPlayer) {
+                            emitRaw('ERROR: Cannot hide the active player object.\n');
+                        } else if (sid >= 0) {
                             objLoc[sid] = LOC_HIDDEN;
                             objAmount[sid] = 0;
                         }
@@ -1918,9 +1911,7 @@
                         break;
                     }
                     var ancLoc = 0;
-                    if (target.ty === TY_STR && String(target.str).toLowerCase() === '_inventory') {
-                        ancLoc = -1;
-                    } else if (target.ty === TY_ROOM && (target.id === LOC_HIDDEN || (target.id >= 1 && target.id < DATA.rooms.length))) {
+                    if (target.ty === TY_ROOM && (target.id === LOC_HIDDEN || (target.id >= 1 && target.id < DATA.rooms.length))) {
                         ancLoc = target.id;
                     } else if (target.ty === TY_OBJ && target.id > 0) {
                         var apsid = pickObjState(target.id);
@@ -1975,6 +1966,9 @@
                     var sortHere = DATA.objStateSort || [];
                     for (j = sortHere.length - 1; j >= 0; j--) {
                         var hereSid = sortHere[j];
+                        if (hereSid === curPlayer) {
+                            continue;
+                        }
                         if (effectiveParent(hereSid) === curRoom) {
                             pushVal(makeObjValFromSid(hereSid));
                         }
@@ -2027,9 +2021,10 @@
                     break;
                 case 'player_inventory':
                     var sortInv = DATA.objStateSort || [];
+                    var pcodeInv = playerParentCode();
                     for (j = sortInv.length - 1; j >= 0; j--) {
                         var isid = sortInv[j];
-                        if (objLoc[isid] === -1 && objAmount[isid] > 0) {
+                        if (effectiveParent(isid) === pcodeInv) {
                             pushVal(makeObjValFromSid(isid));
                         }
                     }
@@ -2043,6 +2038,36 @@
             }
         }
 
+        function pushRoomTransition(nextRoom) {
+            var seq = finalizeActiveLookItems();
+            if (curRoom >= 1 && curRoom < DATA.rooms.length && DATA.rooms[curRoom].exitFn >= 0) {
+                ctxRoom = curRoom;
+                ctxObj = 0;
+                seq.push(fnFrame(DATA.rooms[curRoom].exitFn, false));
+                seq.push({ cont: function () { flowSig = 0; } });
+            }
+            seq.push({
+                cont: function () {
+                    curRoom = nextRoom;
+                    ctxRoom = curRoom;
+                    ctxObj = 0;
+                    focusObj = -1;
+                    var nextRm = DATA.rooms[curRoom];
+                    var enterSeq = [];
+                    if (nextRm.enterFn >= 0) {
+                        enterSeq.push(fnFrame(nextRm.enterFn, false));
+                        enterSeq.push({ cont: function () { flowSig = 0; } });
+                    }
+                    var lookItems = lookItemsForRoom(nextRoom);
+                    for (var li = 0; li < lookItems.length; li++) {
+                        enterSeq.push(lookItems[li]);
+                    }
+                    pushSeq(enterSeq);
+                }
+            });
+            pushSeq(seq);
+        }
+
         function execWordAsync(w) {
             var v, slot, ok, rm, minv, maxv, isFloat;
             if (w === 'goto') {
@@ -2051,34 +2076,82 @@
                     emitRaw('ERROR: Expected Room.\n');
                     return;
                 }
-                var seq = finalizeActiveLookItems();
-                if (curRoom >= 1 && curRoom < DATA.rooms.length && DATA.rooms[curRoom].exitFn >= 0) {
-                    ctxRoom = curRoom;
-                    ctxObj = 0;
-                    seq.push(fnFrame(DATA.rooms[curRoom].exitFn, false));
-                    seq.push({ cont: function () { flowSig = 0; } });
+                if (curPlayer >= 0 && curPlayer < objLoc.length) {
+                    objLoc[curPlayer] = v.id;
                 }
-                var nextRoom = v.id;
-                seq.push({
-                    cont: function () {
-                        curRoom = nextRoom;
-                        ctxRoom = curRoom;
-                        ctxObj = 0;
-                        focusObj = -1;
-                        var nextRm = DATA.rooms[curRoom];
-                        var enterSeq = [];
-                        if (nextRm.enterFn >= 0) {
-                            enterSeq.push(fnFrame(nextRm.enterFn, false));
-                            enterSeq.push({ cont: function () { flowSig = 0; } });
-                        }
-                        var lookItems = lookItemsForRoom(nextRoom);
-                        for (var li = 0; li < lookItems.length; li++) {
-                            enterSeq.push(lookItems[li]);
-                        }
-                        pushSeq(enterSeq);
+                pushRoomTransition(v.id);
+                return;
+            }
+            if (w === 'player_set') {
+                var pOid = popObjId();
+                if (pOid <= 0) {
+                    emitRaw('ERROR: Expected Object.\n');
+                    return;
+                }
+                var pSid = pickObjState(pOid);
+                if (pSid < 0) {
+                    emitRaw('ERROR: Object does not exist.\n');
+                    return;
+                }
+                var pRoom = sidEnclosingRoom(pSid);
+                if (pRoom < 1 || pRoom >= DATA.rooms.length) {
+                    emitRaw('ERROR: Cannot switch player to hidden object.\n');
+                    return;
+                }
+                curPlayer = pSid;
+                if (pRoom !== curRoom) {
+                    pushRoomTransition(pRoom);
+                }
+                return;
+            }
+            if (w === 'object_move') {
+                var mvOid = popObjId();
+                var mvTarget = popResolved();
+                if (mvOid <= 0) {
+                    return;
+                }
+                var mvSid = pickObjState(mvOid);
+                if (mvSid < 0) {
+                    return;
+                }
+                if (mvTarget.ty === TY_ROOM && (mvTarget.id === LOC_HIDDEN || (mvTarget.id >= 1 && mvTarget.id < DATA.rooms.length))) {
+                    if (mvSid === curPlayer && mvTarget.id === LOC_HIDDEN) {
+                        emitRaw('ERROR: Cannot move active player to #_hidden.\n');
+                        return;
                     }
-                });
-                pushSeq(seq);
+                    objLoc[mvSid] = mvTarget.id;
+                    objAmount[mvSid] = 0;
+                    if (mvSid === curPlayer && mvTarget.id !== curRoom) {
+                        pushRoomTransition(mvTarget.id);
+                    }
+                } else if (mvTarget.ty === TY_OBJ && mvTarget.id > 0) {
+                    var mvPsid = pickObjState(mvTarget.id);
+                    if (mvPsid < 0) {
+                        return;
+                    }
+                    if (mvPsid === curPlayer) {
+                        if (mvSid === curPlayer) {
+                            emitRaw('ERROR: Cannot move object into itself.\n');
+                            return;
+                        }
+                        updateInv(mvOid, 1);
+                        return;
+                    }
+                    if (mvSid === mvPsid || sidIsInside(mvPsid, -3 - mvSid)) {
+                        emitRaw('ERROR: Cannot move object into its own descendant.\n');
+                        return;
+                    }
+                    objLoc[mvSid] = -3 - mvPsid;
+                    objAmount[mvSid] = 0;
+                    if (mvSid === curPlayer) {
+                        var mvRoom = sidEnclosingRoom(mvSid);
+                        if (mvRoom >= 1 && mvRoom < DATA.rooms.length && mvRoom !== curRoom) {
+                            pushRoomTransition(mvRoom);
+                        }
+                    }
+                } else {
+                    emitRaw('ERROR: Expected Room or Object.\n');
+                }
                 return;
             }
             if (w === 'look') {
@@ -2248,10 +2321,11 @@
             }
             if (w === 'player_inventory_print') {
                 var sortPr = DATA.objStateSort || [];
+                var pcodePr = playerParentCode();
                 var invLines = [];
                 for (var ij = 0; ij < sortPr.length; ij++) {
                     var isid = sortPr[ij];
-                    if (objLoc[isid] === -1 && objAmount[isid] > 0) {
+                    if (effectiveParent(isid) === pcodePr) {
                         var idisp = DATA.objStateLabel ? DATA.objStateLabel[isid] : DATA.objStateDisp[isid].replace(/_/g, ' ');
                         invLines.push(objAmount[isid] > 1 ? idisp + ' (x' + objAmount[isid] + ')\n' : idisp + '\n');
                     }
@@ -2289,12 +2363,13 @@
                 if (!runChoiceCondSync(opt.condFn)) {
                     continue;
                 }
-                var key, hdr, full;
-                if (opt.key === '0') {
+                var key, val, valLow, hdr, full;
+                if (opt.autoNum || opt.key === '0') {
                     key = String(autoNum);
-                    if (opt.desc.length > 0) {
-                        var off = 1 + (opt.header.charAt(1) === ' ' ? 1 : 0);
-                        hdr = autoNum + ' ' + opt.header.slice(off);
+                    val = opt.value ? opt.value : key;
+                    valLow = val.toLowerCase();
+                    if (opt.header.length > 0) {
+                        hdr = autoNum + ' ' + opt.header;
                     } else {
                         hdr = String(autoNum);
                     }
@@ -2302,11 +2377,15 @@
                     autoNum++;
                 } else {
                     key = opt.key;
+                    val = opt.value ? opt.value : opt.key;
+                    valLow = val.toLowerCase();
                     hdr = opt.header;
                     full = opt.full;
                 }
                 vis.push({
                     key: key,
+                    value: val,
+                    valueLow: valLow,
                     header: hdr,
                     full: full,
                     desc: opt.desc,
@@ -2329,6 +2408,7 @@
                     for (var u = 0; u < vis.length; u++) {
                         uiOpts.push({
                             key: vis[u].key,
+                            value: vis[u].value,
                             label: vis[u].header,
                             text: vis[u].header,
                             description: vis[u].desc
@@ -3918,7 +3998,7 @@
                 var lowered = trimStr(raw).toLowerCase();
                 for (var c = 0; c < ws.vis.length; c++) {
                     var opt = ws.vis[c];
-                    if (lowered === opt.key || lowered === opt.full || (opt.desc.length > 0 && lowered === opt.desc)) {
+                    if (lowered === opt.key || (opt.valueLow.length > 0 && lowered === opt.valueLow) || lowered === opt.full || (opt.desc.length > 0 && lowered === opt.desc)) {
                         waitState = null;
                         if (onClearChoices) {
                             onClearChoices();

@@ -20,7 +20,7 @@ keywords:
 
 Right now, players can look at your desk and drawer, but they cannot *do* anything with them. **Commands** are the verbs of your game. They let players open, close, examine, push, or take objects, turning a static description into something you can play with. Pairing a command with a **variable** goes one step further: it gives an object a memory, so the game remembers whether the drawer is open or closed from one turn to the next. In this chapter, you will add actions to both the desk and the drawer.
 
-## 1. Adding an `examine` Command
+## 1. Adding an Examine Command
 
 Earlier, typing `desk` showed the desk's description, while typing `examine desk` only produced an error. Let's define an `! examine` command on `@ desk`:
 
@@ -66,7 +66,7 @@ Think of a variable as a sticky note attached to the object. We write the variab
 * **`$ status "closed"`**: Creates a persistent variable named `status` with the text value `"closed"`.
 * **Quoted text**: Whenever a variable stores text in a definition or script line, wrap the text in double quotes (`"closed"`).
 
-## 3. Opening and Closing with `:` Scripts
+## 3. Opening and Closing with Script Lines
 
 Now let's add `! open` and `! close` commands to `@ drawer` so players can change `$status` while playing.
 

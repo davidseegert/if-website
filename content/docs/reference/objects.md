@@ -32,7 +32,7 @@ Define an object with `@` followed by its name. Plain text indented beneath `@` 
     A small brass key.
 ```
 
-## Multi-word Names (`_`)
+## Multi-Word Names
 
 Join multiple required words with underscores `_`. Every mandatory word must appear in the player's input (in any order) to match:
 
@@ -44,7 +44,7 @@ Join multiple required words with underscores `_`. Every mandatory word must app
 * Matches: `"red key"`, `"key red"`
 * Does not match: `"key"`, `"red"`
 
-## Optional Words (Adjectives with `,`)
+## Optional Words and Adjectives
 
 Add optional adjectives after a comma `,`. They are not required to match the object, but if the player includes them, this object scores higher than similar objects:
 
@@ -58,7 +58,7 @@ Add optional adjectives after a comma `,`. They are not required to match the ob
 
 If a room has `@ key, red` and `@ key, blue`, typing `take red key` automatically selects the red key.
 
-## Display Names (`$ _name`)
+## Display Names
 
 Add an optional player-facing label to any object:
 
@@ -93,7 +93,7 @@ Define commands indented under an object using `!`:
 
 Object commands are active whenever the object is **in the current room** or **in the player's inventory**.
 
-## Object Nicknames (Stacked `@` Lines)
+## Object Nicknames
 
 Stack multiple `@` lines directly above an object's body to give it alternative names. Consecutive `@` lines at the same indent (a blank line ends the group) form **one** object: the body, `!` commands, `$` variables, and `< parent` belong to all of them. Each line carries its own mandatory words and optional words, exactly as if it were a separate definition:
 
@@ -122,7 +122,7 @@ cellphone
 
 Stacked `@` nicknames, by contrast, are scoped to the one object and can carry their own optional words per name.
 
-## Object Inheritance (`<`)
+## Object Inheritance
 
 Objects can inherit commands and variables (including multi-level chains like `child < parent < grandparent`) from global template objects using `<`. Every object also falls back to the implicit `_object` template after its explicit chain (see below):
 
@@ -148,7 +148,7 @@ Now typing `chair` prints `"A creaky wooden chair."`, while typing `sit chair` r
 * **Inherited variables & copy-on-write**: Reading `$var`, `@obj$var`, `@@obj$var`, or `#room@obj$var` walks the object's `< parent` chain (ending with the implicit `_object` fallback) if not set on the child. Writing `: set $var <value>` on a child performs **copy-on-write** onto that child instance without mutating the shared parent template or sibling objects.
 * **Inherited `&` temporary variables**: Default `&` variables on parent templates are seeded automatically at the start of each turn (with child definitions overriding parent defaults).
 
-### Implicit `_object` Fallback
+### Implicit Base Object Fallback
 
 Every object implicitly falls back to a global `@ _object` template **after** its explicit `< parent` chain. Define `@ _object` in `data/objects/_object.if` or `data/objects.if` to add default commands, guards, variables, temporary variables, `^` words, or `_name` metadata for all objects without writing `< _object` everywhere:
 
@@ -189,7 +189,24 @@ Scope follows the parent chain: the key is reachable only while the chest is ope
 
 By default (`$ _describe_room_objects true`), every room description is followed by the descriptions of all visible direct occupants. Set `$ _describe_room_objects false` in `config.if` to disable this, and/or set `$ _describe_dropped_objects true` to additionally describe direct room occupants with `object_moved` true (the scaffold project enables both flags). Auto-descriptions print one blank line before the block (none when nothing is described) and fall back to the object's display name when its description renders nothing.
 
-## Shared Unique Objects (`@*`)
+## Built-in Player Object (`@_player`)
+
+The player is represented by a real global object, **`@_player`**, which the engine automatically provides even if you do not define `data/objects/_player.if`.
+
+* **Starting room**: To start in a room other than `#_main` (or `#_login` in MUD mode when `rooms/_login.if` exists), define `data/objects/_player.if` and set `$ _location`:
+  ```text
+  ' data/objects/_player.if
+  @ _player
+  @ self | me
+      $ _location #intro
+      $ _name "Detective Vale"
+      You look ready for trouble.
+  ```
+* **Inventory as containment**: Carried items live inside the active player object (`@key$_location` is `@_player`, or whatever character `$_player` currently points to). Inventory helper words (`player_take`, `player_drop`, `player_use`, `player_has`, `player_inventory`, `player_inventory_print`) all operate on `$_player`.
+* **Swapping playable characters**: Call `: player_set @detective` (for example in `^ _load` or during a scene change) to make `@detective` the active player. `$_player`, `$_player_name`, `$_room`, and inventory automatically follow the newly active character.
+* **Guardrails**: The active player object cannot be hidden (`object_hide`, `object_move $_player #_hidden`), taken/dropped/used, or switched onto a hidden object. It is also excluded from `_describe_room_objects` and `objects_here`, and internal `_`-prefixed names like `_player` cannot be matched by player input unless given explicit non-internal aliases (`@ self`, `@ me`).
+
+## Shared Unique Objects
 
 In multiplayer MUD mode, ordinary `@` objects give each player their own independent copy. Prefix an object header with **`@*`** to make it a **single unique shared object** in the world (for stacked aliases, place `@*` on the first canonical header):
 
@@ -202,8 +219,8 @@ In multiplayer MUD mode, ordinary `@` objects give each player their own indepen
     A heavy golden crown.
 ```
 
-* **One place at a time:** A `@*` object's `$_location`, `$_amount`, its own `$` variables, and any copy-on-write overrides from `< parent` templates live in `save/<game>/_world/`. When a player takes it (`player_take`), its world location becomes `_inventory:<username>` so only that player carries it and it disappears from the room for everyone else.
-* **Querying the holder:** Use `object_holder @golden_crown` to get the canonical lowercase username currently holding a `@*` object (matching `$_player`), or `""` if unheld or in single-player mode.
+* **One place at a time:** A `@*` object's `$_location`, `$_amount`, its own `$` variables, and any copy-on-write overrides from `< parent` templates live in `save/<game>/_world/`. When a player takes it (`player_take`), its world location becomes `@_player:<username>` so only that player carries it and it disappears from the room for everyone else.
+* **Querying the holder:** Use `object_holder @golden_crown` to get the canonical lowercase username currently holding a `@*` object (matching `$_mud_user`), or `""` if unheld or in single-player mode.
 * **Containment rule:** A `@*` object may be placed inside a `#room`, `#_hidden`, a player's inventory, or another `@*` container (moving a `@*` container carries its `@*` contents transitively), but cannot be placed inside a personal `@` container.
 * **Templates & single-player:** Reusable templates like `< container` (`$ open false`) work unchanged on both `@ bag < container` (personal) and `@* guild_chest < container` (shared). Outside MUD mode, `@*` degrades to an ordinary `@` object.
 * **Shared fungible stock:** For supplies multiple players draw from concurrently (such as 5 torches), combine a shared counter `$* torch_stock 5` with a personal `@ torch` item.

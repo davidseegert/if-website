@@ -31,7 +31,7 @@ Most interactive fiction is a solo experience, where one player explores one cop
 
 ## 2. Running the MUD Server & Client
 
-### With the Unified Dev Binary (`if`)
+### With the Unified Dev Binary
 
 Open two terminals—one for the server, one for a terminal player client (or open `http://localhost:8080` in a browser):
 
@@ -74,11 +74,11 @@ The MUD server and terminal client use only the Go standard library. Plain HTTP 
 * **New login evicts older sessions:** When an account logs in successfully, any older active sessions for that username are closed. Password/name changes made through `--set-password` or `--set-name` also invalidate that user's existing sessions on their next request.
 * **Rate limiting (in memory):** API requests are limited per client IP (30 req/s, burst 60) and globally (1,200 req/s, burst 2,400) with HTTP 429 and `Retry-After`. Counters reset on process restart. With `-trust-proxy`, client IPs are taken from `X-Forwarded-For`; only enable it behind a trusted proxy.
 * **Client timeout:** `if-mud-client` bounds each request with `-timeout` (default `10s`).
-* **Resetting shared world state:** Pass `-reset-world` to `if-mud-server` (or delete `save/<game_dir>/_world/` or an individual shard file while stopped) to reset shared `$*`/`@*` state. Set `$ _shared_drop_on_logout true` in `config.if` if held `@*` objects should return to their authored defaults on logout or timeout.
+* **Resetting shared world state:** Pass `-reset-world` to `if-mud-server` (or delete `save/<game_dir>/_world/` or an individual shard file while stopped) to reset shared `$*`/`@*` state. Set `$ _mud_shared_drop_on_logout true` in `config.if` if held `@*` objects should return to their authored defaults on logout or timeout.
 
-## 3. Setting Up the Login Room (`rooms/_login.if`)
+## 3. Setting Up the Login Room
 
-In MUD mode, new connections default to **`#_login`** (`data/rooms/_login.if`) instead of `#_main`. `_start_room` is a global game setting in `data/config.if` (not per-player): if `_start_room` is explicitly set, MUD mode honors it too. The starter scaffold sets `$ _start_room "#_main"`, so set `$ _start_room "#_login"` (or remove the key) in your MUD `config.if` to keep players in the login room until authenticated.
+In MUD mode, new connections default to **`#_login`** (`data/rooms/_login.if`) whenever `rooms/_login.if` exists (otherwise `#_main`). If `objects/_player.if` explicitly sets `$ _location #room`, that starting room is honored instead.
 
 Here is a minimal working `data/rooms/_login.if`:
 

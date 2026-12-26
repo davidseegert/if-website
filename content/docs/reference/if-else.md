@@ -22,7 +22,7 @@ keywords:
 
 A story that never reacts to the player is not really interactive. To make your world respond ("If the player has the key, unlock the door; otherwise, tell them it is locked"), you use **Conditional Logic** with `?` and `~`. Each condition checks a true-or-false question and runs only the matching indented block beneath it. You can use conditionals inside commands, room text, loops, and even around `@` object definitions to keep hidden items out of sight until the right moment, which makes them useful for almost any puzzle or branching scene.
 
-## If (`?`)
+## If Conditions
 
 The `?` prefix evaluates a script condition. If the condition pushes **`true`**, the indented block beneath `?` runs.
 
@@ -46,11 +46,11 @@ You can group expressions in `( ... )`—for example `? = (+ 1 1) 2` evaluates t
 **Booleans are strict (`true` / `false`):** `?` expects an actual `Boolean` value (`true` or `false`), **not** a number. Writing `? $coins` or `? 1` triggers a type error. Always use a comparison (`? > $coins 0`, `? = $flag 1`) or a boolean word (`? player_has @key`).
 {{< /alert >}}
 
-## Elseif & Else (`~`)
+## Elseif and Else
 
 Use `~` at the **exact same indentation level** as its matching `?` to chain alternatives:
 
-### Elseif (`~ <condition>`)
+### Elseif Branches
 
 Runs only if all earlier branches in the chain were false **and** this condition is `true`:
 
@@ -63,7 +63,7 @@ Runs only if all earlier branches in the chain were false **and** this condition
     You are clinging to life!
 ```
 
-### Else (bare `~`)
+### Else Branch
 
 A bare `~` with nothing after it acts as a catch-all `else` branch if every previous branch was `false`:
 
@@ -76,7 +76,7 @@ A bare `~` with nothing after it acts as a catch-all `else` branch if every prev
     Status is unknown.
 ```
 
-## Combining Conditions (`and`, `or`, `not`)
+## Combining Conditions
 
 Combine multiple checks using `not`, `and`, or `or` (remembering right-to-left stack evaluation):
 

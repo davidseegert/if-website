@@ -88,7 +88,7 @@ These tags are emitted by the engine and rendered by the web frontend; other tar
 * **`<# play_sound <path> #>`**: Plays a one-shot sound effect.
   * Example: `<# play_sound sfx/chime.wav #>`
 
-## 3. Using Tags in `.if` Scripts
+## 3. Using Tags in Story Scripts
 
 ### Static Tag Lines
 
@@ -126,7 +126,7 @@ Interpolation is per token (like ordinary text lines): a reference must be the w
 
 Custom tags are client-side extensions available in the web frontend. The default browser shell (`if.js`) intentionally stays minimal and exposes a plugin API (`window.IFShell` / `window.IF_TAGS`) so you can add your own formatting or UI tags without rewriting the shell. Other targets do not know custom tags and simply ignore/drop them.
 
-### Step 1: Register Named Inline Tags (e.g. `<# b #>` / `<# /b #>`, `<# color red #>`)
+### Step 1: Register Named Inline Tags
 
 In a custom `data/server/index.html` (or any page loading `if.js`), define `window.IF_TAGS` **before** `<script src="if.js"></script>`, or call `IFShell.registerTag(name, handler)` after loading `if.js`:
 
@@ -160,7 +160,7 @@ You find a <# b #>rusty key<# /b #> glowing <# color gold #>brightly<# /color #>
 
 Inline elements pushed with `ctx.pushElement(el)` automatically reset at the end of each line.
 
-### Step 2: Register a Generic Tag Parser (`IFShell.registerTagParser`)
+### Step 2: Register a Generic Tag Parser
 
 Use `IFShell.registerTagParser(fn)` when you want to match patterns, handle prefixes, or override built-in tags. Return `true` to mark the tag handled, or `false` to let later handlers run:
 
@@ -178,7 +178,7 @@ var unregister = IFShell.registerTagParser(function (ctx) {
 });
 ```
 
-### Dispatch Precedence & Context (`ctx`)
+### Dispatch Precedence and Context
 
 Tags resolve in this order:
 1. Per-mount `options.tagParsers`

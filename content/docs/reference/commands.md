@@ -31,7 +31,7 @@ When the player enters a command, the engine searches for a match in this order:
 3. **Room-specific commands** (top level of the current room `.if` file)
 4. **Global commands** (`data/commands.if` and `data/commands/*.if`)
 
-### Global Commands (`data/commands.if` / `data/commands/`)
+### Global Commands
 
 Available everywhere in the game:
 
@@ -68,13 +68,13 @@ Defined inside an `@` object block; available whenever the object is in the room
         You pick up the key.
 ```
 
-## Bag-of-Words Matching & Filler Words (`data/ignore.if`)
+## Bag-of-Words Matching and Filler Words
 
 The command parser matches words in **any order**. Before matching, player input is sanitized: punctuation outside quotes (`,`, `!`, `?`, `;`, `:`, and `.` except inside decimal numbers like `3.14`) is treated as a separator, while apostrophes inside words (`captain's`) and text inside `"..."` quotes are preserved.
 
 By default (when no `data/ignore.if` or `data/ignore/*.if` exists), extra unconsumed words are ignored so `! open` on `@ drawer` matches `open drawer`, `drawer open`, and `open the drawer`.
 
-### Strict Matching with `ignore.if`
+### Strict Matching with an Ignore File
 
 If **`data/ignore.if`** (or any `.if` file in **`data/ignore/`**) is present, the parser switches to **strict leftover checking**:
 
@@ -217,7 +217,7 @@ When the player types `buy 3 potions`:
 * `<text$...>` consumes all remaining unmatched words after the other elements and fails to match if nothing is left.
 * Captured variables are temporary and live only for the duration of that command.
 
-## Lifecycle Hooks (`^ _...`)
+## Lifecycle Hooks
 
 Room lifecycle hooks (`^ _enter` and `^ _exit`) and global game-loop hooks (`^ _load`, `^ _before_input`, etc. in `words.if` / `words/*.if`) are defined with `^` rather than `!`, keeping `!` strictly for player-facing commands. Leading-underscore lifecycle hooks are invoked by the engine and cannot be called directly from scripts. See [Rooms]({{< ref "docs/reference/rooms.md" >}}) and [Callbacks]({{< ref "docs/reference/callbacks.md" >}}).
 

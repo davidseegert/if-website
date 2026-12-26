@@ -31,7 +31,7 @@ if-lang evaluates tokens on a `:` or `;` line **from right to left** using a val
 
 Condition and loop expressions (`?`, `~ <condition>`, `%`, `%var`) use the same right-to-left rules, but **clear the stack before evaluating**: each condition/value expression starts fresh, then its boolean or iterator values are popped. Use `&`/`$` variables to carry values between lines; `:` lines also clear the stack, and `;` lines are the only script lines that preserve it.
 
-### Own-Stack Blocks `( ... )`
+### Own-Stack Blocks
 
 Parentheses evaluate a sub-expression on its own fresh stack and splice its leftover results onto the parent stack:
 
@@ -180,10 +180,11 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 
 | Word | Description | Usage / Stack Effect |
 | :--- | :--- | :--- |
-| `player_take` | Adds 1 of `@item` to inventory and sets location to `_inventory`. | `player_take <@item>` → (void) |
-| `player_drop` | Removes 1 from inventory and places `@item` in the current room. | `player_drop <@item>` → (void) |
-| `player_use` | Consumes 1 of `@item` from inventory (decrements `$_amount`). | `player_use <@item>` → (void) |
-| `player_has` | Checks if item is in `_inventory` with `$_amount > 0`, or anywhere inside a carried container (transitive). | `player_has <@item>` → `<bool>` |
+| `player_take` | Adds 1 of `@item` to the active player's inventory and sets location to `$_player`. Rejects taking the active player. | `player_take <@item>` → (void) |
+| `player_drop` | Removes 1 from inventory and places `@item` in the current room. Rejects dropping the active player. | `player_drop <@item>` → (void) |
+| `player_use` | Consumes 1 of `@item` from inventory (decrements `$_amount`; moves to `#_hidden` when count reaches 0). Rejects using the active player. | `player_use <@item>` → (void) |
+| `player_set` | Switches the active player character (`$_player`) to `@actor`, updating `$_room`, `$_player_name`, and inventory context (runs `_exit`/`_enter`/`look` if the room changed). Rejects hidden objects and shared `@*` NPCs controlled by another MUD player. | `player_set <@actor>` → (void) |
+| `player_has` | Checks if item is directly inside `$_player` or anywhere inside a carried container (transitive). | `player_has <@item>` → `<bool>` |
 | `exists` | True if the reference is defined: a room (`#room`), an object (`@obj`, defined anywhere), a variable (`$var`, `@obj$var`, `#room$var`, resolving by bubble-up), or a word reference (`~word`, `~@obj^word`, `~#room^word`). `&temp` holding a reference is resolved first. | `exists <ref>` → `<bool>` |
 | `player_inventory_print` | Prints all carried items: bare name per item, `name (xN)` when amount > 1. Displayed names use the object's `$ _name` (including inherited `< parent`/`_object` names) when set, otherwise `_` is rendered as spaces (e.g. `@silver_key` shows as `silver key`). The header and empty-inventory texts come from `_message_inventory_header` / `_message_inventory_empty`; unset means silent (items still print). | (void) → (void) |
 | `room_name` | Pushes the display name of a room reference: authored `$ _name` or humanized room id (no leading `#`). | `room_name <#room>` → `<string>` |
@@ -192,11 +193,11 @@ To increment or decrement a variable, compose `+` or `-` with `set`:
 | `current_object_name` | Pushes the active object's display name (same as `$_object_name`; empty outside object context). | `current_object_name` → `<string>` |
 | `player_inventory` | Pushes refs to all direct inventory items (first on top) for `%var` loops — the default (stack) counterpart of `player_inventory_print`, e.g. `%item player_inventory` with `: player_drop $item` in the body drops everything. | (void) → `<item>...` |
 | `ambiguous_objects` | Pushes refs to the objects tied for the most recent ambiguous command (first candidate on top) for `%var` loops; pushes nothing after an unambiguous match. Intended for `~on_ambiguous` hooks, e.g. `%key ambiguous_objects`. | (void) → `<obj>...` |
-| `object_move` | Moves `@obj` to a `#room`, `#_hidden`, `_inventory`, or inside another object (`@parent`, nesting via the `$_location` parent pointer) and resets `$_amount` to `0`. Moves that would create a cycle are rejected. | `object_move <@obj> <#room\|@parent\|_inventory>` → (void) |
-| `object_hide` | Moves `@obj` to `#_hidden` (inaccessible in all rooms). | `object_hide <@obj>` → (void) |
+| `object_move` | Moves `@obj` to a `#room`, `#_hidden`, or inside another object (`@parent`, including `$_player`, nesting via the `$_location` parent pointer) and resets `$_amount` to `0`. Rejects cycles and hiding the active player. | `object_move <@obj> <#room\|@parent>` → (void) |
+| `object_hide` | Moves `@obj` to `#_hidden` (inaccessible in all rooms). Rejects hiding the active player. | `object_hide <@obj>` → (void) |
 | `object_show` | Moves `@obj` into the **current room**. | `object_show <@obj>` → (void) |
-| `object_parent` | Pushes the object's direct parent: `@parent`, `#room`, `_inventory`, or `#_hidden`. State `$_location` wins over the authored `$ _location` default. | `object_parent <@obj>` → `<parent>` |
-| `object_holder` | In MUD mode, pushes the canonical lowercase username (`$_player`) holding a unique shared `@*` object (directly or inside a carried `@*` container), or `""` if unheld or outside MUD mode. | `object_holder <@obj>` → `<string>` |
+| `object_parent` | Pushes the object's direct parent: `@parent` (including `@_player`), `#room`, or `#_hidden`. State `$_location` wins over the authored `$ _location` default. | `object_parent <@obj>` → `<parent>` |
+| `object_holder` | In MUD mode, pushes the canonical lowercase username (`$_mud_user`) holding a unique shared `@*` object (directly or inside a carried `@*` container), or `""` if unheld or outside MUD mode. | `object_holder <@obj>` → `<string>` |
 | `object_inside` | Pushes `true` if the ancestor (object or room) appears anywhere in the object's parent chain. | `object_inside <@obj> <@ancestor\|#room>` → `<bool>` |
 | `object_count` | Pushes the number of direct children of `@obj`. | `object_count <@obj>` → `<n>` |
 | `object_children_print` | Prints `@obj`'s direct children, one per line (like `player_inventory_print` for containers), using display names (`$ _name` or humanized fallback). Prints the `_message_contents_empty` config text when empty; unset means silent. | `object_children_print <@obj>` → (void) |
@@ -215,7 +216,7 @@ Interactive prompts (`text`, `word`, `number`, `float`, `password`, `object`) us
 You guessed &guess .. !
 ```
 
-## Custom Words (`^`), References (`~`), and Dynamic Dispatch
+## Custom Words, References, and Dynamic Dispatch
 
 Define reusable Forth words with `^ name` in:
 * **Global scope:** `data/words.if` and `data/words/*.if` (filenames are purely organizational).
@@ -224,7 +225,7 @@ Define reusable Forth words with `^ name` in:
 
 Overriding a built-in word or defining duplicate `^ name` entries in the same scope is an error. Room/object words may shadow global `^` words.
 
-### Defining Inputs, Variadic `...`, & Isolated Word Stack
+### Defining Inputs, Variadic Arguments, and Isolated Word Stack
 
 Declare stack inputs directly on the `^` header using `&var` (any value) or `<type&var>` (`number`, `integer`/`int`, `float`, `string`/`text`, `boolean`/`bool`, `room`, `object`, `word`), optionally followed by a trailing `...` to capture the rest of the caller's stack frame:
 
@@ -262,7 +263,7 @@ Calling `: print * double 5 3` prints `30` because `double` runs on its own stac
 * `@obj^name`, `#room^name`, `#room@obj^name`, `@@obj^name` call a scoped word directly (temporarily switching context to that object/room).
 * On top-level/command lines, **`:`** clears the stack before running while **`;`** preserves it. Condition and loop lines (`?`, `~`, `%`, `%var`) also clear the stack before evaluating their expression. Inside a custom word, `:` clears only the word's own stack frame and `;` accumulates multiple return values.
 
-### Word References (`~`), `call`, and `word_of`
+### Word References and Dynamic Calls
 
 | Word | Description | Usage / Stack Effect |
 | :--- | :--- | :--- |

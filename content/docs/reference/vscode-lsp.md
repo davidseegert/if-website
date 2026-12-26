@@ -20,13 +20,13 @@ keywords:
 
 # VS Code Extension & Language Server
 
-As your game grows from one room into dozens of linked scenes, spotting a misspelled `#room` or an unmatched `?` branch by hand gets harder. The official **VS Code extension (`if-vscode`)** pairs syntax highlighting with a zero-dependency **Language Server (`if-lsp`)**. As you type, it catches broken references, stack underflows, and typoed variables, and adds context-aware autocomplete and jump-to-definition across your project. It shares the same rules as the standalone static linter (`if --check`), so you get consistent checks both while editing and before release. For the highlighting grammar and the Zed extension, see [Syntax Highlighting]({{< ref "docs/reference/syntax-highlighting.md" >}}).
+As your game grows from one room into dozens of linked scenes, spotting a misspelled `#room` or an unmatched `?` branch by hand gets harder. Both official editor extensions — **VS Code (`if-vscode`)** and **Zed (`if-zed`)** — pair syntax highlighting with a zero-dependency **Language Server (`if-lsp`)**. As you type, it catches broken references, stack underflows, unreachable rooms, and unused or typoed variables, and adds context-aware autocomplete, quick fixes, references, rename, signature help, inlay hints, and jump-to-definition across your project. It shares the same rules as the standalone static linter (`if-lang --check`), so you get consistent checks both while editing and before release. For the highlighting grammars, see [Syntax Highlighting]({{< ref "docs/reference/syntax-highlighting.md" >}}).
 
 ## Architecture & Build Separation
 
 * **Excluded from `if-cli`**: The player-facing `if-cli` binary omits the linter and language server to keep game distributions small and clean.
-* **Unified Dev Binary (`if`)**: Includes both `if --check` (CLI linter) and `if --lsp` (Language Server over `stdio`).
-* **Standalone `if-lsp` Binary**: A lightweight executable built from `./cmd/if-lsp` (or use the unified `if` binary via `if --lsp`). The VS Code extension does **not** bundle a language server; install `if-lang` separately and make `if` or `if-lsp` available on `PATH` (or set `if.languageServer.path`).
+* **Unified Dev Binary (`if-lang`)**: Includes both `if-lang --check` (CLI linter) and `if-lang --lsp` (Language Server over `stdio`).
+* **Standalone `if-lsp` Binary**: A lightweight executable built from `./cmd/if-lsp` (or use the unified `if-lang` binary via `if-lang --lsp`). Neither editor extension bundles a language server; install `if-lsp` or `if-lang` separately on `PATH` (lookup order: `if-lsp`, then `if-lang --lsp`).
 
 ## Features
 
@@ -42,39 +42,42 @@ As you type or save `.if` files, the language server flags common mistakes direc
 * **Read-Only System Variables (`readonly-system-var`)**: Catches attempts to mutate protected `$_` system variables via `set`.
 * **Dangling Conditionals (`dangling-else`)**: Flags `~` (`else` / `elseif`) lines that lack a matching `?` block at the same indentation level.
 * **Command Placeholders (`invalid-placeholder`)**: Validates `! command` placeholders (`<number$var>`, `<word$var>`, `<object$var>`, `<text$var>`).
+* **Story-Authoring Hints**: Flags unreachable rooms (`unreachable-room`), dead-end rooms (`dead-end-room`), and dims unused variables, custom words, and global objects (`unused-variable`, `unused-word`, `unused-object`).
 
-### 2. Context-Aware Autocomplete
+### 2. Scope- & Context-Aware Autocomplete & Snippets
 
-* Type `#` to autocomplete all rooms in `rooms/`.
-* Type `@` to autocomplete global objects (`objects/`) and objects in the current room.
-* Type `$`, `$$`, or `&` to autocomplete project variables and read-only system variables (`$_room`, `$_location`, `$_amount`, etc.).
-* Inside `:`, `;`, `?`, `~`, and `%` script lines, autocomplete suggests all built-in Forth words and custom words from `words/`.
+* Type `#` for rooms, `#room$` for that room's variables, `#room@` for objects in that room, and `#room@obj$` for object variables.
+* Type `@` for objects (ranking current-room objects first), `@obj$` for object variables, and `@ obj < ` for parent templates.
+* Type `$`, `$$`, or `&` for variables and read-only system variables (`$_*`).
+* Type `<# ` for portable color/style tags (`bold`, `red`, `bg_blue`, `style_reset`) and web/media tags (`show_canvas`, `image`, `play_music`, `play_sound`).
+* Inside `:`, `;`, `?`, `~`, and `%` script lines, autocomplete suggests built-in Forth words and custom `^` words.
+* In `.iftest` files, autocomplete suggests `TEST`, `INPUT`, `OUTPUT`, `EXPECT`, `EXPECT_NOT`, and `ROOM` directives.
 
-### 3. Hover Documentation & Execution Order Preview
+### 3. Hover, Signature Help & Inlay Hints
 
-* **Built-in Forth Words**: Shows stack signature, category, example usage, and a live **Right-to-Left Evaluation Order** breakdown for the current line.
-* **Rooms & Objects**: Previews the room description or object definition and its source file.
-* **System & User Variables**: Shows default values, scope, and read-only status.
+* **Hover**: Built-in Forth stack signatures + live **Right-to-Left Evaluation Order**, room connection stats, command aliases from `aliases.if`, and object/variable docs.
+* **Signature Help**: Live parameter/operand-order hints while typing built-in words or custom `^` words.
+* **Inlay Hints**: Subtle inline parameter labels for custom word arguments and non-commutative RPN ops (`-`, `object_move`).
 
-### 4. Go to Definition (`F12` / `Cmd+Click`)
+### 4. Navigation, Refactoring & Quick Fixes
 
-* `#kitchen` → opens `rooms/kitchen.if`.
-* `@key` or `< furniture` → jumps to the `@` object definition in the current room or `objects/`.
-* Custom Forth word → opens `words/<word>.if`.
-* `$variable` → jumps to its declaration in `variables.if`, `config.if`, or script assignment.
+* **Go to Definition & Find All References**: Jump to or list all usages of `#rooms`, `@objects`, custom `^` words, and `$variables` across the workspace.
+* **Rename Symbol (`F2`)**: Safely rename variables, objects, custom words, and rooms (including renaming `rooms/<name>.if`) across all files.
+* **Quick Fixes (`Cmd+.` / `Ctrl+.`)**: Declare undefined variables in the current file or `variables.if`, create missing `rooms/<name>.if` files, add missing sigils, or apply fuzzy typo suggestions.
+* **Workspace Symbols (`Cmd+T`)**, **Semantic Tokens**, **Document Formatting**, **Folding**, **CodeLens** (room reachability, reference counts, `.iftest` runner), and **Interactive Room Graph** preview in VS Code (`Interactive Fiction: Show Room Graph`).
 
 ### 5. Document Outline
 
 Populates the VS Code **Outline** panel and breadcrumbs with `@` objects (and their nested `!` commands and `$` variables), room `!` commands, and `>` choice menus.
 
-## Installing the VS Code Extension
+## Installing the VS Code & Zed Extensions
 
-The extension does not bundle a language server. Install `if-lang` separately and put `if` or `if-lsp` on your `PATH`:
+Neither extension bundles a language server. Install `if-lsp` or `if-lang` separately and put it on your `PATH`:
 
 ```bash
-go install github.com/davidseegert/if-lang/cmd/if@latest
-# or the standalone language server
 go install github.com/davidseegert/if-lang/cmd/if-lsp@latest
+# or the unified binary (runs `if-lang --lsp`)
+go install github.com/davidseegert/if-lang/cmd/if-lang@latest
 ```
 
 Or download a release archive from [if-lang releases](https://github.com/davidseegert/if-lang/releases).
@@ -102,17 +105,18 @@ code --install-extension interactive-fiction-syntax-0.1.1.vsix
 
 ### Extension Settings
 
-* `if.languageServer.path`: Optional custom path to an `if-lsp` executable or the unified `if` binary (`--lsp` is passed automatically for `if`). When left empty (default), the extension checks workspace binaries, then `if-lsp` and `if --lsp` on `PATH`.
-* Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`): **Interactive Fiction: Restart Language Server**.
+* **VS Code (`if.languageServer.path`)**: Optional custom path to an `if-lsp` executable or the unified `if-lang` binary (`--lsp` is passed automatically). When left empty (default), the extension checks workspace binaries, then `if-lsp` and `if-lang --lsp` on `PATH`.
+* **Zed (`lsp.if-lsp.binary.path`)**: Optional custom binary path in Zed's `settings.json`; defaults to `if-lsp`, then `if-lang --lsp` on `PATH`.
+* **VS Code Commands**: **Restart Language Server**, **Show Room Graph**, **Run Story Test (`.iftest`)**, and **Check Story Project (Lint)**.
 
-## CLI Static Checker (`if --check`)
+## CLI Static Checker
 
 Run the exact same validation checks from your terminal or in CI:
 
 ```bash
 # Check default 'data' directory
-./if-lang/if --check
+if-lang --check
 
 # Check a custom game folder
-./if-lang/if --check path/to/game
+if-lang --check path/to/game
 ```
