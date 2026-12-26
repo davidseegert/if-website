@@ -107,7 +107,7 @@ You can customize engine defaults by declaring special `$ _...` keys in `data/co
 | :--- | :--- | :--- |
 | `_id` | 8-char hash fallback | Stable game identifier (sanitized). Used as the browser storage namespace (`if:<id>:...`) and available to scripts as `$_id`. Set `$ _id "my-game"` in `config.if` to keep saves/session data isolated on shared origins. |
 | `_title` | `"New Adventure"` | Game title used by web/config metadata. |
-| `_language` | `"EN"` | Default i18n message language (`EN`, `DE`, etc.). |
+| `_language` | `"EN"` | Default i18n message language (`EN`, `DE`, etc.). See [i18n]({{< ref "docs/reference/i18n.md" >}}). |
 | `_prompt` | `"> "` | Prompt displayed before player input. |
 | `_status` | unset (`false`) | C89 and Go plain-text targets only: set to `true` to run `^ _status` and print its output as a regular line before each prompt. Unset or any value other than `true` skips the callback entirely. Z-Machine, Glulx, and JS always use their native status destinations when `^ _status` is defined. |
 | `_message_unknown_command` | (unset — silent) | Message printed when no command matches. See [Executable Messages](#executable-messages-_message_) below. |

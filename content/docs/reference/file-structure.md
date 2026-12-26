@@ -176,6 +176,8 @@ Contains JSON translation files for engine messages (`en.json`, `de.json`, etc.)
 ./if -lang=DE
 ```
 
+See **[Internationalization (i18n)]({{< ref "docs/reference/i18n.md" >}})** for the JSON structure, fallback order, and full list of keys.
+
 ## Best Practices
 
 * Keep each room file focused on one location and its local objects.
